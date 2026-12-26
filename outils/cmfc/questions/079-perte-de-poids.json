@@ -19,21 +19,21 @@
      ],
      "enonce": "Quelle première démarche permet de confirmer la perte et d'en situer le début ? Choisissez-en UNE.",
      "choix": [
-      "Demander à la patiente d'estimer son ancien poids",
+      "Demander à sa fille quand les robes ont flotté",
       "Comparer avec les poids inscrits au dossier",
-      "Mesurer le tour de taille",
-      "Calculer l'indice de masse corporelle",
-      "Peser la patiente chaque semaine avant d'agir"
+      "La peser de nouveau dans un mois",
+      "Calculer son indice de masse corporelle",
+      "Doser l'albumine"
      ],
      "bonnes": [
       1
      ],
      "explication": "Un relevé du poids tenu à jour permet de savoir si la perte est réelle, combien et depuis quand. Une perte de 4,5 kg ou de 5 % en 6 à 12 mois est significative.",
      "pourquoi_pas": {
-      "0": "L'estimation de mémoire est peu fiable, surtout avec un trouble cognitif.",
-      "2": "Le tour de taille n'indique pas l'évolution sans mesure antérieure.",
-      "3": "L'indice décrit l'état actuel, pas le changement.",
-      "4": "Attendre des pesées répétées retarde l'évaluation d'une perte déjà visible."
+      "0": "Le repère est utile, mais imprécis.",
+      "2": "On perdrait un mois si la perte est déjà réelle.",
+      "3": "Il décrit son état actuel, pas le changement.",
+      "4": "Elle dépend de l'inflammation et ne confirme pas une perte de poids."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -119,11 +119,11 @@
      "enonce": "L'anamnèse ne révèle ni douleur, ni toux, ni trouble digestif. À l'examen, quels éléments sont les plus utiles pour chercher la cause ? Choisissez-en DEUX.",
      "choix": [
       "La bouche et les dents",
-      "Le fond d'œil",
+      "La force de préhension",
       "La glande thyroïde",
-      "La sensibilité des pieds",
-      "L'équilibre sur un pied",
-      "La mobilité des hanches"
+      "Les réflexes des chevilles",
+      "L'audition",
+      "La mobilité des épaules"
      ],
      "bonnes": [
       0,
@@ -132,10 +132,10 @@
      "a_choisir": 2,
      "explication": "Des problèmes de bouche qui gênent l'alimentation et une hyperthyroïdie sont des causes fréquentes et traitables ; l'examen les cherche.",
      "pourquoi_pas": {
-      "1": "Il cherche une complication du diabète, pas la cause de l'amaigrissement.",
-      "3": "Elle fait partie du suivi du diabète, pas de cette recherche.",
-      "4": "Il estime le risque de chute.",
-      "5": "Elle n'oriente pas vers une cause de perte de poids."
+      "1": "Elle mesure l'effet de la perte, pas sa cause.",
+      "3": "Ils aident à chercher une neuropathie du diabète.",
+      "4": "Elle nuit à la vie sociale, mais explique peu une perte de poids.",
+      "5": "Elle peut gêner les repas, mais elle n'est pas une cause fréquente."
      },
      "sources": [
       {
@@ -145,7 +145,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -210,21 +210,21 @@
      ],
      "enonce": "Que dites-vous à la famille au sujet de l'absence de cause ? Choisissez-en UNE.",
      "choix": [
-      "Un cancer caché est presque certain",
-      "Une cause sera trouvée si on multiplie les examens",
+      "L'absence de cause écarte une maladie grave",
+      "Une TDM du corps entier trouvera probablement la cause",
       "La cause reste inconnue dans près du quart des cas",
-      "La perte de poids est normale à son âge",
-      "La perte est sans effet sur sa santé"
+      "Le donépézil est la cause ; l'arrêt réglera tout",
+      "La démence explique la perte, sans rien à faire"
      ],
      "bonnes": [
       2
      ],
      "explication": "Chez la personne âgée, jusqu'au quart des pertes de poids involontaires restent sans cause identifiée. La perte est tout de même associée à une mortalité plus élevée en un an : elle demande un suivi.",
      "pourquoi_pas": {
-      "0": "Un cancer est une cause parmi d'autres, et l'évaluation de base est normale.",
-      "1": "Multiplier les examens apporte des faux positifs et de l'inconfort.",
-      "3": "Une perte de 10 % n'est pas normale à quelque âge que ce soit.",
-      "4": "Elle est associée à une perte de fonction et à une mortalité plus élevée."
+      "0": "La mortalité à un an demeure plus élevée ; un suivi est nécessaire.",
+      "1": "Avec un bilan de base normal, le rendement est faible.",
+      "3": "Il peut y contribuer, mais la certitude n'est pas justifiée.",
+      "4": "On peut agir sur les repas, l'aide et les médicaments."
      },
      "sources": [
       {
@@ -238,7 +238,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -389,21 +389,21 @@
      ],
      "enonce": "Quel examen a le plus de chances de confirmer la cause ? Choisissez-en UNE.",
      "choix": [
-      "Test cutané à la tuberculine",
-      "Dosage de la TSH",
-      "Coloscopie",
-      "Sérologie du virus de l'immunodéficience humaine",
-      "Cortisol du matin"
+      "Une glycémie à jeun",
+      "Un dosage de la TSH",
+      "Un test de la fonction de la surrénale",
+      "Une radiographie pulmonaire",
+      "Une recherche de parasites dans les selles"
      ],
      "bonnes": [
       1
      ],
      "explication": "Une perte de poids avec appétit conservé, tremblement, chaleur et tachycardie évoque une hyperthyroïdie ; la TSH est le premier examen.",
      "pourquoi_pas": {
-      "0": "La tuberculose est à considérer selon le pays d'origine, mais il n'a ni toux ni fièvre.",
-      "2": "Sans symptôme digestif, la coloscopie n'est pas prioritaire.",
-      "3": "Le test est raisonnable à offrir, mais il n'explique pas le tremblement et la chaleur.",
-      "4": "L'insuffisance surrénale donne une perte d'appétit et une hypotension."
+      "0": "Le diabète fait maigrir avec soif et urines abondantes, qu'il n'a pas pour l'instant.",
+      "2": "Une insuffisance surrénale réduit l'appétit et la pression.",
+      "3": "La tuberculose est à garder en tête, mais il ne tousse pas et mange plus.",
+      "4": "Il n'a pas de diarrhée ; le tremblement et le pouls orientent ailleurs."
      },
      "sources": [
       {
@@ -417,7 +417,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -474,9 +474,9 @@
      ],
      "enonce": "Il a soif, urine la nuit, et sa glycémie aléatoire est à 24 mmol/L avec des cétones modérées dans l'urine. Quelle est la conduite ? Choisissez-en UNE.",
      "choix": [
-      "Metformine et rendez-vous dans trois mois",
-      "Diète et nouvelle glycémie à jeun la semaine prochaine",
-      "Un sulfonylurée à faible dose",
+      "Metformine à dose croissante et suivi dans une semaine",
+      "Insuline basale au coucher et visite dans trois jours",
+      "Un agoniste du GLP-1 chaque semaine",
       "Un inhibiteur du SGLT2",
       "Évaluation urgente et insuline"
      ],
@@ -485,10 +485,10 @@
      ],
      "explication": "Une hyperglycémie marquée avec cétose et perte de poids traduit une décompensation : l'insuline est le traitement initial, et l'acidocétose doit être écartée sans délai.",
      "pourquoi_pas": {
-      "0": "La metformine seule ne suffit pas en décompensation métabolique.",
-      "1": "Reporter expose à l'acidocétose.",
-      "2": "Un sulfonylurée est inefficace si le déficit en insuline est majeur.",
-      "3": "Cette classe augmente le risque d'acidocétose."
+      "0": "Les cétones et la perte de poids exigent l'insuline.",
+      "1": "L'insuline est le bon traitement, mais l'acidocétose doit être écartée aujourd'hui.",
+      "2": "Il ne convient pas à une carence en insuline et ferait maigrir.",
+      "3": "Il peut provoquer une acidocétose."
      },
      "sources": [
       {
@@ -506,7 +506,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

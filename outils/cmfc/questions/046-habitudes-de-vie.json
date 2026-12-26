@@ -217,21 +217,21 @@
      ],
      "enonce": "Quelle question est la plus utile maintenant ? Choisissez-en UNE.",
      "choix": [
-      "Pourquoi n'avez-vous pas suivi nos conseils ?",
+      "Qu'est-ce qui vous a empêchée de suivre nos conseils ?",
       "Avez-vous de la difficulté à joindre les deux bouts ?",
-      "Savez-vous combien de portions il faut ?",
-      "Voulez-vous une copie du Guide alimentaire ?",
-      "Aimez-vous cuisiner pour vos enfants ?"
+      "Que mangez-vous au cours d'une journée typique ?",
+      "Sur une échelle de 0 à 10, êtes-vous prête à changer ?",
+      "Aimeriez-vous rencontrer une nutritionniste ?"
      ],
      "bonnes": [
       1
      ],
      "explication": "Une question simple sur la difficulté à joindre les deux bouts à la fin du mois dépiste la pauvreté. Les conseils qui ignorent la réalité financière échouent.",
      "pourquoi_pas": {
-      "0": "Le reproche suppose un manque de volonté.",
-      "2": "Elle connaît déjà la recommandation.",
-      "3": "L'information ne lève pas l'obstacle.",
-      "4": "Le goût de cuisiner n'est pas l'obstacle probable."
+      "0": "La formule la met en faute et ne nomme pas l'argent.",
+      "2": "Le relevé est utile, une fois connus ses moyens et son accès à l'épicerie.",
+      "3": "Elle veut déjà changer ; l'obstacle est ailleurs.",
+      "4": "Une visite de plus ne règle ni le transport ni le budget."
      },
      "sources": [
       {
@@ -245,7 +245,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -308,9 +308,9 @@
      "enonce": "Quel conseil alimentaire convient à sa réalité ? Choisissez-en UNE.",
      "choix": [
       "Du saumon frais deux fois par semaine",
-      "Un service de repas livrés chaque semaine",
-      "Des suppléments à la place des repas",
-      "Un régime pauvre en glucides avec viande",
+      "Des légumes frais achetés chaque semaine",
+      "Des repas à emporter, choisis plus sains",
+      "Des substituts de repas une fois par jour",
       "Des légumineuses et des légumes surgelés"
      ],
      "bonnes": [
@@ -318,10 +318,10 @@
      ],
      "explication": "Le meilleur plan est celui que la personne peut suivre : des aliments abordables, qui se gardent, et riches en fer comme les légumineuses.",
      "pourquoi_pas": {
-      "0": "Coûteux et difficile à conserver entre deux courses éloignées.",
-      "1": "Hors de portée de son budget.",
-      "2": "Des suppléments ne remplacent pas les repas.",
-      "3": "La viande en quantité coûte cher et le régime est restrictif."
+      "0": "Il coûte cher, se garde peu, et l'épicerie est à 40 minutes.",
+      "1": "Le trajet et la conservation rendent le conseil irréaliste.",
+      "2": "Ils coûtent plus cher et apportent peu de fer.",
+      "3": "Ils sont coûteux et n'aident pas les enfants."
      },
      "sources": [
       {
@@ -335,7 +335,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -351,21 +351,21 @@
      ],
      "enonce": "Que prévoyez-vous pour les prochaines visites ? Choisissez-en UNE.",
      "choix": [
-      "Revoir ses habitudes périodiquement",
-      "Clore le sujet, déjà abordé trois fois",
-      "Répéter les mêmes conseils mot pour mot",
-      "Attendre l'apparition d'un diabète",
-      "Laisser l'infirmière en parler seule"
+      "Revoir ses habitudes périodiquement, selon sa vie du moment",
+      "Refaire la ferritine et ne parler que de l'anémie",
+      "Reprendre les conseils quand son horaire sera stable",
+      "Confier l'alimentation à la nutritionniste",
+      "Lui demander d'appeler quand elle sera prête"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les habitudes et le contexte changent : on les revoit périodiquement et on renouvelle le conseil en l'ajustant.",
      "pourquoi_pas": {
-      "1": "L'échec passé venait d'un obstacle non reconnu.",
-      "2": "Répéter sans ajuster donne le même résultat.",
-      "3": "La prévention agit avant la maladie.",
-      "4": "L'infirmière contribue, mais le suivi est partagé."
+      "1": "L'anémie se suit, mais ses habitudes comptent aussi.",
+      "2": "Son horaire peut ne jamais l'être ; on adapte le conseil.",
+      "3": "L'aide est utile, sans remplacer votre suivi.",
+      "4": "Le suivi ne repose pas sur elle seule."
      },
      "sources": [
       {
@@ -379,7 +379,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -401,21 +401,21 @@
      ],
      "enonce": "Comment répondez-vous à cette phrase ? Choisissez-en UNE.",
      "choix": [
-      "« En effet, mieux vaut réduire et s'y faire. »",
-      "« Il vous faudrait plus de volonté. »",
+      "« Quatre échecs, c'est signe d'une forte dépendance. »",
+      "« Votre femme a réussi, vous pouvez le faire aussi. »",
       "« Huit mois, c'est une réussite. On réessaie ? »",
-      "« Votre médecin de famille vous en parlera. »",
-      "« À votre âge, le mal est déjà fait. »"
+      "« Vos poumons sont encore bons, profitez-en. »",
+      "« On en reparlera quand la bronchite sera guérie. »"
      ],
      "bonnes": [
       2
      ],
      "explication": "La rechute est fréquente et fait partie du parcours. Un essai de huit mois montre une capacité ; chaque nouvelle tentative augmente les chances.",
      "pourquoi_pas": {
-      "0": "Il existe des traitements efficaces ; l'abandon est prématuré.",
-      "1": "La volonté n'est pas la seule en cause ; le tabac crée une dépendance.",
-      "3": "L'urgence est une occasion à saisir.",
-      "4": "Cesser est bénéfique à tout âge."
+      "0": "La phrase est peut-être exacte, mais renforce son découragement.",
+      "1": "La comparaison ajoute de la pression.",
+      "3": "Une radiographie normale peut le rassurer à tort.",
+      "4": "La visite pour une bronchite est un bon moment pour agir."
      },
      "sources": [
       {
@@ -429,7 +429,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -445,11 +445,11 @@
      ],
      "enonce": "Il accepte d'essayer. Quelles mesures mettez-vous en place avant son départ ? Choisissez-en DEUX.",
      "choix": [
-      "Une radiographie de contrôle tous les mois",
+      "Une réduction à dix cigarettes avant tout traitement",
       "Un médicament d'aide à l'arrêt",
-      "Une benzodiazépine pour l'anxiété",
-      "Une cure fermée de trois semaines",
-      "Un antibiotique en réserve à la maison",
+      "Une radiographie pulmonaire chaque année",
+      "Un appel à sa conjointe pour surveiller ses progrès",
+      "Un arrêt sans aide, puisqu'il a déjà réussi huit mois",
       "Une orientation vers un service de counseling"
      ],
      "bonnes": [
@@ -459,10 +459,10 @@
      "a_choisir": 2,
      "explication": "La combinaison d'un médicament et de counseling est plus efficace que l'un ou l'autre seul.",
      "pourquoi_pas": {
-      "0": "N'aide pas à cesser et l'irradie sans raison.",
-      "2": "Une benzodiazépine n'est pas un traitement de la dépendance au tabac.",
-      "3": "L'hospitalisation n'est pas nécessaire.",
-      "4": "Une réserve d'antibiotique n'est pas indiquée."
+      "0": "Le traitement peut commencer dès maintenant.",
+      "2": "Elle n'aide pas à cesser et ne sert pas au dépistage.",
+      "3": "Le soutien d'un proche aide, pas la surveillance.",
+      "4": "Il avait alors des timbres, et l'arrêt sans aide réussit moins."
      },
      "sources": [
       {
@@ -476,7 +476,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -582,20 +582,20 @@
      "enonce": "Que lui dites-vous au sujet du vin ? Choisissez-en UNE.",
      "choix": [
       "Boire moins aiderait sa tension et son poids",
-      "Deux verres par soir protègent son cœur",
-      "Le vin rouge est sans risque pour la tension",
-      "Il faut cesser d'un coup, sans suivi",
-      "L'alcool améliore la qualité du sommeil"
+      "Un verre par soir la garderait en santé",
+      "Le vin l'endort, mais ne nuit pas à la nuit",
+      "Sa consommation est faible, tant qu'elle ne s'enivre pas",
+      "Un ajustement du médicament suffira pour sa tension"
      ],
      "bonnes": [
       0
      ],
      "explication": "La réduction de l'alcool fait partie des mesures recommandées pour prévenir et traiter l'hypertension.",
      "pourquoi_pas": {
-      "1": "Un effet protecteur n'est pas une raison de boire.",
-      "2": "Le type d'alcool ne change pas l'effet sur la tension.",
-      "3": "Réduire suffit d'abord ; on évalue la dépendance avant un arrêt.",
-      "4": "L'alcool perturbe le sommeil."
+      "1": "Le bénéfice pour le cœur n'est pas établi ; moins d'alcool est préférable.",
+      "2": "L'alcool hâte le sommeil, puis le fragmente.",
+      "3": "Quatorze verres par semaine dépassent les repères canadiens.",
+      "4": "Les habitudes de vie font partie du traitement."
      },
      "sources": [
       {
@@ -605,7 +605,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -667,10 +667,10 @@
      ],
      "enonce": "Elle hésite : « J'aime mon vin, mais je dors mal. » Quelle réponse l'aide le plus à avancer ? Choisissez-en UNE.",
      "choix": [
-      "« Le vin est un poison, il faut arrêter. »",
-      "« Prenez plutôt un somnifère. »",
-      "« Bien des gens boivent plus que vous. »",
-      "« Qu'en pensent vos proches ? »",
+      "« Un seul verre par soir, ce serait un bon but. »",
+      "« L'alcool explique sûrement votre insomnie. »",
+      "« Vous savez que votre tension est élevée ? »",
+      "« Pourquoi buvez-vous autant depuis la retraite ? »",
       "« Que gagneriez-vous à en boire moins ? »"
      ],
      "bonnes": [
@@ -678,10 +678,10 @@
      ],
      "explication": "Devant l'ambivalence, on aide la personne à nommer sa propre raison de changer.",
      "pourquoi_pas": {
-      "0": "Un ton catégorique renforce la défense.",
-      "1": "Un hypnotique avec l'alcool est dangereux.",
-      "2": "La comparaison banalise.",
-      "3": "L'avis d'un proche ne remplace pas sa raison à elle."
+      "0": "On lui donne le but au lieu de l'aider à le trouver.",
+      "1": "L'information est bonne, mais ne lui fait pas dire sa raison de changer.",
+      "2": "L'argument vient de vous et peut la mettre sur la défensive.",
+      "3": "La question sonne comme un reproche."
      },
      "sources": [
       {
@@ -695,7 +695,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -710,21 +710,21 @@
      ],
      "enonce": "Trois mois plus tard, elle ne boit que la fin de semaine et dort mieux. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Fermer le dossier des habitudes de vie",
-      "Ajouter cinq nouveaux objectifs",
-      "Souligner le progrès et en choisir un autre",
-      "Demander un dosage d'alcool",
-      "Lui rappeler ses anciens excès"
+      "La féliciter et espacer les suivis à un an",
+      "Lui proposer de cesser tout à fait",
+      "Souligner le progrès et choisir le prochain but avec elle",
+      "Revoir ensemble l'activité, l'alimentation et le poids",
+      "Attendre une autre mesure de sa tension avant d'en parler"
      ],
      "bonnes": [
       2
      ],
      "explication": "Un succès mène à un autre. On renforce le progrès, puis on révise périodiquement les autres comportements.",
      "pourquoi_pas": {
-      "0": "Le maintien demande un suivi.",
-      "1": "Trop d'objectifs à la fois nuisent à la réussite.",
-      "3": "Un test brise la confiance sans raison clinique.",
-      "4": "Le rappel des excès décourage."
+      "0": "Le progrès est récent ; on révise les autres habitudes avant un an.",
+      "1": "On impose un but qu'elle n'a pas choisi.",
+      "3": "Trop de buts à la fois diminuent les chances de succès.",
+      "4": "Le succès mérite d'être reconnu tout de suite."
      },
      "sources": [
       {
@@ -738,7 +738,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

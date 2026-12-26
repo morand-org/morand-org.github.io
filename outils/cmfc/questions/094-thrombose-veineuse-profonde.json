@@ -293,11 +293,11 @@
      "enonce": "Quels conseils lui donnez-vous sur la warfarine ? Choisissez-en DEUX.",
      "choix": [
       "Garder une alimentation stable en vitamine K",
-      "Éliminer les légumes verts de son assiette",
+      "Éliminer les légumes verts",
       "Vérifier le RIN après la prise d'un antibiotique",
-      "Doubler la dose suivante après un oubli",
-      "Préférer l'ibuprofène à l'acétaminophène",
-      "Cesser le médicament dès que l'enflure disparaît"
+      "Prendre deux comprimés le lendemain d'un oubli",
+      "Vérifier le RIN une fois par année",
+      "Préférer l'ibuprofène à l'acétaminophène"
      ],
      "bonnes": [
       0,
@@ -306,10 +306,10 @@
      "a_choisir": 2,
      "explication": "Une alimentation régulière stabilise le RIN. Plusieurs antibiotiques, dont le triméthoprime-sulfaméthoxazole, et plus de 1 g par jour d'acétaminophène peuvent l'augmenter.",
      "pourquoi_pas": {
-      "1": "On vise la régularité, pas l'élimination.",
-      "3": "Doubler la dose expose à un saignement.",
-      "4": "L'ibuprofène augmente le risque de saignement.",
-      "5": "Le traitement dure au moins trois mois."
+      "1": "Une quantité stable suffit ; les supprimer rend le RIN instable.",
+      "3": "Doubler augmente le risque de saignement.",
+      "4": "Un contrôle régulier est nécessaire, surtout au début.",
+      "5": "L'AINS augmente le risque de saignement."
      },
      "sources": [
       {
@@ -327,7 +327,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -525,18 +525,18 @@
      "enonce": "Plus tard, le saignement est réglé, l'héparine est reprise et elle marche seule. Que faites-vous au congé ? Choisissez-en UNE.",
      "choix": [
       "Cesser la prophylaxie au départ",
-      "Poursuivre l'héparine 30 jours",
-      "Passer à l'apixaban pour trois mois",
-      "Prescrire la warfarine à vie"
+      "Poursuivre l'héparine 30 jours à la maison",
+      "La poursuivre, vu son embolie d'il y a 16 ans",
+      "Passer à l'apixaban à faible dose un mois"
      ],
      "bonnes": [
       0
      ],
      "explication": "Chez un patient médical, la prophylaxie dure habituellement jusqu'au congé et ne se prolonge pas à domicile.",
      "pourquoi_pas": {
-      "1": "La prolongation augmente le saignement sans bénéfice net.",
-      "2": "Elle n'a pas de thrombose à traiter.",
-      "3": "Aucune indication ne la justifie."
+      "1": "Le prolongement n'est pas recommandé d'habitude chez un patient médical.",
+      "2": "L'antécédent justifiait la prophylaxie à l'hôpital, pas au-delà.",
+      "3": "Les saignements l'emportent sur le bénéfice, et elle marche."
      },
      "sources": [
       {
@@ -546,7 +546,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -606,11 +606,11 @@
      "enonce": "Quelles mesures proposez-vous ? Choisissez-en DEUX.",
      "choix": [
       "Des bas de compression pour soulager l'enflure",
-      "Un antibiotique oral pendant dix jours",
+      "La reprise de l'apixaban pour trois mois",
       "Un programme de marche et d'exercices",
-      "Un diurétique de l'anse chaque matin",
-      "Un repos strict avec la jambe pendante",
-      "La reprise de l'apixaban pour l'œdème"
+      "Un diurétique chaque matin",
+      "Une surélévation de la jambe toute la journée",
+      "Un antibiotique de sept jours"
      ],
      "bonnes": [
       0,
@@ -619,10 +619,10 @@
      "a_choisir": 2,
      "explication": "Les bas de compression de bonne qualité et l'exercice peuvent réduire l'enflure et l'inconfort. On garde les bas tant que la patiente en tire un bénéfice.",
      "pourquoi_pas": {
-      "1": "Il n'y a pas d'infection.",
-      "3": "L'œdème vient de l'obstruction veineuse, pas d'une surcharge.",
-      "4": "L'immobilité et la position déclive aggravent la stase.",
-      "5": "Il prévient un caillot, mais ne traite pas l'œdème."
+      "1": "Il s'agit d'un syndrome post-thrombotique, pas d'un nouveau caillot.",
+      "3": "L'enflure vient des veines, pas d'une rétention d'eau.",
+      "4": "Elle soulage un moment, mais l'immobilité nuit.",
+      "5": "Il n'y a ni rougeur ni chaleur."
      },
      "sources": [
       {
@@ -636,7 +636,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

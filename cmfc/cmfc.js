@@ -832,8 +832,8 @@
   // Progrès d'un autre appareil réuni à celui-ci : l'accueil se met à jour.
   document.addEventListener("morand-cmfc-synchro", () => { if (B && !$("#cm-accueil").hidden) majAccueil(); });
 
-  Promise.all([SU.chargerBanque(), SU.chargerRenvois()]).then(([x, rv]) => {
-    const b = x.B; R = rv; ({ B, Q, pret, charger } = x); S = new Map(b.sujets.map(s => [s.id, s]));
+  Promise.all([SU.chargerBanque(), SU.chargerRenvois()]).then(([bq, rv]) => {
+    const b = bq.B; R = rv; ({ B, Q, pret, charger } = bq); S = new Map(b.sujets.map(s => [s.id, s]));
     format = lire().format === "eclair" && b.eclair.length ? "eclair" : "cas";
     $("#cm-avis-sujets").textContent = `${b.sujets.length} sujets`;
     $("#cm-avis-questions").textContent = `${Object.keys(b.cas).length} cas cliniques, ${b.questions.length} questions${b.eclair.length ? ` et ${b.eclair.length} questions éclair` : ""}`;

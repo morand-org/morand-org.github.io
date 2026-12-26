@@ -273,19 +273,19 @@
           ],
           "enonce": "Laquelle des conduites suivantes est la plus appropriée maintenant ? Choisissez-en UNE.",
           "choix": [
-            "Revoir dès maintenant son antiépileptique, en raison du risque tératogène",
-            "Attendre qu'elle soit enceinte pour revoir son traitement antiépileptique",
-            "Poursuivre l'acide valproïque, puisque ses crises sont bien maîtrisées",
-            "Poursuivre l'acide valproïque, aussi sûr que les autres antiépileptiques"
+            "Revoir dès maintenant l'antiépileptique, vu le risque tératogène",
+            "Ajouter une forte dose d'acide folique et garder le même traitement",
+            "Cesser l'acide valproïque aujourd'hui et la revoir dans un mois",
+            "Revoir le traitement quand elle cessera sa contraception"
           ],
           "bonnes": [
             0
           ],
-          "explication": "L'ASPC recommande d'examiner tous les médicaments pour leur potentiel tératogène et de conseiller les femmes, peu importe leurs projets de conception. L'acide valproïque au premier trimestre est associé à un risque d'anomalies du tube neural, d'anomalies génito-urinaires et musculosquelettiques, de fente labiale ou palatine et de cardiopathie congénitale 2 à 7 fois plus élevé qu'avec les autres antiépileptiques.",
+          "explication": "L'acide valproïque augmente le risque de malformations et de troubles du développement. On revoit le traitement avec la neurologie bien avant la grossesse, sans arrêt brusque.",
           "pourquoi_pas": {
-            "1": "Les médicaments se revoient avant la grossesse, peu importe les projets de conception.",
-            "2": "Le potentiel tératogène se revoit avant la grossesse, même quand les crises sont bien maîtrisées.",
-            "3": "Le risque de l'acide valproïque est de 2 à 7 fois celui des autres antiépileptiques."
+            "1": "L'acide folique ne supprime pas le risque de l'acide valproïque.",
+            "2": "Un arrêt brusque peut provoquer un état de mal épileptique.",
+            "3": "Le changement prend des mois et doit précéder la conception."
           },
           "sources": [
             {
@@ -299,7 +299,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-15",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -562,18 +562,18 @@
           "enonce": "Laquelle des conduites suivantes est la plus appropriée au sujet des ecchymoses ? Choisissez-en UNE.",
           "choix": [
             "Lui demander avec tact si quelqu'un lui fait du mal",
-            "Attendre qu'elle aborde elle-même le sujet de la violence",
-            "Noter les ecchymoses au dossier sans lui poser de questions",
-            "Reporter la question à la visite qui suivra l'accouchement"
+            "Demander à son copain de venir pour en discuter ensemble",
+            "Signaler la situation à la police avant d'en parler avec elle",
+            "Demander un bilan de coagulation et attendre le résultat"
           ],
           "bonnes": [
             0
           ],
-          "explication": "On estime que 6 à 8 % des femmes enceintes sont victimes de violence, et la grossesse n'en protège pas. Les professionnels doivent savoir en reconnaître les signes et offrir des soins qui tiennent compte des traumatismes, qu'il y ait eu déclaration ou non. Beaucoup de femmes qui n'en parlent pas spontanément le font quand on le leur demande.",
+          "explication": "La violence touche des femmes de tous les milieux pendant la grossesse. On pose la question seule à seule, avec tact, puis on évalue la sécurité et l'obligation de signaler, vu son âge.",
           "pourquoi_pas": {
-            "1": "Beaucoup de femmes ne rapportent pas spontanément la violence, mais en parlent quand on le leur demande.",
-            "2": "Les signes de violence doivent être reconnus et abordés.",
-            "3": "La grossesse ne protège pas de la violence : le sujet s'aborde sans attendre."
+            "1": "Le geste peut la mettre en danger si la violence vient de lui.",
+            "2": "On lui parle d'abord, seule, puis on évalue l'obligation de signaler.",
+            "3": "Le bilan peut être utile, sans retarder la question de la violence."
           },
           "sources": [
             {
@@ -583,7 +583,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-15",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -1541,18 +1541,18 @@
           "enonce": "Laquelle des conduites suivantes est la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "L'aider à améliorer la prise du sein par le bébé",
-            "Passer aux préparations commerciales quelques jours",
-            "Espacer les tétées aux 6 heures pour reposer les seins",
-            "Commencer un antibiotique contre une mastite débutante"
+            "Conseiller une téterelle à chaque boire pendant un mois",
+            "Ajouter une préparation après les tétées, vu la perte de poids",
+            "Prescrire un antifongique pour les mamelons et le bébé"
           ],
           "bonnes": [
             0
           ],
-          "explication": "La plupart des mères ont les mamelons douloureux pendant la première semaine. Les stratégies qui aident le nourrisson à prendre le sein et à mieux téter soulagent généralement les douleurs plus graves.",
+          "explication": "Une douleur pendant toute la tétée vient surtout d'une mauvaise prise du sein. La corriger soulage la mère et améliore le transfert de lait.",
           "pourquoi_pas": {
-            "1": "Les mamelons douloureux sont un problème courant, qui se règle souvent en améliorant la prise du sein.",
-            "2": "Les nouveau-nés tètent en général au moins 8 fois par 24 heures, et les seins ont besoin d'être stimulés et vidés.",
-            "3": "La mastite donne une sensibilité, une rougeur et une chaleur localisées avec de la fièvre et un malaise, absents ici."
+            "1": "Elle peut réduire le transfert de lait ; on corrige d'abord la prise.",
+            "2": "Une perte de 6 % au troisième jour est normale.",
+            "3": "Rien n'évoque une candidose au troisième jour."
           },
           "sources": [
             {
@@ -1574,7 +1574,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-15",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

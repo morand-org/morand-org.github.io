@@ -23,12 +23,12 @@
       "Sa consommation de caféine et d'alcool",
       "Les médicaments qu'elle prend",
       "Des ronflements ou des jambes agitées",
-      "Une intolérance connue au lactose",
-      "La date de son dernier bilan sanguin",
-      "Un diabète de type 2 chez sa mère",
-      "Un antécédent de calculs rénaux",
-      "Une constipation occasionnelle",
-      "Une ancienne entorse du genou"
+      "Son apport en magnésium",
+      "Un décalage horaire lors d'un voyage l'an dernier",
+      "L'heure de son repas du midi",
+      "L'âge et la fermeté de son matelas",
+      "Son taux de mélatonine",
+      "Une commotion dans son enfance"
      ],
      "bonnes": [
       0,
@@ -36,14 +36,14 @@
       2
      ],
      "a_choisir": 3,
-     "explication": "Selon le guide canadien de déprescription des BZRA (2018), l'insomnie peut être liée à la consommation de substances (caféine, alcool), à un médicament pris pour une autre affection (p. ex. un antidépresseur) ou à un autre trouble du sommeil, comme l'apnée du sommeil ou le syndrome des jambes sans repos. D'autres affections, comme une maladie respiratoire, une douleur, une nycturie ou un prurit nocturne, peuvent aussi la déclencher ou l'aggraver.",
+     "explication": "L'insomnie peut venir d'une substance (caféine, alcool), d'un médicament ou d'un autre trouble du sommeil, comme l'apnée ou les jambes sans repos.",
      "pourquoi_pas": {
-      "3": "Elle n'explique pas une insomnie de quatre mois.",
-      "4": "Elle n'indique pas une cause.",
-      "5": "Un antécédent familial n'explique pas son insomnie.",
-      "6": "Une maladie passée et guérie n'explique pas son sommeil actuel.",
-      "7": "Elle est fréquente et ne cause pas ce tableau.",
-      "8": "Sans douleur nocturne, elle n'est pas en cause."
+      "3": "Aucun lien solide n'est démontré avec l'insomnie.",
+      "4": "Son effet dure quelques jours.",
+      "5": "Elle joue peu dans une insomnie de quatre mois.",
+      "6": "Ils n'expliquent pas une insomnie apparue sans changement de lit.",
+      "7": "Le dosage n'est pas utile.",
+      "8": "Elle dormait bien depuis ; le lien est peu probable."
      },
      "sources": [
       {
@@ -57,7 +57,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -161,12 +161,12 @@
       "Se lever à la même heure chaque matin",
       "Quitter la chambre après 20 à 30 min d'éveil",
       "Éviter la caféine après midi",
-      "Rester au lit jusqu'à l'endormissement",
-      "Regarder la télévision au lit",
-      "Faire une sieste chaque après-midi",
-      "Se coucher plus tôt pour récupérer",
-      "Prendre un verre de vin au coucher",
-      "Se lever plus tard après une mauvaise nuit"
+      "Rester au lit les yeux fermés pour se reposer",
+      "Se coucher une heure plus tôt pour récupérer",
+      "Dormir plus tard après une mauvaise nuit",
+      "Faire une sieste d'une heure en après-midi",
+      "Faire de l'exercice juste avant le coucher",
+      "Consulter l'heure pour noter ses éveils"
      ],
      "bonnes": [
       0,
@@ -174,14 +174,14 @@
       2
      ],
      "a_choisir": 3,
-     "explication": "Selon l'algorithme canadien de déprescription des BZRA (2019), les conseils comportementaux en première ligne comprennent : se coucher seulement quand on a sommeil, réserver le lit et la chambre au sommeil, sortir de la chambre si on ne dort pas après 20 à 30 minutes, se lever à la même heure chaque matin avec une alarme et éviter la caféine après midi. Choisir avec soin (psychiatrie, décembre 2026) recommande aussi d'éliminer les siestes le jour et d'éteindre les écrans une heure avant le coucher.",
+     "explication": "On se couche quand on a sommeil, on sort de la chambre après 20 à 30 minutes d'éveil, on se lève à heure fixe et on évite la caféine après midi.",
      "pourquoi_pas": {
-      "3": "Il faut plutôt sortir de la chambre si elle ne dort pas après 20 à 30 minutes.",
-      "4": "Le lit et la chambre doivent servir seulement au sommeil, et les écrans s'éteignent une heure avant le coucher.",
-      "5": "Choisir avec soin recommande d'éliminer les siestes le jour.",
-      "6": "Elle doit se coucher seulement quand elle a sommeil.",
-      "7": "L'alcool peut contribuer à l'insomnie.",
-      "8": "L'heure du lever doit rester la même chaque matin."
+      "3": "Le lit devient associé à l'éveil.",
+      "4": "On se couche quand on a sommeil.",
+      "5": "Une heure de lever stable aide à régler le sommeil.",
+      "6": "Elle réduit le besoin de sommeil le soir.",
+      "7": "L'exercice aide, mais plus tôt dans la journée.",
+      "8": "Surveiller l'heure augmente l'anxiété."
      },
      "sources": [
       {
@@ -199,7 +199,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -214,21 +214,21 @@
      ],
      "enonce": "Elle demande un somnifère « pour passer à travers ». Si vous en prescrivez un, que lui expliquez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Un usage limité à quatre semaines",
-      "Un effet qui augmente avec le temps",
-      "Un usage sûr avec un peu d'alcool",
-      "Une efficacité qui dure des années",
-      "Une conduite sans danger le lendemain"
+      "Un usage court, d'habitude quatre semaines au plus",
+      "Un usage prolongé, une fois la bonne dose trouvée",
+      "Un usage un soir sur deux, sans limite de durée",
+      "Un arrêt d'un coup dès que le sommeil revient",
+      "Une prise à 3 h, au moment du réveil"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon le guide canadien de déprescription des BZRA (2018), les lignes directrices suggèrent de n'utiliser les BZRA que pour une courte durée (habituellement jusqu'à quatre semaines) pour traiter l'insomnie ; leur efficacité peut diminuer dès quatre semaines, alors que leurs effets indésirables persistent. Leur usage continu comporte des risques, comme les chutes, les troubles de la mémoire et les accidents de la route. Choisir avec soin (psychiatrie, décembre 2026) rappelle aussi l'atteinte cognitive et psychomotrice, l'abus et la dépendance.",
+     "explication": "Un somnifère se prend pour une courte durée. L'efficacité baisse vite, alors que la dépendance, les chutes et la somnolence demeurent.",
      "pourquoi_pas": {
-      "1": "L'efficacité des BZRA peut diminuer dès quatre semaines, alors que les effets indésirables persistent.",
-      "2": "Avant de prescrire un médicament qui interagit avec l'alcool, il faut questionner la consommation d'alcool.",
-      "3": "L'efficacité des BZRA peut diminuer dès quatre semaines.",
-      "4": "Les BZRA sont associés aux accidents de la route et à une atteinte psychomotrice."
+      "1": "L'effet peut diminuer dès quatre semaines, et les risques demeurent.",
+      "2": "L'intermittence n'écarte pas la dépendance.",
+      "3": "Après un usage quotidien, on diminue peu à peu.",
+      "4": "Il resterait de la somnolence au volant le matin."
      },
      "sources": [
       {
@@ -254,7 +254,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -565,20 +565,20 @@
      "enonce": "Il demande ce qu'il peut faire au lieu d'un médicament. Que lui proposez-vous ? Choisissez-en UNE.",
      "choix": [
       "La thérapie cognitivo-comportementale",
-      "De la quétiapine à faible dose au coucher",
-      "Un verre de vin rouge au coucher",
-      "Une sieste d'une heure chaque après-midi",
-      "La télévision au lit pour se détendre"
+      "De la mélatonine à forte dose",
+      "De la quétiapine à faible dose",
+      "Un antihistaminique en vente libre",
+      "Des exercices de respiration, sans autre suivi"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon Choisir avec soin (psychiatrie, décembre 2026), il est prudent de commencer par des mesures non pharmacologiques, comme la thérapie cognitivo-comportementale de l'insomnie quand elle est accessible et une bonne hygiène du sommeil (p. ex. éliminer les siestes et éteindre les écrans une heure avant le coucher). L'algorithme canadien de déprescription des BZRA (2019) précise que la TCC comprend des séances sur le sommeil, le contrôle des stimuli et la restriction du sommeil, et qu'elle améliore le sommeil dans les essais. Quand le coût ou l'accès pose problème, des options en ligne et d'autothérapie existent.",
+     "explication": "La thérapie cognitivo-comportementale de l'insomnie est le premier traitement, avec une bonne hygiène du sommeil.",
      "pourquoi_pas": {
-      "1": "Choisir avec soin déconseille l'usage courant des antipsychotiques pour traiter l'insomnie.",
-      "2": "L'alcool peut contribuer à l'insomnie.",
-      "3": "Il est conseillé d'éliminer les siestes le jour.",
-      "4": "Il est conseillé de réserver le lit au sommeil et d'éteindre les écrans une heure avant le coucher."
+      "1": "L'effet est faible et une forte dose n'aide pas davantage.",
+      "2": "Les effets indésirables l'emportent sur le bénéfice.",
+      "3": "Il cause somnolence et confusion et perd vite son effet.",
+      "4": "Ils aident un peu, sans traiter les habitudes qui entretiennent l'insomnie."
      },
      "sources": [
       {
@@ -604,7 +604,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

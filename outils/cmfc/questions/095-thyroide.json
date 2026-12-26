@@ -263,20 +263,20 @@
           "enonce": "Une fois sa TSH normalisée, à quelle fréquence la vérifiez-vous ? Choisissez-en UNE.",
           "choix": [
             "Une fois par année",
-            "Chaque mois",
-            "Aux 3 mois",
-            "Aux 5 ans",
-            "À chaque visite"
+            "Tous les 3 mois",
+            "Tous les 6 mois",
+            "Tous les 5 ans",
+            "Au besoin seulement"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), une fois la TSH normalisée sous traitement, on la vérifie une fois par année, à moins d'une nouvelle indication.",
+          "explication": "Une TSH normale sous traitement se vérifie une fois par année, sauf changement de dose, de médicament ou de symptômes.",
           "pourquoi_pas": {
-            "1": "Des dosages fréquents ne sont pas indiqués.",
-            "2": "Des dosages fréquents ne sont pas indiqués.",
-            "3": "Le contrôle se fait une fois par année.",
-            "4": "Des dosages fréquents ne sont pas indiqués."
+            "1": "La demi-vie longue et une dose stable permettent un délai plus long.",
+            "2": "Une vérification annuelle suffit une fois la TSH normale.",
+            "3": "Le délai est trop long : l'absorption et les besoins changent.",
+            "4": "Un dérèglement peut rester sans symptômes."
           },
           "sources": [
             {
@@ -286,7 +286,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -442,20 +442,20 @@
           "enonce": "Que demandez-vous pour le nodule palpé ? Choisissez-en UNE.",
           "choix": [
             "Une échographie de la thyroïde",
-            "Une TSH dans un an seulement",
-            "Une T3 libre",
-            "Des anti-TPO",
-            "Une TDM du cerveau"
+            "Une scintigraphie de la thyroïde",
+            "Une cytoponction sans imagerie",
+            "Une TSH dans trois mois, puis une décision",
+            "Un dosage de la thyroglobuline"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Choisir avec soin (Société canadienne d'endocrinologie et de métabolisme) déconseille l'échographie de routine devant des tests de fonction anormaux, sauf en présence d'une anomalie palpable de la glande. L'échographie sert à repérer et à caractériser les nodules thyroïdiens.",
+          "explication": "On ne fait pas d'échographie pour une simple anomalie de la TSH, mais un nodule palpé la justifie.",
           "pourquoi_pas": {
-            "1": "Un nodule palpable justifie une évaluation par imagerie.",
-            "2": "La T3 libre n'évalue pas un nodule.",
-            "3": "Les anti-TPO n'évaluent pas un nodule.",
-            "4": "La TDM du cerveau n'évalue pas la thyroïde."
+            "1": "Elle est utile si la TSH est basse ; la sienne est élevée.",
+            "2": "L'échographie précise d'abord le nodule et la nécessité d'une biopsie.",
+            "3": "Le contrôle est prévu pour la TSH, mais le nodule s'évalue maintenant.",
+            "4": "Il sert au suivi d'un cancer traité, pas au diagnostic."
           },
           "sources": [
             {
@@ -465,7 +465,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -534,11 +534,11 @@
             "Un ECG à 12 dérivations",
             "Une échocardiographie transthoracique",
             "Une échographie de la thyroïde",
-            "Un dosage des anti-TPO",
-            "Une scintigraphie thyroïdienne",
-            "Une TDM du thorax",
+            "Un dosage du dimère D",
             "Une coronarographie",
-            "Une épreuve d'effort"
+            "Une épreuve d'effort",
+            "Un Holter de deux semaines",
+            "Un dosage de la digoxine"
           ],
           "bonnes": [
             0,
@@ -546,14 +546,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Selon C-CHANGE (2022), le bilan initial d'une fibrillation auriculaire nouvelle comprend une anamnèse et un examen complets, un ECG à 12 dérivations, une échocardiographie transthoracique et des analyses de base, dont la fonction thyroïdienne. Selon le guide de la Colombie-Britannique sur les examens de la fonction thyroïdienne (2018), le patient en fibrillation auriculaire doit être dépisté pour l'hyperthyroïdie ; la maladie aiguë n'empêche pas le dosage quand une dysfonction thyroïdienne est la cause soupçonnée du tableau.",
+          "explication": "Le bilan de départ comprend l'histoire, l'examen, un ECG à 12 dérivations, une échocardiographie transthoracique et des analyses, dont la TSH.",
           "pourquoi_pas": {
-            "3": "L'échographie n'évalue pas la fonction thyroïdienne.",
-            "4": "Les anti-TPO ne servent pas au dépistage de l'hyperthyroïdie.",
-            "5": "La scintigraphie ne fait pas partie du bilan initial.",
-            "6": "La TDM du thorax ne fait pas partie du bilan initial d'une fibrillation auriculaire.",
-            "7": "La coronarographie ne fait pas partie du bilan initial d'une fibrillation auriculaire.",
-            "8": "L'épreuve d'effort ne fait pas partie du bilan initial d'une fibrillation auriculaire."
+            "3": "Elle n'est pas indiquée sans nodule ni goitre.",
+            "4": "Aucun signe n'évoque une embolie.",
+            "5": "Il n'a pas d'angine.",
+            "6": "Elle n'aide pas à trouver la cause aiguë.",
+            "7": "L'arythmie est déjà vue à l'ECG.",
+            "8": "Il n'en prend pas."
           },
           "sources": [
             {
@@ -571,7 +571,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

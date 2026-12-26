@@ -70,12 +70,12 @@
             "Sa consommation d'alcool ou de drogues",
             "Des mauvais traitements subis dans l'enfance",
             "Des troubles de l'humeur dans sa famille",
-            "Des antécédents familiaux d'AVC précoce",
-            "Une exposition au bruit dans son garage",
-            "Des migraines dans sa famille",
-            "Une hypercholestérolémie connue",
-            "Une fracture du poignet dans la vingtaine",
-            "Un travail saisonnier dans sa jeunesse"
+            "Un antécédent familial de fibromyalgie",
+            "Une allergie saisonnière connue",
+            "Une chirurgie abdominale dans l'enfance",
+            "La maladie d'Alzheimer d'un grand-parent",
+            "Un antécédent familial de maladie cœliaque",
+            "L'usage passé d'un inhibiteur de la pompe à protons"
           ],
           "bonnes": [
             0,
@@ -85,12 +85,12 @@
           "a_choisir": 3,
           "explication": "Selon CANMAT, des antécédents familiaux de troubles de l'humeur augmentent nettement le risque de dépression, tout comme les mauvais traitements subis dans l'enfance et les troubles liés à l'alcool ou aux autres substances. Les mauvais traitements et les expériences traumatiques ne sont pas toujours mentionnés spontanément : on les explore avec tact. On s'informe aussi de la violence actuelle et des stress de vie (difficultés financières, victimisation), qui figurent parmi les facteurs de risque modifiables.",
           "pourquoi_pas": {
-            "3": "Ils touchent le risque vasculaire, pas celui de la dépression à 46 ans.",
-            "4": "Elle menace l'audition, sans lien établi avec son tableau.",
-            "5": "Ce n'est pas un facteur de risque reconnu de dépression chez lui.",
-            "6": "Elle n'est pas un facteur de risque de dépression.",
-            "7": "Une blessure ancienne et guérie n'explique rien.",
-            "8": "Il n'est pas associé à la dépression actuelle."
+            "3": "Il n'est pas un facteur de risque reconnu de dépression.",
+            "4": "Elle n'est pas un facteur de risque à explorer d'abord.",
+            "5": "Elle peut expliquer des douleurs, pas l'ensemble du tableau.",
+            "6": "Elle n'oriente pas vers une dépression à 46 ans.",
+            "7": "Il oriente vers une cause digestive, déjà explorée.",
+            "8": "Il n'aide pas à reconnaître une dépression."
           },
           "sources": [
             {
@@ -108,7 +108,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -370,12 +370,12 @@
             "Un trouble anxieux",
             "Un trouble lié à l'usage de substances",
             "Un trouble bipolaire",
-            "Un trouble délirant",
-            "Une kleptomanie",
-            "Un syndrome de Tourette",
-            "Un trouble de l'identité dissociative",
+            "Un trouble de l'adaptation",
+            "Un trouble du spectre de l'autisme",
+            "Une schizoïdie",
+            "Une narcolepsie",
             "Un trouble de conversion",
-            "Un trouble factice imposé à autrui"
+            "Une épilepsie temporale"
           ],
           "bonnes": [
             0,
@@ -383,14 +383,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Selon CANMAT, 40 à 60 % des personnes déprimées ont un trouble anxieux, et 10 à 30 % un TDAH, un trouble lié aux substances ou un trouble de la personnalité. Il faut aussi chercher des épisodes d'hypomanie ou de manie : un trouble bipolaire méconnu est une cause d'échec du traitement, et des symptômes mixtes se prennent en charge avec un psychiatre.",
+          "explication": "Les troubles anxieux et les troubles liés aux substances accompagnent souvent la dépression. Un trouble bipolaire change le traitement : on cherche des épisodes de manie ou d'hypomanie.",
           "pourquoi_pas": {
-            "3": "Rien ne l'évoque, et il est rare à cet âge.",
-            "4": "Elle est rare et n'accompagne pas souvent la dépression.",
-            "5": "Il n'accompagne pas souvent la dépression et débute dans l'enfance.",
-            "6": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement.",
-            "7": "Il est rare et n'est pas recherché d'emblée.",
-            "8": "Trouble peu fréquent chez l'adulte déprimé, qui ne fait pas partie des comorbidités à rechercher systématiquement."
+            "3": "Le tableau remplit les critères d'une dépression, qui l'exclut.",
+            "4": "Il est présent depuis l'enfance ; rien ne l'évoque ici.",
+            "5": "Le retrait est nouveau, depuis deux mois.",
+            "6": "Le sommeil long s'explique d'abord par la dépression.",
+            "7": "Il n'a pas de symptôme neurologique.",
+            "8": "Il n'a pas eu de crise ni d'absence."
           },
           "sources": [
             {
@@ -408,7 +408,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -908,12 +908,12 @@
             "Formule sanguine complète",
             "Dosage de la TSH",
             "Électrolytes, dont le sodium",
-            "Électroencéphalogramme",
-            "Test de pharmacogénétique",
-            "Ponction lombaire",
-            "Électromyogramme",
-            "Dosage de l'antigène prostatique",
-            "Anticorps antinucléaires"
+            "Une sérologie de Lyme",
+            "Un cortisol du matin",
+            "Un électroencéphalogramme",
+            "Une ponction lombaire",
+            "Un test de pharmacogénétique",
+            "Des anticorps antinucléaires"
           ],
           "bonnes": [
             0,
@@ -923,12 +923,12 @@
           "a_choisir": 3,
           "explication": "On cherche les affections qui peuvent causer ou imiter des symptômes dépressifs. La formule sanguine complète et la TSH écartent une anémie et une dysthyroïdie. CANMAT élargit le bilan chez la personne âgée et chez celle qui se néglige : ici, son refus de manger et l'hydrochlorothiazide justifient les électrolytes, car une hyponatrémie peut causer fatigue et confusion.",
           "pourquoi_pas": {
-            "3": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
-            "4": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
-            "5": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
-            "6": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
-            "7": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente.",
-            "8": "Examen sans indication dans ce tableau : rien dans l'anamnèse ni l'examen ne l'oriente."
+            "3": "Rien n'évoque une exposition.",
+            "4": "Rien n'évoque une insuffisance surrénale à ce stade.",
+            "5": "Il n'a pas eu de crise ni de fluctuation de la conscience.",
+            "6": "Il n'a ni fièvre ni signe d'infection du système nerveux.",
+            "7": "Il n'est pas recommandé avant un premier traitement.",
+            "8": "Les douleurs diffuses seules ne justifient pas le test."
           },
           "sources": [
             {
@@ -942,7 +942,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

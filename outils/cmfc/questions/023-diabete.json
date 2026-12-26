@@ -1301,12 +1301,12 @@
             "Sensibilité au monofilament de 10 g",
             "Pouls pédieux et température de la peau",
             "Callosités, déformations, mobilité des orteils",
-            "Manœuvre de McMurray au genou",
-            "Signe de Homans au mollet",
             "Réflexe cutané plantaire",
+            "Signe de Homans au mollet",
+            "Circonférence du mollet",
+            "Force des fléchisseurs de la hanche",
             "Test de Thompson au tendon d'Achille",
-            "Mesure de la circonférence du mollet",
-            "Manœuvre du tiroir antérieur de la cheville"
+            "Mobilité du genou"
           ],
           "bonnes": [
             0,
@@ -1316,12 +1316,12 @@
           "a_choisir": 3,
           "explication": "L'examen des pieds, au moins une fois par année et plus souvent chez les personnes à risque élevé, recherche la neuropathie (monofilament de 10 g ou diapason au gros orteil), les changements de la peau (callosités, ulcères, infection), la maladie artérielle périphérique (pouls pédieux, température de la peau) et les anomalies structurales (mobilité des chevilles et des orteils, déformations osseuses).",
           "pourquoi_pas": {
-            "3": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
-            "4": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
-            "5": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
-            "6": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
-            "7": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique.",
-            "8": "Cette manœuvre ne sert pas à dépister le pied à risque chez une personne diabétique."
+            "3": "Il évalue une atteinte centrale, pas une neuropathie du pied.",
+            "4": "Il est peu fiable et cherche une thrombose.",
+            "5": "Elle aide à évaluer une thrombose, pas le risque d'ulcère.",
+            "6": "La neuropathie du diabète commence aux pieds.",
+            "7": "Il cherche une rupture du tendon.",
+            "8": "Elle change peu le risque d'ulcère."
           },
           "sources": [
             {
@@ -1335,7 +1335,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-16",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

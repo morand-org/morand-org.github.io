@@ -115,20 +115,20 @@
      "enonce": "Vous connaissez mal les recommandations actuelles pour cette région. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
       "L'orienter vers une clinique santé-voyage",
-      "Vous fier à vos notes de résidence",
-      "Lui prescrire le traitement de son frère",
-      "Lui conseiller d'annuler le voyage",
-      "Lui dire de s'informer à l'arrivée"
+      "Chercher les vaccins exigés sur le site du transporteur",
+      "Prescrire ce qu'il avait reçu il y a six ans",
+      "Lui dire de consulter le médecin de ses parents sur place",
+      "Appeler un collègue qui y est allé récemment"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le risque change vite : il faut des sources à jour. Un voyageur à risque élevé gagne à voir un professionnel de la santé-voyage.",
      "pourquoi_pas": {
-      "1": "L'épidémiologie n'est pas statique.",
-      "2": "Le choix dépend de la personne et de l'itinéraire.",
-      "3": "Le voyage est faisable avec une bonne préparation.",
-      "4": "Trop tard pour les vaccins et la prophylaxie."
+      "1": "Les exigences d'entrée ne couvrent pas les risques pour la santé.",
+      "2": "Les risques et la résistance changent ; les enfants n'y étaient pas.",
+      "3": "Les vaccins doivent être donnés avant le départ.",
+      "4": "Une expérience personnelle ne remplace pas une source à jour."
      },
      "sources": [
       {
@@ -142,7 +142,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -157,21 +157,21 @@
      ],
      "enonce": "Que devez-vous faire dès aujourd'hui pour toute la famille ? Choisissez-en UNE.",
      "choix": [
-      "Prescrire un antibiotique à chacun",
-      "Vérifier les vaccins de routine",
-      "Doser l'hémoglobine des enfants",
-      "Faire une radiographie pulmonaire",
-      "Demander une coproculture"
+      "Prescrire l'azithromycine pour la diarrhée",
+      "Vérifier et mettre à jour les vaccins de routine",
+      "Commencer la prophylaxie du paludisme",
+      "Faire un test cutané à la tuberculine",
+      "Prévoir une visite médicale au retour"
      ],
      "bonnes": [
       1
      ],
      "explication": "Un voyage est l'occasion de mettre à jour la vaccination de base, en plus des vaccins propres à la destination.",
      "pourquoi_pas": {
-      "0": "Sans évaluation, c'est prématuré.",
-      "2": "Sans indication.",
-      "3": "Sans symptôme ni indication.",
-      "4": "Sans symptôme."
+      "0": "Elle peut être offerte plus tard, selon le risque de chacun.",
+      "2": "Elle commence peu avant le départ, selon la région et la saison.",
+      "3": "Il se fait surtout au retour, selon l'exposition.",
+      "4": "Elle peut suivre, mais la prévention presse davantage."
      },
      "sources": [
       {
@@ -185,7 +185,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -208,20 +208,20 @@
      "enonce": "Quel danger abordez-vous en premier, vu ses projets ? Choisissez-en UNE.",
      "choix": [
       "Les accidents de la route",
-      "La maladie de Lyme",
-      "Le mal du pays",
-      "La rage chez les singes",
-      "L'insuffisance surrénale"
+      "Le paludisme",
+      "La maladie de décompression",
+      "La diarrhée du voyageur",
+      "La rage"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les blessures non intentionnelles causent une part importante des décès en voyage, et les collisions routières sont la première cause de blessure.",
      "pourquoi_pas": {
-      "1": "Peu de risque dans cette région.",
-      "2": "Sans gravité comparable.",
-      "3": "À mentionner, mais bien moins fréquent.",
-      "4": "Aucun facteur de risque chez elle."
+      "1": "Le risque existe dans certaines régions, mais il est moindre que celui du scooter.",
+      "2": "Elle est à aborder pour la plongée, après la route.",
+      "3": "Elle est fréquente, mais rarement mortelle.",
+      "4": "Elle est grave, mais beaucoup plus rare que les blessures de la route."
      },
      "sources": [
       {
@@ -235,7 +235,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -251,14 +251,14 @@
      "enonce": "Quels conseils pratiques donnez-vous sur ces dangers ? Choisissez-en TROIS.",
      "choix": [
       "Éviter le scooter, ou porter un casque",
-      "Boire de l'alcool seulement sur la plage",
+      "Prendre l'avion le soir de la dernière plongée",
       "Apporter et utiliser des condoms",
       "Garder son verre en vue et sortir en groupe",
-      "Conduire la nuit, quand il y a moins de trafic",
-      "Plonger le jour même du vol de retour",
-      "Accepter les taxis partagés avec des inconnus",
-      "Laisser son passeport au loueur de scooters",
-      "Se baigner la nuit si la mer est calme"
+      "Laisser son passeport au loueur en garantie",
+      "Compter sur la pilule contre les infections",
+      "Boire dans des seaux partagés pour limiter l'alcool",
+      "Conduire avec son permis québécois",
+      "Rentrer seule si ses amies restent"
      ],
      "bonnes": [
       0,
@@ -268,12 +268,12 @@
      "a_choisir": 3,
      "explication": "Casque, condoms, alcool modéré et prudence en groupe réduisent les dangers les plus courants chez une jeune voyageuse.",
      "pourquoi_pas": {
-      "1": "L'alcool et la baignade augmentent le risque de noyade.",
-      "4": "La conduite de nuit est plus dangereuse.",
-      "5": "Un vol après une plongée expose au mal de décompression.",
-      "6": "Un risque pour sa sécurité.",
-      "7": "Il faut garder son passeport.",
-      "8": "Les voyageurs se noient plus que les habitants."
+      "1": "Le délai avant le vol doit être d'au moins 18 à 24 heures.",
+      "4": "Elle s'expose à la fraude ; une copie suffit.",
+      "5": "La pilule ne protège pas des infections.",
+      "6": "Le contenu est inconnu, et une drogue peut y être ajoutée.",
+      "7": "Un permis valide pour une moto peut être requis pour l'assurance.",
+      "8": "On rentre en groupe."
      },
      "sources": [
       {
@@ -291,7 +291,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -403,21 +403,21 @@
      ],
      "enonce": "Quelle question posez-vous avant de conclure à un virus ? Choisissez-en UNE.",
      "choix": [
-      "« Avez-vous mal à la gorge ? »",
-      "« Dormez-vous bien ? »",
-      "« Avez-vous voyagé récemment ? »",
-      "« Quand avez-vous mangé ? »",
-      "« Êtes-vous stressée au travail ? »"
+      "« Avez-vous été en contact avec un cas de grippe ? »",
+      "« Avez-vous des brûlures en urinant ? »",
+      "« Avez-vous voyagé dans la dernière année ? »",
+      "« Avez-vous mangé au restaurant récemment ? »",
+      "« Avez-vous été piquée par une tique cet été ? »"
      ],
      "bonnes": [
       2
      ],
      "explication": "Devant une fièvre sans foyer clair, on demande les voyages des douze derniers mois, avec les dates et les lieux.",
      "pourquoi_pas": {
-      "0": "Ne change pas la conduite si la réponse est oui.",
-      "1": "Peu utile devant cette fièvre.",
-      "3": "Peu utile.",
-      "4": "Peu utile."
+      "0": "Le test est négatif, et les plaquettes basses orientent ailleurs.",
+      "1": "La question est utile, mais ne cherche pas la cause la plus dangereuse.",
+      "3": "Les selles molles sont secondaires dans ce tableau.",
+      "4": "L'exposition locale compte, après le voyage et le paludisme."
      },
      "sources": [
       {
@@ -431,7 +431,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -669,15 +669,15 @@
      ],
      "enonce": "Que lui recommandez-vous pour son insuline et son matériel ? Choisissez-en TROIS.",
      "choix": [
-      "Tout mettre dans la valise en soute",
+      "Mettre une moitié du matériel en soute",
       "Apporter le double de la quantité prévue",
       "Garder le matériel en bagage de cabine",
-      "Cesser l'insuline pendant le vol",
-      "Transférer l'insuline dans un flacon neutre",
+      "Garder l'insuline contre un sac de glace",
+      "Prévoir la quantité exacte pour éviter les pertes",
       "Avoir une lettre et une copie d'ordonnance",
-      "Acheter l'insuline sur place",
-      "Mesurer la glycémie une fois par semaine",
-      "Jeter les étiquettes pour gagner de la place"
+      "Compter sur une pharmacie de Cuzco",
+      "Doubler sa dose basale avant la marche",
+      "Se fier au lecteur sans vérifier son effet en altitude"
      ],
      "bonnes": [
       1,
@@ -687,12 +687,12 @@
      "a_choisir": 3,
      "explication": "Provisions en double, bagage de cabine et documentation protègent contre la perte, le froid de la soute et les ennuis aux douanes.",
      "pourquoi_pas": {
-      "0": "La soute expose à la perte et au gel.",
-      "3": "Risque d'acidocétose.",
-      "4": "Le contenant d'origine étiqueté est exigé.",
-      "6": "Produits et concentrations diffèrent d'un pays à l'autre.",
-      "7": "L'effort et l'altitude demandent des mesures plus fréquentes.",
-      "8": "L'étiquette prouve l'usage médical."
+      "0": "Le froid de la soute peut altérer l'insuline, et la valise peut se perdre.",
+      "3": "Le gel la détruit ; on l'isole sans contact direct.",
+      "4": "Un retard ou un bris la laisserait sans insuline.",
+      "6": "Le produit et la concentration peuvent différer.",
+      "7": "L'effort augmente le risque d'hypoglycémie.",
+      "8": "L'altitude et le froid peuvent fausser les mesures."
      },
      "sources": [
       {
@@ -710,7 +710,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -725,21 +725,21 @@
      ],
      "enonce": "Que lui dites-vous à propos de l'assurance ? Choisissez-en UNE.",
      "choix": [
-      "Taire le diabète pour payer moins",
-      "Se fier à la couverture provinciale",
+      "Se fier à la couverture provinciale à l'étranger",
+      "L'acheter avant le changement prévu à la prochaine visite",
       "Déclarer le changement récent d'insuline",
-      "L'acheter seulement s'il tombe malade",
-      "Attendre d'être à l'aéroport"
+      "Déclarer le diabète, sans mentionner le changement",
+      "Choisir une assurance annulation"
      ],
      "bonnes": [
       2
      ],
      "explication": "Un changement récent de traitement peut modifier la couverture d'une maladie chronique. Il faut le déclarer et vérifier les clauses.",
      "pourquoi_pas": {
-      "0": "Une omission peut annuler la couverture.",
-      "1": "Elle couvre peu les soins à l'étranger.",
-      "3": "Trop tard : la maladie serait exclue.",
-      "4": "Pas le temps de lire les exclusions."
+      "0": "Elle rembourse une petite part des frais.",
+      "1": "Le changement a déjà eu lieu ; il doit être déclaré.",
+      "3": "L'assureur peut refuser de payer pour cette omission.",
+      "4": "Elle ne couvre pas les soins ni l'évacuation."
      },
      "sources": [
       {
@@ -753,7 +753,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

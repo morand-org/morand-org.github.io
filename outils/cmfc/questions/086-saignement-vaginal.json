@@ -20,20 +20,20 @@
      "enonce": "Quel test demandez-vous en premier ? Choisissez-en UNE.",
      "choix": [
       "Une β-hCG",
-      "Une analyse d'urine",
-      "Une protéine C réactive",
-      "Une radiographie de l'abdomen",
-      "Une culture vaginale"
+      "Une échographie pelvienne",
+      "Un hémogramme et une CRP",
+      "Un dépistage des ITSS",
+      "Une analyse d'urine"
      ],
      "bonnes": [
       0
      ],
      "explication": "Devant tout saignement vaginal en âge de procréer, on exclut d'abord une grossesse. Le résultat oriente la suite : une grossesse ectopique est une urgence.",
      "pourquoi_pas": {
-      "1": "L'analyse d'urine ne règle pas la question la plus urgente.",
-      "2": "Un marqueur inflammatoire n'exclut pas une grossesse.",
-      "3": "La radiographie est peu utile et irradie une grossesse possible.",
-      "4": "La culture vaginale n'explique pas ce tableau."
+      "1": "Elle suit le test de grossesse, qui permet de l'interpréter.",
+      "2": "Ils aident si l'on pense à une appendicite, après le test de grossesse.",
+      "3": "Il peut être utile, mais ne passe pas avant.",
+      "4": "Une infection urinaire ne cause pas de saignement vaginal."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -300,20 +300,20 @@
      "enonce": "Elle est de groupe O négatif, sans anticorps. Quel traitement pouvez-vous envisager avec elle ? Choisissez-en UNE.",
      "choix": [
       "Une immunoglobuline anti-D",
-      "Un concentré de plaquettes",
-      "Un sulfate ferreux par voie veineuse",
-      "Une transfusion de sang O négatif",
-      "Une progestérone par voie vaginale"
+      "Une progestérone par voie vaginale",
+      "Une immunoglobuline anti-D aux deux semaines",
+      "Un dosage des anticorps chaque semaine",
+      "Un repos au lit jusqu'à la fin du saignement"
      ],
      "bonnes": [
       0
      ],
      "explication": "De 8 à 12 semaines, la SOGC (2024) ne donne pas l'immunoglobuline anti-D d'office, mais permet de l'envisager avec la patiente qui accepte mal un faible risque d'allo-immunisation. Avant 8 semaines, elle n'est pas recommandée ; après 12 semaines, la dose est de 300 mcg.",
      "pourquoi_pas": {
-      "1": "Rien n'indique une thrombopénie.",
-      "2": "Une anémie n'est pas démontrée et le fer ne prévient pas l'immunisation.",
-      "3": "Elle est stable et son saignement est léger.",
-      "4": "La progestérone ne prévient pas l'allo-immunisation Rh."
+      "1": "Elle peut être discutée après une fausse couche, sans lien avec son groupe Rh.",
+      "2": "Une dose suffit quand elle est indiquée.",
+      "3": "Elle n'en a pas, et le dosage ne prévient rien.",
+      "4": "Le repos ne prévient pas la fausse couche."
      },
      "sources": [
       {
@@ -455,20 +455,20 @@
      "enonce": "L'acide tranexamique est en cours. Un collègue veut y ajouter une pilule combinée à forte dose. Que lui dites-vous ? Choisissez-en UNE.",
      "choix": [
       "L'association augmente le risque de thrombose",
-      "L'association augmente le risque d'hypoglycémie",
-      "La pilule annulerait l'effet de l'acide tranexamique",
-      "La pilule est utile si on double l'acide tranexamique",
-      "La pilule est utile si on ajoute de l'aspirine"
+      "L'association ferait monter sa glycémie",
+      "La pilule est préférable seule, vu son diabète",
+      "L'association est utile si on ajoute une héparine",
+      "La pilule agirait trop lentement pour l'aider"
      ],
      "bonnes": [
       0
      ],
      "explication": "Selon la synthèse canadienne de la FMPE (2017), il faut éviter d'associer l'acide tranexamique et un contraceptif combiné : l'avantage n'est pas prouvé et le risque thromboembolique augmente.",
      "pourquoi_pas": {
-      "1": "L'association n'a pas cet effet sur la glycémie.",
-      "2": "Le problème est la thrombose, et non une perte d'effet.",
-      "3": "Augmenter la dose aggraverait le risque.",
-      "4": "L'aspirine favoriserait le saignement."
+      "1": "L'effet possible de la pilule est mineur à côté du risque de caillot.",
+      "2": "L'obésité, l'âge et le diabète la rendent peu sûre à forte dose.",
+      "3": "On n'ajoute pas un anticoagulant à un saignement actif.",
+      "4": "Le délai n'est pas en cause ; le problème est le risque de thrombose."
      },
      "sources": [
       {
@@ -478,7 +478,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -591,21 +591,21 @@
      ],
      "enonce": "Que faites-vous de ces deux petits saignements ? Choisissez-en UNE.",
      "choix": [
-      "Investiguer l'endomètre",
-      "Rassurer, vu l'atrophie visible",
-      "Prescrire un estrogène vaginal et revoir",
-      "Revoir s'il y a un troisième épisode",
-      "Doser la FSH et l'estradiol"
+      "Investiguer l'endomètre dès maintenant",
+      "Traiter l'atrophie et investiguer si le sang revient",
+      "Refaire le test de dépistage du col",
+      "La revoir dans trois mois avec un calendrier",
+      "Chercher un saignement urinaire ou digestif d'abord"
      ],
      "bonnes": [
       0
      ],
      "explication": "Selon la Société des obstétriciens et gynécologues du Canada (SOGC), tout saignement après 12 mois sans règles doit être investigué, pour exclure un cancer de l'endomètre ou de l'utérus. L'atrophie est fréquente, mais on ne la retient qu'après l'investigation.",
      "pourquoi_pas": {
-      "1": "Une atrophie visible n'exclut pas un cancer de l'endomètre.",
-      "2": "Traiter sans investiguer retarderait un diagnostic de cancer.",
-      "3": "Un seul épisode suffit à justifier l'investigation.",
-      "4": "Ces dosages n'expliquent pas le saignement."
+      "1": "L'atrophie ne se retient qu'après l'investigation.",
+      "2": "Le test était normal et n'évalue pas l'endomètre.",
+      "3": "Tout saignement après la ménopause s'investigue sans attendre.",
+      "4": "L'histoire oriente déjà vers une source vaginale."
      },
      "sources": [
       {
@@ -619,7 +619,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -723,20 +723,20 @@
      "enonce": "Elle vous parle de sa sœur de 54 ans, qui saigne un peu depuis le début de son hormonothérapie, il y a huit mois. Que conseillez-vous à sa sœur ? Choisissez-en UNE.",
      "choix": [
       "Consulter pour une évaluation",
-      "Attendre 12 mois de traitement",
-      "Doubler la dose d'estrogène",
-      "Cesser la progestérone seulement",
-      "Remplacer le timbre par un comprimé"
+      "Attendre un an, le temps que le corps s'adapte",
+      "Augmenter le progestatif de son propre chef",
+      "Cesser l'hormonothérapie et observer",
+      "Passer à une voie vaginale"
      ],
      "bonnes": [
       0
      ],
      "explication": "Selon l'INESSS, des saignements légers à modérés sont acceptés pendant les 6 premiers mois d'hormonothérapie. S'ils persistent après 6 mois ou apparaissent plus tard, ils demandent une évaluation.",
      "pourquoi_pas": {
-      "1": "Le délai toléré est de 6 mois.",
-      "2": "Plus d'estrogène stimulerait davantage l'endomètre.",
-      "3": "Sans progestérone, l'endomètre ne serait plus protégé.",
-      "4": "Changer la voie d'administration n'explique pas le saignement."
+      "1": "Le délai accepté est de six mois.",
+      "2": "Le changement ne se fait pas avant d'avoir cherché la cause.",
+      "3": "L'arrêt ne dispense pas d'une évaluation.",
+      "4": "Le changement ne répond pas au saignement."
      },
      "sources": [
       {
@@ -746,7 +746,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

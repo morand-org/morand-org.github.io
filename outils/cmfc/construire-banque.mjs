@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { empreinte } from "./empreinte.mjs";
 
 const ICI = path.dirname(new URL(import.meta.url).pathname);
 const RACINE = path.resolve(ICI, "..", "..");
@@ -128,7 +129,7 @@ const lourd = q => Object.fromEntries(Object.entries(q).filter(([k]) => k === "i
 const garder = (o, cles) => Object.fromEntries([...new Set(cles)].map(k => [k, o[k]]));
 const parties = Object.fromEntries(sujets.map(s => {
   const qs = [...questions, ...eclair].filter(q => q.sujet === s.id), ex = garder(extraits, qs.flatMap(q => q.sources.map(x => x.extrait)));
-  return [s.id, { cas: Object.fromEntries(Object.entries(cas).filter(([, c]) => c.sujet === s.id).map(([k, c]) => [k, c.vignette])), questions: qs.map(lourd),
+  return [s.id, { cas: Object.fromEntries(Object.entries(cas).filter(([, c]) => c.sujet === s.id).map(([k, c]) => [k, c.vignette])), questions: qs.map(q => ({ ...lourd(q), empreinte: empreinte(q, q.cas ? cas[q.cas].vignette : "") })),
     objectifs: garder(objectifs, qs.flatMap(q => q.objectifs)), sources: garder(sources, Object.values(ex).map(e => e.source)), extraits: ex }];
 }));
 const index = { attribution: "Les objectifs d'évaluation pour la certification en médecine de famille, 2e éd., Collège des médecins de famille du Canada, 2020. Texte reproduit à des fins éducatives.",

@@ -168,20 +168,20 @@
           "enonce": "Six mois plus tard, elle veut cesser de fumer. Quelle approche lui recommandez-vous ? Choisissez-en UNE.",
           "choix": [
             "Un médicament combiné à du counseling",
-            "La volonté seule, sans aide extérieure",
-            "L'hypnothérapie en première intention",
-            "Des séances d'acupuncture auriculaire",
-            "La cigarette électronique d'emblée"
+            "Un médicament seul, avec un suivi dans six mois",
+            "Du counseling seul, avant d'essayer un médicament",
+            "La cigarette électronique, puis un timbre au besoin",
+            "L'hypnose avec un timbre de nicotine"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le GÉCSSP (tabagisme chez l'adulte, 2025), toute personne qui fume devrait être encouragée à cesser et se voir offrir une ou plusieurs interventions recommandées, dont l'association d'une pharmacothérapie et d'une approche comportementale. Le guide de la Colombie-Britannique précise que la pharmacothérapie est plus efficace lorsqu'elle est associée à du counseling de soutien.",
+          "explication": "L'association d'un médicament et d'un soutien comportemental augmente le plus les chances de cesser.",
           "pourquoi_pas": {
-            "1": "Les interventions comportementales et pharmacologiques augmentent toutes deux les chances d'arrêt ; il faut les offrir.",
-            "2": "Le GÉCSSP recommande de ne pas utiliser l'hypnothérapie.",
-            "3": "Le GÉCSSP recommande de ne pas utiliser l'acupuncture.",
-            "4": "Le GÉCSSP suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances."
+            "1": "Le soutien ajouté au médicament augmente les chances d'arrêt.",
+            "2": "À 20 cigarettes par jour, l'association est plus efficace.",
+            "3": "On offre d'abord les traitements reconnus.",
+            "4": "Le bénéfice de l'hypnose n'est pas démontré."
           },
           "sources": [
             {
@@ -203,7 +203,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -444,20 +444,20 @@
           "enonce": "Comment réagissez-vous à sa rechute ? Choisissez-en UNE.",
           "choix": [
             "Normaliser la rechute et revoir son plan d'arrêt",
-            "Lui rappeler que la varénicline a échoué",
-            "Lui conseiller d'attendre un an avant d'essayer",
-            "Lui dire d'attendre d'être prêt sans hésitation",
-            "Le diriger vers un service de psychiatrie"
+            "Écarter la varénicline, qui n'a pas marché",
+            "Lui proposer de réduire d'abord, sans date d'arrêt",
+            "Attendre que la séparation soit réglée",
+            "Lui conseiller de garder seulement la cigarette électronique"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il faut reconnaître que la rechute est fréquente, valider l'expérience du patient et revoir son plan d'arrêt pour l'ajuster. Plusieurs tentatives, avec des approches variées, sont souvent nécessaires.",
+          "explication": "La rechute est fréquente. On la normalise, on cherche ce qui l'a causée et on ajuste le plan.",
           "pourquoi_pas": {
-            "1": "La varénicline l'a aidé à cesser 6 mois ; la rechute ne signifie pas que le traitement a échoué.",
-            "2": "Il est motivé maintenant : il ne faut pas retarder une nouvelle tentative.",
-            "3": "Une ambivalence est habituelle ; elle ne justifie pas de reporter la tentative.",
-            "4": "La rechute fait partie de l'évolution du trouble ; elle se prend en charge en première ligne."
+            "1": "Elle l'a aidé six mois ; on peut l'offrir de nouveau.",
+            "2": "On revoit le plan et on offre un nouvel essai s'il le souhaite.",
+            "3": "Le stress se gère dans le plan, sans remettre l'essai.",
+            "4": "Il resterait dépendant à la nicotine, sans plan d'arrêt."
           },
           "sources": [
             {
@@ -467,7 +467,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -622,20 +622,20 @@
           "enonce": "Elle ne veut pas cesser de fumer. Quelle conduite adoptez-vous ? Choisissez-en UNE.",
           "choix": [
             "Respecter son choix et en reparler plus tard",
-            "Ne plus aborder le tabac avec elle",
-            "Insister jusqu'à ce qu'elle accepte",
-            "Lui prescrire la varénicline quand même",
-            "Confier la discussion à sa fille seulement"
+            "Lui expliquer que l'arrêt ne change plus grand-chose à 76 ans",
+            "Lui prescrire un timbre au cas où elle changerait d'idée",
+            "Demander à sa fille de cacher ses cigarettes",
+            "Attendre une exacerbation pour en reparler"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), l'intervention brève est efficace lorsqu'elle est répétée régulièrement, et le plan de traitement se construit avec la patiente. Selon le GÉCSSP (tabagisme chez l'adulte, 2025), la personne qui fume participe à une décision partagée sur les options d'arrêt.",
+          "explication": "On respecte son choix, on lui dit que l'arrêt reste utile à son âge et on en reparle aux visites suivantes.",
           "pourquoi_pas": {
-            "1": "L'intérêt à cesser se réévalue régulièrement ; il ne faut pas abandonner le sujet.",
-            "2": "La décision est partagée ; insister nuit à la relation.",
-            "3": "Elle ne veut pas cesser : la varénicline se commence avant une date d'arrêt choisie.",
-            "4": "La discussion se fait avec la patiente elle-même."
+            "1": "L'arrêt est bénéfique à tout âge.",
+            "2": "Le traitement se choisit avec elle, quand elle le veut.",
+            "3": "Le geste brise sa confiance et son autonomie.",
+            "4": "L'intervention brève est plus utile si elle est répétée régulièrement."
           },
           "sources": [
             {
@@ -649,7 +649,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -758,20 +758,20 @@
           "enonce": "Six mois plus tard, elle a cessé de fumer. À quelle fréquence vérifier son statut tabagique ? Choisissez-en UNE.",
           "choix": [
             "Régulièrement, même si elle a cessé",
-            "Plus besoin, puisqu'elle a cessé",
-            "Seulement en cas de toux persistante",
-            "Seulement si elle demande de l'aide",
-            "Seulement au bilan tous les 5 ans"
+            "Une dernière fois, un an après l'arrêt",
+            "Si elle a une exacerbation de sa MPOC",
+            "Si sa fille signale une rechute",
+            "Au moment de renouveler le tiotropium, tous les deux ans"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (trouble lié à l'usage du tabac, 2024), il faut demander régulièrement le statut tabagique et le consigner au dossier. Le trouble lié à l'usage du tabac est chronique et souvent récidivant : une personne peut recommencer à fumer en tout temps.",
+          "explication": "Le trouble lié au tabac est chronique et peut récidiver. On vérifie régulièrement le statut et on le note au dossier.",
           "pourquoi_pas": {
-            "1": "Une personne peut recommencer à fumer en tout temps ; le statut se vérifie régulièrement.",
-            "2": "Le statut tabagique se vérifie régulièrement, sans attendre des symptômes.",
-            "3": "Le médecin aborde lui-même la question à intervalles réguliers.",
-            "4": "Le statut se vérifie régulièrement, pas seulement tous les 5 ans."
+            "1": "Une rechute peut survenir plus tard.",
+            "2": "On vérifie avant qu'un problème survienne.",
+            "3": "La question se pose directement à la patiente.",
+            "4": "L'intervalle est trop long pour repérer une rechute."
           },
           "sources": [
             {
@@ -785,7 +785,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

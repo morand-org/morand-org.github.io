@@ -337,20 +337,20 @@
           "enonce": "Que lui enseignez-vous en commençant le traitement ? Choisissez-en UNE.",
           "choix": [
             "Consulter sans délai si sa vision change",
-            "Cesser la prednisone dès qu'il va mieux",
-            "Prendre la prednisone seulement s'il a mal",
-            "Attendre deux semaines avant de rappeler",
-            "Remplacer la prednisone par un AINS"
+            "Réduire la dose dès que la céphalée disparaît",
+            "Commencer après la biopsie, pour ne pas la fausser",
+            "Prendre un AINS si la mâchoire est encore douloureuse",
+            "Appeler si la céphalée dure plus d'un mois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le parcours de l'Alberta sur l'artérite à cellules géantes (source provinciale, 2024), la prednisone est très importante pour traiter l'artérite à cellules géantes, malgré ses effets indésirables possibles. Le patient doit communiquer sans délai avec son équipe s'il a un nouveau changement de la vision, comme une vision floue, une vision double ou une perte de vision.",
+          "explication": "La prednisone protège la vue. Un trouble visuel, même passager, demande une évaluation immédiate.",
           "pourquoi_pas": {
-            "1": "Le traitement ne s'arrête pas dès l'amélioration.",
-            "2": "La prednisone se prend régulièrement, pas au besoin.",
-            "3": "Un changement de la vision demande un appel immédiat.",
-            "4": "Un AINS ne traite pas l'artérite."
+            "1": "La baisse se fait lentement, selon un plan ; une rechute menace la vue.",
+            "2": "Le traitement ne doit pas attendre la biopsie.",
+            "3": "Avec la prednisone, il augmente le risque de saignement.",
+            "4": "Une réponse rapide est attendue ; l'attente est trop longue."
           },
           "sources": [
             {
@@ -360,7 +360,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -674,12 +674,12 @@
             "Des repas réguliers",
             "Un sommeil régulier et suffisant",
             "La gestion du stress",
-            "Un repos au lit prolongé",
-            "Plus de caféine chaque jour",
-            "L'arrêt de toute activité physique",
-            "Des radiographies cervicales annuelles",
-            "Une manipulation cervicale chaque semaine",
-            "Un jeûne d'une journée par semaine"
+            "Un régime sans gluten",
+            "Des siestes les jours de congé",
+            "Un café avant chaque quart de travail",
+            "Un collier cervical durant les crises",
+            "Un repos complet entre les crises",
+            "Un jeûne court et régulier"
           ],
           "bonnes": [
             0,
@@ -687,14 +687,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Selon Choisir avec soin (Société canadienne des céphalées), il faut tenir compte du volet comportemental du traitement de la migraine : des repas réguliers et suffisants, un sommeil régulier et suffisant, et la gestion des déclencheurs, dont le stress ; l'apprentissage de la relaxation et d'autres techniques de gestion du stress est à envisager.",
+          "explication": "On mise sur des repas réguliers, un sommeil suffisant et régulier et la gestion du stress, qui font partie du traitement de la migraine.",
           "pourquoi_pas": {
-            "3": "Le sommeil doit être régulier, pas prolongé.",
-            "4": "Une consommation excessive de caféine fait partie des facteurs à éviter.",
-            "5": "Le manque d'exercice fait partie des facteurs à corriger.",
-            "6": "L'imagerie ne fait pas partie du traitement.",
-            "7": "Ce traitement ne fait pas partie des mesures recommandées.",
-            "8": "Les repas sautés ou irréguliers favorisent les crises."
+            "3": "Aucune preuve ne l'appuie sans maladie cœliaque.",
+            "4": "Un horaire irrégulier peut déclencher des crises.",
+            "5": "Une hausse de caféine peut entretenir les céphalées.",
+            "6": "Il n'est pas utile dans la migraine.",
+            "7": "L'activité régulière aide au contraire.",
+            "8": "Sauter des repas déclenche ses crises."
           },
           "sources": [
             {
@@ -708,7 +708,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

@@ -245,14 +245,14 @@
      "enonce": "Quelles directives donnez-vous à la famille et à l'école ? Choisissez-en TROIS.",
      "choix": [
       "Injecter dès qu'on soupçonne une anaphylaxie",
-      "Attendre une atteinte de la respiration",
+      "Attendre que la voix ou le souffle change",
       "Remettre le plan d'urgence à l'enseignante",
-      "Donner d'abord un antihistaminique",
+      "Donner d'abord l'antihistaminique, puis observer",
       "Appeler le 911 et aller à l'hôpital",
-      "Le faire marcher pour le garder éveillé",
+      "Le faire asseoir ou marcher après l'injection",
       "Garder l'auto-injecteur au réfrigérateur",
-      "Revoir la technique à la première réaction",
-      "Réserver l'injection aux ambulanciers"
+      "Rester à la maison si l'injection le soulage",
+      "Garder l'auto-injecteur au secrétariat, sous clé"
      ],
      "bonnes": [
       0,
@@ -262,12 +262,12 @@
      "a_choisir": 3,
      "explication": "L'épinéphrine se donne dès le soupçon, puis on appelle les secours. Le plan d'urgence est remis à toutes les personnes qui s'occupent de l'enfant et la technique est revue chaque année.",
      "pourquoi_pas": {
-      "1": "Attendre augmente le risque de décès.",
-      "3": "Il ne remplace ni ne retarde l'épinéphrine.",
-      "5": "L'enfant reste couché, sauf s'il vomit ou respire mal.",
-      "6": "On évite les températures extrêmes.",
-      "7": "Elle se montre à la prescription, puis chaque année.",
-      "8": "Toute personne formée peut et doit l'utiliser."
+      "1": "L'attente retarde l'épinéphrine et augmente le risque de décès.",
+      "3": "Il soulage les démangeaisons, sans traiter l'anaphylaxie.",
+      "5": "On le garde couché, car se lever peut faire chuter la pression.",
+      "6": "Il se garde à la température de la pièce, à portée de main.",
+      "7": "Les symptômes peuvent revenir ; une surveillance est nécessaire.",
+      "8": "Il doit être accessible sans délai."
      },
      "sources": [
       {
@@ -285,7 +285,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

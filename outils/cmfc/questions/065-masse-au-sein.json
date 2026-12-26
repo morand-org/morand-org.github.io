@@ -68,20 +68,20 @@
           "enonce": "Que faites-vous au sujet de ses antécédents familiaux ? Choisissez-en UNE.",
           "choix": [
             "Une anamnèse familiale complète",
-            "Un test génétique demandé d'emblée",
-            "Une IRM mammaire annuelle d'emblée",
-            "Une mastectomie préventive proposée",
-            "Une note au dossier, sans autre suite"
+            "Un test génétique, vu l'âge de sa sœur",
+            "Une IRM mammaire annuelle",
+            "Une orientation en génétique sans autre question",
+            "Une mammographie, puis une révision dans deux ans"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (diagnostic des maladies du sein, 2013), pour reconnaître un risque familial ou héréditaire, il faut faire une anamnèse familiale complète et diriger les patientes appropriées vers un programme de cancers héréditaires.",
+          "explication": "On cherche les cancers du sein, de l'ovaire et d'autres types des deux côtés de la famille, avec l'âge au diagnostic, puis on oriente au besoin.",
           "pourquoi_pas": {
-            "1": "L'anamnèse familiale complète précède l'orientation vers un programme de cancers héréditaires.",
-            "2": "L'anamnèse familiale complète précède toute décision sur un dépistage particulier.",
-            "3": "Une mastectomie préventive n'est pas une conduite initiale.",
-            "4": "L'antécédent familial doit être précisé par une anamnèse complète."
+            "1": "L'histoire familiale complète précède la demande et l'oriente.",
+            "2": "Elle est réservée aux femmes à risque élevé, ce qui n'est pas établi.",
+            "3": "Le programme demande une histoire des deux côtés de la famille.",
+            "4": "Le dépistage est utile, mais n'évalue pas le risque héréditaire."
           },
           "sources": [
             {
@@ -95,7 +95,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -396,20 +396,20 @@
           "enonce": "En attendant la biopsie, elle est très anxieuse. Que lui proposez-vous ? Choisissez-en UNE.",
           "choix": [
             "Un suivi, le délai prévu et une ressource de soutien",
-            "Une benzodiazépine au coucher jusqu'au résultat",
-            "L'attente de l'appel du centre, sans autre suivi",
-            "Un report de la discussion après le résultat",
-            "Une assurance qu'il s'agit sûrement d'un kyste"
+            "Un anxiolytique au coucher jusqu'au résultat",
+            "L'assurance que la plupart des masses sont bénignes",
+            "Un appel du centre dès que le résultat sera prêt",
+            "Une visite dans un mois pour refaire l'examen"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la brochure du ministère de la Santé du Québec sur les examens complémentaires (2026), la patiente peut parler de ses craintes au professionnel qui réalise l'examen, s'informer du délai habituel du résultat et joindre Info-Social 811 (option 2) pour du soutien psychosocial. Les résultats ne sont pas disponibles le jour même.",
+          "explication": "On nomme ses craintes, on dit quand le résultat est attendu et qui l'annoncera, et on offre une ressource comme Info-Social 811.",
           "pourquoi_pas": {
-            "1": "Un médicament ne remplace pas l'information et le soutien pendant l'investigation.",
-            "2": "La patiente doit savoir à qui s'adresser et quel délai attendre ; le soutien fait partie de l'investigation.",
-            "3": "Ses craintes doivent être abordées pendant l'investigation, pas seulement au résultat.",
-            "4": "La masse est solide et suspecte ; une fausse assurance n'est pas un soutien adéquat."
+            "1": "On commence par l'information et le soutien.",
+            "2": "Cette masse est ferme et irrégulière ; la phrase peut la tromper.",
+            "3": "L'attente sans contact accroît l'anxiété.",
+            "4": "Le suivi doit être plus rapide."
           },
           "sources": [
             {
@@ -423,7 +423,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -490,20 +490,20 @@
           "enonce": "Quand investiguer ces symptômes, compte tenu de l'allaitement ? Choisissez-en UNE.",
           "choix": [
             "Sans tarder, pendant l'allaitement",
-            "Après le sevrage de son bébé",
-            "Dans 6 mois, si rien n'a changé",
-            "Seulement si la fièvre revient",
-            "Seulement si la masse grossit"
+            "Après un autre antibiotique de dix jours",
+            "Après le sevrage, pour une image plus nette",
+            "Dans un mois, si la masse demeure",
+            "Dès que la culture du lait est négative"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (diagnostic des maladies du sein, 2013), la femme enceinte ou qui allaite et qui a une masse ou des symptômes mammaires doit être investiguée rapidement.",
+          "explication": "Une masse ou une peau d'orange pendant la grossesse ou l'allaitement s'évalue rapidement, comme chez toute femme.",
           "pourquoi_pas": {
-            "1": "L'allaitement ne justifie pas de retarder l'investigation.",
-            "2": "L'investigation doit se faire rapidement.",
-            "3": "La persistance de l'érythème et de l'œdème suffit à investiguer.",
-            "4": "La persistance de l'érythème et de l'œdème suffit à investiguer."
+            "1": "Deux semaines sans effet, avec une peau d'orange, imposent de chercher un cancer.",
+            "2": "L'allaitement ne justifie aucun délai.",
+            "3": "Le délai est trop long.",
+            "4": "L'imagerie ne dépend pas de la culture."
           },
           "sources": [
             {
@@ -517,7 +517,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -615,20 +615,20 @@
           "enonce": "Elle demande si elle peut plutôt prendre rendez-vous au centre de dépistage du sein. Que lui répondez-vous ? Choisissez-en UNE.",
           "choix": [
             "Non : des symptômes exigent une imagerie diagnostique",
-            "Oui : le centre de dépistage fera aussi le diagnostic",
-            "Oui : la mammographie de dépistage suffira",
-            "Oui, si elle attend la fin de l'allaitement",
-            "Oui, si la peau d'orange disparaît"
+            "Oui, si le centre reçoit une copie de l'ordonnance",
+            "Oui, puis une échographie si l'image est anormale",
+            "Non : elle est trop jeune pour toute imagerie du sein",
+            "Non : une biopsie doit être faite avant l'imagerie"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique (diagnostic des maladies du sein, 2013), la femme qui a des symptômes mammaires est investiguée par imagerie diagnostique, et non dans un centre de dépistage. Le GÉCSSP précise que ses recommandations de dépistage ne s'appliquent pas aux femmes qui ont des symptômes, comme une masse.",
+          "explication": "Le dépistage s'adresse aux femmes sans symptômes. Une masse ou un changement de la peau demande une imagerie diagnostique.",
           "pourquoi_pas": {
-            "1": "Le dépistage s'adresse aux femmes sans symptômes.",
-            "2": "Une mammographie de dépistage n'est pas l'examen d'une femme qui a des symptômes.",
-            "3": "L'investigation ne doit pas attendre la fin de l'allaitement.",
-            "4": "Les symptômes doivent être investigués maintenant."
+            "1": "Le parcours de dépistage ne convient pas à une femme avec des symptômes.",
+            "2": "Une image normale pourrait rassurer à tort.",
+            "3": "L'échographie et la mammographie sont possibles à 31 ans.",
+            "4": "L'imagerie guide la biopsie."
           },
           "sources": [
             {
@@ -642,7 +642,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -746,20 +746,20 @@
           "enonce": "Sa mammographie de dépistage d'il y a 8 mois était normale. Que faites-vous ? Choisissez-en UNE.",
           "choix": [
             "Demander une mammographie et une échographie diagnostiques",
-            "Attendre la prochaine mammographie du programme",
-            "Prolonger la crème de cortisone 6 semaines",
-            "La rassurer grâce à sa mammographie normale",
-            "Demander une mammographie de dépistage hâtive"
+            "Essayer un antifongique, puis revoir dans un mois",
+            "Devancer la mammographie du programme de dépistage",
+            "Faire une cytologie de l'écoulement et attendre",
+            "Prescrire une cortisone plus puissante"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Québec.ca, il faut consulter devant un changement des seins même après une mammographie de dépistage récente et normale. Selon le guide de la Colombie-Britannique (diagnostic des maladies du sein, 2013), la femme de 30 ans ou plus qui a des symptômes passe une mammographie et une échographie diagnostiques, et non un examen de dépistage.",
+          "explication": "Un symptôme nouveau s'évalue même après une mammographie récente et normale.",
           "pourquoi_pas": {
-            "1": "Des symptômes doivent être investigués sans attendre le prochain dépistage.",
-            "2": "La maladie de Paget ne répond pas aux corticostéroïdes.",
-            "3": "Une mammographie normale n'exclut pas un cancer.",
-            "4": "Une femme qui a des symptômes passe une imagerie diagnostique, pas de dépistage."
+            "1": "La lésion d'un seul mamelon avec un écoulement sanglant évoque une maladie de Paget.",
+            "2": "Des symptômes demandent une imagerie diagnostique.",
+            "3": "Une cytologie normale n'écarte pas un cancer.",
+            "4": "L'échec après six semaines impose une investigation."
           },
           "sources": [
             {
@@ -781,7 +781,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

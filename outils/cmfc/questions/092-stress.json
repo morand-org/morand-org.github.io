@@ -20,20 +20,20 @@
      "enonce": "Quelle question ouvre le mieux la discussion sur la cause ? Choisissez-en UNE.",
      "choix": [
       "Que se passe-t-il dans votre vie ces temps-ci ?",
-      "Vous n'êtes pas stressé au travail, je suppose ?",
-      "Votre employeur accepterait-il un arrêt ?",
-      "Avez-vous passé une résonance du cerveau ?",
-      "Prenez-vous assez de vacances chaque année ?"
+      "Êtes-vous stressé au travail ces temps-ci ?",
+      "Vos postes vacants expliquent-ils vos douleurs ?",
+      "Combien d'heures dormez-vous par nuit ?",
+      "Aimeriez-vous un arrêt de travail ?"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une question ouverte et neutre permet d'explorer le stress comme cause ou facteur contributif d'une céphalée, d'une douleur ou d'une fatigue.",
      "pourquoi_pas": {
-      "1": "Une question négative et suggestive invite à répondre non.",
-      "2": "Parler d'arrêt de travail saute l'évaluation.",
-      "3": "L'examen est normal et rien n'indique une imagerie.",
-      "4": "La question est fermée et présume la solution."
+      "1": "La question fermée oriente la réponse et oublie le reste de sa vie.",
+      "2": "La question suggère la cause avant de l'entendre.",
+      "3": "Elle est utile ensuite, mais n'ouvre pas la discussion.",
+      "4": "La solution arrive avant la cause."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -115,20 +115,20 @@
      "enonce": "Son côlon irritable s'est aggravé en même temps que ses maux de tête. Comment l'expliquez-vous ? Choisissez-en UNE.",
      "choix": [
       "Le stress peut aggraver une maladie déjà présente",
-      "Le côlon irritable est la cause directe de ses céphalées",
-      "Deux maladies nouvelles sont apparues ensemble",
-      "Une tumeur cérébrale explique les deux tableaux",
-      "Le stress agit seulement sur les muscles du cou"
+      "L'acétaminophène irrite son intestin",
+      "Une nouvelle maladie inflammatoire de l'intestin est probable",
+      "La douleur au cou se projette vers l'abdomen",
+      "Les deux maladies ont empiré par hasard"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le stress peut causer des symptômes et aggraver des maladies existantes, comme le côlon irritable, le reflux, l'asthme ou la maladie pulmonaire obstructive chronique.",
      "pourquoi_pas": {
-      "1": "Le côlon irritable ne provoque pas de céphalée de tension.",
-      "2": "Le côlon irritable est ancien ; il s'est aggravé.",
-      "3": "L'examen neurologique est normal et la céphalée est typique d'une tension.",
-      "4": "Le stress touche aussi le système digestif, le cœur et les poumons."
+      "1": "À deux prises par semaine, il ne l'explique pas.",
+      "2": "Aucun signe d'alarme ne l'évoque.",
+      "3": "Aucun lien anatomique ne l'explique.",
+      "4": "Le stress au travail est un facteur commun plus probable."
      },
      "sources": [
       {
@@ -142,7 +142,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -208,20 +208,20 @@
      "enonce": "Comment interprétez-vous son vin quotidien ? Choisissez-en UNE.",
      "choix": [
       "Un mécanisme d'adaptation nuisible à évaluer",
-      "Une habitude sociale sans conséquence",
-      "Une aide acceptable jusqu'à la fin de la crise",
-      "Un signe que son sommeil est naturellement léger",
-      "Un sujet à garder pour une visite en personne"
+      "Un trouble de l'usage de l'alcool, déjà établi",
+      "Une cause de sa tristesse, à traiter avant le reste",
+      "Une aide au sommeil, à remplacer par un somnifère",
+      "Un sujet à aborder quand la crise sera passée"
      ],
      "bonnes": [
       0
      ],
      "explication": "Boire pour « décrocher » est une stratégie inadaptée, comme fumer ou trop manger. On dépiste l'usage risqué et on aborde le lien avec le stress.",
      "pourquoi_pas": {
-      "1": "Elle boit seule chaque soir pour calmer sa détresse ; c'est un usage à risque.",
-      "2": "L'alcool aggrave l'humeur et le sommeil.",
-      "3": "L'alcool fragmente le sommeil ; il n'en révèle pas la nature.",
-      "4": "Le sujet peut et doit être abordé en vidéo, surtout en région éloignée."
+      "1": "L'usage est à risque, mais le diagnostic exige d'autres critères.",
+      "2": "L'alcool peut y contribuer, mais on évalue l'ensemble en même temps.",
+      "3": "L'alcool fragmente le sommeil, et le somnifère ajouterait un danger.",
+      "4": "L'alcool peut aggraver la dépression et le risque suicidaire."
      },
      "sources": [
       {
@@ -235,7 +235,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -250,12 +250,12 @@
      ],
      "enonce": "Quelles ressources lui proposez-vous dès aujourd'hui ? Choisissez-en DEUX.",
      "choix": [
-      "Le service Info-Social 811",
-      "Du répit pour sa mère",
-      "Un sevrage d'alcool sans suivi",
-      "Un déménagement rapide",
-      "Une benzodiazépine au besoin",
-      "Un antipsychotique au coucher"
+      "Le service Info-Social 811, jour et nuit",
+      "Du répit pour sa mère par le CLSC",
+      "Une benzodiazépine pour dormir",
+      "Un arrêt complet du vin dès ce soir, sans suivi",
+      "Un voyage en ville pour consulter en psychiatrie",
+      "Une demande de prêt pour son logement"
      ],
      "bonnes": [
       0,
@@ -264,10 +264,10 @@
      "a_choisir": 2,
      "explication": "Les solutions visent la source du stress : une consultation psychosociale accessible jour et nuit et une aide pour la proche malade.",
      "pourquoi_pas": {
-      "2": "Un arrêt brusque sans suivi l'expose à un sevrage dangereux.",
-      "3": "Un déménagement précipité ajoute un stress majeur.",
-      "4": "Avec quatre verres de vin par soir, elle est risquée et ne règle pas le stress.",
-      "5": "Les antipsychotiques sont déconseillés pour l'insomnie primaire."
+      "2": "Le danger est élevé avec quatre verres de vin par soir.",
+      "3": "Un sevrage peut survenir ; la baisse se planifie.",
+      "4": "L'aide à distance est disponible et n'ajoute pas de charge.",
+      "5": "La mesure ne relève pas des soins et peut aggraver sa situation."
      },
      "sources": [
       {
@@ -281,7 +281,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -390,20 +390,20 @@
      "enonce": "Que devez-vous lui demander à propos de la dispute d'hier ? Choisissez-en UNE.",
      "choix": [
       "S'il y a déjà eu des gestes brusques ou de la peur",
-      "Si son mari a mérité d'être réprimandé",
-      "Si les voisins ont entendu leur discussion par la fenêtre",
-      "Si elle regrette de prendre soin de lui",
-      "Si le couple a déjà consulté un avocat"
+      "S'il serait plus en sécurité en hébergement",
+      "Si elle se sent coupable de s'être fâchée",
+      "Si son mari est devenu plus difficile",
+      "Si elle prend un médicament pour ses nerfs"
      ],
      "bonnes": [
       0
      ],
      "explication": "La violence peut être une réponse inadaptée au stress. On pose la question avec respect, pour la sécurité des deux personnes.",
      "pourquoi_pas": {
-      "1": "La question blâme le patient et justifie le geste.",
-      "2": "L'avis des voisins n'évalue pas le danger.",
-      "3": "La question culpabilise l'aidante et ferme la discussion.",
-      "4": "Un volet juridique n'aide pas à évaluer le risque immédiat."
+      "1": "La question saute à une solution et peut la blesser.",
+      "2": "La question ouvre sur l'émotion, sans évaluer la sécurité.",
+      "3": "Elle attribue la dispute au malade.",
+      "4": "Elle ne cherche pas le danger."
      },
      "sources": [
       {
@@ -417,7 +417,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -432,15 +432,15 @@
      ],
      "enonce": "Quelles solutions lui proposez-vous ? Choisissez-en TROIS.",
      "choix": [
-      "Du répit à domicile",
-      "Un groupe d'aidants",
-      "La reprise de ses sorties",
-      "Un sédatif chaque nuit",
-      "Un tonique à la caféine",
-      "Une cure de sommeil",
-      "Un jeûne d'une semaine",
-      "Un test d'effort annuel",
-      "Une coupure avec ses enfants"
+      "Du répit à domicile par le CLSC",
+      "Un groupe de proches aidants",
+      "Un moment prévu avec ses amies",
+      "Un somnifère les soirs difficiles",
+      "Un hébergement de son mari d'ici un mois",
+      "Un Holter pour ses palpitations",
+      "Une hausse du périndopril",
+      "Une visite de leur fils chaque saison",
+      "Une réduction de vos visites"
      ],
      "bonnes": [
       0,
@@ -450,12 +450,12 @@
      "a_choisir": 3,
      "explication": "Les mesures utiles réduisent la charge et renforcent le réseau : une personne bien entourée gère mieux le stress.",
      "pourquoi_pas": {
-      "3": "Un sédatif ne réduit pas la charge et augmente le risque de chute.",
-      "4": "La caféine aggrave les palpitations et l'insomnie.",
-      "5": "Une cure de sommeil n'est pas un traitement reconnu et laisse la cause intacte.",
-      "6": "Un jeûne aggraverait la fatigue.",
-      "7": "Ce test n'est pas indiqué et n'agit pas sur la cause.",
-      "8": "Elle a besoin de plus de soutien, pas de moins."
+      "3": "Elle doit se lever la nuit pour l'aider, et le risque de chute augmente.",
+      "4": "La décision est prématurée et leur appartient.",
+      "5": "L'ECG et la TSH sont normaux ; la cause probable est l'épuisement.",
+      "6": "Une pression de 138 ne l'exige pas.",
+      "7": "Il vit à Calgary, et la charge est quotidienne.",
+      "8": "Elle a besoin de plus de soutien."
      },
      "sources": [
       {
@@ -469,7 +469,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

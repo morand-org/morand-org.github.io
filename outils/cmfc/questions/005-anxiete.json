@@ -68,12 +68,12 @@
             "Sa consommation d'alcool et de drogues",
             "Sa consommation quotidienne de caféine",
             "Les médicaments en vente libre qu'elle prend",
-            "Son hémoglobine glyquée de l'an dernier",
-            "La présence d'une aura avec ses migraines",
-            "Ses antécédents familiaux de cancer du sein",
-            "La date de son dernier test de dépistage du col",
-            "L'effet de la chaleur locale sur son cou",
-            "La fréquence de ses examens de la vue"
+            "L'effet de ses règles sur ses migraines",
+            "Son résultat de vitamine D",
+            "Le nombre d'heures passées à l'écran",
+            "Les traitements essayés pour ses maux de cou",
+            "La marque de son contraceptif",
+            "Ses antécédents familiaux de migraine"
           ],
           "bonnes": [
             0,
@@ -81,14 +81,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), l'évaluation initiale comprend une revue des systèmes, des médicaments prescrits, des produits en vente libre, de la consommation d'alcool, de caféine et de drogues, en plus de l'évaluation des symptômes anxieux et du fonctionnement. Une substance (drogue ou médicament) peut être la cause directe des symptômes.",
+          "explication": "Avant de conclure, on cherche une substance ou un médicament qui cause l'anxiété : alcool, drogues, caféine et produits en vente libre.",
           "pourquoi_pas": {
-            "3": "Rien n'évoque un diabète, et ce résultat n'explique pas ses inquiétudes.",
-            "4": "Elle compte pour le contraceptif, pas pour le diagnostic d'anxiété.",
-            "5": "Ils n'aident pas à expliquer ses symptômes actuels.",
-            "6": "Le dépistage peut attendre et n'éclaire pas le diagnostic.",
-            "7": "La réponse à la chaleur ne distingue pas les causes de l'anxiété.",
-            "8": "Elle n'explique pas huit mois d'inquiétude et de tension."
+            "3": "Il aide pour la migraine, pas pour l'anxiété.",
+            "4": "Il n'est pas utile au diagnostic.",
+            "5": "Le renseignement est secondaire.",
+            "6": "Ils aident à traiter la douleur, sans préciser la cause de l'anxiété.",
+            "7": "Elle change peu l'évaluation.",
+            "8": "Ils appuient un diagnostic déjà connu."
           },
           "sources": [
             {
@@ -102,7 +102,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -118,20 +118,20 @@
           "enonce": "Elle dit qu'elle se sent « au bout du rouleau ». Que lui demandez-vous ensuite ? Choisissez-en UNE.",
           "choix": [
             "Si elle a des idées suicidaires",
-            "Si elle prend des vitamines",
-            "Si elle a déjà vu un naturopathe",
-            "Si elle dort plus de huit heures",
-            "Si elle fait du sport le matin"
+            "Si elle veut un arrêt de travail",
+            "Si elle a des problèmes de couple",
+            "Si elle a déjà pris un antidépresseur",
+            "Si elle dort moins depuis peu"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), les troubles anxieux sont associés à un risque accru de tentatives de suicide, même sans trouble de l'humeur associé ; le patient atteint d'un trouble anxieux doit faire l'objet d'une évaluation explicite du risque suicidaire. Un trouble de l'humeur associé augmente encore ce risque.",
+          "explication": "Les troubles anxieux augmentent le risque de tentative de suicide, même sans dépression. La question se pose directement.",
           "pourquoi_pas": {
-            "1": "La prise de vitamines ne renseigne pas sur le danger immédiat.",
-            "2": "Ses consultations passées ne renseignent pas sur le risque suicidaire.",
-            "3": "La durée du sommeil ne remplace pas l'évaluation du risque suicidaire.",
-            "4": "L'activité physique ne renseigne pas sur le risque suicidaire."
+            "1": "L'arrêt peut être discuté, après avoir vérifié sa sécurité.",
+            "2": "Le contexte compte, mais le danger passe d'abord.",
+            "3": "La question prépare le traitement et peut suivre.",
+            "4": "Le sommeil complète l'évaluation."
           },
           "sources": [
             {
@@ -141,7 +141,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -158,20 +158,20 @@
           "enonce": "Quel critère distingue un trouble anxieux de l'anxiété de la vie courante ? Choisissez-en UNE.",
           "choix": [
             "Une détresse ou une atteinte du fonctionnement",
-            "La présence de palpitations lors des efforts physiques",
-            "Le début des symptômes avant 40 ans",
-            "Un antécédent familial de dépression",
-            "Une TSH à la limite supérieure"
+            "La présence de symptômes physiques",
+            "L'absence de facteur de stress identifiable",
+            "Une durée de plus de deux semaines",
+            "Un bilan sanguin normal"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), l'anxiété peut faire partie de la vie courante ; les troubles anxieux s'accompagnent d'une atteinte du fonctionnement. Les critères diagnostiques exigent que les symptômes causent une détresse cliniquement significative ou une altération du fonctionnement social, professionnel ou dans un autre domaine important. Il faut donc discuter avec elle de l'effet des symptômes sur sa vie.",
+          "explication": "L'anxiété fait partie de la vie. Elle devient un trouble quand elle cause une détresse importante ou nuit au fonctionnement.",
           "pourquoi_pas": {
-            "1": "Les palpitations peuvent accompagner une anxiété normale ou une autre cause.",
-            "2": "L'âge du début ne distingue pas l'anxiété normale du trouble.",
-            "3": "Un antécédent familial augmente le risque, mais ne pose pas le diagnostic.",
-            "4": "La TSH sert à exclure une cause médicale, pas à poser le diagnostic."
+            "1": "Ils surviennent aussi dans l'anxiété courante.",
+            "2": "Un trouble anxieux peut exister avec des facteurs de stress.",
+            "3": "Le délai varie selon le trouble ; il est de six mois pour l'anxiété généralisée.",
+            "4": "Il écarte d'autres causes, sans établir le trouble."
           },
           "sources": [
             {
@@ -181,7 +181,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -440,20 +440,20 @@
           "enonce": "Elle préfère éviter les médicaments. Quel traitement lui offrez-vous ? Choisissez-en UNE.",
           "choix": [
             "Une thérapie cognitivo-comportementale",
-            "Du clonazépam au besoin seulement",
-            "De la quétiapine au coucher",
-            "Du propranolol avant de sortir",
-            "Une psychanalyse qui dure plusieurs années"
+            "Du clonazépam au besoin, à faible dose",
+            "Des exercices de respiration seuls",
+            "Une psychothérapie de soutien",
+            "Un évitement du métro jusqu'au mieux-être"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), la pharmacothérapie, la thérapie cognitivo-comportementale (TCC) seule et leur combinaison sont des traitements initiaux du trouble panique. Les traitements psychologiques les mieux évalués, surtout la TCC fondée sur l'exposition, doivent être choisis en premier.",
+          "explication": "La thérapie cognitivo-comportementale seule est un traitement initial du trouble panique, au même titre que le médicament.",
           "pourquoi_pas": {
-            "1": "Une benzodiazépine n'est pas un traitement de première intention et elle préfère éviter les médicaments.",
-            "2": "La quétiapine n'est pas un traitement de première intention du trouble panique.",
-            "3": "Le propranolol ne fait pas partie des choix de première intention.",
-            "4": "Les thérapies les mieux évaluées, surtout la TCC, doivent être offertes en premier."
+            "1": "C'est un médicament, et l'alcool chaque soir le rend plus dangereux.",
+            "2": "Ils aident un peu, sans suffire à eux seuls.",
+            "3": "Ses preuves sont plus faibles dans le trouble panique.",
+            "4": "L'évitement entretient le trouble."
           },
           "sources": [
             {
@@ -467,7 +467,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -581,20 +581,20 @@
           "enonce": "Son bilan révèle une anémie, traitée. Il demande du lorazépam « pour les mauvaises journées ». Que lui expliquez-vous ? Choisissez-en UNE.",
           "choix": [
             "Elles se limitent d'habitude à un court terme",
-            "Elles remplacent bien son escitalopram",
-            "Elles ne donnent pas de dépendance",
-            "Elles sont faites pour un usage à long terme",
-            "Elles sont le traitement de première intention"
+            "Elles sont sans danger si on en prend au besoin",
+            "Elles aideront son essoufflement à l'effort",
+            "Elles sont à prendre chaque jour pour être efficaces",
+            "Elles sont un bon choix quand un ISRS agit bien"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), à cause du risque de dépendance, de sédation et d'atteinte cognitive, les benzodiazépines se limitent d'habitude à un usage à court terme. Selon Choisir avec soin (psychiatrie, décembre 2026), elles soulagent l'anxiété à court terme, mais exposent à une atteinte cognitive et psychomotrice, à l'abus et à la dépendance ; un plan de diminution et d'arrêt doit être prévu tôt et discuté avec le patient.",
+          "explication": "Les benzodiazépines causent dépendance, sédation et troubles cognitifs : l'usage reste bref.",
           "pourquoi_pas": {
-            "1": "Elles ne traitent pas le trouble ; les choix de première intention sont des antidépresseurs ou la TCC.",
-            "2": "Elles exposent à la dépendance et au sevrage.",
-            "3": "Leur usage se limite d'habitude au court terme.",
-            "4": "Elles sont de deuxième intention dans le trouble d'anxiété généralisée."
+            "1": "L'usage au besoin peut mener à la dépendance et entretenir l'évitement.",
+            "2": "L'essoufflement venait de l'anémie.",
+            "3": "Une prise quotidienne prolongée augmente la dépendance.",
+            "4": "Son trouble est bien contrôlé ; l'ajout apporte peu."
           },
           "sources": [
             {
@@ -608,7 +608,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -627,12 +627,12 @@
             "Une thérapie cognitivo-comportementale",
             "Des livres ou des sites d'autosoins",
             "De l'enseignement sur son trouble",
-            "Une benzodiazépine à long terme",
-            "De la quétiapine en première intention",
-            "L'arrêt de l'escitalopram dès le mieux-être",
-            "Des examens d'imagerie répétés",
-            "Le repos complet à la maison",
-            "Un antipsychotique à forte dose"
+            "Une hausse de la dose à chaque période de stress",
+            "Un évitement des situations stressantes",
+            "Un bilan sanguin tous les trois mois",
+            "Du lorazépam avant les situations difficiles",
+            "De la mélatonine au coucher",
+            "Un arrêt de travail durant l'hiver"
           ],
           "bonnes": [
             0,
@@ -640,14 +640,14 @@
             2
           ],
           "a_choisir": 3,
-          "explication": "Selon la ligne directrice canadienne sur les troubles anxieux (Katzman et coll., 2014), le traitement comprend des traitements psychologiques et pharmacologiques. Tous les patients doivent recevoir de l'enseignement sur leur trouble, l'efficacité et la tolérance des traitements, les facteurs aggravants et les signes de rechute ; du matériel d'autosoins peut aider. La TCC est un traitement de première intention aussi efficace que la pharmacothérapie dans l'anxiété généralisée.",
+          "explication": "Le traitement associe enseignement, autosoins et psychothérapie au médicament.",
           "pourquoi_pas": {
-            "3": "Les benzodiazépines se limitent d'habitude à un court terme.",
-            "4": "La quétiapine est de deuxième intention.",
-            "5": "Arrêter le traitement dès le mieux-être expose à la rechute.",
-            "6": "L'imagerie ne fait pas partie du traitement du trouble anxieux.",
-            "7": "Le repos complet n'est pas un traitement recommandé.",
-            "8": "Les antipsychotiques ne sont pas un traitement de première intention."
+            "3": "Une période difficile passagère ne demande pas d'ajuster la dose.",
+            "4": "L'évitement entretient l'anxiété.",
+            "5": "Il n'est pas indiqué une fois l'anémie traitée.",
+            "6": "Il nuit à l'apprentissage d'autres stratégies.",
+            "7": "Il dort bien.",
+            "8": "Il fonctionne bien au travail."
           },
           "sources": [
             {
@@ -665,7 +665,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
