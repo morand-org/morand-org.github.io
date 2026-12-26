@@ -25,8 +25,12 @@
       "explication": "Tachycardie, céphalée, raideur du cou et mal de dos sont fréquents. Les signes d'alarme ne s'expliquent pas par le stress.",
       "sources": [
         {
-          "extrait": "SRC-STR-physiques",
+          "extrait": "SRC-G092-w-corps",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-STR-physiques",
+          "role": "complementaire"
         }
       ],
       "statut": {
@@ -153,8 +157,12 @@
       "explication": "Les relations et le rendement au travail ou aux études souffrent quand le stress dépasse la personne.",
       "sources": [
         {
-          "extrait": "SRC-STR-relations",
+          "extrait": "SRC-CER-fonction",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-STR-relations",
+          "role": "complementaire"
         }
       ],
       "statut": {
@@ -249,8 +257,12 @@
       "explication": "Une réaction extrême au stress peut être une attaque de panique.",
       "sources": [
         {
-          "extrait": "SRC-STR-panique",
+          "extrait": "SRC-G005-h-trouble",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-STR-panique",
+          "role": "complementaire"
         }
       ],
       "statut": {
@@ -441,8 +453,12 @@
       "explication": "Le stress chronique vient de situations qui durent, comme des problèmes au travail ou des conflits familiaux.",
       "sources": [
         {
-          "extrait": "SRC-STR-chronique",
+          "extrait": "SRC-G092-w-causes",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-STR-chronique",
+          "role": "complementaire"
         }
       ],
       "statut": {

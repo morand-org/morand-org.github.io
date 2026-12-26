@@ -323,8 +323,12 @@
       "explication": "La maladie touche habituellement des personnes de moins de 35 ans environ.",
       "sources": [
         {
-          "extrait": "SRC-HSP-age",
+          "extrait": "SRC-COR-inflammation",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-HSP-age",
+          "role": "complementaire"
         }
       ],
       "statut": {
@@ -680,8 +684,12 @@
       "explication": "Une faiblesse, une perte de contrôle de la vessie ou de la fièvre changent l'urgence.",
       "sources": [
         {
-          "extrait": "SRC-HLO-alarmes",
+          "extrait": "SRC-COR-irm",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-HLO-alarmes",
+          "role": "complementaire"
         }
       ],
       "statut": {

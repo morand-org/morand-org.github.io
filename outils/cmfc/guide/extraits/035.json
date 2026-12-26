@@ -251,24 +251,6 @@
    },
    "langue": "anglais",
    "portee": "international"
-  },
-  {
-   "id": "SRC-FMPE-ERUPTIONS-2022",
-   "verification": {
-    "methode": "Passages comparés automatiquement au texte téléchargé",
-    "date": "2026-12-24"
-   },
-   "titre": "Éruptions cutanées à ne pas négliger",
-   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
-   "reference": "Module PABP, vol. 30 (11), novembre 2022",
-   "annee": 2022,
-   "rang": 5,
-   "type": "module de formation",
-   "liens": {
-    "texte_integral": "https://fmpe.org/"
-   },
-   "langue": "français",
-   "portee": "Canada"
   }
  ],
  "extraits": [
@@ -664,14 +646,6 @@
    ]
   },
   {
-   "id": "k-roseole",
-   "source": "SRC-AFP-ERUPTION-ENFANT-2015",
-   "lieu": "Tableau 1",
-   "citation": [
-    "High fever, usually greater than 102°F (39°C), precedes the rash; child is otherwise well-appearing"
-   ]
-  },
-  {
    "id": "k-roseole2",
    "source": "SRC-AFP-ERUPTION-ENFANT-2015",
    "lieu": "Roséole",
@@ -762,22 +736,6 @@
    ]
   },
   {
-   "id": "d-papule",
-   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
-   "lieu": "Type",
-   "citation": [
-    "Papules are elevated lesions usually < 10 mm in diameter"
-   ]
-  },
-  {
-   "id": "d-plaque",
-   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
-   "lieu": "Type",
-   "citation": [
-    "Plaques are palpable lesions > 10 mm in diameter"
-   ]
-  },
-  {
    "id": "d-nodule",
    "source": "SRC-MERCK-LESIONS-DESCRIPTION",
    "lieu": "Type",
@@ -799,14 +757,6 @@
    "lieu": "Type",
    "citation": [
     "Bullae are fluid-filled blisters > 10 mm in diameter"
-   ]
-  },
-  {
-   "id": "d-pustule",
-   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
-   "lieu": "Type",
-   "citation": [
-    "Pustules are vesicles that contain pus"
    ]
   },
   {
@@ -865,14 +815,6 @@
    "lieu": "Type",
    "citation": [
     "because this term is nonspecific and easily misused, it should be avoided"
-   ]
-  },
-  {
-   "id": "d-purpblanch",
-   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
-   "lieu": "Type",
-   "citation": [
-    "Purpura does not blanch"
    ]
   },
   {
@@ -1085,14 +1027,6 @@
    ]
   },
   {
-   "id": "n-atopie",
-   "source": "SRC-MERCK-DERMATITE-CONTACT",
-   "lieu": "Irritative",
-   "citation": [
-    "Atopic disorders increase risk of ICD"
-   ]
-  },
-  {
    "id": "n-ttt",
    "source": "SRC-MERCK-DERMATITE-CONTACT",
    "lieu": "Traitement",
@@ -1106,14 +1040,6 @@
    "lieu": "Traitement",
    "citation": [
     "Oral corticosteroids, given as a 7 to 14 day course, can be used for severe blistering or extensive disease"
-   ]
-  },
-  {
-   "id": "n-puiss",
-   "source": "SRC-MERCK-DERMATITE-CONTACT",
-   "lieu": "Traitement",
-   "citation": [
-    "mid- to high-potency topical corticosteroids (eg, triamcinolone 0.1% ointment or betamethasone valerate cream 0.1%)"
    ]
   },
   {
@@ -1246,14 +1172,6 @@
    "lieu": "Signes",
    "citation": [
     "annular with a violaceous center and pink halo separated by a pale ring (target or iris lesion)"
-   ]
-  },
-  {
-   "id": "q-distinct",
-   "source": "SRC-MERCK-ERYTHEME-POLYMORPHE",
-   "lieu": "Introduction",
-   "citation": [
-    "it is now considered a different entity"
    ]
   },
   {
@@ -1630,14 +1548,6 @@
    ]
   },
   {
-   "id": "md-arret",
-   "source": "SRC-MERCK-ERUPTIONS-MEDICAMENTS",
-   "lieu": "Traitement",
-   "citation": [
-    "Most drug reactions resolve when medications are stopped and require no further therapy"
-   ]
-  },
-  {
    "id": "fa-ttt",
    "source": "SRC-MERCK-INFECTION-NECROSANTE",
    "lieu": "Traitement",
@@ -1764,22 +1674,6 @@
    ]
   },
   {
-   "id": "c-medic",
-   "source": "SRC-CSACI-URTICAIRE-2024",
-   "lieu": "Étiologie",
-   "citation": [
-    "antibiotics (particularly beta lactams and sulfonamides), non-steroidal anti-inflammatory drugs (NSAIDs)"
-   ]
-  },
-  {
-   "id": "tt-urg",
-   "source": "SRC-HL-CHOC-TOXIQUE",
-   "lieu": "Résumé",
-   "citation": [
-    "Call 9-1-1 or go to the nearest emergency department right away if you think you have TSS"
-   ]
-  },
-  {
    "id": "tt-prev",
    "source": "SRC-HL-CHOC-TOXIQUE",
    "lieu": "Prévention",
@@ -1895,6 +1789,54 @@
    "lieu": "Encadré 4",
    "citation": [
     "ou une brûlure (maltraitance)"
+   ]
+  },
+  {
+   "id": "ca-1",
+   "source": "SRC-FMPE-ERUPTIONS-2022",
+   "lieu": "Passage du texte",
+   "citation": [
+    "Plaque > 1 cm Papule Surélevée Solide < 1 cm Palpable."
+   ]
+  },
+  {
+   "id": "ca-2",
+   "source": "SRC-FMPE-ERUPTIONS-2022",
+   "lieu": "Passage du texte",
+   "citation": [
+    "Vésicule Remplie de < 1 cm Le liquide peut être clair, séreux, hémorragique ou purulent."
+   ]
+  },
+  {
+   "id": "ca-3",
+   "source": "SRC-FMPE-ERUPTIONS-2022",
+   "lieu": "Passage du texte",
+   "citation": [
+    "Pustule Généralement Remplie de pus (blanc ou jaune)."
+   ]
+  },
+  {
+   "id": "ca-4",
+   "source": "SRC-FMPE-ERUPTIONS-2022",
+   "lieu": "Passage du texte",
+   "citation": [
+    "éruption punctiforme qui ne pâlit pas à la pression (causée par des fuites de sang de capillaires vers la peau). Purpura : pétéchies de plus grande taille (> 2 mm), pouvant être plates ou surélevées."
+   ]
+  },
+  {
+   "id": "d-papule",
+   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
+   "lieu": "Type",
+   "citation": [
+    "Papules are elevated lesions usually < 10 mm in diameter"
+   ]
+  },
+  {
+   "id": "d-plaque",
+   "source": "SRC-MERCK-LESIONS-DESCRIPTION",
+   "lieu": "Type",
+   "citation": [
+    "Plaques are palpable lesions > 10 mm in diameter"
    ]
   }
  ]

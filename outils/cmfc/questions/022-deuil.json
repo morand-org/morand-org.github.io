@@ -37,12 +37,16 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-emotions",
+       "extrait": "SRC-G022-p-osc",
        "role": "principale"
       },
       {
+       "extrait": "SRC-DEU-emotions",
+       "role": "complementaire"
+      },
+      {
        "extrait": "SRC-DEU-physique",
-       "role": "principale"
+       "role": "complementaire"
       }
      ],
      "statut": {
@@ -196,12 +200,20 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEC-suicide",
+       "extrait": "SRC-G022-q-alarme",
        "role": "principale"
       },
       {
-       "extrait": "SRC-DEU-consulter",
+       "extrait": "SRC-G022-p-comp",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-suicide",
+       "role": "complementaire"
+      },
+      {
+       "extrait": "SRC-DEU-consulter",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEC-liste",
@@ -295,8 +307,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEC-specialise",
+       "extrait": "SRC-G022-p-ref",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEC-specialise",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEU-aide",
@@ -346,8 +362,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-avant7",
+       "extrait": "SRC-G022-j-3",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-avant7",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEU-2a5",
@@ -389,8 +409,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-avant7",
+       "extrait": "SRC-G022-j-mots",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-avant7",
+       "role": "complementaire"
       }
      ],
      "statut": {
@@ -428,8 +452,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-7a12",
+       "extrait": "SRC-G022-j-9",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-7a12",
+       "role": "complementaire"
       }
      ],
      "statut": {
@@ -468,8 +496,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-emotions",
+       "extrait": "SRC-G022-j-montrer",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-emotions",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEU-culture",
@@ -512,8 +544,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-aide",
+       "extrait": "SRC-G022-j-consulter",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-aide",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEU-ecole",
@@ -709,8 +745,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-culture",
+       "extrait": "SRC-G022-p-culture",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-culture",
+       "role": "complementaire"
       }
      ],
      "statut": {
@@ -792,8 +832,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DAD-reactions",
+       "extrait": "SRC-G022-j-adoaide",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-DAD-reactions",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DAD-conseil",
@@ -839,8 +883,16 @@
      },
      "sources": [
       {
-       "extrait": "SRC-DEU-ado",
+       "extrait": "SRC-G022-j-ado",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-G022-j-consulter",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-DEU-ado",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-DEC-suicide",
