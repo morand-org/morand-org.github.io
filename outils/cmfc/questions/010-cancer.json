@@ -766,12 +766,16 @@
      },
      "sources": [
       {
-       "extrait": "SRC-HLDI-dire",
+       "extrait": "SRC-DIA-severe",
        "role": "principale"
       },
       {
+       "extrait": "SRC-HLDI-dire",
+       "role": "complementaire"
+      },
+      {
        "extrait": "SRC-HLDI-loperamide",
-       "role": "principale"
+       "role": "complementaire"
       }
      ],
      "statut": {
@@ -895,8 +899,12 @@
      },
      "sources": [
       {
-       "extrait": "SRC-HLK-activite",
+       "extrait": "SRC-SSE-activite",
        "role": "principale"
+      },
+      {
+       "extrait": "SRC-HLK-activite",
+       "role": "complementaire"
       },
       {
        "extrait": "SRC-HLK-frequent",

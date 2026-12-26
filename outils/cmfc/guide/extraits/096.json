@@ -1,24 +1,6 @@
 {
  "sources": [
   {
-   "id": "SRC-FMPE-TOUX-2016",
-   "verification": {
-    "methode": "Passages comparés automatiquement au texte téléchargé",
-    "date": "2026-12-24"
-   },
-   "titre": "La toux chez l'adulte : que faire lorsqu'elle persiste?",
-   "organisme": "Fondation pour l'éducation médicale continue (FMPE), Programme d'apprentissage basé sur la pratique",
-   "reference": "Module PABP, vol. 24 (8), août 2016",
-   "annee": 2016,
-   "rang": 5,
-   "type": "module de formation",
-   "liens": {
-    "texte_integral": "https://trouvetaclinique.ca/guides/fmpe/pabp-toux.pdf"
-   },
-   "langue": "français",
-   "portee": "Canada"
-  },
-  {
    "id": "SRC-NICE-NG120",
    "verification": {
     "methode": "Passages comparés automatiquement au texte téléchargé",
@@ -600,14 +582,6 @@
    ]
   },
   {
-   "id": "n-revoir",
-   "source": "SRC-NICE-NG120",
-   "lieu": "Treatment",
-   "citation": [
-    "when to seek medical help, for example if symptoms worsen rapidly or significantly, do not improve after 3 to 4 weeks, or the person becomes systemically very unwell"
-   ]
-  },
-  {
    "id": "n-selfcare",
    "source": "SRC-NICE-NG120",
    "lieu": "Self-care",
@@ -720,14 +694,6 @@
    "lieu": "Table",
    "citation": [
     "Halitosis Hoarseness Chronic nocturnal or early morning cough"
-   ]
-  },
-  {
-   "id": "a-supp",
-   "source": "SRC-MERCK-TOUX-ADULTE",
-   "lieu": "Treatment",
-   "citation": [
-    "caution is advised when prescribing cough suppressants"
    ]
   },
   {
@@ -844,38 +810,6 @@
    ]
   },
   {
-   "id": "e-tb",
-   "source": "SRC-MERCK-TOUX-ENFANT",
-   "lieu": "Testing",
-   "citation": [
-    "Children with TB risk factors or weight loss should have a chest radiograph and a tuberculin skin test"
-   ]
-  },
-  {
-   "id": "e-sinus",
-   "source": "SRC-MERCK-TOUX-ENFANT",
-   "lieu": "Table",
-   "citation": [
-    "Coughing at the beginning of sleep or in the morning with waking"
-   ]
-  },
-  {
-   "id": "e-supp",
-   "source": "SRC-MERCK-TOUX-ENFANT",
-   "lieu": "Treatment",
-   "citation": [
-    "Use of nonspecific medications for cough suppression is discouraged in children"
-   ]
-  },
-  {
-   "id": "c-alarme",
-   "source": "SRC-AFP-TOUX-CHRONIQUE-2017",
-   "lieu": "Assessment",
-   "citation": [
-    "fever, weight loss, hemoptysis, hoarseness, excessive dyspnea or sputum production, recurrent pneumonia, smoking history of 20 pack-years, or smoker older than 45 years"
-   ]
-  },
-  {
    "id": "c-tdm",
    "source": "SRC-AFP-TOUX-CHRONIQUE-2017",
    "lieu": "Assessment",
@@ -932,14 +866,6 @@
    "citation": [
     "isolated chronic cough, wet/moist cough, resolution of cough with antibiotic treatment",
     "a two-week course of an appropriate antibiotic, such as amoxicillin/clavulanate"
-   ]
-  },
-  {
-   "id": "c-causes",
-   "source": "SRC-AFP-TOUX-CHRONIQUE-2017",
-   "lieu": "Children",
-   "citation": [
-    "The most common causes of chronic cough in children six to 14 years of age are asthma, protracted bacterial bronchitis, and UACS"
    ]
   },
   {
@@ -1121,6 +1047,14 @@
     "Obesity with a BMI ≥40",
     "People of any age who are residents of nursing homes or other chronic care facilities",
     "Indigenous peoples"
+   ]
+  },
+  {
+   "id": "ca-1",
+   "source": "SRC-FMPE-TOUX-2016",
+   "lieu": "Passage du texte",
+   "citation": [
+    "Fièvre, perte pondérale, sueurs nocturnes, hémoptysie, patient originaire d’une zone endémique"
    ]
   }
  ]
