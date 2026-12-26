@@ -20,20 +20,20 @@
      "enonce": "Que faites-vous aujourd'hui ? Choisissez-en UNE.",
      "choix": [
       "Fixer bientôt une visite plus longue",
-      "L'écouter en remplissant le dossier",
-      "Lui dire que ça passera",
-      "Lui prescrire un antidépresseur",
-      "Faire tout le counseling en cinq minutes"
+      "Commencer le counseling et retarder les autres",
+      "La diriger tout de suite vers une psychologue",
+      "Lui faire remplir un PHQ-9 et la rappeler",
+      "Lui proposer un arrêt de travail de deux semaines"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le counseling demande du temps. Elle est en sécurité : on reconnaît sa demande et on réserve une visite prévue pour cela.",
      "pourquoi_pas": {
-      "1": "Une écoute partagée nuit à la relation.",
-      "2": "La réponse minimise sa détresse.",
-      "3": "Elle n'a pas les critères d'une dépression.",
-      "4": "Une séance bâclée la laisserait sans aide réelle."
+      "1": "Le counseling fait à la hâte ne répond pas à sa demande ; rien ne presse, car elle est en sécurité.",
+      "2": "Elle demande à en parler avec vous, et le problème est à la portée d'un médecin de famille.",
+      "3": "Un questionnaire ne remplace pas la rencontre qu'elle demande.",
+      "4": "Elle fonctionne bien au travail ; un arrêt n'est pas indiqué."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -63,20 +63,20 @@
      "enonce": "À la visite suivante, par quoi commencez-vous ? Choisissez-en UNE.",
      "choix": [
       "Convenir avec elle d'un but précis",
-      "Lui dire quel but elle devrait viser",
-      "Analyser son enfance en détail",
-      "Écrire à son employeur",
-      "Lui remettre un livre de psychologie"
+      "Lui proposer un plan que vous avez préparé",
+      "Explorer d'abord ses relations d'enfance",
+      "Revoir avec elle ses symptômes de dépression",
+      "Lui enseigner une technique de relaxation"
      ],
      "bonnes": [
       0
      ],
      "explication": "On établit ensemble des objectifs clairs, qui permettent de suivre les progrès.",
      "pourquoi_pas": {
-      "1": "Un but imposé la mobilise peu.",
-      "2": "Son problème actuel est lié au travail.",
-      "3": "On n'écrit pas à l'employeur sans demande ni consentement.",
-      "4": "Un livre ne remplace pas un plan commun."
+      "1": "Un but choisi par le médecin seul nuit à l'alliance et à la motivation.",
+      "2": "Le counseling en cabinet porte sur un problème actuel et un but précis.",
+      "3": "Ils ont été évalués à la première visite ; aucun signe nouveau ne l'exige.",
+      "4": "Une technique se choisit une fois le but fixé."
      },
      "sources": [
       {
@@ -90,7 +90,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -151,10 +151,10 @@
      "choix": [
       "Le progrès vers le but choisi",
       "Si elle se sent écoutée et comprise",
-      "Si elle vous juge plus utile qu'un psychologue",
-      "Si elle applique vos conseils sans exception",
-      "Si son mari approuve ses décisions",
-      "Si son patron a changé d'attitude"
+      "Si elle a encore besoin d'un arrêt de travail",
+      "Si son score au PHQ-9 est revenu à zéro",
+      "Si sa famille remarque un changement",
+      "Si elle a terminé les exercices proposés"
      ],
      "bonnes": [
       0,
@@ -163,10 +163,10 @@
      "a_choisir": 2,
      "explication": "On suit les objectifs et la qualité de l'alliance, qui influencent le résultat.",
      "pourquoi_pas": {
-      "2": "La comparaison sert votre ego, pas ses objectifs.",
-      "3": "Le counseling soutient ses choix ; il ne mesure pas l'obéissance.",
-      "4": "Ses buts lui appartiennent.",
-      "5": "Elle n'a pas de prise sur ce résultat."
+      "2": "Elle n'a pas été en arrêt de travail.",
+      "3": "Elle n'a pas de dépression ; un score nul n'est pas le but du counseling.",
+      "4": "L'avis des proches peut aider, mais c'est son propre but qui guide le suivi.",
+      "5": "Une observance parfaite n'est pas la mesure du progrès."
      },
      "sources": [
       {
@@ -180,7 +180,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -301,21 +301,21 @@
      ],
      "enonce": "Que faites-vous devant la montre et l'invitation ? Choisissez-en UNE.",
      "choix": [
-      "Refuser avec tact et rappeler le cadre des soins",
+      "Refuser les deux et rappeler le cadre des soins",
       "Accepter la montre et refuser le café",
-      "Accepter les deux pour ne pas la blesser",
-      "Cesser de lui répondre dès aujourd'hui",
-      "Lui dire que son geste est inacceptable"
+      "Accepter le café, dans un lieu public",
+      "Refuser les deux sans aborder le sujet",
+      "Accepter la montre et l'inscrire au dossier"
      ],
      "bonnes": [
       0
      ],
      "explication": "On nomme les limites de façon claire et respectueuse, dans l'intérêt de la patiente.",
      "pourquoi_pas": {
-      "1": "Un cadeau de valeur franchit aussi une limite.",
-      "2": "Le lien deviendrait personnel.",
-      "3": "Une rupture brusque serait un abandon.",
-      "4": "Le blâme l'humilie ; les limites relèvent de vous."
+      "1": "Un cadeau de cette valeur franchit déjà une limite.",
+      "2": "Une rencontre sociale brouille la relation de soins, où qu'elle ait lieu.",
+      "3": "Sans explication claire et respectueuse, la limite reste floue et la patiente peut se sentir rejetée.",
+      "4": "La note au dossier ne corrige pas le franchissement d'une limite."
      },
      "sources": [
       {
@@ -329,7 +329,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -345,21 +345,21 @@
      ],
      "enonce": "Vous doutez de votre objectivité pour la suite. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "En parler à un collègue, puis la transférer",
-      "Continuer en vous surveillant davantage",
-      "Espacer les visites sans explication",
-      "Lui avouer vos sentiments",
-      "Attendre que cette attirance passe seule"
+      "Consulter un collègue, puis la transférer",
+      "Continuer, avec un tiers dans la pièce",
+      "Espacer les visites jusqu'à la fin du suivi",
+      "Lui parler ouvertement de vos sentiments",
+      "Limiter le suivi à ses problèmes physiques"
      ],
      "bonnes": [
       0
      ],
      "explication": "Quand la relation dépasse vos limites, on demande un regard extérieur et on organise un transfert respectueux.",
      "pourquoi_pas": {
-      "1": "Se surveiller seul ne suffit plus quand l'objectivité est en doute.",
-      "2": "Elle pourrait se croire rejetée.",
-      "3": "L'aveu déplace votre problème sur elle.",
-      "4": "La pente continue pendant que vous attendez."
+      "1": "La présence d'un tiers ne rétablit pas votre objectivité.",
+      "2": "Ce retrait silencieux ne règle pas la perte d'objectivité et peut la laisser sans soutien.",
+      "3": "Cette confidence sert le médecin et aggrave le franchissement des limites.",
+      "4": "La relation reste la même ; le doute sur l'objectivité aussi."
      },
      "sources": [
       {
@@ -373,7 +373,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -440,20 +440,20 @@
      "enonce": "Comment vous reprenez-vous ? Choisissez-en UNE.",
      "choix": [
       "Présenter chaque option et écouter ses valeurs",
-      "Lui expliquer pourquoi vous avez raison",
-      "Lui dire de revenir quand elle aura choisi",
-      "Laisser l'infirmière décider avec elle",
-      "Lui recommander ce que font la plupart"
+      "Nommer votre conviction, puis poursuivre",
+      "Lui remettre un feuillet sur chaque option",
+      "Lui dire ce que choisissent la plupart des femmes",
+      "Lui proposer d'en parler d'abord à son conjoint"
      ],
      "bonnes": [
       0
      ],
      "explication": "On offre une information complète et neutre, puis on aide la patiente à décider selon ses valeurs.",
      "pourquoi_pas": {
-      "1": "Vos convictions ne sont pas un argument clinique.",
-      "2": "Elle a besoin d'aide maintenant.",
-      "3": "La décision appartient à la patiente.",
-      "4": "Le choix des autres ne tient pas compte de ses valeurs."
+      "1": "Dévoiler votre position peut peser sur son choix.",
+      "2": "L'écrit aide, mais ne répare pas l'écoute qui a manqué.",
+      "3": "Le choix des autres n'a pas à guider le sien.",
+      "4": "Elle est venue seule ; on ne présume pas qu'elle veut l'en informer."
      },
      "sources": [
       {
@@ -467,7 +467,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -484,20 +484,20 @@
      "enonce": "Malgré vos efforts, vous ne pouvez pas rester neutre. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
       "La diriger sans délai vers un collègue",
-      "Lui demander de se chercher un médecin",
-      "Lui cacher votre malaise et continuer",
-      "Reporter la discussion de six semaines",
-      "Lui donner seulement un dépliant"
+      "L'informer que vous refusez d'en discuter",
+      "Lui remettre une liste de cliniques à appeler",
+      "La revoir dans deux semaines, plus calme",
+      "Poursuivre en taisant votre malaise"
      ],
      "bonnes": [
       0
      ],
      "explication": "Reconnaître ses limites oblige à assurer un accès rapide à une autre personne, sans jugement ni retard.",
      "pourquoi_pas": {
-      "1": "La laisser chercher seule serait un abandon.",
-      "2": "L'information resterait orientée.",
-      "3": "Un délai réduit ses options.",
-      "4": "Un dépliant ne remplace pas une discussion."
+      "1": "Le refus sans orientation la laisse sans accès aux soins.",
+      "2": "Lui laisser toute la démarche retarde l'accès ; on assure l'orientation.",
+      "3": "L'attente réduit ses options, et la difficulté demeure.",
+      "4": "Il influence déjà l'entretien."
      },
      "nuance_qc": "Au Québec, le médecin qui invoque ses convictions doit informer la patiente et lui offrir de l'aide pour trouver un autre médecin.",
      "sources": [
@@ -512,7 +512,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -530,10 +530,10 @@
      "choix": [
       "Ce qu'elle ressent devant cette grossesse",
       "Si quelqu'un fait pression sur elle",
-      "Pourquoi elle n'a pas utilisé de condom",
-      "Ce que ses parents voudraient",
-      "Si elle pratique une religion précise",
-      "Combien elle gagne par année"
+      "Si elle a déjà eu une interruption de grossesse",
+      "Pourquoi sa contraception a échoué",
+      "Si le père est d'accord avec son choix",
+      "Quelle option elle juge moralement acceptable"
      ],
      "bonnes": [
       0,
@@ -542,10 +542,10 @@
      "a_choisir": 2,
      "explication": "On part de son vécu et on s'assure que son choix est libre.",
      "pourquoi_pas": {
-      "2": "La question sonne comme un reproche.",
-      "3": "La décision lui revient.",
-      "4": "On peut parler de ses valeurs sans exiger cette précision.",
-      "5": "On demande plutôt si elle a du soutien."
+      "2": "L'antécédent est utile plus tard, mais ne guide pas le début de la discussion.",
+      "3": "La question peut être reçue comme un reproche ; elle se pose plus tard, pour prévenir.",
+      "4": "Son accord n'est pas requis ; la question peut ajouter une pression.",
+      "5": "La question suppose un jugement ; on part plutôt de son vécu et de ses valeurs."
      },
      "sources": [
       {
@@ -559,7 +559,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -627,12 +627,12 @@
       "Environ 12 à 20 séances sont prévues",
       "Il aura des exercices à faire entre les séances",
       "Les frais au privé varient ; son assurance peut aider",
-      "La guérison est garantie en un mois",
-      "Les séances durent trois heures",
-      "Le thérapeute prescrira ses médicaments",
-      "Il devra raconter toute son enfance",
-      "Son employeur recevra un rapport",
-      "Il devra cesser de travailler"
+      "Une amélioration nette dès la première séance",
+      "Un suivi de plusieurs années est habituel",
+      "Un médicament est requis pour commencer",
+      "Le régime public paie le psychologue en cabinet",
+      "L'essentiel du travail porte sur l'enfance",
+      "Son assureur aura accès aux notes des séances"
      ],
      "bonnes": [
       0,
@@ -642,12 +642,12 @@
      "a_choisir": 3,
      "explication": "La thérapie cognitivo-comportementale est structurée et limitée dans le temps, avec des exercices entre les séances. Au privé, les frais varient.",
      "pourquoi_pas": {
-      "3": "Le progrès varie d'une personne à l'autre.",
-      "4": "Une séance dure habituellement de 20 à 50 minutes.",
-      "5": "Un psychologue ne prescrit pas.",
-      "6": "Cette thérapie porte surtout sur le problème actuel.",
-      "7": "Le contenu est confidentiel.",
-      "8": "Il peut continuer à travailler."
+      "3": "Les progrès sont graduels.",
+      "4": "Cette thérapie est brève ; un long suivi est plutôt l'histoire de son cousin.",
+      "5": "La thérapie peut être offerte seule.",
+      "6": "Les services d'un psychologue en cabinet privé ne sont pas couverts.",
+      "7": "Cette thérapie porte surtout sur les pensées et les comportements actuels.",
+      "8": "L'assureur reçoit le nécessaire au remboursement, avec son accord."
      },
      "nuance_qc": "Au Québec, la psychothérapie est réservée aux psychologues, aux médecins et aux titulaires d'un permis de psychothérapeute.",
      "sources": [
@@ -666,7 +666,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -682,20 +682,20 @@
      "enonce": "Après deux séances, il ne se sent pas à l'aise avec son thérapeute. Que lui conseillez-vous ? Choisissez-en UNE.",
      "choix": [
       "En parler au thérapeute, et changer au besoin",
-      "Terminer les vingt séances sans rien dire",
-      "Abandonner la psychothérapie",
-      "Doubler la fréquence des séances",
-      "Se faire remplacer par sa conjointe"
+      "Attendre dix séances avant de juger",
+      "Passer à un médicament, puisque la thérapie échoue",
+      "Continuer, car le malaise fait partie du traitement",
+      "Passer à une thérapie de groupe"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le succès dépend d'une relation de confiance. Un malaise se discute, et un changement est possible.",
      "pourquoi_pas": {
-      "1": "Un malaise caché nuit au traitement.",
-      "2": "Une autre personne peut mieux lui convenir.",
-      "3": "Plus de séances ne règlent pas un manque de confiance.",
-      "4": "Le traitement est le sien."
+      "1": "Un malaise discuté tôt évite l'abandon ; rien n'oblige à attendre.",
+      "2": "Un malaise avec un thérapeute n'est pas un échec de la thérapie.",
+      "3": "Un inconfort peut survenir, mais une alliance faible nuit au résultat.",
+      "4": "Le type de thérapie n'est pas en cause."
      },
      "sources": [
       {
@@ -705,7 +705,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -729,20 +729,20 @@
      "enonce": "Que faites-vous dans l'immédiat ? Choisissez-en UNE.",
      "choix": [
       "L'écouter et le remercier de sa confiance",
-      "Lui demander un récit détaillé",
-      "Changer de sujet, car le temps manque",
-      "Appeler sa conjointe pour qu'elle entende",
-      "Lui dire que c'est loin derrière lui"
+      "L'encourager à raconter les faits en détail",
+      "Lui demander s'il veut porter plainte",
+      "Lui proposer d'en parler aussi à sa conjointe",
+      "Lui expliquer le lien avec son humeur"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un premier dévoilement demande une écoute calme, au rythme de la personne.",
      "pourquoi_pas": {
-      "1": "Un récit détaillé forcé peut raviver le trauma.",
-      "2": "Le changement de sujet lui dit de se taire.",
-      "3": "Il n'a pas consenti à le dire à sa conjointe.",
-      "4": "La phrase nie sa souffrance."
+      "1": "Un récit forcé peut le bouleverser davantage ; on suit son rythme.",
+      "2": "La question est prématurée et déplace l'attention de son vécu.",
+      "3": "Il choisit à qui se confier, et quand.",
+      "4": "L'explication peut attendre ; l'écoute vient d'abord."
      },
      "sources": [
       {
@@ -756,7 +756,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -772,20 +772,20 @@
      "enonce": "Vous n'avez pas de formation en psychotraumatologie. Que lui proposez-vous ? Choisissez-en UNE.",
      "choix": [
       "Une aide spécialisée, sans cesser votre suivi",
-      "Une thérapie d'exposition avec vous",
-      "Un transfert complet de ses soins",
-      "Un silence respectueux à ce sujet",
-      "Une lecture sur les effets des traumas"
+      "Une exposition graduelle, à raison d'une séance par mois",
+      "Un transfert de ses soins à un psychiatre",
+      "Un antidépresseur, puis une réévaluation",
+      "Un suivi avec vous seul, pour ne pas le bousculer"
      ],
      "bonnes": [
       0
      ],
      "explication": "On reconnaît les limites de ses habiletés et on oriente, tout en restant présent pour que la personne ne se sente pas abandonnée.",
      "pourquoi_pas": {
-      "1": "Une exposition mal menée peut nuire.",
-      "2": "Il perdrait le médecin à qui il s'est confié.",
-      "3": "Le silence le laisserait seul.",
-      "4": "Une lecture ne suffit pas pour un tel trauma."
+      "1": "Une thérapie du trauma demande une formation que vous n'avez pas.",
+      "2": "Il se sentirait abandonné, et son suivi médical doit continuer.",
+      "3": "Un médicament ne remplace pas une aide adaptée au trauma.",
+      "4": "L'aide dépasse vos habiletés ; on l'oriente sans le quitter."
      },
      "sources": [
       {
@@ -799,7 +799,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -817,10 +817,10 @@
      "choix": [
       "S'il pense au suicide",
       "Comment il se sent après s'être confié",
-      "Le nom complet de son agresseur",
-      "Si sa conjointe s'en doutait",
-      "S'il a gardé des documents de l'époque",
-      "S'il veut poursuivre l'établissement"
+      "S'il accepte que sa conjointe en soit informée",
+      "S'il a déjà consulté pour ces événements",
+      "S'il fait partie d'un recours collectif",
+      "S'il prend sa lévodopa aux bonnes heures"
      ],
      "bonnes": [
       0,
@@ -829,10 +829,10 @@
      "a_choisir": 2,
      "explication": "Un dévoilement peut réveiller une détresse : on évalue la sécurité et l'état de la personne avant de la quitter.",
      "pourquoi_pas": {
-      "2": "Ce détail peut attendre et relève de son choix.",
-      "3": "La question risque de briser la confidentialité.",
-      "4": "La preuve n'est pas un enjeu de soins aujourd'hui.",
-      "5": "Il pourra y réfléchir plus tard, avec du soutien."
+      "2": "La question peut attendre ; elle n'est pas liée à sa sécurité immédiate.",
+      "3": "C'est la première fois qu'il en parle.",
+      "4": "La démarche juridique n'est pas une priorité aujourd'hui.",
+      "5": "Le point est utile pour le tremblement, mais passe après la détresse."
      },
      "sources": [
       {
@@ -846,7 +846,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -862,20 +862,20 @@
      "enonce": "Comment organisez-vous la suite avec lui ? Choisissez-en UNE.",
      "choix": [
       "Fixer une visite longue dans quelques jours",
-      "Attendre le prochain rendez-vous de six mois",
-      "Lui dire d'appeler s'il en a envie",
-      "Annuler les visites de l'après-midi",
-      "Demander à sa conjointe de vous appeler"
+      "Le revoir à la visite prévue dans trois mois",
+      "Le laisser vous appeler s'il en ressent le besoin",
+      "Attendre le rapport du service spécialisé",
+      "Demander au CLSC de l'appeler cette semaine"
      ],
      "bonnes": [
       0
      ],
      "explication": "On réserve bientôt un temps suffisant, pour montrer que son récit compte.",
      "pourquoi_pas": {
-      "1": "Six mois sans nouvelles serait vécu comme un rejet.",
-      "2": "Il n'osera peut-être pas appeler.",
-      "3": "Les autres patients ont aussi besoin de soins, et il est en sécurité.",
-      "4": "Il n'a pas consenti à l'informer."
+      "1": "Après un premier dévoilement, l'attente peut être vécue comme un rejet.",
+      "2": "Il porte ce secret depuis 63 ans ; l'initiative doit venir de vous.",
+      "3": "L'accès peut être long ; votre présence compte d'ici là.",
+      "4": "L'appel d'un inconnu ne remplace pas la personne à qui il s'est confié."
      },
      "sources": [
       {
@@ -889,7 +889,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

@@ -20,20 +20,20 @@
      "enonce": "Que lui offrez-vous, compte tenu de son refus ? Choisissez-en UNE.",
      "choix": [
       "Les mêmes soins médicaux et le même soutien",
-      "Les seuls soins pour ses blessures visibles",
-      "Un rendez-vous si elle change d'avis d'ici 14 jours",
-      "Un transfert obligatoire vers le poste de police",
-      "Une nuit d'observation pour la faire réfléchir"
+      "Les prophylaxies, si elle accepte les prélèvements",
+      "La contraception, puis un rendez-vous pour le reste",
+      "Une orientation au centre désigné, sans autre soin ici",
+      "Un délai de réflexion avant de noter son refus"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les soins ne dépendent pas de la plainte ni des prélèvements. L'examen et les tests utiles à sa santé sont faits avec la trousse sans prélèvements médicolégaux.",
      "pourquoi_pas": {
-      "1": "La grossesse, les infections et la détresse doivent aussi être prises en charge.",
-      "2": "Les soins sont pressants ; ils ne peuvent attendre une décision sur la plainte.",
-      "3": "L'adulte décide elle-même de porter plainte ou non.",
-      "4": "Exercer une pression ajoute une perte de contrôle."
+      "1": "Les soins ne dépendent pas des prélèvements.",
+      "2": "Les vaccins, les tests et le soutien se donnent aussi aujourd'hui.",
+      "3": "Le délai compte ; on commence les soins et on organise la suite.",
+      "4": "Elle a déjà choisi ; elle pourra changer d'avis, sans retarder les soins."
      },
      "nuance_qc": "Au Québec, la personne indécise a 14 jours pour consentir à la remise de la trousse médicolégale à la police.",
      "sources": [
@@ -48,7 +48,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -64,20 +64,20 @@
      "enonce": "L'externe doute de son récit, car elle est calme et n'a pas de blessure. Que lui répondez-vous ? Choisissez-en UNE.",
      "choix": [
       "Notre rôle est de la croire et de la soigner",
-      "Nous devons d'abord vérifier les faits avec un témoin",
-      "Son calme rend le récit moins vraisemblable",
-      "Il faut chercher une lésion avant de poursuivre",
-      "Un policier devrait mener l'entrevue avec nous"
+      "Le calme indique qu'elle se remet bien",
+      "L'examen gynécologique tranchera la question",
+      "Il faut noter « agression alléguée, peu probable »",
+      "L'absence de blessure suggère un consentement"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le soignant n'a pas à faire la preuve de l'agression. L'absence de marques physiques n'écarte rien, et les réactions varient d'une personne à l'autre.",
      "pourquoi_pas": {
-      "1": "L'enquête revient à la police, si la victime le souhaite.",
-      "2": "Un ton détaché est une réaction possible après un trauma.",
-      "3": "Les lésions manquent dans bien des agressions.",
-      "4": "Elle ne souhaite pas la présence de la police."
+      "1": "Un ton neutre peut être une réaction au trauma.",
+      "2": "Un examen normal n'écarte pas une agression.",
+      "3": "Le jugement n'a pas sa place au dossier ; on note ses mots et les constats.",
+      "4": "Beaucoup de victimes n'ont aucune lésion."
      },
      "sources": [
       {
@@ -91,7 +91,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -218,20 +218,20 @@
      "enonce": "Quelle est votre approche au bureau ? Choisissez-en UNE.",
      "choix": [
       "Offrir les mêmes éléments de soins qu'à l'urgence",
-      "Prescrire la pilule et prévoir un suivi dans trois mois",
-      "La diriger à l'urgence sans évaluation ni explication",
-      "Reporter l'examen, car le délai utile est écoulé",
-      "Remplir d'abord un rapport destiné à la police"
+      "Prescrire la contraception et l'envoyer au centre désigné",
+      "Reporter les soins après son examen de demain",
+      "Limiter la visite à la pilule, puisqu'elle la demande",
+      "Faire les prélèvements médicolégaux avant tout"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les principes sont les mêmes en clinique : évaluation médicale, prévention de la grossesse, prise en charge des infections et soutien. Jusqu'à cinq jours, on peut encore trouver des lésions et prévenir une grossesse.",
      "pourquoi_pas": {
-      "1": "On laisserait de côté la grossesse, les infections et la détresse.",
-      "2": "Le centre désigné est un allié, mais les soins pressants commencent ici.",
-      "3": "À 96 heures, plusieurs gestes sont encore utiles.",
-      "4": "La plainte dépend de sa volonté et passe après les soins."
+      "1": "Deux heures de route peuvent la décourager ; les autres soins commencent ici.",
+      "2": "Le délai utile pour prévenir la grossesse se termine à cinq jours.",
+      "3": "On manquerait l'hépatite B, les infections et le soutien.",
+      "4": "Elle ne les demande pas, et les soins passent d'abord."
      },
      "sources": [
       {
@@ -245,7 +245,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -401,20 +401,20 @@
      "enonce": "Quelle question posez-vous maintenant ? Choisissez-en UNE.",
      "choix": [
       "« Vous a-t-on imposé un geste sexuel ? »",
-      "« Pourquoi ne pas en avoir parlé plus tôt ? »",
-      "« Aviez-vous bu ce jour-là ? »",
-      "« Votre entraîneur est-il homosexuel ? »",
-      "« Avez-vous essayé de vous défendre ? »"
+      "« Voulez-vous porter plainte contre lui ? »",
+      "« Votre conjointe est-elle au courant ? »",
+      "« Pourquoi dites-vous que ça n'arrive pas aux hommes ? »",
+      "« Est-ce que cela explique vos maux de ventre ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une dépression, une anxiété ou des symptômes physiques inexpliqués doivent faire penser à une agression non dévoilée. Peu d'hommes la révèlent d'eux-mêmes : on pose la question simplement.",
      "pourquoi_pas": {
-      "1": "« Pourquoi » suggère un reproche.",
-      "2": "Cette question déplace la responsabilité vers lui.",
-      "3": "L'orientation de l'agresseur est sans rapport.",
-      "4": "La question sous-entend qu'il aurait dû résister."
+      "1": "On ne sait pas encore ce qui s'est passé.",
+      "2": "La question peut l'inquiéter avant qu'il ait parlé.",
+      "3": "Le « pourquoi » peut sonner comme un reproche.",
+      "4": "On conclut avant d'avoir entendu le récit."
      },
      "sources": [
       {
@@ -428,7 +428,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -445,20 +445,20 @@
      "enonce": "Il confirme l'agression et ajoute, honteux, qu'il a eu une érection. Que lui dites-vous ? Choisissez-en UNE.",
      "choix": [
       "Une réaction du corps ne veut pas dire un consentement",
-      "Cette réaction montre un doute sur votre orientation",
-      "Ce détail serait à taire si vous portez plainte",
-      "Il vaut mieux ne plus y penser et reprendre le sport",
-      "Une érection est impossible lors d'une agression"
+      "Cela arrive, mais mieux vaut ne pas y penser",
+      "Ce détail sera utile si vous portez plainte",
+      "Un sexologue pourra vous expliquer cette réaction",
+      "Cela montre que vous étiez figé par la peur"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une stimulation sexuelle ressentie ne signifie pas que la victime consentait. Le dire clairement allège la honte.",
      "pourquoi_pas": {
-      "1": "Une réaction physique ne révèle pas l'orientation.",
-      "2": "Lui demander de cacher un fait renforce la honte.",
-      "3": "Éviter le sujet entretient les symptômes.",
-      "4": "C'est une réaction réflexe connue ; la nier ferait douter le patient."
+      "1": "La phrase coupe court et laisse la honte intacte.",
+      "2": "On répond à une procédure, pas à sa détresse.",
+      "3": "L'explication simple se donne maintenant.",
+      "4": "L'interprétation n'est pas la vôtre à faire et ne lève pas le doute."
      },
      "sources": [
       {
@@ -472,7 +472,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -548,20 +548,20 @@
      "enonce": "Comment répondez-vous à la réaction du conjoint ? Choisissez-en UNE.",
      "choix": [
       "Reconnaître sa détresse et lui offrir un soutien",
-      "Lui interdire les visites jusqu'au congé",
-      "Lui expliquer que seule sa conjointe est touchée",
-      "Lui prescrire un sédatif pour les prochaines nuits",
-      "Lui demander de se calmer devant sa fille"
+      "Lui demander d'attendre dehors pendant les soins",
+      "L'assurer qu'il n'aurait rien pu y changer",
+      "L'inviter à consulter son propre médecin après le congé",
+      "Lui rappeler que sa conjointe a besoin de calme"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'agression touche aussi les proches. Leur offrir un counselling les aide et leur permet de soutenir la victime.",
      "pourquoi_pas": {
-      "1": "La patiente perdrait un appui sans l'avoir choisi.",
-      "2": "Le conjoint et la fille sont aussi affectés.",
-      "3": "Un sédatif ne répond pas à sa culpabilité.",
-      "4": "Un reproche ferme la porte à l'aide."
+      "1": "La mesure règle le bruit, pas sa détresse.",
+      "2": "La phrase est bien intentionnée, mais ferme la discussion sur sa culpabilité.",
+      "3": "La détresse est présente ; on offre un soutien maintenant.",
+      "4": "La remarque ajoute à sa culpabilité."
      },
      "sources": [
       {
@@ -575,7 +575,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -590,21 +590,21 @@
      ],
      "enonce": "Le conjoint demande les détails de l'agression. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Demander d'abord à la patiente ce qu'elle accepte de dire",
-      "Lui raconter les faits pour qu'il comprenne sa détresse",
-      "Lui remettre une copie du dossier d'hospitalisation",
-      "Lui dire que rien de grave ne s'est produit",
-      "Le diriger vers l'étudiant qui a rempli le dossier"
+      "Demander à la patiente ce qu'elle accepte de dire",
+      "Lui donner les grandes lignes, sans les détails",
+      "Lui expliquer les blessures, mais pas l'agression",
+      "Lui dire de poser la question à sa conjointe",
+      "Lui répondre, puisqu'il est son proche aidant"
      ],
      "bonnes": [
       0
      ],
      "explication": "La confidentialité demeure, même avec le conjoint. La patiente choisit ce qu'elle partage.",
      "pourquoi_pas": {
-      "1": "On dévoilerait ses renseignements sans son accord.",
-      "2": "Le dossier ne se remet pas à un tiers sans consentement.",
-      "3": "Un mensonge briserait la confiance de la famille.",
-      "4": "L'étudiant est tenu à la même confidentialité."
+      "1": "Même un résumé exige l'accord de la patiente.",
+      "2": "Les renseignements de santé sont aussi confidentiels.",
+      "3": "Elle serait mise sous pression, sans préparation.",
+      "4": "Ce rôle ne lui donne pas accès au dossier d'une adulte apte."
      },
      "sources": [
       {
@@ -618,7 +618,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -677,20 +677,20 @@
      "enonce": "Pendant l'examen des contusions, elle se raidit. Que faites-vous d'abord ? Choisissez-en UNE.",
      "choix": [
       "Arrêter et lui rappeler qu'elle décide de la suite",
-      "Terminer vite pour éviter un second examen",
-      "Lui demander de regarder ailleurs et continuer",
-      "Faire entrer le conjoint pour la rassurer",
-      "Reporter l'examen au jour du congé"
+      "Ralentir et décrire chaque geste en continuant",
+      "Lui offrir un analgésique et poursuivre",
+      "Demander à une infirmière de la rassurer pendant l'examen",
+      "Remettre l'examen à demain, sous anesthésie"
      ],
      "bonnes": [
       0
      ],
      "explication": "La patiente peut arrêter l'examen en tout temps. Lui redonner le contrôle fait partie des soins.",
      "pourquoi_pas": {
-      "1": "Poursuivre reproduit une perte de contrôle.",
-      "2": "La distraire sans son accord ne respecte pas son signal.",
-      "3": "Elle n'a pas demandé la présence du conjoint.",
-      "4": "On convient du moment avec elle ; un report d'office peut nuire aux soins."
+      "1": "Décrire aide, mais on s'arrête d'abord.",
+      "2": "La douleur est soulagée ; la réaction peut venir de la peur.",
+      "3": "L'examen se poursuivrait sans son accord.",
+      "4": "On contournerait sa volonté."
      },
      "sources": [
       {
@@ -704,7 +704,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -721,20 +721,20 @@
      "enonce": "Que prévoyez-vous pour l'adolescente avant le congé de sa mère ? Choisissez-en UNE.",
      "choix": [
       "Lui offrir un moment seule et un suivi",
-      "Lui demander d'être forte pour sa mère",
-      "Lui cacher ce qui s'est passé",
-      "Lui donner les soins de sa mère à faire",
-      "Attendre qu'elle recommence à parler"
+      "La rencontrer avec ses deux parents",
+      "Donner au père une liste d'organismes",
+      "Lui expliquer l'agression pour qu'elle comprenne",
+      "Aviser son école de surveiller son humeur"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le silence d'une adolescente peut exprimer une détresse. On lui offre un counselling à elle aussi et on revoit ses besoins.",
      "pourquoi_pas": {
-      "1": "La demande l'empêche d'exprimer sa peine.",
-      "2": "Elle perçoit déjà le drame ; le secret l'isole.",
-      "3": "La charge est trop lourde pour elle.",
-      "4": "Attendre laisse la détresse s'installer."
+      "1": "Devant eux, elle peut taire sa détresse.",
+      "2": "Il est lui-même en détresse, et une liste ne suffit pas.",
+      "3": "Le récit appartient à sa mère.",
+      "4": "Il faut son accord, et on lui parle d'abord."
      },
      "sources": [
       {
@@ -744,7 +744,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -811,20 +811,20 @@
      "enonce": "Que faites-vous de son refus initial d'aide psychologique ? Choisissez-en UNE.",
      "choix": [
       "Lui offrir de nouveau l'aide aujourd'hui",
-      "Respecter son choix et ne plus en parler",
-      "Attendre qu'elle en fasse elle-même la demande",
-      "Lui imposer une évaluation en psychiatrie",
-      "Conclure que l'aide lui serait inutile"
+      "Noter son refus et attendre qu'elle en reparle",
+      "Lui prescrire un ISRS à la place",
+      "Demander une évaluation psychiatrique urgente",
+      "Reporter la question après le test de grossesse"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les besoins évoluent. On réévalue à chaque suivi le besoin de counselling, même après un refus.",
      "pourquoi_pas": {
-      "1": "Un refus passé ne vaut pas pour la suite.",
-      "2": "L'évitement l'empêche de demander.",
-      "3": "Une évaluation forcée n'est pas justifiée sans danger.",
-      "4": "Ses symptômes montrent au contraire un besoin."
+      "1": "Son état a changé ; l'offre doit être renouvelée.",
+      "2": "On évalue d'abord ses symptômes et ses préférences.",
+      "3": "On évalue d'abord le risque suicidaire ; rien n'indique encore une urgence.",
+      "4": "Les deux se font à la même visite."
      },
      "sources": [
       {
@@ -838,7 +838,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -856,10 +856,10 @@
      "choix": [
       "Évaluer le risque suicidaire",
       "Demander ce qui la tient éveillée",
-      "Prescrire 90 comprimés avec renouvellement",
+      "Commencer la quétiapine à faible dose",
       "Demander une étude du sommeil",
-      "Suggérer un verre de vin au coucher",
-      "Lui conseiller de dormir le jour"
+      "Lui conseiller la mélatonine et la revoir",
+      "Lui remettre un arrêt de travail d'un mois"
      ],
      "bonnes": [
       0,
@@ -868,10 +868,10 @@
      "a_choisir": 2,
      "explication": "Des idées suicidaires et une anxiété marquée peuvent suivre une agression. On les cherche avant toute ordonnance, qui doit rester de courte durée.",
      "pourquoi_pas": {
-      "2": "Une grande quantité est dangereuse s'il y a un risque suicidaire.",
-      "3": "L'insomnie a une cause évidente ; l'étude n'aiderait pas.",
-      "4": "L'alcool aggrave le sommeil et l'humeur.",
-      "5": "Dormir le jour entretient l'insomnie."
+      "2": "Les effets indésirables l'emportent, et la cause n'est pas évaluée.",
+      "3": "L'insomnie a commencé après l'agression.",
+      "4": "Le conseil ne remplace pas la recherche d'idées suicidaires.",
+      "5": "L'arrêt peut l'isoler davantage ; il se décide après l'évaluation."
      },
      "sources": [
       {
@@ -885,7 +885,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -901,20 +901,20 @@
      "enonce": "Comment organisez-vous la suite ? Choisissez-en UNE.",
      "choix": [
       "Fixer une visite rapprochée avant son départ",
-      "Lui dire de rappeler si cela s'aggrave",
-      "La revoir à son prochain examen annuel",
-      "Confier tout le suivi au centre désigné",
-      "Fermer l'épisode si le test est négatif"
+      "Lui remettre le numéro d'une ligne d'écoute",
+      "La revoir dès que le test de grossesse est positif",
+      "L'appeler dans trois mois pour prendre des nouvelles",
+      "Confier le suivi au centre désigné"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une visite de relance est proposée à toute victime. Un rendez-vous fixé d'avance évite que l'évitement coupe le suivi.",
      "pourquoi_pas": {
-      "1": "Elle évite le sujet ; elle risque de ne pas rappeler.",
-      "2": "Un an est trop long avec ces symptômes.",
-      "3": "Le médecin de famille garde un rôle dans la durée.",
-      "4": "Un test négatif ne règle pas sa détresse."
+      "1": "La ressource est utile, sans remplacer un suivi.",
+      "2": "Le suivi ne dépend pas de ce résultat.",
+      "3": "Le délai est trop long avec ces symptômes.",
+      "4": "Le centre peut y participer, mais elle évite l'aide ; votre lien compte."
      },
      "sources": [
       {
@@ -924,7 +924,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

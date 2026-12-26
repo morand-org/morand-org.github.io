@@ -20,20 +20,20 @@
      "enonce": "Que répondez-vous à votre collègue ? Choisissez-en UNE.",
      "choix": [
       "Une cause grave est possible ; je l'évalue ce soir",
-      "Son odeur d'alcool suffit à expliquer son agitation",
-      "Je le verrai lorsque son alcoolémie sera basse",
-      "Ses visites passées indiquent le même problème",
-      "Il relève de la police jusqu'au matin"
+      "Laissons-le dormir ; l'infirmière le réveillera aux deux heures",
+      "Dosons l'alcool ; un taux élevé expliquera tout",
+      "Donnons un sédatif, puis examinons-le au matin",
+      "Demandons une évaluation psychiatrique"
      ],
      "bonnes": [
       0
      ],
      "explication": "On n'attend pas la sobriété pour chercher une hypoxie, une hypoglycémie, un trauma crânien ou une infection.",
      "pourquoi_pas": {
-      "1": "L'alcool peut coexister avec une hypoglycémie ou un hématome.",
-      "2": "Attendre peut laisser évoluer une hémorragie.",
-      "3": "Les visites passées créent un biais.",
-      "4": "Une altération de l'état mental est un problème médical."
+      "1": "Une hypoglycémie ou un hématome évoluerait sans être reconnu.",
+      "2": "Un taux élevé n'écarte ni l'hypoglycémie ni le trauma crânien.",
+      "3": "La sédation masquerait l'état de conscience.",
+      "4": "On écarte d'abord une cause médicale."
      },
      "sources": [
       {
@@ -43,7 +43,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -105,20 +105,20 @@
      "enonce": "Que faites-vous avant d'entrer dans la salle ? Choisissez-en UNE.",
      "choix": [
       "Prévoir l'équipe, la sortie et la contention",
-      "Entrer seul pour éviter de l'intimider",
-      "Fermer la porte à clé derrière vous",
-      "Lui retirer ses vêtements par surprise",
-      "Attendre dans le corridor qu'il se calme"
+      "Vous assurer que l'agent restera hors de sa vue",
+      "Préparer une injection et la donner en entrant",
+      "Lire tout son dossier pour trouver la cause",
+      "Entrer seul, l'équipe à la porte"
      ],
      "bonnes": [
       0
      ],
      "explication": "On s'entend sur un plan avant l'évaluation : du renfort, une sortie libre et une contention physique ou chimique prête au besoin.",
      "pourquoi_pas": {
-      "1": "Rester seul augmente le risque.",
-      "2": "La sortie doit rester accessible.",
-      "3": "Un geste brusque peut déclencher la violence.",
-      "4": "Attendre retarde les soins sans préparer l'équipe."
+      "1": "L'agent doit être prêt à agir, et le plan connu de tous.",
+      "2": "La contention chimique suit l'échec de l'apaisement ou un danger immédiat.",
+      "3": "La glycémie et les signes vitaux pressent davantage.",
+      "4": "On n'entre pas seul auprès d'une personne qui frappe."
      },
      "sources": [
       {
@@ -136,7 +136,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -151,21 +151,21 @@
      ],
      "enonce": "Malgré des mots calmes, il frappe un préposé. Comment utilisez-vous la contention ? Choisissez-en UNE.",
      "choix": [
-      "En dernier recours, brève et sous surveillance étroite",
-      "Couché sur le ventre jusqu'à ce qu'il cesse de crier",
-      "Dès le début, pour éviter toute discussion",
-      "Pour la nuit entière, sans réévaluation",
-      "Comme conséquence de son geste"
+      "En dernier recours, brève et surveillée de près",
+      "Dès la première menace, pour éviter une blessure",
+      "En position ventrale, plus sûre pour l'équipe",
+      "Jusqu'au matin, avec une ronde toutes les heures",
+      "Physique seulement, car un sédatif est interdit"
      ],
      "bonnes": [
       0
      ],
      "explication": "La contention sert à protéger quand le danger est réel et que l'apaisement échoue. On surveille la conscience, le pouls et la respiration, et on évite la position ventrale.",
      "pourquoi_pas": {
-      "1": "La position ventrale peut entraver la respiration.",
-      "2": "On essaie d'abord l'apaisement.",
-      "3": "Elle se réévalue souvent et cesse dès que possible.",
-      "4": "La contention n'est pas une punition."
+      "1": "On tente d'abord l'apaisement, sauf danger immédiat.",
+      "2": "Cette position expose à l'asphyxie.",
+      "3": "La surveillance est insuffisante et la durée trop longue.",
+      "4": "Un sédatif peut être indiqué ; on choisit la mesure la moins contraignante."
      },
      "sources": [
       {
@@ -179,7 +179,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -258,20 +258,20 @@
      "enonce": "Que faites-vous à cet instant ? Choisissez-en UNE.",
      "choix": [
       "Garder une distance et parler calmement",
-      "Hausser le ton pour garder le contrôle",
-      "Lui toucher l'épaule pour l'apaiser",
-      "Lui tourner le dos pour écrire",
-      "Discuter point par point ses arguments"
+      "Rester assis pour ne pas le provoquer",
+      "Le prévenir que vous appellerez la police",
+      "Accepter une petite quantité pour le calmer",
+      "Lui expliquer en détail vos obligations"
      ],
      "bonnes": [
       0
      ],
      "explication": "On garde un espace entre soi et la personne, on parle calmement et on évite de l'interrompre. On se rapproche aussi de la sortie.",
      "pourquoi_pas": {
-      "1": "Hausser le ton alimente l'escalade.",
-      "2": "Un contact peut être perçu comme une menace.",
-      "3": "On perd de vue la personne.",
-      "4": "L'argumentation nourrit la colère."
+      "1": "Assis au fond de la pièce, vous seriez coincé.",
+      "2": "L'avertissement peut accélérer l'escalade à ce stade.",
+      "3": "Céder à la pression renforce la conduite et l'expose à un danger.",
+      "4": "Un long argument alimente la dispute."
      },
      "sources": [
       {
@@ -285,7 +285,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -300,21 +300,21 @@
      ],
      "enonce": "Il crie : « Signe, ou je te casse la figure ! » Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Quitter la pièce et appeler la sécurité ou le 911",
-      "Signer une ordonnance pour qu'il parte",
-      "Rester pour lui montrer que vous n'avez pas peur",
-      "Lui demander de répéter devant un témoin",
-      "Continuer l'entrevue comme prévu"
+      "Quitter la pièce et appeler de l'aide",
+      "Lui dire que ces menaces sont criminelles",
+      "Signer pour un jour, le temps qu'il se calme",
+      "Rester et demander à l'infirmière d'entrer",
+      "Lui offrir de s'asseoir pour en discuter"
      ],
      "bonnes": [
       0
      ],
      "explication": "Devant une menace imminente, on s'éloigne et on protège le personnel et les autres patients.",
      "pourquoi_pas": {
-      "1": "Céder expose à un tort et encourage la menace.",
-      "2": "Rester augmente le risque de blessure.",
-      "3": "Un témoin serait aussi mis en danger.",
-      "4": "La sécurité passe avant l'évaluation."
+      "1": "L'affrontement augmente le danger.",
+      "2": "On ne prescrit pas sous la menace.",
+      "3": "Vous l'exposez à son tour.",
+      "4": "La menace est imminente ; l'apaisement a échoué."
      },
      "sources": [
       {
@@ -324,7 +324,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -340,20 +340,20 @@
      "enonce": "Que retenez-vous pour les prochaines consultations de ce type ? Choisissez-en UNE.",
      "choix": [
       "Prévoir le risque quand un opioïde est demandé",
-      "Refuser tout patient qui a une douleur chronique",
-      "Reconnaître un agresseur à son apparence",
-      "Réserver ces demandes aux médecins hommes",
-      "Présumer que l'incident restera isolé"
+      "Voir ces patients en fin de journée",
+      "Refuser les nouveaux patients sous opioïdes",
+      "Demander à la réceptionniste de faire le tri",
+      "Afficher que la clinique ne prescrit pas d'opioïdes"
      ],
      "bonnes": [
       0
      ],
      "explication": "Prescrire des substances contrôlées expose à l'agressivité. L'anticiper permet de placer les chaises, de prévenir un collègue et de tenir une limite claire.",
      "pourquoi_pas": {
-      "1": "Le refus général est discriminatoire et prive de soins.",
-      "2": "Il n'y a pas de profil type.",
-      "3": "Le sexe du médecin ne protège pas.",
-      "4": "Ces incidents sont fréquents en médecine de famille."
+      "1": "Il y a alors moins de personnel pour aider.",
+      "2": "Le refus prive de soins des personnes sans danger.",
+      "3": "La charge et le risque retombent sur elle.",
+      "4": "L'affiche ne remplace pas un plan et n'est pas exacte."
      },
      "sources": [
       {
@@ -367,7 +367,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -485,20 +485,20 @@
      "enonce": "Que répondez-vous à la demande d'attaches ? Choisissez-en UNE.",
      "choix": [
       "Essayer d'abord une présence et des mots calmes",
-      "Accepter des attaches jusqu'à son congé",
-      "Attacher aussi les chevilles pour plus de sécurité",
-      "Donner du lorazépam avant toute évaluation",
-      "Le laisser seul, porte fermée"
+      "Les accepter pour la nuit, avec une surveillance",
+      "Donner de l'halopéridol, plus sûr que des attaches",
+      "Donner plus de diphenhydramine pour le sommeil",
+      "Le transférer aux soins intensifs"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les contentions physiques aggravent le delirium et ses complications. On assure la sécurité par la présence, l'orientation et le traitement de la cause.",
      "pourquoi_pas": {
-      "1": "Une contention prolongée cause des plaies et une perte de mobilité.",
-      "2": "Le risque de blessure augmente.",
-      "3": "Une benzodiazépine peut aggraver le delirium.",
-      "4": "Seul, il risque de tomber."
+      "1": "Les attaches aggravent le delirium, même pour une nuit.",
+      "2": "Un antipsychotique se réserve au danger ou à la détresse après échec des autres mesures.",
+      "3": "Cet anticholinergique a pu causer le delirium.",
+      "4": "On cherche d'abord la cause, avec sa fille auprès de lui."
      },
      "sources": [
       {
@@ -512,7 +512,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -527,21 +527,21 @@
      ],
      "enonce": "L'infirmière frappée hésite à déclarer l'événement, « car il est malade ». Que lui dites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Le déclarer aide à protéger l'équipe et le patient",
-      "Le taire évite des ennuis à la famille",
-      "Le noter sur une feuille gardée au vestiaire",
-      "Le régler avec le patient demain matin",
-      "L'oublier, car rien n'a été brisé"
+      "Le déclarer protège l'équipe et le patient",
+      "Le déclarer si une blessure apparaît",
+      "Le noter au dossier du patient suffit",
+      "Le déclarer nuirait au congé du patient",
+      "En parler à la prochaine réunion d'équipe"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le plan du milieu prévoit de consigner les événements et d'en faire un retour en équipe. La maladie explique le geste ; elle n'efface pas le besoin de prévenir.",
      "pourquoi_pas": {
-      "1": "Une déclaration ne pénalise pas la famille.",
-      "2": "Une note privée ne sert pas à prévenir.",
-      "3": "Le patient n'en aura peut-être pas de souvenir.",
-      "4": "Une agression compte, même sans bris."
+      "1": "La déclaration ne dépend pas d'une blessure.",
+      "2": "Le dossier ne déclenche pas la prévention pour l'équipe.",
+      "3": "La déclaration vise la prévention, pas une sanction.",
+      "4": "Le retour en équipe est utile, mais ne remplace pas la déclaration."
      },
      "sources": [
       {
@@ -555,7 +555,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -578,20 +578,20 @@
      "enonce": "Quelle est la première leçon de cet événement ? Choisissez-en UNE.",
      "choix": [
       "La clinique a besoin d'un plan connu du personnel",
-      "La réceptionniste manque de fermeté",
-      "La salle d'attente devrait être fermée",
-      "Les patients diabétiques sont plus agressifs",
-      "Un événement sans blessé est sans importance"
+      "La réceptionniste a besoin d'une formation",
+      "Les retards doivent être réduits",
+      "Ce patient doit changer de clinique",
+      "Une vitre doit protéger le comptoir"
      ],
      "bonnes": [
       0
      ],
      "explication": "Chaque milieu doit avoir un plan écrit, connu et répété par le personnel, pour répondre à l'agressivité.",
      "pourquoi_pas": {
-      "1": "Blâmer une personne cache un défaut d'organisation.",
-      "2": "Fermer la salle ne règle pas la réponse à l'agressivité.",
-      "3": "Le diabète ne rend pas agressif, sauf en hypoglycémie.",
-      "4": "C'est un signal à traiter avant une blessure."
+      "1": "La formation aide, mais personne n'avait de plan ni d'alarme.",
+      "2": "L'attente a joué, mais un incident peut survenir sans elle.",
+      "3": "Une décision hâtive ne protège pas du prochain incident.",
+      "4": "Un aménagement seul ne dit pas quoi faire ni qui appeler."
      },
      "sources": [
       {
@@ -605,7 +605,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -623,10 +623,10 @@
      "choix": [
       "Un moyen d'appeler de l'aide",
       "Une formation de tout le personnel",
-      "Un gardien armé à l'entrée",
-      "Un refus des patients en retard",
-      "Une salle d'attente sans sortie",
-      "Un numéro personnel remis aux patients"
+      "Une consigne d'éviter d'appeler la police",
+      "Une liste de patients à refuser à l'accueil",
+      "Une réponse laissée au jugement de chacun",
+      "Un registre des retards de chaque médecin"
      ],
      "bonnes": [
       0,
@@ -635,10 +635,10 @@
      "a_choisir": 2,
      "explication": "Un bouton d'alarme, une sortie libre et un personnel formé rendent le plan utilisable au bon moment.",
      "pourquoi_pas": {
-      "2": "La mesure est disproportionnée et peut intimider.",
-      "3": "Le refus crée des conflits de plus.",
-      "4": "La sortie doit rester libre.",
-      "5": "Donner un numéro personnel expose le personnel."
+      "2": "On l'appelle quand le danger est immédiat.",
+      "3": "Une liste d'exclusion n'est pas un plan de réponse.",
+      "4": "C'est ce qui a manqué : personne ne savait quoi faire.",
+      "5": "L'attente peut être réduite, sans répondre à l'agression."
      },
      "sources": [
       {
@@ -652,7 +652,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -669,20 +669,20 @@
      "enonce": "Que faites-vous avec le patient à la prochaine visite ? Choisissez-en UNE.",
      "choix": [
       "Nommer le geste, sa limite et ses conséquences",
-      "Éviter le sujet pour préserver la relation",
-      "Annuler son suivi sans préavis",
-      "Lui faire présenter des excuses en public",
-      "Doubler son temps d'attente"
+      "Vérifier sa glycémie et ne parler que de sa santé",
+      "Lui faire signer un contrat avant de le recevoir",
+      "Le faire rencontrer d'abord la réceptionniste",
+      "Lui présenter vos excuses pour l'attente, sans plus"
      ],
      "bonnes": [
       0
      ],
      "explication": "On dit clairement que le comportement est inacceptable et ce qui suivra s'il se répète, tout en cherchant ce qui l'a provoqué.",
      "pourquoi_pas": {
-      "1": "Le silence laisse croire que le geste est toléré.",
-      "2": "Une fin de suivi exige des tentatives, un motif et un préavis.",
-      "3": "L'humiliation nuit à la relation.",
-      "4": "Une punition provoque une nouvelle crise."
+      "1": "Une cause médicale est à chercher, mais le geste doit aussi être nommé.",
+      "2": "Une entente peut suivre la discussion, sans la remplacer.",
+      "3": "Elle dort mal depuis ; on ne lui impose pas cette rencontre.",
+      "4": "L'excuse est juste, mais le geste reste sans réponse."
      },
      "sources": [
       {
@@ -696,7 +696,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -797,20 +797,20 @@
      "enonce": "Comment organisez-vous la visite ? Choisissez-en UNE.",
      "choix": [
       "La faire à deux, après un appel à la nièce",
-      "Y aller seul, sans prévenir pour ne pas l'inquiéter",
-      "Y aller en soirée, quand il dort",
-      "Garer la voiture au fond de la cour",
-      "Demander au fils de préparer sa mère"
+      "La faire seul, en laissant votre horaire à la clinique",
+      "La remplacer par un appel à la patiente",
+      "La faire avec un policier en uniforme d'emblée",
+      "La reporter jusqu'à ce que le fils soit traité"
      ],
      "bonnes": [
       0
      ],
      "explication": "On prépare la visite : information à jour, accompagnement, sortie rapide et moyen d'appeler de l'aide.",
      "pourquoi_pas": {
-      "1": "Une visite seul et imprévue augmente le risque.",
-      "2": "Rien ne garantit qu'il dormira.",
-      "3": "La voiture doit pouvoir partir vite.",
-      "4": "On lui confierait une tâche alors qu'il est en psychose."
+      "1": "L'horaire aide à vous retrouver, pas à vous protéger.",
+      "2": "Sa plaie demande un examen, et le fils peut écouter.",
+      "3": "La présence policière peut attiser la psychose ; on évalue d'abord avec la nièce.",
+      "4": "La mère resterait sans soins ni protection."
      },
      "sources": [
       {
@@ -824,7 +824,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -839,21 +839,21 @@
      ],
      "enonce": "À la porte, quel signe vous fait renoncer à entrer ? Choisissez-en UNE.",
      "choix": [
-      "Il respire vite, le visage rouge, et bloque le passage",
-      "Il vous salue sans vous regarder dans les yeux",
-      "Il porte un manteau d'hiver dans la maison",
-      "Il vous demande une pièce d'identité",
-      "Il parle d'une émission de télévision"
+      "Il respire vite et bloque le passage",
+      "Il refuse de vous serrer la main",
+      "Il se parle à voix basse dans la cuisine",
+      "Il vous demande plusieurs fois qui vous êtes",
+      "Il marche de la cuisine au salon"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un visage rouge, une respiration rapide et un passage bloqué annoncent un danger. On se retire et on demande de l'aide.",
      "pourquoi_pas": {
-      "1": "Un regard fuyant est courant dans la schizophrénie.",
-      "2": "Une tenue inhabituelle n'est pas une menace.",
-      "3": "La demande est raisonnable.",
-      "4": "Ce propos n'est pas menaçant."
+      "1": "Le geste seul n'annonce pas une agression.",
+      "2": "Des hallucinations ne sont pas en soi un signe de danger immédiat.",
+      "3": "La méfiance demande des explications calmes.",
+      "4": "L'agitation légère se surveille ; le passage reste libre."
      },
      "sources": [
       {
@@ -867,7 +867,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -884,20 +884,20 @@
      "enonce": "Vous êtes de retour à la voiture. Que faites-vous ensuite ? Choisissez-en UNE.",
      "choix": [
       "Demander de l'aide pour lui et pour sa mère",
-      "Reporter la visite d'un mois et avertir la nièce",
-      "Envoyer une ordonnance à la pharmacie pour lui",
-      "Laisser une note sous la porte de la maison",
-      "Retourner seul après dix minutes"
+      "Demander à la nièce d'aller chercher la mère",
+      "Rappeler le fils pour convenir d'une autre heure",
+      "Prévenir son psychiatre et attendre son avis",
+      "Rentrer à la clinique pour rédiger le rapport"
      ],
      "bonnes": [
       0
      ],
      "explication": "La mère vulnérable est seule avec un homme en psychose. On appelle les services d'urgence, puis on organise l'évaluation du fils.",
      "pourquoi_pas": {
-      "1": "Un mois est trop long ; la mère est en danger.",
-      "2": "Il a cessé son traitement et doit être évalué.",
-      "3": "Une note ne protège personne.",
-      "4": "Le danger est inchangé."
+      "1": "Vous l'exposeriez au danger.",
+      "2": "Il est en psychose, et sa mère est seule avec lui.",
+      "3": "L'avis aide, mais le danger est immédiat.",
+      "4": "Le rapport vient après l'appel à l'aide."
      },
      "sources": [
       {
@@ -911,7 +911,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -929,10 +929,10 @@
      "choix": [
       "Une alerte factuelle au dossier",
       "Une visite à deux personnes",
-      "Un arrêt définitif des soins à la mère",
-      "Un message d'avertissement aux voisins",
-      "Une visite sans téléphone",
-      "Un changement d'infirmière chaque semaine"
+      "Une seule intervenante attitrée",
+      "Une note « fils dangereux »",
+      "Des soins donnés à la clinique",
+      "Une visite quand le fils est sorti"
      ],
      "bonnes": [
       0,
@@ -941,10 +941,10 @@
      "a_choisir": 2,
      "explication": "Le plan de l'équipe permet de continuer les soins de la mère en réduisant le risque pour le personnel.",
      "pourquoi_pas": {
-      "2": "La mère a besoin de soins et n'est pas en cause.",
-      "3": "Ce serait un bris de confidentialité.",
-      "4": "Le téléphone sert à appeler de l'aide.",
-      "5": "Une personne connue facilite plutôt le contact."
+      "2": "La continuité est bonne, mais seule, la personne reste exposée.",
+      "3": "La note doit rester factuelle, sans étiquette.",
+      "4": "Elle est en perte d'autonomie ; les soins à domicile restent nécessaires.",
+      "5": "Il peut revenir ; un plan demeure nécessaire."
      },
      "sources": [
       {
@@ -962,7 +962,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

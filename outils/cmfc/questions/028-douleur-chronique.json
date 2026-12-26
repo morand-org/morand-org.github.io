@@ -21,20 +21,20 @@
           "enonce": "Quelle est la prochaine étape ? Choisissez-en UNE.",
           "choix": [
             "Optimiser les traitements non opioïdes",
-            "Commencer l'oxycodone à faible dose",
-            "Prescrire de la codéine à prendre à long terme",
-            "Refuser de traiter sa douleur",
-            "L'adresser à l'urgence ce soir"
+            "Commencer un essai d'hydromorphone à faible dose",
+            "Essayer du tramadol, moins risqué que l'oxycodone",
+            "Demander une IRM lombaire avant de traiter",
+            "L'adresser en chirurgie de la colonne"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, chez la personne atteinte de douleur chronique non cancéreuse, on optimise les traitements pharmacologiques non opioïdes et les traitements non pharmacologiques avant d'envisager un essai d'opioïdes (recommandation forte).",
+          "explication": "On optimise d'abord les médicaments non opioïdes et les traitements non pharmacologiques. Elle les a pris de façon irrégulière et a cessé la physiothérapie après deux séances.",
           "pourquoi_pas": {
-            "1": "Les traitements non opioïdes n'ont pas encore été optimisés.",
-            "2": "Un opioïde n'est envisagé qu'après l'optimisation des autres traitements.",
-            "3": "Refuser simplement de traiter n'aide pas ; d'autres traitements restent à optimiser.",
-            "4": "Rien n'indique une urgence."
+            "1": "Un essai s'envisage une fois les autres traitements optimisés.",
+            "2": "Le tramadol est un opioïde, avec les mêmes dangers.",
+            "3": "Sans signal d'alarme, l'imagerie change rarement la conduite.",
+            "4": "L'examen neurologique est normal, et les traitements de base sont à peine essayés."
           },
           "sources": [
             {
@@ -44,7 +44,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -116,21 +116,21 @@
           ],
           "enonce": "Elle n'a aucun de ces antécédents et vous convenez d'un essai. Comment le définissez-vous avec elle ? Choisissez-en UNE.",
           "choix": [
-            "Arrêt sans gain important en 2 mois",
-            "Poursuite pendant au moins un an",
-            "Hausse jusqu'à ce que la douleur cesse",
-            "Évaluation de la douleur seulement",
-            "Renouvellement sans visite de suivi"
+            "Arrêt si le gain est faible après 2 mois",
+            "Hausse de la dose si le gain est faible après 2 mois",
+            "Durée de 6 mois avant de juger de l'effet",
+            "Poursuite si la douleur baisse, même sans gain de fonction",
+            "Arrêt seulement en cas d'effet indésirable"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, un essai d'opioïdes comprend le début, l'ajustement et le suivi de la réponse, avec l'arrêt si la douleur ou la fonction ne s'améliore pas de façon importante en deux mois. La décision se prend avec la patiente, selon ses valeurs et ses préférences.",
+          "explication": "Un essai comprend le début, l'ajustement et le suivi. On cesse si la douleur ou la fonction ne s'améliore pas de façon importante dans les deux mois.",
           "pourquoi_pas": {
-            "1": "L'essai se juge en deux mois ; sans gain important, on arrête.",
-            "2": "On vise une amélioration importante de la douleur ou de la fonction, et des doses élevées sont à éviter.",
-            "3": "L'essai juge aussi la fonction, comme sa capacité de marcher.",
-            "4": "Un essai suppose un suivi de la réponse."
+            "1": "Sans amélioration importante, on cesse plutôt que d'augmenter.",
+            "2": "L'effet se juge plus tôt ; un essai prolongé installe la dépendance.",
+            "3": "La fonction compte autant que la douleur.",
+            "4": "L'absence de gain suffit pour cesser."
           },
           "sources": [
             {
@@ -144,7 +144,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -160,21 +160,21 @@
           ],
           "enonce": "Quelle limite de dose respectez-vous pendant l'essai ? Choisissez-en UNE.",
           "choix": [
-            "Éviter plus de 80 mg d'équivalent morphine par jour",
-            "Augmenter sans limite tant que la douleur reste présente",
-            "Viser 200 mg d'équivalent morphine par jour",
-            "Dépasser 150 mg dès le premier mois",
-            "Doubler la dose chaque semaine au besoin"
+            "80 mg d'équivalent morphine par jour",
+            "30 mg d'équivalent morphine par jour",
+            "150 mg d'équivalent morphine par jour",
+            "200 mg d'équivalent morphine par jour",
+            "Pas de limite, si la douleur diminue encore"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, pendant un essai, on suggère d'éviter les doses de plus de 80 mg d'équivalent morphine par jour et de dépasser rarement, sinon jamais, 150 mg. Avant d'envisager plus de 150 mg, une discussion avec un collègue et une note au dossier qui en explique la raison peuvent être justifiées.",
+          "explication": "On suggère d'éviter plus de 80 mg d'équivalent morphine par jour et de dépasser rarement, sinon jamais, 150 mg.",
           "pourquoi_pas": {
-            "1": "Les doses élevées augmentent les méfaits ; une limite s'applique.",
-            "2": "Cette dose dépasse largement les seuils suggérés.",
-            "3": "On dépasse rarement 150 mg, et pas en début d'essai.",
-            "4": "Une hausse aussi rapide expose à la toxicité."
+            "1": "Une dose faible est un bon départ, mais ce n'est pas la limite suggérée.",
+            "2": "Ce seuil est à dépasser rarement, sinon jamais ; la limite suggérée est plus basse.",
+            "3": "C'est bien au-dessus des doses suggérées, et le risque de surdose monte avec la dose.",
+            "4": "Le risque augmente avec la dose, même si la douleur diminue."
           },
           "sources": [
             {
@@ -184,7 +184,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -207,21 +207,21 @@
           ],
           "enonce": "Que lui proposez-vous ? Choisissez-en UNE.",
           "choix": [
-            "Lui offrir une diminution, sans l'imposer",
-            "Arrêter l'oxycodone dès aujourd'hui",
-            "Réduire la dose de moitié chaque semaine jusqu'à l'arrêt",
-            "Lui imposer une diminution rapide",
-            "Doubler la dose pour le stabiliser"
+            "Une diminution graduelle, qu'il est libre de refuser",
+            "Une diminution de 10 % par mois, comme condition du suivi",
+            "Un arrêt en quatre semaines, avec de la clonidine",
+            "Le maintien de la dose, sans parler de diminution",
+            "Un passage à la buprénorphine, sans autre choix"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, le patient atteint de douleur chronique non cancéreuse qui prend des opioïdes ne doit pas subir une diminution forcée ou involontaire. Chez le patient sous opioïdes à dose stable depuis longtemps, on recommande d'amorcer une discussion qui offre un essai de diminution jusqu'à la plus faible dose efficace, parfois jusqu'à l'arrêt.",
+          "explication": "On offre une diminution graduelle, sans jamais la forcer. Une diminution involontaire expose à la détresse et à la surdose.",
           "pourquoi_pas": {
-            "1": "Un arrêt brusque est une diminution forcée et expose au sevrage.",
-            "2": "Une diminution aussi rapide est imposée et expose au sevrage.",
-            "3": "La diminution ne doit pas être forcée.",
-            "4": "Rien ne justifie une hausse : il est stable et fonctionne bien."
+            "1": "Le rythme est lent, mais une diminution imposée n'est pas acceptable.",
+            "2": "L'arrêt est trop rapide et imposé.",
+            "3": "L'offre doit être faite, même à une personne stable.",
+            "4": "L'option existe, mais la décision se prend avec lui."
           },
           "sources": [
             {
@@ -235,7 +235,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -250,21 +250,21 @@
           ],
           "enonce": "Il refuse la diminution pour l'instant. Que faites-vous ? Choisissez-en UNE.",
           "choix": [
-            "Lui reproposer dans 6 à 12 mois",
-            "Cesser de lui prescrire l'oxycodone",
-            "Lui imposer la diminution malgré tout",
-            "Ne plus en reparler par la suite",
-            "Le diriger vers une autre clinique"
+            "Respecter son choix et lui reproposer dans 6 à 12 mois",
+            "Lui reproposer à chaque renouvellement mensuel",
+            "Ne lui en reparler que s'il a un effet indésirable",
+            "Commencer une baisse légère sans l'en aviser",
+            "Limiter ses remises à sept jours pour l'inciter"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, si le patient refuse l'offre de diminution, on la renouvelle tous les 6 à 12 mois. La recommandation est conditionnelle : la décision se prend avec le patient, selon sa situation, ses valeurs et ses préférences.",
+          "explication": "Si la personne refuse, on renouvelle l'offre tous les 6 à 12 mois. La décision se prend avec elle.",
           "pourquoi_pas": {
-            "1": "Cesser de prescrire revient à une diminution forcée.",
-            "2": "La diminution ne doit pas être forcée.",
-            "3": "L'offre de diminution se renouvelle tous les 6 à 12 mois.",
-            "4": "Le patient a droit au suivi ; la décision se partage avec lui."
+            "1": "L'insistance nuit à la relation.",
+            "2": "L'offre se renouvelle, même sans effet indésirable.",
+            "3": "Une baisse cachée brise la confiance.",
+            "4": "Une contrainte n'est pas justifiée chez un patient stable."
           },
           "sources": [
             {
@@ -278,7 +278,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -337,20 +337,20 @@
           "enonce": "Plus tard, sa douleur reste problématique et il a des effets indésirables gênants. Quelle option est suggérée ? Choisissez-en UNE.",
           "choix": [
             "Une rotation vers un autre opioïde",
-            "L'ajout d'un deuxième opioïde",
-            "Une hausse à 200 mg d'équivalent morphine",
-            "L'arrêt brusque de tout opioïde",
-            "L'ajout de cannabis fumé"
+            "L'ajout d'une courte action entre les doses",
+            "Une hausse graduelle jusqu'à 120 mg",
+            "L'ajout de prégabaline à la même dose d'opioïde",
+            "Un arrêt sur deux semaines"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la ligne directrice canadienne 2025 sur les opioïdes pour la douleur chronique non cancéreuse, chez la personne qui prend des opioïdes et qui a une douleur problématique persistante ou des effets indésirables problématiques, on suggère une rotation vers un autre opioïde. Si elle réussit, la meilleure réponse devrait apparaître dans les deux mois.",
+          "explication": "Devant une douleur mal soulagée ou des effets indésirables gênants, on suggère une rotation. Elle peut aussi faciliter une diminution.",
           "pourquoi_pas": {
-            "1": "Ajouter un deuxième opioïde augmente la dose totale et les risques.",
-            "2": "On dépasse rarement 150 mg d'équivalent morphine.",
-            "3": "Un arrêt brusque expose au sevrage et n'est pas suggéré.",
-            "4": "Le cannabis n'est pas l'option suggérée ici."
+            "1": "L'ajout augmente la dose totale et les effets indésirables.",
+            "2": "Une dose plus forte aggraverait les effets indésirables.",
+            "3": "L'association augmente la sédation et la dépression respiratoire.",
+            "4": "L'arrêt rapide après six ans est dangereux."
           },
           "sources": [
             {
@@ -364,7 +364,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -387,21 +387,21 @@
           ],
           "enonce": "Que lui répondez-vous au sujet de l'hydromorphone et du cannabis pour sa douleur ? Choisissez-en UNE.",
           "choix": [
-            "Ce ne sont pas des premiers choix ici",
-            "Ce sont les options les plus efficaces",
-            "Le cannabis permet de conduire sans risque",
-            "L'hydromorphone est le premier choix",
-            "Il faut les associer dès maintenant"
+            "Ni l'un ni l'autre n'est un premier choix ici",
+            "L'hydromorphone, si la dose reste faible",
+            "Le cannabis, moins risqué que l'opioïde",
+            "L'hydromorphone, après une cure d'alcool",
+            "Le cannabis, seulement au coucher"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon Choisir avec soin (Société canadienne de neurologie), les opioïdes et les cannabinoïdes ne doivent pas être le premier choix pour traiter la douleur neuropathique : leurs données d'efficacité sont faibles ou peu concluantes, et leurs risques sont bien documentés (sédation, atteinte des facultés, dépendance, trouble lié à une substance).",
+          "explication": "Dans la douleur neuropathique, les opioïdes et les cannabinoïdes ne sont pas des premiers choix : leurs données sont faibles et leurs méfaits bien documentés. Son usage d'alcool ajoute au risque.",
           "pourquoi_pas": {
-            "1": "Leurs données d'efficacité sont faibles ou peu concluantes.",
-            "2": "Le cannabis atteint les facultés, y compris pour la conduite.",
-            "3": "Les opioïdes ne sont pas un premier choix dans la douleur neuropathique.",
-            "4": "Les associer additionne les risques sans preuve d'efficacité."
+            "1": "Un trouble lié à l'alcool est une raison de ne pas offrir d'essai.",
+            "2": "Les données d'efficacité sont faibles, et les méfaits sont réels.",
+            "3": "D'autres médicaments ont de meilleures données et viennent d'abord.",
+            "4": "L'heure de la prise ne change pas la faiblesse des données."
           },
           "sources": [
             {
@@ -411,7 +411,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

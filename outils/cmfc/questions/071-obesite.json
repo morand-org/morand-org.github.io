@@ -19,21 +19,21 @@
      ],
      "enonce": "Le genou est évalué. Comment abordez-vous la question du poids ? Choisissez-en UNE.",
      "choix": [
-      "Le peser au passage dans le corridor",
-      "Lui remettre un dépliant sur les régimes",
-      "Attribuer son entorse à son poids",
+      "Lui dire que son poids a pu favoriser l'entorse",
+      "Le peser, puis lui montrer sa courbe",
+      "Lui offrir un rendez-vous avec la nutritionniste",
       "Lui demander la permission d'en parler",
-      "Éviter le sujet pour ne pas le blesser"
+      "Attendre qu'il en parle lui-même"
      ],
      "bonnes": [
       3
      ],
      "explication": "La démarche des « 5 A » commence par demander la permission, puis évaluer si la personne est prête.",
      "pourquoi_pas": {
-      "0": "On demande la permission avant de peser, et jamais devant d'autres personnes.",
-      "1": "Un dépliant sans échange suppose un problème qu'il n'a pas nommé.",
-      "2": "Présumer que le poids cause la plainte est un biais à éviter.",
-      "4": "Il a ouvert la porte ; se taire prive d'une aide utile."
+      "0": "Attribuer le problème au poids confirme ce qu'il vit déjà ailleurs.",
+      "1": "On demande d'abord la permission, et le corridor n'est pas privé.",
+      "2": "L'orientation vient une fois qu'il veut en parler.",
+      "4": "Il vient d'ouvrir la porte, avec une blague."
      },
      "sources": [
       {
@@ -51,7 +51,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -68,9 +68,9 @@
      "choix": [
       "Son indice indique un surpoids",
       "Son indice répond à la définition de l'obésité",
-      "Son indice est normal pour un homme musclé",
-      "Son indice prouve une maladie du cœur",
-      "Son indice ne veut rien dire"
+      "Son indice indique une obésité de classe II",
+      "Son indice ne s'interprète pas sans tour de taille",
+      "Son indice prédit un diabète d'ici cinq ans"
      ],
      "bonnes": [
       1
@@ -78,9 +78,9 @@
      "explication": "Un indice de 30 ou plus définit l'obésité ; de 25 à 29,9, le surpoids. Nommer le diagnostic, avec tact, permet de parler de santé.",
      "pourquoi_pas": {
       "0": "Le surpoids va de 25 à 29,9.",
-      "2": "Rien ne permet de conclure à une musculature qui fausserait l'indice.",
-      "3": "L'indice seul ne prédit pas le risque d'une personne.",
-      "4": "L'indice reste un repère utile, à compléter par d'autres mesures."
+      "2": "La classe II commence à 35.",
+      "3": "Le tour de taille complète l'évaluation, mais l'indice de 32 suffit pour nommer l'obésité.",
+      "4": "L'indice augmente le risque, sans prédire une maladie."
      },
      "sources": [
       {
@@ -94,7 +94,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -156,10 +156,10 @@
      ],
      "enonce": "Il répond : « Pas maintenant, je travaille 70 heures par semaine. » Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Insister sur les dangers jusqu'à ce qu'il accepte",
-      "Prescrire un médicament pour gagner du temps",
-      "Clore le sujet pour de bon",
-      "L'adresser en chirurgie bariatrique",
+      "Fixer tout de suite une visite pour le poids dans un mois",
+      "Lui prescrire un agoniste du GLP-1, qui demande peu de temps",
+      "Lui rappeler le diabète de sa mère pour le motiver",
+      "Ne plus aborder le sujet, sauf s'il le demande",
       "Respecter son choix et en reparler plus tard"
      ],
      "bonnes": [
@@ -167,10 +167,10 @@
      ],
      "explication": "Une personne peut ne pas être prête ; elle peut y réfléchir encore. On respecte sa décision et on réévalue périodiquement.",
      "pourquoi_pas": {
-      "0": "La pression augmente la résistance.",
-      "1": "Un médicament s'ajoute à des changements qu'il ne veut pas faire maintenant.",
-      "2": "La volonté de changer évolue ; il faut y revenir.",
-      "3": "Son indice et son choix ne justifient pas cette orientation."
+      "0": "Il vient de dire que ce n'est pas le moment.",
+      "1": "Un médicament ne se propose pas à une personne qui n'est pas prête.",
+      "2": "La peur motive peu et nuit à la relation.",
+      "3": "On y revient périodiquement, avec sa permission."
      },
      "sources": [
       {
@@ -184,7 +184,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -207,14 +207,14 @@
      "enonce": "Quelles comorbidités cherchez-vous en priorité d'après cette histoire ? Choisissez-en TROIS.",
      "choix": [
       "Apnée obstructive du sommeil",
-      "Maladie de Crohn",
+      "Une hypothyroïdie",
       "Arthrose des genoux",
-      "Glaucome aigu",
+      "Un syndrome de Cushing",
       "Diabète de type 2",
-      "Fibrose pulmonaire",
-      "Maladie de Parkinson",
-      "Insuffisance surrénale",
-      "Polyarthrite rhumatoïde"
+      "Une insuffisance cardiaque",
+      "Une polyarthrite rhumatoïde",
+      "Une narcolepsie",
+      "Une anémie ferriprive"
      ],
      "bonnes": [
       0,
@@ -224,12 +224,12 @@
      "a_choisir": 3,
      "explication": "La somnolence et le ronflement évoquent l'apnée ; la douleur dans les escaliers, l'arthrose ; l'obésité et l'olanzapine exposent au diabète.",
      "pourquoi_pas": {
-      "1": "Aucun symptôme digestif.",
-      "3": "Aucun symptôme oculaire.",
-      "5": "Aucune dyspnée progressive.",
-      "6": "Aucun signe moteur.",
-      "7": "L'insuffisance surrénale fait plutôt maigrir.",
-      "8": "La douleur est mécanique, sans raideur prolongée."
+      "1": "La TSH était normale il y a huit mois, sans changement depuis.",
+      "3": "Rien d'autre ne l'évoque, et l'olanzapine explique mieux la prise de poids.",
+      "5": "Elle n'a ni dyspnée ni œdème.",
+      "6": "La douleur est mécanique et limitée aux genoux.",
+      "7": "Le ronflement et l'obésité orientent d'abord vers l'apnée.",
+      "8": "La somnolence avec ronflement a une cause plus probable."
      },
      "sources": [
       {
@@ -247,7 +247,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -309,20 +309,20 @@
      "enonce": "Elle demande de refaire la TSH. Son état n'a pas changé depuis huit mois. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
       "La refaire serait inutile pour l'instant",
-      "La refaire avec la T3 libre",
-      "La refaire à jeun le matin",
-      "La refaire chaque année par prudence",
-      "La remplacer par une échographie"
+      "La refaire avec la T3 et la T4 libres",
+      "La refaire, car l'olanzapine la modifie",
+      "La refaire chaque année, par prudence",
+      "La remplacer par des anticorps antithyroïdiens"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une TSH normale écarte la plupart des dysfonctions. On ne la répète pas sans changement clinique.",
      "pourquoi_pas": {
-      "1": "La T3 libre est rarement utile.",
-      "2": "Le jeûne ne change pas l'indication.",
-      "3": "Aucune répétition systématique n'est recommandée.",
-      "4": "L'échographie ne mesure pas la fonction."
+      "1": "Une TSH normale rend ces dosages inutiles.",
+      "2": "Rien n'indique une nouvelle dysfonction.",
+      "3": "On ne la répète pas sans changement clinique.",
+      "4": "Ils ne sont pas utiles quand la TSH est normale."
      },
      "sources": [
       {
@@ -336,7 +336,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -453,21 +453,21 @@
      ],
      "enonce": "Que lui dites-vous au sujet de la fiole ? Choisissez-en UNE.",
      "choix": [
-      "L'utiliser à demi-dose pour commencer",
-      "La garder pour la fin du traitement",
-      "L'utiliser s'il tolère la première dose",
-      "La partager avec sa conjointe",
-      "Ne pas l'utiliser ; ce produit n'est pas approuvé"
+      "L'utiliser, si une pharmacie en vérifie la dose",
+      "L'utiliser à la dose habituelle du sémaglutide",
+      "La garder en cas de pénurie du produit approuvé",
+      "L'utiliser le temps d'obtenir le remboursement",
+      "Ne pas l'utiliser ; il n'est pas approuvé"
      ],
      "bonnes": [
       4
      ],
      "explication": "La ligne directrice canadienne de 2025 recommande de ne pas utiliser de préparations magistrales ni de médicaments non approuvés pour la perte de poids.",
      "pourquoi_pas": {
-      "0": "Le contenu et la dose réels sont inconnus.",
-      "1": "Le risque est le même plus tard.",
-      "2": "Une tolérance initiale ne garantit ni la qualité ni la sécurité.",
-      "3": "Le partage expose une seconde personne."
+      "0": "Le problème est le produit lui-même, qui n'est pas approuvé.",
+      "1": "Sa teneur et sa pureté ne sont pas garanties.",
+      "2": "Une pénurie ne rend pas ce produit plus sûr.",
+      "3": "Un délai ne justifie pas un produit non approuvé."
      },
      "sources": [
       {
@@ -477,7 +477,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -492,21 +492,21 @@
      ],
      "enonce": "Il demande s'il est admissible à un médicament approuvé. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Oui, dès un indice de 30, avec les autres mesures",
-      "Non, il faut un indice de 40",
-      "Non, il faut d'abord un diabète confirmé",
-      "Oui, à condition de cesser l'activité physique",
-      "Non, le prédiabète l'interdit"
+      "Oui, son indice atteint le seuil de 30",
+      "Non, il faut un indice de 35 et une complication",
+      "Oui, mais seulement si un quatrième régime échoue",
+      "Non, il faut aussi un diabète confirmé",
+      "Oui, mais seulement avec une hypertension mal maîtrisée"
      ],
      "bonnes": [
       0
      ],
      "explication": "Un médicament peut être offert dès un indice de 30, ou de 27 avec des complications, en plus des changements de comportement.",
      "pourquoi_pas": {
-      "1": "Le seuil de 40 concerne la chirurgie sans complication associée.",
-      "2": "Le diabète n'est pas exigé.",
-      "3": "Le médicament s'ajoute à l'activité physique.",
-      "4": "Le prédiabète est plutôt une raison d'agir."
+      "1": "Ce seuil est celui de la chirurgie, pas des médicaments.",
+      "2": "Un autre échec n'est pas exigé.",
+      "3": "L'indication en obésité ne dépend pas du diabète.",
+      "4": "Son indice suffit, à lui seul."
      },
      "sources": [
       {
@@ -516,7 +516,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -531,21 +531,21 @@
      ],
      "enonce": "Comment corrigez-vous son idée de cesser le traitement une fois le poids perdu ? Choisissez-en UNE.",
      "choix": [
-      "Trois mois de traitement suffisent",
-      "Le poids perdu ne revient pas",
+      "Le traitement cesse une fois la cible atteinte",
+      "Le traitement dure un an, puis on fait une pause",
       "Le traitement est à long terme s'il est efficace",
-      "L'arrêt est prévu dès la première année",
-      "Une prise au besoin maintient l'effet"
+      "La dose baisse de moitié une fois la cible atteinte",
+      "L'activité physique remplacera le médicament"
      ],
      "bonnes": [
       2
      ],
      "explication": "L'obésité est une maladie chronique : la ligne directrice appuie l'usage à long terme pour maintenir la perte de poids.",
      "pourquoi_pas": {
-      "0": "Un traitement court est suivi d'une reprise de poids.",
-      "1": "La reprise est fréquente après l'arrêt.",
-      "3": "Aucune date d'arrêt systématique n'est recommandée.",
-      "4": "Une prise au besoin n'est pas efficace."
+      "0": "Le poids revient le plus souvent à l'arrêt.",
+      "1": "Aucune pause planifiée n'est recommandée.",
+      "3": "On maintient la dose efficace et tolérée.",
+      "4": "Elle aide à maintenir la perte, sans remplacer le traitement."
      },
      "sources": [
       {
@@ -555,7 +555,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -577,21 +577,21 @@
      ],
      "enonce": "Quelle est la meilleure première réponse à sa confidence ? Choisissez-en UNE.",
      "choix": [
-      "« Il fallait venir plus tôt, c'était dangereux. »",
-      "« Vous avez raison, le poids n'a pas d'importance. »",
+      "« Je comprends. Parlons de votre jambe, qui va mieux. »",
+      "« Je vais demander à ma collègue de corriger sa note. »",
       "« C'est difficile à vivre. Parlez-m'en. »",
-      "« Votre infection vient de votre poids. »",
-      "« Ma collègue ne pensait pas à mal. »"
+      "« La prochaine fois, venez dès le premier jour. »",
+      "« Votre poids a pu jouer, mais ce n'est pas votre faute. »"
      ],
      "bonnes": [
       2
      ],
      "explication": "Reconnaître l'expérience de stigmatisation rétablit la confiance. Les préjugés, y compris intériorisés, nuisent à la santé et retardent les soins.",
      "pourquoi_pas": {
-      "0": "Le reproche confirme sa crainte.",
-      "1": "Nier l'enjeu ne l'aide pas non plus.",
-      "3": "Tout attribuer au poids est justement ce qui l'a éloignée.",
-      "4": "Défendre la collègue minimise ce qu'elle vit."
+      "0": "La phrase change de sujet trop vite.",
+      "1": "Le geste est juste, mais elle a d'abord besoin d'être entendue.",
+      "3": "Le conseil sonne comme un reproche.",
+      "4": "On ramène la discussion au poids, ce qu'elle redoute."
      },
      "sources": [
       {
@@ -605,7 +605,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -662,21 +662,21 @@
      ],
      "enonce": "Elle demande si la chirurgie bariatrique est possible pour elle. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Non, son indice est trop élevé",
-      "Oui, elle peut être évaluée dès un indice de 40",
-      "Non, il faut avoir plus de 50 ans",
-      "Oui, mais seulement si elle a un diabète",
-      "Non, une cellulite l'exclut pour la vie"
+      "Oui, dès un indice de 40, avec un diabète",
+      "Oui, son indice atteint le seuil de 40",
+      "Non, son indice dépasse la limite permise",
+      "Oui, une fois l'échec d'un médicament démontré",
+      "Non, son infection récente l'exclut"
      ],
      "bonnes": [
       1
      ],
      "explication": "La chirurgie peut être envisagée à partir d'un indice de 40, ou de 35 avec une maladie liée à l'adiposité.",
      "pourquoi_pas": {
-      "0": "Un indice élevé est une indication, pas une exclusion.",
-      "2": "Il n'existe pas de seuil minimal de 50 ans.",
-      "3": "À 40 et plus, une maladie associée n'est pas exigée.",
-      "4": "L'infection se traite avant, sans exclure la suite."
+      "0": "Aucune autre maladie n'est exigée à partir de 40.",
+      "2": "Il n'y a pas de limite supérieure à 47.",
+      "3": "La ligne directrice n'en fait pas une condition.",
+      "4": "Une cellulite guérie n'exclut pas la chirurgie."
      },
      "sources": [
       {
@@ -686,7 +686,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -701,21 +701,21 @@
      ],
      "enonce": "Elle est intéressée et fume dix cigarettes par jour. Quelle mesure réduit le plus son risque opératoire ? Choisissez-en UNE.",
      "choix": [
-      "Perdre 30 kg avant l'évaluation",
-      "Prendre un antibiotique préventif",
-      "Cesser l'activité physique",
+      "Réduire à cinq cigarettes par jour",
+      "Perdre 10 % de son poids avant l'évaluation",
+      "Prendre un antibiotique jusqu'à l'opération",
       "Cesser de fumer dès maintenant",
-      "Suivre un régime sans gluten"
+      "Cesser le tabac le jour de l'opération"
      ],
      "bonnes": [
       3
      ],
      "explication": "L'arrêt du tabac avant l'opération réduit les complications. On dépiste aussi l'apnée du sommeil.",
      "pourquoi_pas": {
-      "0": "Une telle perte n'est pas exigée avant l'évaluation.",
-      "1": "Aucune indication d'antibiothérapie prolongée.",
-      "2": "L'activité physique prépare à l'opération.",
-      "4": "Sans maladie cœliaque, ce régime n'aide pas."
+      "0": "La réduction ne donne pas le même bénéfice que l'arrêt.",
+      "1": "La perte de poids n'est pas exigée, et le tabac pèse davantage sur le risque.",
+      "2": "Un antibiotique prolongé n'a pas d'indication.",
+      "4": "L'arrêt doit précéder l'opération de plusieurs semaines."
      },
      "sources": [
       {
@@ -725,7 +725,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -747,21 +747,21 @@
      ],
      "enonce": "Comment réagissez-vous aux propos du père ? Choisissez-en UNE.",
      "choix": [
-      "Appuyer sa fermeté devant l'enfant",
+      "Expliquer que la pesée quotidienne est utile, sans commentaire",
       "Employer des mots respectueux et parler de santé",
-      "Demander à l'enfant de s'expliquer",
-      "Changer de sujet jusqu'à la fin de la visite",
-      "Aviser le père que l'enfant sera placé"
+      "Proposer les mêmes restrictions à sa sœur",
+      "Demander à l'enfant de sortir, puis reprendre le père",
+      "Rassurer la famille : il grandira et s'amincira"
      ],
      "bonnes": [
       1
      ],
      "explication": "On emploie un langage centré sur la personne, sans mots stigmatisants. Parler seulement du poids favorise la préoccupation excessive et les troubles alimentaires.",
      "pourquoi_pas": {
-      "0": "Réprimander l'enfant est contre-productif.",
-      "2": "L'interroger ainsi l'humilie davantage.",
-      "3": "Se taire laisse la stigmatisation s'installer.",
-      "4": "Rien ici ne justifie une telle menace."
+      "0": "La pesée quotidienne met l'accent sur le poids et nourrit la préoccupation.",
+      "2": "L'équité est bonne, mais les restrictions favorisent les fringales.",
+      "3": "Il a entendu les mots ; on montre devant lui une autre façon de parler.",
+      "4": "La courbe a franchi plusieurs percentiles ; on évalue sans banaliser."
      },
      "sources": [
       {
@@ -775,7 +775,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -841,11 +841,11 @@
      "enonce": "Quelles cibles quotidiennes proposez-vous pour les deux enfants (9 et 11 ans), selon les directives canadiennes ? Choisissez-en DEUX.",
      "choix": [
       "Au moins 60 minutes d'activité modérée à vigoureuse",
-      "Au moins 15 minutes de course",
-      "Au plus 5 heures d'écran de loisir",
+      "Au moins 30 minutes d'activité modérée",
+      "Au plus 3 heures d'écran de loisir",
       "Au plus 2 heures d'écran de loisir",
-      "Au moins 6 heures de sommeil",
-      "Au plus 30 minutes de jeu extérieur"
+      "Au moins 8 heures de sommeil",
+      "Au moins 10 000 pas mesurés par jour"
      ],
      "bonnes": [
       0,
@@ -854,10 +854,10 @@
      "a_choisir": 2,
      "explication": "De 5 à 17 ans : 60 minutes ou plus d'activité modérée à vigoureuse par jour, au plus 2 heures d'écran de loisir, et 9 à 11 heures de sommeil de 5 à 13 ans.",
      "pourquoi_pas": {
-      "1": "La cible est de 60 minutes, avec des activités variées.",
-      "2": "Le maximum recommandé est de 2 heures.",
-      "4": "À cet âge, il faut 9 à 11 heures de sommeil.",
-      "5": "Le jeu extérieur est à encourager, pas à limiter."
+      "1": "La cible est de 60 minutes par jour.",
+      "2": "La cible est d'au plus 2 heures.",
+      "4": "De 5 à 13 ans, la cible est de 9 à 11 heures.",
+      "5": "Les directives s'expriment en minutes d'activité."
      },
      "sources": [
       {
@@ -875,7 +875,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -891,20 +891,20 @@
      "enonce": "Vous voyez Zachary seul quelques minutes. Que cherchez-vous en priorité, compte tenu des restrictions et des moqueries ? Choisissez-en UNE.",
      "choix": [
       "Des fringales en cachette et son humeur",
-      "Une consommation de tabac ou d'alcool",
-      "Des ronflements de sa sœur",
-      "Des douleurs de croissance la nuit",
-      "Une allergie aux aliments sucrés"
+      "Des ronflements et une somnolence le jour",
+      "Des douleurs aux hanches et aux genoux",
+      "Des signes de puberté précoce",
+      "Son avis sur les choix alimentaires de sa famille"
      ],
      "bonnes": [
       0
      ],
      "explication": "L'évaluation couvre le métabolisme, le mécanisme, la santé mentale et le milieu social. On porte attention aux troubles alimentaires, plus fréquents quand la nourriture est restreinte.",
      "pourquoi_pas": {
-      "1": "Peu probable à 9 ans et sans indice dans l'histoire.",
-      "2": "C'est le sommeil de Zachary qu'il faut évaluer.",
-      "3": "Fréquentes, mais sans lien avec les restrictions et les moqueries.",
-      "4": "Une allergie au sucre n'explique pas la situation."
+      "1": "L'apnée se cherche aussi, mais les parents peuvent en parler.",
+      "2": "La question est utile, sans être la priorité dans ce contexte.",
+      "3": "L'examen est normal.",
+      "4": "La question est moins urgente que sa détresse et ses fringales."
      },
      "sources": [
       {
@@ -918,7 +918,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
