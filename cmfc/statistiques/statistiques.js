@@ -100,7 +100,7 @@
   sel.addEventListener("change", () => { history.replaceState(null, "", "#" + sel.value); classement(); });
   addEventListener("hashchange", classement);
 
-  Promise.all([fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), SU.chargerRenvois()]).then(([b, rv]) => { B = b; R = rv; Q = new Map([...b.questions, ...b.eclair].map(q => [q.id, q])); afficher(); })
+  Promise.all([SU.chargerBanque(), SU.chargerRenvois()]).then(([b, rv]) => { ({ B, Q } = b); R = rv; afficher(); })
     .catch(() => { $("#st-chargement").textContent = "Les statistiques n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page."; });
   document.addEventListener("morand-cmfc-synchro", () => { if (B) afficher(); });
   document.addEventListener("morand-cmfc-classements", classement);

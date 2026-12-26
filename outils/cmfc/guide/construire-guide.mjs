@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { RACINE, SUJETS, idDe, slugDe, lire, textes, resoudre, objectifs, sources, sujetsEcrits, texteDe, lireJSON } from "./format.mjs";
+import { lireBanque } from "../lire-banque.mjs";
 const verifier = process.argv.includes("--verifier"), SORTIE = path.join(RACINE, "cmfc", "guide");
 const O = objectifs(), { S, E } = sources(), ecrits = sujetsEcrits(), erreurs = [];
 const G = new Map(ecrits.map(id => [id, lire(id, texteDe(id), erreurs)]));
@@ -184,7 +185,7 @@ ${info.filter(x => !x.ecrit).map(x => `        <li class="gl-avenir" value="${x.
 /* ---------- Renvois : chaque question vers la section la plus proche ---------- */
 const sac = t => (t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[a-z]{4,}|\d+/g) || []).map(m => m.length > 6 ? m.slice(0, 7) : m.replace(/s$/, ""));
 function renvois() {
-  const B = lireJSON(path.join(RACINE, "cmfc", "banque.json")), r = { sujets: {}, q: {} };
+  const B = lireBanque(RACINE), r = { sujets: {}, q: {} };
   for (const id of ecrits) {
     const s = G.get(id), sec = s.sections.map(x => { const T = textes({ sections: [x], blocs: [] }), w = new Map(); for (const m of sac(T.map(y => y.t).join(" "))) w.set(m, (w.get(m) || 0) + 1); return { x, w, c: new Set(T.flatMap(y => (y.c || []).map(z => (resoudre(z, id, E, O) || {}).cle))) }; });
     const df = new Map(); for (const { w } of sec) for (const m of w.keys()) df.set(m, (df.get(m) || 0) + 1);
@@ -201,7 +202,7 @@ function renvois() {
 const recherche = () => JSON.stringify(ecrits.flatMap(id => G.get(id).sections.map(x => [id, x.ancre, x.titre, textes({ sections: [x], blocs: [] }).slice(1).map(y => y.t.replace(/\*\*/g, "").replace(/\{[^|}]*\|([^}]+)\}/g, "$1")).join(" · ")]))) + "\n";
 
 // Questions rattachées à chaque section et à chaque sujet : liens « S'exercer » des pages.
-const RV = renvois(), parSection = new Map(), BQ = lireJSON(path.join(RACINE, "cmfc", "banque.json"));
+const RV = renvois(), parSection = new Map(), BQ = lireBanque(RACINE);
 for (const [q, k] of Object.entries(JSON.parse(RV).q)) { const c = q.split("-")[1] + "#" + k; parSection.set(c, (parSection.get(c) || 0) + 1); }
 const nq = (id, k) => parSection.get(id + "#" + k) || 0, nbQ = id => ({ cas: BQ.questions.filter(q => q.sujet === id).length, ecl: BQ.eclair.filter(q => q.sujet === id).length });
 const fichiers = new Map([["index.html", accueil()], ["renvois.json", RV], ["recherche.json", recherche()], ...ecrits.map(id => [I.get(id).slug + "/index.html", page(id)])]);

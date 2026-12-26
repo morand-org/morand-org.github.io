@@ -7,6 +7,7 @@ import http from "node:http";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
+import { lireBanque } from "../outils/cmfc/lire-banque.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -1945,7 +1946,7 @@ async function migraine(nav) {
    chaque question), révision espacée (1, 3, 7, 14, 30 jours ; 10 nouvelles par jour, cas par cas ; sujet facultatif ; une question
    manquée revient seule, avec sa vignette et ce que les questions précédentes du cas ont appris). */
 async function cmfc(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
+  const B = lireBanque(RACINE), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", DEMAIN = "2026-12-16T15:00:00Z";
   const maxDe = q => q.format === "menu" ? q.a_choisir : 1, nbCas = Object.keys(B.cas).length;
   const infosAvant = q => { const c = B.cas[q.cas]; return c.questions.slice(0, c.questions.indexOf(q.id)).map(id => Q.get(id).info).filter(Boolean); };
@@ -2088,7 +2089,7 @@ async function cmfc(nav) {
    (la première erreur est corrigée en entier) : ces deux modes gardent un record et ne touchent pas au calendrier de révision. */
 /* Examen blanc : 10 cas en 1 heure, selon le plan ; aucune correction avant la fin ; marquer, revenir, pause et reprise ; bilan. */
 async function cmfcExamen(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2", maxDe = q => q.format === "menu" ? q.a_choisir : 1;
+  const B = lireBanque(RACINE), Q = new Map(B.questions.map(q => [q.id, q])), CLE = "morand-cmfc-v2", maxDe = q => q.format === "menu" ? q.a_choisir : 1;
   const progres = p => p.evaluate(c => JSON.parse(localStorage.getItem(c)), CLE);
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/", { largeur: 390 });
   // Dix tirages : le plan des milieux est respecté, les sujets sont différents, les phases restent près du plan.
@@ -2161,7 +2162,7 @@ async function cmfcExamen(nav) {
 
 // Guide de lecture CMFC : accueil, recherche, un sujet (ancres, notes, sections lues), téléphone, et renvois depuis les questions.
 async function cmfcGuide(nav) {
-  const CLE = "morand-cmfc-v2", R = JSON.parse(lire("cmfc/guide/renvois.json")), B = JSON.parse(lire("cmfc/banque.json")), ids = Object.keys(R.sujets), un = R.sujets[ids[0]], u = `/cmfc/guide/${un.slug}/`;
+  const CLE = "morand-cmfc-v2", R = JSON.parse(lire("cmfc/guide/renvois.json")), B = lireBanque(RACINE), ids = Object.keys(R.sujets), un = R.sujets[ids[0]], u = `/cmfc/guide/${un.slug}/`;
   const { ctx, p, erreurs } = await ouvrir(nav, "/cmfc/guide/", { largeur: 1280 });
   const a = await p.evaluate(() => ({ n: document.querySelectorAll(".gl-sujets li").length, liens: document.querySelectorAll(".gl-sujets a").length, avis: document.querySelector(".gl-avis").textContent }));
   await p.fill("#gl-q", un.sections[0][1]); await p.waitForTimeout(500);
@@ -2213,7 +2214,7 @@ async function cmfcGuide(nav) {
 }
 
 async function cmfcEclair(nav) {
-  const B = JSON.parse(lire("cmfc/banque.json")), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
+  const B = lireBanque(RACINE), E = new Map(B.eclair.map(q => [q.id, q])), CLE = "morand-cmfc-v2";
   const JOUR = "2026-12-15T15:00:00Z", nSujetsE = new Set(B.eclair.map(q => q.sujet)).size;
   const versEclair = p => p.click('#cm-format label:has(input[value="eclair"])').then(() => p.waitForTimeout(60));
   const fausse = q => q.choix.findIndex((_, j) => !q.bonnes.includes(j));
@@ -2472,7 +2473,7 @@ function fichiers() {
   const glTextes = cmOutil(["outils/cmfc/guide/verifier-guide.mjs"]), glAJour = cmOutil(["outils/cmfc/guide/construire-guide.mjs", "--verifier"]), glPdf = cmOutil(["outils/cmfc/guide/construire-pdf.cjs", "--verifier"]);
   verifier("CMFC, guide : textes conformes à leurs passages cités, pages et PDF à jour", glTextes === true && glAJour === true && glPdf === true, { glTextes, glAJour, glPdf });
   const cmBanque = cmOutil(["outils/cmfc/verifier-banque.mjs"]), cmAJour = cmOutil(["outils/cmfc/construire-banque.mjs", "--verifier"]);
-  verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque.json à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
+  verifier("CMFC : banque cohérente (outils/cmfc/verifier-banque.mjs) et cmfc/banque/ à jour (construire-banque.mjs)", cmBanque === true && cmAJour === true,
     [cmBanque, cmAJour].filter(x => x !== true).map(x => x.slice(-400)));
   // Tableaux 2026 : sous le tableau, une légende courte (les cotes) reste visible ; la légende complète et les renvois se replient
   // derrière « Légende et renvois » (ouverts dans le guide PDF, et à l'impression par /morand/impression.js).

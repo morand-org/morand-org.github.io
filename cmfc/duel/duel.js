@@ -61,18 +61,19 @@
   identite(); document.addEventListener("morand-compte", identite); document.addEventListener("morand-invite", identite);
 
   /* ---------- Banque : seul l'hôte en a besoin (il envoie les questions entières) ; les autres, pour les sujets du salon ---------- */
-  let B = null;
-  const banque = fetch("/cmfc/banque.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
-    B = b; const sel = $("#du-sujet");
+  let B = null, charger = null;
+  const banque = window.CmfcSuivi.chargerBanque().then(({ B: b, charger: c }) => {
+    B = b; charger = c; const sel = $("#du-sujet");
     for (const x of b.sujets) if (b.eclair.some(q => q.sujet === x.id)) { const o = el("option", "", x.titre); o.value = x.id; sel.append(o); }
     if (code && salle) rendre();
   });
   banque.catch(() => {});
   const titreDe = id => { const x = B && B.sujets.find(t => t.id === id); return x ? x.titre : ""; };
   // Tous les sujets : une question par sujet, tant qu'il y en a. Un seul sujet : au hasard.
-  function tirer(sujet, n) {
-    const l = sujet ? melanger(B.eclair.filter(q => q.sujet === sujet)) : (() => { const vus = new Set(), a = melanger(B.eclair), un = a.filter(q => !vus.has(q.sujet) && vus.add(q.sujet)); return un.concat(a.filter(q => !un.includes(q))); })();
-    return l.slice(0, n).map(q => { const o = melanger(q.choix.map((_, k) => k)); return { id: q.id, s: titreDe(q.sujet), e: q.enonce, o: o.map(k => q.choix[k]), b: o.indexOf(q.bonnes[0]), x: q.explication }; });
+  async function tirer(sujet, n) {
+    const toutes = sujet ? melanger(B.eclair.filter(q => q.sujet === sujet)) : (() => { const vus = new Set(), a = melanger(B.eclair), un = a.filter(q => !vus.has(q.sujet) && vus.add(q.sujet)); return un.concat(a.filter(q => !un.includes(q))); })();
+    const l = toutes.slice(0, n); await charger(l.map(q => q.sujet));   // les textes : un fichier par sujet tiré
+    return l.map(q => { const o = melanger(q.choix.map((_, k) => k)); return { id: q.id, s: titreDe(q.sujet), e: q.enonce, o: o.map(k => q.choix[k]), b: o.indexOf(q.bonnes[0]), x: q.explication }; });
   }
 
   /* ---------- État et réseau (API REST et flux EventSource de Firebase, comme en Géographie) ---------- */
@@ -253,10 +254,13 @@
     local.sujet = sujet; local.n = n; ecrireJ(LS, CLE, local); modifier({ reglages: { sujet, titre: titreDe(sujet), n } });
   }
   $("#du-sujet").addEventListener("change", reglages); for (const x of document.querySelectorAll("input[name=du-n]")) x.addEventListener("change", reglages);
-  function commencer() {
-    if (role !== "a" || !salle || !B || !enLigne(J("b"))) return;
+  let tirage = false;
+  async function commencer() {
+    if (role !== "a" || !salle || !B || tirage || !enLigne(J("b"))) return;
     const reg = salle.reglages || {}, avant = salle.partie, sujet = titreDe(reg.sujet) ? reg.sujet : "", id = ((avant && Number(avant.id)) || 0) + 1;
-    const q = tirer(sujet, NOMBRES.includes(reg.n) ? reg.n : 10);
+    let q; const ici = code;
+    tirage = true; try { q = await tirer(sujet, NOMBRES.includes(reg.n) ? reg.n : 10); } catch (e) { texte("#du-attente", "Les questions n'ont pas pu être chargées. Vérifiez la connexion et réessayez."); return; } finally { tirage = false; }
+    if (code !== ici || role !== "a" || !salle || ((salle.partie && Number(salle.partie.id)) || 0) + 1 !== id) return;
     const maj = { etat: "jeu", partie: { id, titre: titreDe(sujet) || "Tous les sujets", n: q.length, limite: LIMITE, t0: Math.round(maintenant() + DEPART), q }, revanche: null };
     // Restes de la partie précédente effacés un à un : rejouée plus tard par le réseau, cette écriture ne touche pas la nouvelle partie.
     if (avant && Array.isArray(avant.q)) avant.q.forEach((_, i) => { for (const n of ["res", "clics", "prets"]) maj[`${n}/${cle(avant, i)}`] = null; });
