@@ -107,6 +107,42 @@
    },
    "langue": "anglais",
    "portee": "international"
+  },
+  {
+   "id": "SRC-AMMI-GRIPPE-2026",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Influenza and antiviral update for the 2026-27 season: who likely benefits most from antiviral therapy?",
+   "organisme": "Association pour la microbiologie médicale et l'infectiologie Canada (AMMI Canada)",
+   "reference": "Version avant publication, décembre 2026",
+   "annee": 2026,
+   "rang": 2,
+   "type": "Mise à jour d'une ligne directrice",
+   "liens": {
+    "texte_integral": "https://ammi.ca/wp-content/uploads/2026/12/Influenza-and-antiviral-update-for-the-2026-27-season-who-likely-benefits-most-from-antiviral-therapy-Prepublication-Draft.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Canada."
+  },
+  {
+   "id": "SRC-AMMI-GRIPPE-2019",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Use of antiviral drugs for seasonal influenza: Foundation document for practitioners, update 2019",
+   "organisme": "Association pour la microbiologie médicale et l'infectiologie Canada (AMMI Canada)",
+   "reference": "J Assoc Med Microbiol Infect Dis Can, 2019;4(2):60-82",
+   "annee": 2019,
+   "rang": 2,
+   "type": "Ligne directrice",
+   "liens": {
+    "texte_integral": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9602959/"
+   },
+   "langue": "anglais",
+   "portee": "Canada."
   }
  ],
  "extraits": [
@@ -1044,6 +1080,47 @@
     "Offer an urgent, direct access chest X‑ray to assess for lung cancer in people aged 40 and over",
     "if they have ever smoked and have 1 or more of the following unexplained symptoms",
     "cough fatigue shortness of breath chest pain weight loss appetite loss"
+   ]
+  },
+  {
+   "id": "am-risque",
+   "source": "SRC-AMMI-GRIPPE-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "Not routinely recommended; NAI may be considered if early in illness (within 48 hours). NAI recommended as soon as possible (ideally within 48 hours)"
+   ]
+  },
+  {
+   "id": "am-prefere",
+   "source": "SRC-AMMI-GRIPPE-2026",
+   "lieu": "Mise à jour",
+   "citation": [
+    "unless viral resistance is suspected, oseltamivir remains the preferred antiviral therapy across many care settings"
+   ]
+  },
+  {
+   "id": "am-aggrave",
+   "source": "SRC-AMMI-GRIPPE-2026",
+   "lieu": "Tableau 1",
+   "citation": [
+    "If severity of illness becomes moderate or progressive: antiviral recommended irrespective of duration of illness"
+   ]
+  },
+  {
+   "id": "ag-groupes",
+   "source": "SRC-AMMI-GRIPPE-2019",
+   "lieu": "Encadré 2",
+   "citation": [
+    "Children aged younger than 5 years",
+    "Individuals aged 65 years or older",
+    "Pregnant women and women up to 4 weeks postpartum",
+    "Asthma and other chronic pulmonary disease",
+    "Malignancy",
+    "Chronic renal insufficiency",
+    "Diabetes mellitus",
+    "Obesity with a BMI ≥40",
+    "People of any age who are residents of nursing homes or other chronic care facilities",
+    "Indigenous peoples"
    ]
   }
  ]

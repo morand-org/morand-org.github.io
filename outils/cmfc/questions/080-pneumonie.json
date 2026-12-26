@@ -8,7 +8,7 @@
     {
       "id": "C-080-01",
       "milieu": "domicile",
-      "vignette": "Vous voyez Mme Lefebvre, 81 ans, dans sa résidence pour aînés. Elle a une insuffisance cardiaque stable et un diabète de type 2. Depuis 2 jours, elle est fatiguée, mange moins et a fait une chute sans blessure. Elle tousse un peu. Elle est bien orientée. Sa température est de 38,1 °C, sa fréquence respiratoire de 24 par minute, sa tension artérielle de 128/72 mmHg et sa saturation de 93 %. Vous entendez des crépitants à la base droite. Le personnel de la résidence peut la surveiller et lui donner ses médicaments.",
+      "vignette": "Vous voyez Mme Lefebvre, 81 ans, dans sa résidence pour aînés. Elle a une insuffisance cardiaque stable et un diabète de type 2. Depuis 2 jours, elle est fatiguée, mange moins et a fait une chute sans blessure. Elle tousse un peu. Elle est bien orientée. Sa température est de 38,1 °C, sa fréquence respiratoire de 24 par minute, sa tension artérielle de 128/72 mm Hg et sa saturation de 93 %. Vous entendez des crépitants à la base droite. Le personnel de la résidence peut la surveiller et lui donner ses médicaments.",
       "questions": [
         {
           "id": "Q-080-001",
@@ -67,7 +67,7 @@
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), le CRB65 compte la confusion, une fréquence respiratoire de plus de 30 par minute, une tension diastolique de 60 mmHg ou moins ou systolique de moins de 90 mmHg, et l'âge de 65 ans ou plus. Un score de 1 ou plus mène vers l'hôpital, sauf si le seul point vient de l'âge : on emploie alors le jugement clinique. Le score aide, mais ne remplace pas ce jugement.",
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), le CRB65 compte la confusion, une fréquence respiratoire de plus de 30 par minute, une tension diastolique de 60 mm Hg ou moins ou systolique de moins de 90 mm Hg, et l'âge de 65 ans ou plus. Un score de 1 ou plus mène vers l'hôpital, sauf si le seul point vient de l'âge : on emploie alors le jugement clinique. Le score aide, mais ne remplace pas ce jugement.",
           "pourquoi_pas": {
             "1": "Quand le seul point vient de l'âge, la décision repose sur le jugement clinique.",
             "2": "Elle n'a qu'un point : elle est orientée, sa fréquence respiratoire et sa tension sont normales.",
@@ -101,9 +101,9 @@
           "choix": [
             "Amoxicilline haute dose et doxycycline",
             "Amoxicilline à haute dose, seule",
-            "Doxycycline 100 mg BID, seule",
-            "Clarithromycine 500 mg BID, seule",
-            "Céfixime 400 mg DIE, seul"
+            "Doxycycline 100 mg 2 fois par jour, seule",
+            "Clarithromycine 500 mg 2 fois par jour, seule",
+            "Céfixime 400 mg 1 fois par jour, seul"
           ],
           "bonnes": [
             0
@@ -192,7 +192,7 @@
     {
       "id": "C-080-02",
       "milieu": "bureau",
-      "vignette": "M. Pelletier, 52 ans, fume un paquet par jour depuis 30 ans. Il est autrement en bonne santé, ne prend pas de médicament et n'a pas reçu d'antibiotique depuis un an. Il est camionneur. Il consulte pour une fièvre à 38,6 °C, une toux avec expectorations et une douleur thoracique droite à l'inspiration depuis 3 jours. Il est bien orienté. Sa fréquence respiratoire est de 22 par minute, sa tension artérielle de 132/84 mmHg et sa saturation de 95 %. Vous entendez des crépitants et un souffle tubaire à la base droite.",
+      "vignette": "M. Pelletier, 52 ans, fume un paquet par jour depuis 30 ans. Il est autrement en bonne santé, ne prend pas de médicament et n'a pas reçu d'antibiotique depuis un an. Il est camionneur. Il consulte pour une fièvre à 38,6 °C, une toux avec expectorations et une douleur thoracique droite à l'inspiration depuis 3 jours. Il est bien orienté. Sa fréquence respiratoire est de 22 par minute, sa tension artérielle de 132/84 mm Hg et sa saturation de 95 %. Vous entendez des crépitants et un souffle tubaire à la base droite.",
       "questions": [
         {
           "id": "Q-080-005",
@@ -242,16 +242,16 @@
           ],
           "enonce": "Quel antibiotique lui prescrivez-vous ? Choisissez-en UNE.",
           "choix": [
-            "Amoxicilline 1 000 mg PO TID",
-            "Lévofloxacine 750 mg PO DIE",
+            "Amoxicilline 1 000 mg 3 fois par jour",
+            "Lévofloxacine 750 mg 1 fois par jour",
             "Amoxicilline-clavulanate et azithromycine",
-            "Moxifloxacine 400 mg PO DIE",
-            "Ceftriaxone 1 g IV DIE"
+            "Moxifloxacine 400 mg 1 fois par jour",
+            "Ceftriaxone 1 g IV 1 fois par jour"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), la personne en santé reçoit une monothérapie : clarithromycine, doxycycline ou amoxicilline à haute dose (1 000 mg PO TID), qui cible surtout S. pneumoniae. Les fluoroquinolones, à cause de leurs effets indésirables majeurs, sont réservées aux cas où aucun autre traitement n'est possible.",
+          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), la personne en santé reçoit une monothérapie : clarithromycine, doxycycline ou amoxicilline à haute dose (1 000 mg 3 fois par jour), qui cible surtout S. pneumoniae. Les fluoroquinolones, à cause de leurs effets indésirables majeurs, sont réservées aux cas où aucun autre traitement n'est possible.",
           "pourquoi_pas": {
             "1": "Les fluoroquinolones sont réservées aux cas où aucun autre traitement n'est possible.",
             "2": "La bithérapie vise les comorbidités importantes ou un antibiotique récent ; il est en santé.",
@@ -627,7 +627,7 @@
     {
       "id": "C-080-04",
       "milieu": "hopital",
-      "vignette": "M. Gauthier, 74 ans, ancien fumeur, atteint d'une MPOC modérée et d'une insuffisance cardiaque, est admis à l'unité de médecine pour une pneumonie de la base gauche. Depuis 4 jours, il tousse davantage, crache plus et fait de la fièvre. Il a reçu de la lévofloxacine il y a 6 semaines pour une exacerbation de sa MPOC. Il est orienté. Sa fréquence respiratoire est de 26 par minute, sa tension artérielle de 126/74 mmHg et sa saturation de 90 % à l'air ambiant. Il a aussi une cataracte opérée et une allergie aux arachides. Ancien menuisier, il a été vacciné contre la grippe à l'automne.",
+      "vignette": "M. Gauthier, 74 ans, ancien fumeur, atteint d'une MPOC modérée et d'une insuffisance cardiaque, est admis à l'unité de médecine pour une pneumonie de la base gauche. Depuis 4 jours, il tousse davantage, crache plus et fait de la fièvre. Il a reçu de la lévofloxacine il y a 6 semaines pour une exacerbation de sa MPOC. Il est orienté. Sa fréquence respiratoire est de 26 par minute, sa tension artérielle de 126/74 mm Hg et sa saturation de 90 % à l'air ambiant. Il a aussi une cataracte opérée et une allergie aux arachides. Ancien menuisier, il a été vacciné contre la grippe à l'automne.",
       "questions": [
         {
           "id": "Q-080-015",

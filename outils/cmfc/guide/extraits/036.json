@@ -161,6 +161,24 @@
    },
    "langue": "anglais",
    "portee": "États-Unis"
+  },
+  {
+   "id": "SRC-BTS-OXYGENE-2017",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "BTS guideline for oxygen use in adults in healthcare and emergency settings",
+   "organisme": "British Thoracic Society",
+   "reference": "Thorax, 2017",
+   "annee": 2017,
+   "rang": 3,
+   "type": "Ligne directrice",
+   "liens": {
+    "texte_integral": "https://thorax.bmj.com/content/72/Suppl_1/ii1"
+   },
+   "langue": "anglais",
+   "portee": "Royaume-Uni."
   }
  ],
  "extraits": [
@@ -1387,6 +1405,38 @@
    "lieu": "Tableau 2",
    "citation": [
     "Toux d’apparition nouvelle chez un fumeur, aggravation d’une toux accompagnée de symptômes généraux"
+   ]
+  },
+  {
+   "id": "o-cible",
+   "source": "SRC-BTS-OXYGENE-2017",
+   "lieu": "Recommandations",
+   "citation": [
+    "oxygen saturation of 94–98% (or 88–92% if the patient is at risk of hypercapnic respiratory failure)"
+   ]
+  },
+  {
+   "id": "et-adulte",
+   "source": "SRC-COEUR-AVC-RCR-2025",
+   "lieu": "Soins immédiats chez l'adulte",
+   "citation": [
+    "En cas d'obstruction grave des voies aériennes par un corps étranger chez l'adulte, il faut effectuer des cycles de cinq tapes dans le dos suivies de cinq poussées abdominales jusqu'à ce que l'objet soit expulsé ou que la personne perde conscience"
+   ]
+  },
+  {
+   "id": "et-enfant",
+   "source": "SRC-COEUR-AVC-RCR-2025",
+   "lieu": "Soins immédiats en pédiatrie",
+   "citation": [
+    "En cas d'obstruction grave des voies aériennes par un corps étranger chez un enfant, il faut effectuer des cycles de cinq tapes dans le dos et de cinq poussées abdominales en alternance"
+   ]
+  },
+  {
+   "id": "et-nourrisson",
+   "source": "SRC-COEUR-AVC-RCR-2025",
+   "lieu": "Soins immédiats en pédiatrie",
+   "citation": [
+    "En cas d'obstruction grave des voies aériennes par un corps étranger chez le nourrisson, il faut effectuer des cycles de cinq tapes dans le dos et de cinq poussées thoraciques"
    ]
   }
  ]

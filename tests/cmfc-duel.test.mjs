@@ -87,6 +87,9 @@ async function appareil(nom) {
   p.on("pageerror", e => erreurs.push(`${nom} : ${e}`));
   p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR_/.test(m.text())) erreurs.push(`${nom} : ${m.text()}`); });
   p.on("dialog", d => d.accept());
+  // Une navigation encore en cours (la page se recharge après la connexion) interrompt la suivante : on attend, puis on recommence.
+  const aller = p.goto.bind(p);
+  p.goto = async (u, o) => { for (let k = 0; ; k++) try { return await aller(u, o); } catch (e) { if (k > 3 || !/interrupted|ERR_ABORTED/.test(String(e))) throw e; await p.waitForLoadState("load").catch(() => {}); } };
   return { ctx, p };
 }
 const capture = (p, nom, pleine = false) => process.env.CAPTURES ? p.screenshot({ path: path.join(process.env.CAPTURES, nom + ".png"), fullPage: pleine }) : null;

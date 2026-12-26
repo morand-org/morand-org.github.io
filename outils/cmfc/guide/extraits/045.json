@@ -377,6 +377,42 @@
    },
    "langue": "français",
    "portee": "Canada"
+  },
+  {
+   "id": "SRC-REVUE-HTA-GROSSESSE-2026",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Pharmacotherapy for Hypertensive Disorders of Pregnancy: A Systematic Review and Narrative Synthesis of Clinical Practice Guidelines",
+   "organisme": "Mudhune, Wiafe et Oosthuizen",
+   "reference": "Prépublication Research Square, février 2026 ; tableau qui résume la directive no 426 de la SOGC (2022)",
+   "annee": 2026,
+   "rang": 5,
+   "type": "Revue systématique, prépublication",
+   "liens": {
+    "texte_integral": "https://doi.org/10.21203/rs.3.rs-8889945/v1"
+   },
+   "langue": "anglais",
+   "portee": "International."
+  },
+  {
+   "id": "SRC-SCP-SYPHILIS-CONGENITALE",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Congenital syphilis: No longer just of historical interest",
+   "organisme": "Société canadienne de pédiatrie (SCP)",
+   "reference": "Document de principes, page consultée le 26 décembre 2026",
+   "annee": 2026,
+   "rang": 2,
+   "type": "Document de principes",
+   "liens": {
+    "texte_integral": "https://cps.ca/en/documents/position/congenital-syphilis"
+   },
+   "langue": "anglais",
+   "portee": "Canada."
   }
  ],
  "extraits": [
@@ -719,15 +755,6 @@
    "lieu": "Rec. 1.1.2",
    "citation": [
     "Advise pregnant women at high risk of pre-eclampsia to take 75 mg to 150 mg of aspirin daily from 12 weeks until the birth of the baby. Women at high risk are those with any of the following: hypertensive disease during a previous pregnancy chronic kidney disease autoimmune disease such as systemic lupus erythematosus or antiphospholipid syndrome type 1 or type 2 diabetes chronic hypertension."
-   ]
-  },
-  {
-   "id": "n-labetalol",
-   "source": "SRC-NICE-NG133",
-   "lieu": "Rec. 1.4 et 1.5",
-   "citation": [
-    "Consider nifedipine for women in whom labetalol is not suitable, and methyldopa if labetalol or nifedipine are not suitable.",
-    "Aim for BP of 135/85 mmHg or less"
    ]
   },
   {
@@ -1789,22 +1816,6 @@
    ]
   },
   {
-   "id": "e-rh",
-   "source": "SRC-FMPE-DEBUT-GROSSESSE-2024",
-   "lieu": "Renseignements généraux, point 19",
-   "citation": [
-    "recommande une dose minimale de 120 mcg de WinRho en 72 heures chez les patientes de statut Rh négatif présentant une perte de grossesse spontanée ou provoquée au cours des 12 premières semaines de gestation ou à la suite d’une grossesse extra-utérine"
-   ]
-  },
-  {
-   "id": "e-rh2",
-   "source": "SRC-FMPE-DEBUT-GROSSESSE-2024",
-   "lieu": "Renseignements généraux, point 19",
-   "citation": [
-    "ne recommandent ni le dosage des immunoglobulines anti-D ni leur administration avant 12 semaines de grossesse"
-   ]
-  },
-  {
    "id": "e-choix",
    "source": "SRC-FMPE-DEBUT-GROSSESSE-2024",
    "lieu": "Renseignements généraux, points 20 et 21",
@@ -1883,6 +1894,62 @@
    "lieu": "Virus respiratoire syncytial",
    "citation": [
     "(Abrysvo) pour les femmes enceintes, à administrer entre la 32e et la 36e semaine de gestation"
+   ]
+  },
+  {
+   "id": "hg-seuil",
+   "source": "SRC-REVUE-HTA-GROSSESSE-2026",
+   "lieu": "Tableau, directive no 426 de la SOGC",
+   "citation": [
+    "Hypertensive Disorders of Pregnancy; Diagnosis, Prediction, 202 2 Unspecifi c HDP SOGC Canada Recommendation: Strong, moderate SBP ≥140 mmHg or DBP ≥ 90 mmHg"
+   ]
+  },
+  {
+   "id": "hg-cible",
+   "source": "SRC-REVUE-HTA-GROSSESSE-2026",
+   "lieu": "Tableau, directive no 426 de la SOGC",
+   "citation": [
+    "Labetalol, extended release nifedipine, methyldopa Recommendation: Strong, moderate DBP 85 mmHg"
+   ]
+  },
+  {
+   "id": "sy-repeter",
+   "source": "SRC-SCP-SYPHILIS-CONGENITALE",
+   "lieu": "Dépistage",
+   "citation": [
+    "At a minimum, syphilis serology is recommended at the time of the first prenatal visit, with recommendations for repeat testing at 28 to 32 weeks and at delivery in areas with outbreaks or for individuals with ongoing risk of infection"
+   ]
+  },
+  {
+   "id": "hc-toutes",
+   "source": "SRC-FMPE-HEPATITE-C-2025",
+   "lieu": "Point 12b",
+   "citation": [
+    "recommande le dépistage universel du VHC et le test de détection des anticorps du VHC pendant le premier trimestre de chaque grossesse"
+   ]
+  },
+  {
+   "id": "rh-moins8",
+   "source": "SRC-SOGC-448-RH-2024",
+   "lieu": "Recommandation 8",
+   "citation": [
+    "à moins de 8 semaines d'aménorrhée chez une personne RhD négatif non sensibilisée, il est recommandé de ne pas administrer d'immunoglobulines anti-D"
+   ]
+  },
+  {
+   "id": "rh-812",
+   "source": "SRC-SOGC-448-RH-2024",
+   "lieu": "Recommandation 9",
+   "citation": [
+    "entre 8 et 12 semaines d'aménorrhée chez une personne RhD négatif non sensibilisée, il est recommandé de ne pas administrer d'immunoglobulines anti-D. Chez les personnes qui ont une faible tolèrance au risque, les immunoglobulines anti-D peuvent être envisagées"
+   ]
+  },
+  {
+   "id": "rh-12",
+   "source": "SRC-SOGC-448-RH-2024",
+   "lieu": "Recommandation 10",
+   "citation": [
+    "après 12 semaines d'aménorrhée chez une personne RhD négatif non sensibilisée, il est recommandé d'administrer 300 mcg d'immunoglobulines anti-D"
    ]
   }
  ]

@@ -1,0 +1,39 @@
+# Chaque mardi matin, visite les liens des sources de la section CMFC. S'il en manque, ouvre un ticket (ou met à jour celui qui est
+# ouvert) ; si tout répond, ferme le ticket. Ne modifie jamais le site. À la main : onglet « Actions », « Run workflow ».
+name: Vérifier les liens du CMFC
+on:
+  schedule:
+    - cron: '43 10 * * 2' # mardi, vers 6 h au Québec
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: verifier-liens-cmfc
+  cancel-in-progress: true
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Visiter les liens
+        id: liens
+        run: node outils/cmfc/verifier-liens.mjs rapport-liens.md
+      - name: Ouvrir, mettre à jour ou fermer le ticket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEMES: ${{ steps.liens.outputs.problemes }}
+        run: |
+          TITRE="Liens des sources CMFC à corriger"
+          NUMERO=$(gh issue list --state open --search "in:title \"$TITRE\"" --json number,title --jq "map(select(.title == \"$TITRE\")) | .[0].number // empty")
+          if [ "${PROBLEMES:-0}" -gt 0 ]; then
+            if [ -n "$NUMERO" ]; then gh issue edit "$NUMERO" --body-file rapport-liens.md
+            else gh issue create --title "$TITRE" --body-file rapport-liens.md; fi
+          elif [ -n "$NUMERO" ]; then
+            gh issue close "$NUMERO" --comment "Tous les liens vérifiables répondent cette semaine."
+          fi
+          cat rapport-liens.md >> "$GITHUB_STEP_SUMMARY"

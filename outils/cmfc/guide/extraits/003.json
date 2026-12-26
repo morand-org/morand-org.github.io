@@ -197,6 +197,24 @@
    },
    "langue": "français",
    "portee": "Canada"
+  },
+  {
+   "id": "SRC-OMS-HEMOGLOBINE-2024",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-26"
+   },
+   "titre": "Guideline on haemoglobin cutoffs to define anaemia in individuals and populations",
+   "organisme": "Organisation mondiale de la Santé (OMS)",
+   "reference": "Genève, 2024",
+   "annee": 2024,
+   "rang": 3,
+   "type": "Ligne directrice",
+   "liens": {
+    "texte_integral": "https://www.who.int/publications-detail-redirect/9789240088542"
+   },
+   "langue": "anglais",
+   "portee": "International."
   }
  ],
  "extraits": [
@@ -1151,6 +1169,22 @@
    "lieu": "Point 14",
    "citation": [
     "celles qui ont ≥ 50 ans ou de forts antécédents familiaux de cancer colorectal"
+   ]
+  },
+  {
+   "id": "oms-enfant",
+   "source": "SRC-OMS-HEMOGLOBINE-2024",
+   "lieu": "Tableau 2",
+   "citation": [
+    "Children, 6–23 months <105 Children, 24–59 months <110"
+   ]
+  },
+  {
+   "id": "oms-grave",
+   "source": "SRC-OMS-HEMOGLOBINE-2024",
+   "lieu": "Tableau 3",
+   "citation": [
+    "Children, 6–23 months ≥105 95–104 70–94 <70 Children, 24–59 months ≥110"
    ]
   }
  ]
