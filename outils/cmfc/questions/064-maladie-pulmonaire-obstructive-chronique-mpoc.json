@@ -21,10 +21,10 @@
           "choix": [
             "Son tabagisme d'un paquet par jour depuis 40 ans",
             "Sa toux matinale et son essoufflement à l'effort",
-            "Son hypertension traitée depuis plusieurs années",
-            "Sa saturation de 96 % à l'air ambiant",
-            "Son absence de sibilances à l'auscultation",
-            "Son âge de 58 ans, pris isolément"
+            "Son expiration prolongée à l'examen",
+            "L'absence d'allergie dans son passé",
+            "Ses antihypertenseurs, qui peuvent faire tousser",
+            "Sa baisse d'endurance, attendue à 58 ans"
           ],
           "bonnes": [
             0,
@@ -33,10 +33,10 @@
           "a_choisir": 2,
           "explication": "Le CMFC demande de soupçonner une MPOC devant une toux prolongée ou récidivante, une dyspnée ou une baisse de la tolérance à l'effort, particulièrement chez le fumeur. Selon la Société canadienne de thoracologie (SCT, 2023), beaucoup de personnes atteintes ne sont pas diagnostiquées, même si elles ont des symptômes, et la spirométrie est sous-utilisée chez les patients symptomatiques, surtout ceux qui ont des antécédents de tabagisme.",
           "pourquoi_pas": {
-            "2": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
-            "3": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
-            "4": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent.",
-            "5": "Cet élément n'oriente pas vers une MPOC ; ce sont ses symptômes respiratoires et son tabagisme qui comptent."
+            "2": "C'est un signe utile, mais il vient de l'examen, pas de l'histoire.",
+            "3": "Elle rend l'asthme moins probable, sans évoquer à elle seule une MPOC.",
+            "4": "Un IECA cause une toux sèche, sans dyspnée d'effort progressive.",
+            "5": "S'essouffler à un étage n'est pas normal à cet âge."
           },
           "sources": [
             {
@@ -46,7 +46,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -290,20 +290,20 @@
           "enonce": "Quelle approche de son tabagisme est la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "L'encourager à arrêter et lui offrir une aide reconnue",
-            "Lui conseiller de réduire à dix cigarettes par jour",
-            "Lui proposer la cigarette électronique d'emblée",
-            "Attendre qu'il ait cessé avant de traiter sa MPOC",
-            "Reporter la discussion à la prochaine exacerbation"
+            "Lui faire réduire sa consommation avant de fixer une date",
+            "Lui proposer la cigarette électronique en premier",
+            "Commencer l'inhalateur et attendre son effet",
+            "Lui montrer sa spirométrie pour le convaincre"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le Groupe d'étude canadien sur les soins de santé préventifs (GÉCSSP, 2025) recommande d'encourager toute personne qui fume la cigarette à arrêter et de lui offrir une ou plusieurs interventions reconnues (recommandation forte), choisies avec elle ; les pharmacothérapies retenues sont le bupropion, la cytisine, la thérapie de remplacement de la nicotine et la varénicline. Il suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances.",
+          "explication": "On encourage toute personne qui fume à arrêter et on lui offre une aide reconnue, choisie avec elle : counseling, médicament ou les deux.",
           "pourquoi_pas": {
-            "1": "Le GÉCSSP recommande d'encourager l'arrêt et d'offrir une intervention reconnue.",
-            "2": "Le GÉCSSP suggère de ne pas utiliser la cigarette électronique pour cesser de fumer, sauf dans certaines circonstances.",
-            "3": "Le counseling sur l'arrêt tabagique fait partie de la prise en charge globale de la MPOC ; le traitement ne l'attend pas.",
-            "4": "L'arrêt s'encourage dès maintenant, chez toute personne qui fume."
+            "1": "Il est prêt : on offre l'aide à l'arrêt maintenant.",
+            "2": "Elle n'est pas une aide à privilégier ; on offre d'abord les moyens reconnus.",
+            "3": "Les deux se font en même temps ; l'arrêt ralentit la maladie.",
+            "4": "Il est déjà prêt ; il lui faut un traitement et un soutien."
           },
           "sources": [
             {
@@ -321,7 +321,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -655,20 +655,20 @@
           "enonce": "Quand faut-il discuter avec lui de ses volontés sur l'intensité de ses soins ? Choisissez-en UNE.",
           "choix": [
             "Maintenant, puis à chaque changement de son état",
-            "Lors de sa prochaine exacerbation grave",
-            "Quand il ne pourra plus décider lui-même",
-            "Seulement si sa fille le demande par écrit",
-            "À son admission aux soins intensifs"
+            "À la prochaine exacerbation, quand le choix sera concret",
+            "Après une rencontre avec sa fille, pour connaître son avis",
+            "Une fois l'effet de l'oxygène connu",
+            "Quand il abordera lui-même la fin de vie"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le CMFC demande de discuter, de documenter et de réévaluer périodiquement le niveau de soins des patients atteints de MPOC terminale, particulièrement quand leur état est stable. Choisir avec soin (2024) recommande de ne pas retarder la planification préalable des soins : elle convient tôt, de façon répétée et à mesure que la situation change.",
+          "explication": "Le niveau de soins se discute quand l'état est stable, se note au dossier et se revoit périodiquement.",
           "pourquoi_pas": {
-            "1": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
-            "2": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
-            "3": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change.",
-            "4": "La planification ne se retarde pas : elle se fait pendant que son état est stable, puis se reprend à mesure que la situation change."
+            "1": "L'essoufflement et l'urgence empêchent une vraie discussion.",
+            "2": "Il est lucide : on commence par lui.",
+            "3": "La discussion ne dépend pas de ce traitement.",
+            "4": "Bien des patients attendent que le médecin en parle."
           },
           "nuance_qc": "Au Québec, la discussion porte sur les niveaux de soins. L'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue, les options appropriées et leurs conséquences. Le niveau de soins se révise à tout changement de l'état de santé, à la demande de la personne ou de son représentant, ou périodiquement (par exemple chaque année) quand l'état est stable.",
           "sources": [
@@ -683,7 +683,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -700,22 +700,22 @@
           "choix": [
             "Ses volontés sur une éventuelle intubation",
             "La personne qui décidera s'il devient inapte",
-            "La date de sa dernière spirométrie",
-            "Ses habitudes de sommeil au CHSLD",
-            "Le coût de ses médicaments inhalés",
-            "Ses antécédents chirurgicaux anciens"
+            "Son avis sur un transfert en soins palliatifs",
+            "L'effet de l'oxygène sur son essoufflement",
+            "Le désir de sa fille d'être présente la nuit",
+            "Les raisons pour lesquelles il mange moins"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon Choisir avec soin (2024), la planification préalable des soins comprend le choix d'un mandataire et la communication des valeurs et des volontés pour les soins médicaux. Le modèle de l'Association canadienne de soins palliatifs reconnaît le droit de désigner un mandataire et de faire consigner ses volontés pour le guider si la personne devient inapte.",
+          "explication": "La planification préalable porte sur les valeurs et les volontés de la personne, et sur le choix de la personne qui parlera pour elle.",
           "pourquoi_pas": {
-            "2": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
-            "3": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
-            "4": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui.",
-            "5": "Cet élément ne précise ni ses volontés de soins ni la personne qui décidera pour lui."
+            "2": "La question suit ses valeurs et ses volontés.",
+            "3": "Il concerne le traitement, pas la planification.",
+            "4": "Il aide l'organisation, sans dire ce qu'il veut.",
+            "5": "Elles sont à évaluer à un autre moment."
           },
           "nuance_qc": "Au Québec, la discussion porte sur les niveaux de soins. L'INESSS les définit comme l'expression des valeurs et des volontés du patient sous forme d'objectifs de soins, issue d'une discussion avec le médecin sur l'évolution attendue, les options appropriées et leurs conséquences. Le niveau de soins se révise à tout changement de l'état de santé, à la demande de la personne ou de son représentant, ou périodiquement (par exemple chaque année) quand l'état est stable.",
           "sources": [
@@ -734,7 +734,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -804,20 +804,20 @@
           "enonce": "Sur quelle mesure repose l'évaluation de la sévérité de son obstruction ? Choisissez-en UNE.",
           "choix": [
             "Le VEMS après bronchodilatateur",
-            "La CVF avant bronchodilatateur",
-            "Le débit de pointe du matin",
-            "La saturation au repos",
-            "Le score CAT seulement"
+            "Le rapport VEMS/CVF après bronchodilatateur",
+            "Le score CAT des trois derniers mois",
+            "Le nombre d'exacerbations par année",
+            "La saturation après une marche"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la SCT (2023), la sévérité de l'obstruction des voies aériennes dans la MPOC s'évalue par l'ampleur de la baisse du VEMS après bronchodilatateur.",
+          "explication": "La sévérité de l'obstruction se mesure par la baisse du VEMS après bronchodilatateur. Les symptômes et les exacerbations s'évaluent à part.",
           "pourquoi_pas": {
-            "1": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
-            "2": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
-            "3": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur.",
-            "4": "La sévérité de l'obstruction s'évalue par la baisse du VEMS après bronchodilatateur."
+            "1": "Il établit le diagnostic, pas la sévérité.",
+            "2": "Il mesure l'effet des symptômes, pas l'obstruction.",
+            "3": "Il évalue le risque et guide le traitement.",
+            "4": "Elle renseigne sur les échanges gazeux."
           },
           "sources": [
             {
@@ -827,7 +827,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -844,22 +844,22 @@
           "choix": [
             "Sa technique d'inhalation",
             "La prise régulière de ses inhalateurs",
-            "Son taux sérique de théophylline",
-            "Sa radiographie pulmonaire",
-            "Son dosage d'alpha-1-antitrypsine",
-            "Son échocardiographie"
+            "Son VEMS",
+            "Son taux d'éosinophiles",
+            "Son besoin d'oxygène à domicile",
+            "Sa radiographie pulmonaire"
           ],
           "bonnes": [
             0,
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon la SCT (2023), l'éducation à l'autogestion comprend l'optimisation et la révision régulière de la technique d'inhalation, l'évaluation et la révision de l'observance, les techniques de respiration et de toux, la reconnaissance précoce des exacerbations et, au besoin, un plan d'action écrit.",
+          "explication": "La technique et l'observance se revoient à chaque visite : une mauvaise technique ressemble à un échec du traitement.",
           "pourquoi_pas": {
-            "2": "Cet élément ne fait pas partie de la révision du traitement à chaque visite.",
-            "3": "Cet élément ne fait pas partie de la révision du traitement à chaque visite.",
-            "4": "Cet élément ne fait pas partie de la révision du traitement à chaque visite.",
-            "5": "Cet élément ne fait pas partie de la révision du traitement à chaque visite."
+            "2": "On ne refait pas la spirométrie à chaque visite chez une personne stable.",
+            "3": "Il sert à décider d'un corticostéroïde inhalé, pas à chaque visite.",
+            "4": "Sa saturation est de 97 %.",
+            "5": "Elle n'est pas indiquée sans changement."
           },
           "sources": [
             {
@@ -869,7 +869,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -885,20 +885,20 @@
           "enonce": "Quel outil l'aidera le plus à réagir tôt à une prochaine exacerbation ? Choisissez-en UN.",
           "choix": [
             "Un plan d'action écrit en cas d'exacerbation",
-            "Une réserve d'antibiotique sans consignes",
-            "Une spirométrie à domicile chaque semaine",
-            "Un rendez-vous de suivi aux deux ans",
-            "Un oxymètre à porter jour et nuit"
+            "Une prescription de prednisone sans consignes",
+            "Un oxymètre avec un seuil d'appel",
+            "Un appel mensuel de la clinique",
+            "Un journal de ses pas quotidiens"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon la SCT (2023), l'éducation à l'autogestion comprend la reconnaissance précoce des exacerbations et un plan d'action écrit pour les exacerbations, mis en œuvre au besoin.",
+          "explication": "Un plan d'action écrit indique les signes d'aggravation, les médicaments à prendre et quand consulter.",
           "pourquoi_pas": {
-            "1": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
-            "2": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
-            "3": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit.",
-            "4": "L'éducation à l'autogestion décrite par la SCT prévoit la reconnaissance précoce des exacerbations et un plan d'action écrit."
+            "1": "Le médicament sans plan mène à un usage inadéquat.",
+            "2": "La saturation peut rester normale au début d'une exacerbation.",
+            "3": "L'appel peut manquer le début de l'épisode.",
+            "4": "Il suit l'activité, sans dire quoi faire."
           },
           "sources": [
             {
@@ -908,7 +908,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

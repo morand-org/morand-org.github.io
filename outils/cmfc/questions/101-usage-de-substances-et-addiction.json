@@ -167,20 +167,20 @@
      "enonce": "Sa fille vous demande chez qui l'alcool devrait être dépisté. Que lui répondez-vous ? Choisissez-en UNE.",
      "choix": [
       "Chez chaque patient, de routine",
-      "Seulement si l'haleine sent l'alcool",
-      "Seulement avant une chirurgie",
-      "Seulement après une première chute",
-      "Seulement chez les jeunes adultes"
+      "Chez les patients qui ont un problème de foie",
+      "Chez les patients qui ont fait une chute",
+      "Chez ceux qui abordent eux-mêmes le sujet",
+      "Chez les adultes de moins de 65 ans"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent de dépister de façon systématique, chez tous les patients, une consommation d'alcool au-delà des limites à faible risque. Certaines situations, comme une chute, une perte de mémoire ou une hypertension qui s'aggrave, doivent aussi déclencher un dépistage, peu importe la date du dernier.",
+     "explication": "On dépiste de façon systématique la consommation d'alcool au-delà des limites à faible risque, à tout âge.",
      "pourquoi_pas": {
-      "1": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
-      "2": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
-      "3": "Le dépistage est recommandé chez tous les patients, de façon systématique.",
-      "4": "Le dépistage est recommandé chez tous les patients, de façon systématique."
+      "1": "Le dépistage vise à agir avant les complications.",
+      "2": "On manquerait la plupart des personnes à risque.",
+      "3": "La honte empêche souvent d'en parler.",
+      "4": "Les aînés sont plus sensibles à l'alcool, comme sa mère."
      },
      "sources": [
       {
@@ -194,7 +194,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -217,20 +217,20 @@
      "enonce": "Quel outil vous aide à choisir le contexte de son sevrage ? Choisissez-en UNE.",
      "choix": [
       "L'échelle PAWSS",
-      "Le questionnaire CRAFFT",
-      "L'échelle de Glasgow",
-      "Le score CHA2DS2-VASc",
-      "Le questionnaire PHQ-9"
+      "L'échelle CIWA-Ar",
+      "Le questionnaire AUDIT",
+      "Le questionnaire CAGE",
+      "Le score de Child-Pugh"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) recommandent d'utiliser l'échelle PAWSS (Prediction of Alcohol Withdrawal Severity Scale), un outil validé qui évalue le risque de complications graves du sevrage d'alcool, pour choisir la trajectoire de prise en charge du sevrage la plus appropriée. Le CRAFFT sert plutôt au dépistage de l'alcool chez les jeunes.",
+     "explication": "L'échelle PAWSS évalue le risque de complications graves du sevrage. Ses convulsions passées indiquent un sevrage à l'hôpital.",
      "pourquoi_pas": {
-      "1": "Le CRAFFT sert au dépistage de l'alcool chez les jeunes.",
-      "2": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool.",
-      "3": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool.",
-      "4": "Cet outil ne sert pas à prédire les complications du sevrage d'alcool."
+      "1": "Elle mesure la gravité d'un sevrage en cours, sans prédire les complications.",
+      "2": "Il dépiste une consommation à risque.",
+      "3": "Il dépiste un trouble, sans guider le lieu du sevrage.",
+      "4": "Il évalue la gravité d'une cirrhose."
      },
      "sources": [
       {
@@ -244,7 +244,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -313,12 +313,12 @@
       "ALT, AST et GGT",
       "La créatinine et le DFG",
       "Les sérologies VIH et hépatite C",
-      "Une échographie cardiaque",
-      "Une densitométrie osseuse",
-      "Un dosage de la vitamine D",
-      "Une coloscopie de dépistage",
-      "Un électroencéphalogramme",
-      "Une épreuve d'effort"
+      "Un dosage de l'ammoniaque",
+      "Une TDM cérébrale",
+      "Une alphafœtoprotéine",
+      "Une gastroscopie",
+      "Une biopsie du foie",
+      "Un électroencéphalogramme"
      ],
      "bonnes": [
       0,
@@ -326,14 +326,14 @@
       2
      ],
      "a_choisir": 3,
-     "explication": "Selon le guide rapide des lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024), l'évaluation d'un trouble lié à l'usage d'alcool comprend une anamnèse de la consommation de substances, avec une attention particulière aux autres sédatifs (p. ex. opioïdes, benzodiazépines), un examen physique complet pour rechercher les complications médicales et des analyses : ALT, AST, GGT, créatinine et DFG, VGM, dépistage urinaire de drogues, VIH et hépatite C.",
+     "explication": "Le bilan comprend les enzymes hépatiques, la fonction rénale et le dépistage du VIH et des hépatites. Le DFG et le foie guident aussi le choix du médicament.",
      "pourquoi_pas": {
-      "3": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool.",
-      "4": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool.",
-      "5": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool.",
-      "6": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool.",
-      "7": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool.",
-      "8": "Cet examen ne fait pas partie de la recherche initiale des complications de l'alcool."
+      "3": "Il n'aide pas chez une personne orientée.",
+      "4": "Elle n'est pas indiquée sans signe neurologique.",
+      "5": "Elle n'est pas un test de départ.",
+      "6": "Elle se fait en cas de saignement ou de cirrhose.",
+      "7": "Elle n'est pas un premier examen.",
+      "8": "La convulsion s'explique par le sevrage de l'an dernier."
      },
      "sources": [
       {
@@ -343,7 +343,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -457,10 +457,10 @@
      "choix": [
       "L'inclure dans le plan, si elle le veut",
       "Des groupes d'entraide comme les AA",
-      "Surveiller ses appels et ses courriels",
-      "Lui retirer l'accès à son argent",
-      "Exiger un test d'haleine chaque soir",
-      "Éviter d'en parler avec elle"
+      "Vérifier chaque soir qu'elle n'a pas bu",
+      "Lui donner lui-même ses médicaments, sans son accord",
+      "Éviter le sujet pour ne pas la tenter",
+      "La menacer de partir si elle rechute"
      ],
      "bonnes": [
       0,
@@ -469,10 +469,10 @@
      "a_choisir": 2,
      "explication": "Les lignes directrices de la Colombie-Britannique sur la consommation d'alcool à risque élevé et le trouble lié à l'usage d'alcool (2024) encouragent, dans la mesure du possible, la participation de la famille et de l'entourage à la planification du traitement et aux décisions, quand la patiente le juge approprié. Elles suggèrent aussi d'offrir à chaque patient ayant un trouble lié à l'usage d'alcool de l'information et une orientation vers des services de soutien par les pairs (groupes d'entraide comme les AA), de réduction des méfaits et de rétablissement dans la communauté, en plus du counseling et de la thérapie de groupe.",
      "pourquoi_pas": {
-      "2": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
-      "3": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
-      "4": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié.",
-      "5": "La ligne directrice encourage plutôt la participation des proches au plan de traitement, quand la patiente le juge approprié."
+      "2": "La surveillance crée des conflits et remplace le soutien.",
+      "3": "L'aide se fait avec elle.",
+      "4": "Le silence isole ; ils peuvent en parler avec respect.",
+      "5": "La rechute fait partie de la maladie, et la menace la pousse à la cacher."
      },
      "sources": [
       {
@@ -486,7 +486,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -620,12 +620,12 @@
       "Une trousse de naloxone à emporter",
       "Du matériel de consommation stérile",
       "De l'information sur les surdoses",
-      "Un test d'urine à chaque visite",
-      "Un contrat signé de non-consommation",
-      "Un arrêt du traitement s'il consomme",
-      "Une consigne de consommer seul",
-      "Une hospitalisation obligatoire",
-      "Un signalement à la police"
+      "Des tests d'urine avant chaque ordonnance",
+      "Un conseil de consommer seul, à l'abri",
+      "Une ordonnance de clonazépam pour remplacer celui de la rue",
+      "Un sevrage rapide sans traitement de maintien",
+      "L'arrêt du suivi s'il consomme de nouveau",
+      "Un congé de travail obligatoire"
      ],
      "bonnes": [
       0,
@@ -635,12 +635,12 @@
      "a_choisir": 3,
      "explication": "Selon la ligne directrice nationale sur le trouble lié à l'usage d'opioïdes (ICRAS, mise à jour 2024), des stratégies de réduction des méfaits doivent être offertes dans le continuum de soins des patients ayant un trouble lié à l'usage d'opioïdes, notamment du matériel de consommation stérile, de l'éducation à la prévention des surdoses et l'accès à des trousses de naloxone à emporter.",
      "pourquoi_pas": {
-      "3": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
-      "4": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
-      "5": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
-      "6": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
-      "7": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées.",
-      "8": "Cette mesure ne fait pas partie des stratégies de réduction des méfaits recommandées."
+      "3": "Ils aident au suivi, sans réduire les méfaits.",
+      "4": "Personne ne pourrait lui donner de la naloxone.",
+      "5": "Avec un opioïde, elle augmente le risque de dépression respiratoire.",
+      "6": "La tolérance chute, et le risque de décès par surdose augmente.",
+      "7": "La rupture du lien augmente le danger.",
+      "8": "Il ne réduit pas le risque de surdose."
      },
      "sources": [
       {
@@ -650,7 +650,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

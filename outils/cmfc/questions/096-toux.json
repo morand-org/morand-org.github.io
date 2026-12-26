@@ -118,19 +118,19 @@
      ],
      "enonce": "Combien de temps lui annoncez-vous que la toux peut durer en moyenne ? Choisissez-en UNE.",
      "choix": [
-      "Environ cinq jours",
+      "Environ une semaine",
       "Environ dix-huit jours",
-      "Environ huit semaines",
-      "Environ trois mois"
+      "Environ cinq semaines",
+      "Environ huit semaines"
      ],
      "bonnes": [
       1
      ],
      "explication": "La toux virale dure en moyenne 18 jours et peut se prolonger jusqu'à six semaines. L'annoncer réduit les consultations et les demandes d'antibiotique.",
      "pourquoi_pas": {
-      "0": "Cette attente mènerait à une demande d'antibiotique.",
-      "2": "À huit semaines, la toux est chronique et exige un bilan.",
-      "3": "Une telle durée demande une investigation."
+      "0": "L'attente trop courte mène à une consultation et à un antibiotique inutile.",
+      "2": "Le délai est possible, mais plus long que la moyenne.",
+      "3": "Une toux de plus de huit semaines est chronique et s'évalue."
      },
      "sources": [
       {
@@ -148,7 +148,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -261,19 +261,19 @@
      ],
      "enonce": "Quelle place donnez-vous à l'arrêt du ramipril ? Choisissez-en UNE.",
      "choix": [
-      "Le cesser et revoir le patient dans trois mois",
-      "Le garder à dose double pendant l'investigation",
+      "Le cesser et investiguer si la toux dure plus d'un mois",
+      "Le garder, car la toux est apparue après quatre ans",
       "Le remplacer, sans retarder l'investigation",
-      "Le cesser et annuler les examens si la toux diminue"
+      "Le remplacer et revoir le patient dans trois mois"
      ],
      "bonnes": [
       2
      ],
      "explication": "Un inhibiteur de l'enzyme de conversion peut causer une toux et peut être remplacé. Il ne faut toutefois pas lui attribuer la toux avant d'avoir cherché les autres causes, surtout avec des signaux d'alarme.",
      "pourquoi_pas": {
-      "0": "Ce délai retarderait le diagnostic d'un cancer.",
-      "1": "Augmenter la dose n'a pas d'utilité diagnostique.",
-      "3": "Une amélioration ne règle pas les signaux d'alarme."
+      "0": "Les signaux d'alarme imposent une investigation immédiate.",
+      "1": "Une toux liée au ramipril peut survenir tard ; le remplacement est raisonnable.",
+      "3": "Le délai retarde un diagnostic peut-être grave."
      },
      "sources": [
       {
@@ -287,7 +287,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -621,9 +621,9 @@
      ],
      "enonce": "Le pneumothorax est traité et guéri. Quel conseil réduit le plus le risque de récidive ? Choisissez-en UNE.",
      "choix": [
-      "Prendre un antitussif au moindre rhume",
-      "Faire des exercices de respiration profonde",
-      "Recevoir un antibiotique chaque hiver",
+      "Éviter l'avion durant les cinq prochaines années",
+      "Cesser la course et les sports d'endurance",
+      "Prendre un bronchodilatateur avant l'effort",
       "Cesser de fumer du tabac et du cannabis"
      ],
      "bonnes": [
@@ -631,9 +631,9 @@
      ],
      "explication": "Le tabagisme augmente le risque de pneumothorax. L'arrêt diminue le risque d'un autre épisode.",
      "pourquoi_pas": {
-      "0": "La toux n'est pas la cause principale.",
-      "1": "Ils n'ont pas montré cet effet.",
-      "2": "Une infection n'est pas en cause."
+      "0": "L'avion est à éviter jusqu'à la guérison confirmée, pas des années.",
+      "1": "L'effort n'augmente pas le risque de récidive.",
+      "2": "Il n'a pas de maladie des bronches."
      },
      "sources": [
       {
@@ -643,7 +643,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

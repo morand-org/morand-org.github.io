@@ -592,19 +592,19 @@
      ],
      "enonce": "Que faites-vous immédiatement ? Choisissez-en UNE.",
      "choix": [
-      "Ouvrir une fenêtre et terminer l'examen",
+      "Éteindre l'appareil, ouvrir les fenêtres et rester avec eux",
       "Faire sortir tout le monde et appeler le 911",
-      "Éteindre l'appareil et rappeler demain",
-      "Conduire le couple à la pharmacie voisine"
+      "Mesurer la saturation et partir si elle est basse",
+      "Les conduire vous-même à l'urgence en auto"
      ],
      "bonnes": [
       1
      ],
      "explication": "On évacue d'abord, y compris soi-même, puis on appelle les secours. On vérifie que chacun respire bien et on donne de l'oxygène dès qu'il est disponible.",
      "pourquoi_pas": {
-      "0": "L'exposition continuerait pour tous, y compris le médecin.",
-      "2": "Les symptômes exigent une évaluation immédiate.",
-      "3": "Ils doivent être évalués à l'urgence."
+      "0": "Tous demeurent exposés au gaz pendant ce temps.",
+      "2": "L'oxymètre lit une valeur faussement normale.",
+      "3": "Les secours apportent l'oxygène et vérifient les lieux."
      },
      "sources": [
       {
@@ -618,7 +618,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

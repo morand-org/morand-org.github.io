@@ -20,20 +20,20 @@
      "enonce": "Quelle information obtenez-vous en priorité de sa conjointe ? Choisissez-en UNE.",
      "choix": [
       "L'heure où il a été vu normal la dernière fois",
-      "La date de son dernier examen complet de la vue",
-      "La dernière fois où il a pris son gliclazide",
-      "Ses antécédents familiaux d'AVC précoce",
-      "La durée de son hypertension artérielle"
+      "L'heure à laquelle elle a appelé l'ambulance",
+      "L'heure de sa dernière dose de gliclazide",
+      "La durée de la faiblesse avant l'arrivée",
+      "La présence d'un mal de tête ce matin"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'évaluation initiale tient compte de l'heure du début des symptômes. L'admissibilité à la thrombolyse se calcule à partir de l'heure du début ou, à défaut, de la dernière fois où la personne a été vue normale (4,5 heures pour la thrombolyse intraveineuse).",
+     "explication": "L'admissibilité à la thrombolyse se calcule à partir du début des symptômes ou, à défaut, du dernier moment où la personne a été vue normale.",
      "pourquoi_pas": {
-      "1": "Cette information n'influence pas le traitement de la phase aiguë.",
-      "2": "L'heure du gliclazide est utile, mais la glycémie capillaire répond tout de suite à cette question.",
-      "3": "Les antécédents familiaux ne changent rien à la prise en charge immédiate.",
-      "4": "Ce facteur de risque se précise plus tard ; il ne détermine pas l'admissibilité aux traitements urgents."
+      "1": "Le délai de traitement se calcule à partir du dernier moment normal.",
+      "2": "La glycémie se mesure au chevet ; elle ne fixe pas la fenêtre de traitement.",
+      "3": "Elle dépend du début, qu'il faut établir avec précision.",
+      "4": "Il peut évoquer une hémorragie, que l'imagerie montrera."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -242,20 +242,20 @@
      "enonce": "Que faites-vous en premier au sujet de la toux pendant les repas ? Choisissez-en UNE.",
      "choix": [
       "Faire évaluer sa déglutition avant toute prise orale",
-      "Lui prescrire un antibiotique en prévention",
-      "Écraser ses comprimés dans du jus",
-      "Lui donner un antitussif avant les repas",
-      "Lui prescrire un inhibiteur de la pompe à protons le soir"
+      "Donner ses repas en purée jusqu'à l'évaluation",
+      "Épaissir ses liquides et poursuivre les comprimés",
+      "Demander une radiographie et attendre le résultat",
+      "La faire manger assise, sous surveillance"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le dépistage des troubles de la déglutition par un professionnel formé, avec un outil validé, est recommandé avant toute prise orale (médicaments, aliments, liquides). La toux pendant les repas fait craindre une dysphagie et une pneumonie d'aspiration.",
+     "explication": "Après un AVC, un dépistage de la déglutition par une personne formée est fait avant toute prise par la bouche : médicaments, aliments ou liquides.",
      "pourquoi_pas": {
-      "1": "Un antibiotique préventif ne règle pas le risque d'aspiration.",
-      "2": "Les comprimés font partie des prises orales à suspendre jusqu'à l'évaluation de la déglutition.",
-      "3": "Un antitussif masque un signe d'aspiration sans en réduire le risque.",
-      "4": "Réduire l'acidité gastrique ne prévient pas l'aspiration liée à la dysphagie."
+      "1": "Une purée peut aussi être aspirée ; rien par la bouche avant le dépistage.",
+      "2": "L'épaississement se décide après l'évaluation, et l'alendronate est risqué.",
+      "3": "L'auscultation est claire ; il faut prévenir l'aspiration.",
+      "4": "La position aide, mais ne remplace pas le dépistage."
      },
      "sources": [
       {
@@ -269,7 +269,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -376,20 +376,20 @@
      "enonce": "L'évaluation montre qu'elle ne peut pas avaler de façon sécuritaire. Comment décidez-vous d'une alimentation par sonde ? Choisissez-en UNE.",
      "choix": [
       "Avec elle et sa famille, selon ses valeurs",
-      "Selon l'avis de l'équipe soignante seule",
-      "Selon le protocole habituel de l'unité",
-      "Après avoir attendu qu'elle devienne inapte",
-      "Selon le souhait de sa fille uniquement"
+      "Selon l'état nutritionnel mesuré à une semaine",
+      "Selon l'avis de la famille, vu la dysarthrie",
+      "Selon le protocole de l'unité après un AVC",
+      "Selon le pronostic neurologique à trois mois"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'alimentation entérale est recommandée chez la personne qui ne peut pas avaler de façon sécuritaire, en collaboration avec elle et sa famille. La planification préalable des soins tient compte de ses valeurs, de ses préférences et de son pronostic, et l'équipe y invite la personne et ses proches.",
+     "explication": "La sonde est recommandée quand la personne ne peut pas avaler en sécurité, après une décision prise avec elle et sa famille.",
      "pourquoi_pas": {
-      "1": "La décision se prend avec la patiente et ses proches, pas par l'équipe seule.",
-      "2": "Un protocole ne tient pas compte de ses valeurs et de ses préférences.",
-      "3": "La planification se fait pendant qu'elle peut encore y participer.",
-      "4": "La patiente doit participer à la décision tant qu'elle en est capable."
+      "1": "La nutrition compte, mais la décision commence par la personne.",
+      "2": "Une difficulté à articuler n'est pas une inaptitude.",
+      "3": "Le protocole guide le soin, sans remplacer le choix de la personne.",
+      "4": "L'incertitude ne justifie pas d'attendre."
      },
      "sources": [
       {
@@ -403,7 +403,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -477,20 +477,20 @@
      "enonce": "Comment répondez-vous à sa question sur la récupération ? Choisissez-en UNE.",
      "choix": [
       "Par une information fiable, reprise à chaque rencontre",
-      "En évitant le sujet pour ne pas l'inquiéter",
-      "En lui promettant une récupération rapide",
-      "En lui disant d'attendre l'avis écrit du neurologue traitant",
-      "En lui conseillant de chercher sur Internet"
+      "Par un pronostic précis, fondé sur l'imagerie",
+      "Par une brochure à lire avant la prochaine visite",
+      "En dirigeant la question vers la physiothérapeute",
+      "En lui disant que les gains cessent après trois mois"
      ],
      "bonnes": [
       0
      ],
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), l'enseignement à la personne, à sa famille et à ses proches aidants fait partie intégrante de la réadaptation et doit être offert à chaque rencontre et lors des transitions. Les équipes offrent une information à jour, validée et fiable, qui facilite l'autogestion.",
+     "explication": "L'enseignement à la personne et à ses proches fait partie de la réadaptation et se reprend à chaque rencontre.",
      "pourquoi_pas": {
-      "1": "Éviter le sujet prive la famille d'une information dont elle a besoin.",
-      "2": "Une promesse sans fondement ne constitue pas une information fiable.",
-      "3": "L'information sur le pronostic fait partie de chaque rencontre, pas seulement de l'avis spécialisé.",
-      "4": "Une recherche non guidée ne remplace pas une information validée."
+      "1": "L'imagerie ne prédit pas la récupération d'une personne.",
+      "2": "L'écrit aide, mais ne remplace pas l'échange.",
+      "3": "L'équipe entière répond, vous compris.",
+      "4": "Les gains sont plus rapides au début, mais peuvent se poursuivre."
      },
      "sources": [
       {
@@ -500,7 +500,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -517,22 +517,22 @@
      "choix": [
       "S'il oublie de prendre ses médicaments",
       "S'il oublie ses rendez-vous médicaux",
-      "S'il cherche son souffle à l'effort",
-      "S'il se fatigue plus vite qu'avant",
-      "S'il s'étouffe en buvant de l'eau",
-      "S'il échappe des objets de la main droite"
+      "S'il pleure plus facilement qu'avant",
+      "S'il a de la difficulté à boutonner sa chemise",
+      "S'il se couche plus tôt le soir",
+      "S'il marche plus lentement qu'à l'hôpital"
      ],
      "bonnes": [
       0,
       1
      ],
      "a_choisir": 2,
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), le dépistage peut commencer en demandant à la personne et à un proche s'il y a des changements cognitifs ou fonctionnels, par exemple des doses de médicaments oubliées ou des rendez-vous manqués. On évalue ensuite l'effet des déficits sur la sécurité et les activités quotidiennes.",
+     "explication": "On demande à la personne et à un proche s'il y a un changement : doses oubliées, rendez-vous manqués, difficulté à gérer les tâches.",
      "pourquoi_pas": {
-      "2": "C'est un symptôme cardiaque ou pulmonaire, pas cognitif.",
-      "3": "La fatigue est fréquente après un AVC et ne signe pas un déclin cognitif.",
-      "4": "C'est un signe de dysphagie.",
-      "5": "C'est un effet de son hémiparésie."
+      "2": "La question cherche une dépression ou une labilité, à dépister à part.",
+      "3": "L'hémiparésie droite l'explique.",
+      "4": "La fatigue est fréquente après un AVC, sans indiquer un déclin.",
+      "5": "Le changement est moteur."
      },
      "sources": [
       {
@@ -542,7 +542,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -611,12 +611,12 @@
       "Une PA constamment sous 140/90 mm Hg",
       "Un cholestérol LDL sous 1,8 mmol/L",
       "L'arrêt du tabac",
-      "Une HbA1c sous 5 %",
-      "Une PA sous 105/65 mm Hg",
-      "Un cholestérol LDL sous 3,5 mmol/L",
-      "Un IMC sous 20 kg/m²",
-      "Une fréquence cardiaque sous 50/min",
-      "Une glycémie à jeun sous 3,5 mmol/L"
+      "Une HbA1c sous 6 %",
+      "Une PA systolique sous 110 mm Hg",
+      "Un cholestérol LDL sous 2,6 mmol/L",
+      "Un cholestérol HDL au-dessus de 1,5 mmol/L",
+      "Une perte de poids de 15 kg",
+      "Un rythme sinusal permanent"
      ],
      "bonnes": [
       0,
@@ -624,14 +624,14 @@
       2
      ],
      "a_choisir": 3,
-     "explication": "Selon les Recommandations canadiennes pour les pratiques optimales de soins de l'AVC (Cœur + AVC), après un AVC ou un ICT, le traitement antihypertenseur vise une pression constamment inférieure à 140/90 mm Hg, la statine vise un cholestérol LDL inférieur à 1,8 mmol/L, et les habitudes de vie (dont le tabagisme et l'alcool) doivent être évaluées et prises en charge.",
+     "explication": "Après un AVC ou un ICT : pression sous 140/90 mm Hg, LDL sous 1,8 mmol/L et arrêt du tabac. L'anticoagulation remplace l'AAS quand il y a une fibrillation auriculaire.",
      "pourquoi_pas": {
-      "3": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
-      "4": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
-      "5": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
-      "6": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
-      "7": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC.",
-      "8": "Cette cible n'est pas recommandée en prévention secondaire de l'AVC."
+      "3": "Elle n'est pas diabétique.",
+      "4": "La cible est trop basse et expose aux chutes et à l'hypoperfusion.",
+      "5": "La cible est insuffisante après un ICT.",
+      "6": "Le HDL n'est pas une cible de traitement.",
+      "7": "Son IMC est de 27 ; la perte n'est pas une cible chiffrée ici.",
+      "8": "L'anticoagulation prévient l'AVC, que le rythme soit rétabli ou non."
      },
      "sources": [
       {
@@ -649,7 +649,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-19",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

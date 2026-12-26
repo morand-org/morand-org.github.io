@@ -20,20 +20,20 @@
           "enonce": "Quelle est la première question à vous poser pour orienter sa prise en charge ? Choisissez-en UNE.",
           "choix": [
             "Est-elle instable sur le plan hémodynamique ?",
-            "Depuis combien d'années a-t-elle de la FA ?",
-            "Quel est son score CHA2DS2-VASc exact ?",
-            "A-t-elle déjà eu une échographie cardiaque ?",
-            "Quel est son plus récent résultat de TSH ?"
+            "Prend-elle déjà un anticoagulant ?",
+            "L'arythmie dure-t-elle depuis moins de 48 heures ?",
+            "Quel est son score CHA2DS2-VASc ?",
+            "A-t-elle une cause réversible ?"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le CMFC demande de rechercher une instabilité hémodynamique chez tout patient en fibrillation auriculaire. Dans l'algorithme de soins aigus de la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), la première décision porte sur l'instabilité hémodynamique (ou une préexcitation) : si oui, on active la réanimation avancée (ACLS), on fait une cardioversion urgente et on commence l'anticoagulation.",
+          "explication": "Une instabilité hémodynamique causée par l'arythmie impose une cardioversion immédiate. C'est la première décision.",
           "pourquoi_pas": {
-            "1": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
-            "2": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
-            "3": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique.",
-            "4": "Cette information compte plus tard ; la première décision de l'algorithme porte sur l'instabilité hémodynamique."
+            "1": "La question suit vite, mais l'instabilité décide du premier geste.",
+            "2": "Le délai compte chez une patiente stable.",
+            "3": "Il guide l'anticoagulation, pas le geste immédiat.",
+            "4": "On la cherche une fois la patiente stabilisée."
           },
           "sources": [
             {
@@ -43,7 +43,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -806,21 +806,21 @@
           ],
           "enonce": "Quelle est la cause réversible la plus probable de cette fibrillation auriculaire ? Choisissez-en UNE.",
           "choix": [
-            "Sa pneumonie",
-            "Son âge de 63 ans",
-            "Son sexe féminin",
-            "Sa pression de 128/80 mm Hg",
-            "Sa fracture du poignet en 2019"
+            "L'infection aiguë en cours",
+            "La dapagliflozine",
+            "L'arrêt soudain d'un bêtabloquant",
+            "Une progression de sa cardiopathie",
+            "Une hypotension due au sacubitril-valsartan"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Le CMFC demande de rechercher une cause sous-jacente à une fibrillation auriculaire d'apparition récente. Selon la ligne directrice de la Colombie-Britannique (2023, source provinciale adaptée de la SCC 2020), les causes réversibles comprennent la chirurgie, une maladie cardiaque ou pulmonaire, une infection, l'alcool, la thyrotoxicose et certains médicaments.",
+          "explication": "Une infection aiguë est une cause réversible fréquente. On la traite tout en contrôlant la fréquence.",
           "pourquoi_pas": {
-            "1": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
-            "2": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
-            "3": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie.",
-            "4": "Cet élément ne figure pas parmi les causes réversibles ; sa pneumonie, une infection pulmonaire, en fait partie."
+            "1": "Elle n'est pas une cause reconnue d'arythmie.",
+            "2": "Elle n'en prenait pas.",
+            "3": "Elle prédispose à la FA, mais ne se corrige pas en quelques jours.",
+            "4": "Sa pression est normale."
           },
           "sources": [
             {
@@ -830,7 +830,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

@@ -66,21 +66,21 @@
      ],
      "enonce": "Elle exige votre numéro de cellulaire personnel. Que répondez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Lui dire comment joindre la clinique",
-      "Le lui donner cette fois pour éviter une crise",
-      "Lui dire qu'elle est trop exigeante",
-      "La diriger vers un autre médecin",
-      "Ignorer sa demande et poursuivre"
+      "Lui dire comment joindre la clinique en tout temps",
+      "Le lui donner pour les urgences seulement",
+      "Lui dire que vous y réfléchirez",
+      "Lui offrir votre courriel professionnel à la place",
+      "Lui expliquer que sa demande vient de son trouble"
      ],
      "bonnes": [
       0
      ],
      "explication": "Des limites claires et prévisibles rassurent et protègent la relation.",
      "pourquoi_pas": {
-      "1": "L'exception crée une attente impossible à tenir.",
-      "2": "Le blâme confirme sa peur du rejet.",
-      "3": "Un transfert répète l'abandon qu'elle craint.",
-      "4": "Le silence laisse la limite floue."
+      "1": "L'exception devient la règle, et la limite se brouille.",
+      "2": "La réponse vague nourrit l'attente et la déception.",
+      "3": "Un accès direct sans cadre pose le même problème.",
+      "4": "La réponse la blesse et ne dit pas comment avoir de l'aide."
      },
      "sources": [
       {
@@ -94,7 +94,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -347,21 +347,21 @@
      ],
      "enonce": "Comment ouvrez-vous la visite ? Choisissez-en UNE.",
      "choix": [
-      "« Vous semblez découragée. Racontez-moi »",
-      "« Vous devez reprendre votre traitement »",
-      "« Vous êtes de mauvaise humeur »",
-      "« Nous avons peu de temps aujourd'hui »",
-      "« D'autres patients vont plus mal »"
+      "« Vous semblez découragée. Racontez-moi. »",
+      "« Pourquoi avez-vous cessé vos médicaments ? »",
+      "« Vos mains sont enflées ; on va reprendre le traitement. »",
+      "« Je vois que mon retard vous a fâchée. »",
+      "« Avez-vous des idées noires ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une maladie chronique comporte des moments difficiles. On nomme l'émotion et on invite la patiente à parler.",
      "pourquoi_pas": {
-      "1": "L'ordre ferme la discussion.",
-      "2": "La remarque la juge.",
-      "3": "Elle a déjà attendu 30 minutes.",
-      "4": "La comparaison nie sa souffrance."
+      "1": "La question est importante, mais sonne comme un reproche en ouverture.",
+      "2": "On règle la maladie avant d'avoir entendu la personne.",
+      "3": "L'interprétation est rapide ; son découragement dépasse le retard.",
+      "4": "La question viendra, une fois la conversation engagée."
      },
      "sources": [
       {
@@ -375,7 +375,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -444,20 +444,20 @@
      "enonce": "Que dites-vous au sujet de votre retard ? Choisissez-en UNE.",
      "choix": [
       "Vous excuser brièvement, sans vous justifier",
-      "Lui expliquer la pénurie de médecins",
-      "Passer sous silence l'attente",
-      "Lui dire qu'elle est aussi arrivée en retard",
-      "Blâmer la secrétaire"
+      "Lui expliquer l'urgence qui vous a retenu",
+      "Attendre qu'elle en parle, vu son humeur",
+      "Lui offrir de reprendre rendez-vous un autre jour",
+      "Raccourcir la visite pour rattraper le retard"
      ],
      "bonnes": [
       0
      ],
      "explication": "Reconnaître sa part dans la tension apaise la rencontre.",
      "pourquoi_pas": {
-      "1": "La justification détourne l'attention d'elle.",
-      "2": "Le silence laisse la frustration.",
-      "3": "Un reproche ouvre un conflit.",
-      "4": "Le blâme manque de professionnalisme."
+      "1": "L'explication longue déplace l'attention vers vous.",
+      "2": "Le silence laisse la tension s'installer.",
+      "3": "L'offre peut être perçue comme un rejet.",
+      "4": "Elle paierait deux fois pour l'attente."
      },
      "sources": [
       {
@@ -471,7 +471,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -494,20 +494,20 @@
      "enonce": "Comment cherchez-vous un terrain d'entente ? Choisissez-en UNE.",
      "choix": [
       "Lui demander ce que ce certificat réglerait",
-      "Lui remettre le certificat pour clore la visite",
-      "Lui dire de porter plainte s'il veut",
-      "Lui expliquer la physiologie du tendon",
-      "Quitter la pièce sans répondre"
+      "Lui montrer que l'examen et la radiographie sont normaux",
+      "Lui offrir un arrêt de travail d'une semaine",
+      "Lui rappeler les conséquences d'un faux certificat",
+      "Lui dire que ses amis avaient d'autres problèmes"
      ],
      "bonnes": [
       0
      ],
      "explication": "Derrière une demande se trouve un besoin, ici sans doute l'argent et le logement. Le comprendre ouvre des solutions.",
      "pourquoi_pas": {
-      "1": "Le document serait faux.",
-      "2": "Le défi durcit le conflit.",
-      "3": "L'explication ne répond pas à son inquiétude.",
-      "4": "Il ne menace pas votre sécurité."
+      "1": "Les faits seuls attisent le conflit.",
+      "2": "On négocie avant de connaître le besoin.",
+      "3": "L'avertissement ferme la discussion.",
+      "4": "La comparaison le contredit sans l'aider."
      },
      "sources": [
       {
@@ -521,7 +521,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -537,20 +537,20 @@
      "enonce": "Que répondez-vous au sujet du certificat ? Choisissez-en UNE.",
      "choix": [
       "Refuser avec calme et offrir une autre aide",
-      "Accepter pour six mois seulement",
-      "Dire que la secrétaire décidera",
-      "Promettre d'y réfléchir pour gagner du temps",
-      "Refuser et mettre fin au suivi"
+      "Le remplir en décrivant une invalidité temporaire",
+      "Demander un avis en orthopédie avant de répondre",
+      "Refuser et l'inviter à voir un autre médecin",
+      "Lui expliquer que le Collège l'interdit, sans plus"
      ],
      "bonnes": [
       0
      ],
      "explication": "On reste ferme sur ce qui n'est pas justifié et on offre une aide réelle : traitement, limites de travail précises, aide sociale.",
      "pourquoi_pas": {
-      "1": "Six mois resteraient injustifiés.",
-      "2": "La décision est médicale.",
-      "3": "La promesse entretient un faux espoir.",
-      "4": "Une demande refusée n'est pas un motif de rupture."
+      "1": "Le document demandé est permanent ; il ne s'applique pas.",
+      "2": "L'avis retarde un refus déjà clair.",
+      "3": "On reporte le problème et on perd le lien.",
+      "4": "L'argument est juste, mais n'offre aucune aide."
      },
      "sources": [
       {
@@ -564,7 +564,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -627,20 +627,20 @@
      "enonce": "Que faites-vous de sa position devant la porte ? Choisissez-en UNE.",
      "choix": [
       "L'inviter à s'asseoir, en gardant une issue",
-      "Passer derrière lui pour vous rapprocher du bureau",
-      "Fermer la porte à clé",
-      "Vous placer dans le coin de la pièce",
-      "Lui ordonner de reculer d'un ton sec"
+      "Rester assis pour montrer que vous êtes calme",
+      "Lui demander de s'éloigner de la porte pour votre sécurité",
+      "Ouvrir la porte et poursuivre devant l'équipe",
+      "Appeler la sécurité par précaution"
      ],
      "bonnes": [
       0
      ],
      "explication": "On désamorce avec calme tout en gardant une issue.",
      "pourquoi_pas": {
-      "1": "Le geste peut surprendre et inquiéter.",
-      "2": "Vous perdriez votre issue.",
-      "3": "Le coin vous enferme.",
-      "4": "Le ton augmente la tension."
+      "1": "Il bloque la sortie, et vous restez coincé.",
+      "2": "La phrase peut être reçue comme une accusation.",
+      "3": "On expose sa vie privée et on hausse la tension.",
+      "4": "Il ne menace personne ; l'appel peut provoquer l'escalade."
      },
      "sources": [
       {
@@ -654,7 +654,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -678,20 +678,20 @@
      "enonce": "Que faites-vous à cet instant ? Choisissez-en UNE.",
      "choix": [
       "Évaluer sa douleur et appeler une ambulance",
-      "Lui annoncer la fin de la relation",
-      "Lui demander de revenir demain à une heure calme",
-      "Discuter des ordonnances falsifiées",
-      "Lui remettre une liste de médecins"
+      "Le diriger à l'urgence en taxi, avec une note",
+      "Appeler le collègue de garde pour qu'il le voie",
+      "Faire un ECG et le comparer avant de décider",
+      "Obtenir son accord pour rester votre patient"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une urgence passe avant le conflit. On ne met pas fin à la relation quand le patient a besoin de soins urgents.",
      "pourquoi_pas": {
-      "1": "On ne rompt pas durant une urgence.",
-      "2": "Le délai peut lui coûter la vie.",
-      "3": "Le sujet peut attendre.",
-      "4": "La liste ne traite pas une douleur thoracique."
+      "1": "Il est pâle et en sueur ; le transport doit être surveillé.",
+      "2": "Le délai est dangereux ; vous agissez maintenant.",
+      "3": "L'ECG se fait en attendant l'ambulance, sans retarder l'appel.",
+      "4": "L'urgence passe avant la relation."
      },
      "sources": [
       {
@@ -701,7 +701,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -719,12 +719,12 @@
       "L'en informer avec un préavis raisonnable",
       "Assurer les soins urgents d'ici là",
       "Noter les motifs et le plan de transition",
-      "Cesser les soins le jour même",
-      "Supprimer son dossier",
-      "Demander à la secrétaire de le lui dire",
-      "Prévenir ses voisins",
-      "Refuser de transmettre son dossier",
-      "Cesser de répondre à ses appels"
+      "Donner les motifs à ses proches",
+      "Fixer la fin au jour de l'annonce",
+      "Attendre qu'il ait trouvé un médecin, sans limite",
+      "Transmettre son dossier s'il paie ses retards",
+      "L'aviser par la secrétaire au téléphone",
+      "Garder les motifs hors du dossier"
      ],
      "bonnes": [
       0,
@@ -734,12 +734,12 @@
      "a_choisir": 3,
      "explication": "On donne un préavis, on assure la transition et on documente. Les règles du collège de la province s'appliquent.",
      "pourquoi_pas": {
-      "3": "Un arrêt brusque serait un abandon.",
-      "4": "Le dossier doit être conservé.",
-      "5": "Le médecin l'annonce lui-même.",
-      "6": "Ce serait un bris de confidentialité.",
-      "7": "Son prochain médecin en a besoin.",
-      "8": "Il a droit à une communication claire."
+      "3": "Le secret professionnel l'interdit sans son accord.",
+      "4": "Il doit avoir le temps de trouver un autre médecin.",
+      "5": "Le préavis est raisonnable, pas indéfini.",
+      "6": "Le transfert ne se négocie pas.",
+      "7": "L'avis vient du médecin et se confirme par écrit.",
+      "8": "Les motifs et les démarches se notent."
      },
      "sources": [
       {
@@ -757,7 +757,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

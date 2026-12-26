@@ -460,18 +460,18 @@
      "enonce": "Un collègue propose de cautériser aussi l'autre côté de la cloison « en prévention ». Pourquoi refusez-vous ? Choisissez-en UNE.",
      "choix": [
       "Le risque de perforer la cloison",
-      "Le risque de sinusite frontale",
-      "Le risque de méningite",
-      "Le risque de perte de l'odorat"
+      "Le risque de rendre le vaisseau impossible à trouver",
+      "Le risque d'une infection du sinus",
+      "Le risque d'un saignement retardé par sa maladie"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une cautérisation des deux côtés prive le cartilage de sa vascularisation et peut perforer la cloison.",
      "pourquoi_pas": {
-      "1": "Le sinus frontal n'est pas touché.",
-      "2": "Ce n'est pas une complication attendue du geste.",
-      "3": "La zone olfactive est au sommet de la fosse nasale."
+      "1": "L'autre côté ne saigne pas ; le danger est pour la cloison.",
+      "2": "Il est lié surtout au méchage.",
+      "3": "Il existe, mais la raison principale est la perforation."
      },
      "sources": [
       {
@@ -481,7 +481,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -496,12 +496,12 @@
      ],
      "enonce": "Le saignement est maîtrisé. Quels conseils lui donnez-vous pour les prochains jours ? Choisissez-en DEUX.",
      "choix": [
-      "Prendre de l'ibuprofène au besoin",
+      "Se moucher doucement chaque heure pour libérer le caillot",
       "Humidifier l'air et lubrifier la muqueuse",
-      "Se moucher fort pour dégager le nez",
-      "Garder le lit pendant une semaine",
+      "Prendre de l'ibuprofène pour l'inconfort",
+      "Utiliser un décongestionnant nasal pendant un mois",
       "Éviter de soulever des charges lourdes",
-      "Prendre un bain chaud chaque soir"
+      "Garder une mèche de coton dans la narine"
      ],
      "bonnes": [
       1,
@@ -510,10 +510,10 @@
      "a_choisir": 2,
      "explication": "L'humidification, un lubrifiant nasal et l'absence de grattage, d'effort intense et de tabac réduisent les récidives.",
      "pourquoi_pas": {
-      "0": "Un anti-inflammatoire nuit à la fonction plaquettaire.",
-      "2": "L'effort peut déloger le caillot.",
-      "3": "Le repos au lit n'est pas nécessaire.",
-      "5": "La chaleur dilate les vaisseaux de la muqueuse."
+      "0": "On évite de se moucher pendant plusieurs jours.",
+      "2": "Il nuit aux plaquettes, déjà un problème dans sa maladie.",
+      "3": "L'usage prolongé irrite et assèche la muqueuse.",
+      "5": "Le retrait peut relancer le saignement."
      },
      "sources": [
       {
@@ -523,7 +523,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

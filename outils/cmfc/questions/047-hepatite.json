@@ -262,21 +262,21 @@
           ],
           "enonce": "L'échographie montre des voies biliaires dilatées. Quelle est la suite ? Choisissez-en UNE.",
           "choix": [
-            "Trouver la cause de l'obstruction",
-            "Refaire les enzymes dans 3 mois",
-            "Doser la GGT une deuxième fois",
-            "Rassurer et suivre en clinique",
-            "Faire une biopsie du foie d'emblée"
+            "Une imagerie rapide pour trouver l'obstruction",
+            "Une cholécystectomie, vu les voies dilatées",
+            "Une sérologie des hépatites virales",
+            "Une biopsie du foie",
+            "Un contrôle de l'échographie dans un mois"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur les anomalies des enzymes hépatiques (2011), si les voies biliaires sont dilatées, il faut déterminer la cause de l'obstruction. Avec un ictère et une perte de poids, cette prise en charge doit se faire sans délai.",
+          "explication": "Des voies biliaires dilatées avec un ictère indolore et une perte de poids font craindre un cancer du pancréas ou des voies biliaires.",
           "pourquoi_pas": {
-            "1": "Des voies biliaires dilatées imposent de trouver la cause sans attendre.",
-            "2": "La GGT a déjà confirmé l'origine hépatobiliaire.",
-            "3": "L'obstruction biliaire exige une investigation de la cause.",
-            "4": "Des voies biliaires dilatées orientent d'abord vers la recherche d'une obstruction."
+            "1": "On cherche d'abord où et pourquoi la voie est bloquée.",
+            "2": "Le tableau est obstructif ; elle ne doit pas retarder l'imagerie.",
+            "3": "Elle n'est pas indiquée dans une obstruction et peut causer une fuite de bile.",
+            "4": "L'ictère indolore avec perte de poids exige une investigation rapide."
           },
           "sources": [
             {
@@ -286,7 +286,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -635,12 +635,12 @@
           ],
           "enonce": "Quels conseils lui donnez-vous en attendant ses résultats ? Choisissez-en DEUX.",
           "choix": [
-            "Ne pas donner de sang ni d'organes",
-            "Ne pas partager son rasoir",
-            "Éviter de partager la vaisselle",
-            "Rester isolée à la maison",
-            "Éviter les piscines publiques",
-            "Porter un masque à la maison"
+            "Ne pas donner de sang ni d'organes pendant le suivi",
+            "Ne pas partager son rasoir ni sa brosse à dents",
+            "Éviter de partager la vaisselle et les serviettes",
+            "Cesser tout contact physique avec ses proches",
+            "Attendre les résultats avant d'utiliser un condom",
+            "Reporter le vaccin contre l'hépatite B"
           ],
           "bonnes": [
             0,
@@ -649,10 +649,10 @@
           "a_choisir": 2,
           "explication": "Selon le guide québécois de prophylaxie postexposition (MSSS, 2025) (annexe 3), on conseille à la personne exposée de s'abstenir de donner du sang, du sperme, des organes ou des tissus et de ne pas partager les objets servant à l'hygiène personnelle (rasoir, ciseaux, brosse à dents).",
           "pourquoi_pas": {
-            "2": "Le partage de la vaisselle ne fait pas partie des conseils du guide.",
-            "3": "L'isolement ne fait pas partie des conseils du guide.",
-            "4": "Le guide ne recommande pas d'éviter les piscines.",
-            "5": "Le port du masque ne fait pas partie des conseils du guide."
+            "2": "L'hépatite B et le VIH ne se transmettent pas par la vaisselle.",
+            "3": "Les contacts de la vie courante sont sans danger.",
+            "4": "Le condom est recommandé pendant toute la période de suivi.",
+            "5": "Le vaccin se donne le plus tôt possible."
           },
           "sources": [
             {
@@ -662,7 +662,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

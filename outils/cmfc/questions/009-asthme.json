@@ -22,10 +22,10 @@
           "choix": [
             "L'évolution de ses symptômes pendant ses congés",
             "Les facteurs qui déclenchent ses symptômes",
-            "Ses antécédents familiaux de diabète de type 2",
-            "La couleur de ses expectorations du matin",
-            "Ses voyages à l'étranger depuis dix ans",
-            "La position dans laquelle il s'endort"
+            "L'âge de ses premiers épisodes de rhinite",
+            "La présence d'un reflux après les repas",
+            "Le nombre d'heures de sommeil par nuit",
+            "Ses antécédents familiaux d'emphysème"
           ],
           "bonnes": [
             0,
@@ -34,10 +34,10 @@
           "a_choisir": 2,
           "explication": "Le diagnostic d'asthme repose sur une anamnèse compatible et sur une preuve objective d'obstruction réversible. La Société canadienne de thoracologie (SCT, 2021) demande de rechercher à l'anamnèse les facteurs environnementaux qui déclenchent l'asthme, pour les éviter si possible. Environ 36 % des asthmes apparus à l'âge adulte sont probablement ou possiblement liés au travail, ce qui justifie de vérifier le lien entre ses symptômes et son travail.",
           "pourquoi_pas": {
-            "2": "Le diabète familial ne précise ni le diagnostic d'asthme ni ses déclencheurs.",
-            "3": "La couleur des expectorations n'aide pas à confirmer un asthme, et sa toux est sèche.",
-            "4": "Un voyage ancien n'explique pas des symptômes liés aux quarts de travail.",
-            "5": "La position de sommeil n'est pas un déclencheur d'asthme."
+            "2": "Le renseignement appuie le terrain atopique, déjà connu.",
+            "3": "Le reflux peut causer une toux, mais n'explique pas l'horaire au travail.",
+            "4": "Il mesure l'effet sur sa vie, pas la cause.",
+            "5": "À 32 ans, avec ce tableau, ils orientent moins que le travail."
           },
           "sources": [
             {
@@ -51,7 +51,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -150,21 +150,21 @@
           ],
           "enonce": "La spirométrie confirme l'asthme, et ses symptômes diminuent nettement pendant ses vacances. Quelle est la conduite la plus appropriée ? Choisissez-en UNE.",
           "choix": [
-            "Orienter vers un spécialiste de l'asthme",
-            "Prescrire un antihistaminique et le revoir dans un an",
-            "Lui remettre un arrêt de travail permanent",
-            "Prescrire un antibiotique pour sa toux",
-            "Attendre une première exacerbation sévère"
+            "L'orienter vers un spécialiste de l'asthme",
+            "Commencer un corticostéroïde inhalé et le revoir dans un an",
+            "Lui conseiller de quitter la boulangerie dès maintenant",
+            "Lui faire porter un masque et répéter la spirométrie",
+            "Lui prescrire du salbutamol avant chaque quart de travail"
           ],
           "bonnes": [
             0
           ],
           "explication": "La SCT (2021) recommande d'orienter vers un spécialiste de l'asthme, pour une consultation ou un suivi conjoint, en cas d'asthme lié au travail confirmé ou soupçonné. Elle demande aussi de reconnaître et d'éviter, si possible, les facteurs environnementaux qui déclenchent l'asthme.",
           "pourquoi_pas": {
-            "1": "Un asthme lié au travail soupçonné justifie une orientation vers un spécialiste, et non un délai d'un an.",
-            "2": "La SCT recommande d'abord d'orienter vers un spécialiste quand l'asthme lié au travail est soupçonné.",
-            "3": "Rien n'indique une infection bactérienne ; l'asthme lié au travail soupçonné justifie une orientation.",
-            "4": "L'asthme lié au travail soupçonné est en soi une raison d'orienter vers un spécialiste."
+            "1": "Le traitement est indiqué, mais l'asthme lié au travail doit être confirmé pendant qu'il y est exposé.",
+            "2": "Un départ avant la confirmation nuit au diagnostic et à l'indemnisation.",
+            "3": "Le masque réduit l'exposition, sans établir la cause.",
+            "4": "L'usage régulier d'un bronchodilatateur seul masque l'inflammation."
           },
           "sources": [
             {
@@ -178,7 +178,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -719,20 +719,20 @@
           "enonce": "Compte tenu de ses deux visites à l'urgence cette année, quelle orientation est la plus appropriée ? Choisissez-en UNE.",
           "choix": [
             "Consultation auprès d'un spécialiste de l'asthme",
-            "Consultation en oto-rhino-laryngologie",
-            "Consultation en gastroentérologie",
-            "Consultation en psychologie scolaire",
-            "Consultation en allergie alimentaire"
+            "Un suivi chez vous dans trois mois, sans autre avis",
+            "Une consultation en oto-rhino-laryngologie",
+            "Un séjour en réadaptation respiratoire",
+            "Une consultation en immunologie pour infections"
           ],
           "bonnes": [
             0
           ],
           "explication": "La SCT (2021) recommande d'orienter vers un spécialiste de l'asthme, pour une consultation ou un suivi conjoint, après toute hospitalisation pour asthme, au moins deux visites à l'urgence ou, chez l'enfant, au moins deux cures de corticostéroïdes systémiques.",
           "pourquoi_pas": {
-            "1": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
-            "2": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
-            "3": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme.",
-            "4": "Deux visites à l'urgence pour l'asthme justifient une orientation vers un spécialiste de l'asthme."
+            "1": "Deux visites à l'urgence et des corticostéroïdes répétés demandent un avis spécialisé.",
+            "2": "Rien n'indique une maladie du nez ou des sinus.",
+            "3": "Il s'adresse surtout aux maladies avec limitation persistante.",
+            "4": "Il n'a pas d'infections graves répétées."
           },
           "sources": [
             {
@@ -742,7 +742,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -896,10 +896,10 @@
           "choix": [
             "Un deuxième épisode de sifflements avant un an",
             "Des sifflements qui répondent aux médicaments de l'asthme",
-            "Une fièvre à 38,5 °C lors d'un prochain épisode",
-            "Une rhinorrhée claire au début des épisodes",
-            "Un frère qui fréquente aussi la garderie",
-            "Un premier épisode survenu en hiver"
+            "Une toux qui dure trois semaines après un rhume",
+            "Des crépitants fins lors d'un prochain épisode",
+            "Une infection confirmée par le virus respiratoire syncytial",
+            "Une fréquentation de la garderie à temps plein"
           ],
           "bonnes": [
             0,
@@ -908,10 +908,10 @@
           "a_choisir": 2,
           "explication": "Selon la SCT et la SCP (2015), des épisodes répétés de sifflements (deux ou plus) avant l'âge d'un an doivent faire soupçonner l'asthme. Après un an, la meilleure façon de distinguer la bronchiolite de l'asthme est probablement la réponse aux médicaments de l'asthme. La SCT (2021) demande d'envisager l'asthme chez l'enfant de 1 à 5 ans qui a des symptômes ou des exacerbations récidivants, même déclenchés par des virus.",
           "pourquoi_pas": {
-            "2": "La fièvre accompagne souvent l'infection virale ; elle n'oriente pas vers l'asthme.",
-            "3": "La rhinorrhée accompagne l'infection virale ; elle n'oriente pas vers l'asthme.",
-            "4": "La fréquentation de la garderie par un frère n'oriente pas vers l'asthme.",
-            "5": "La saison d'un épisode n'oriente pas vers l'asthme ; ce sont les épisodes répétés et la réponse au traitement qui comptent."
+            "2": "La toux d'une bronchiolite peut durer aussi longtemps.",
+            "3": "Ils évoquent plutôt une bronchiolite.",
+            "4": "Elle est très courante et ne distingue pas les deux.",
+            "5": "Elle augmente les rhumes, pas la probabilité d'un asthme."
           },
           "sources": [
             {
@@ -925,7 +925,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-17",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

@@ -765,19 +765,19 @@
      ],
      "enonce": "Dix jours plus tard, elle vous rappelle : les symptômes ont empiré malgré le traitement. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Renouveler le même traitement",
-      "Doubler la durée du traitement",
+      "Passer à un traitement oral pour une semaine",
+      "Prolonger la crème pendant deux semaines",
       "L'examiner et faire des prélèvements",
-      "La rassurer et attendre un mois"
+      "Traiter son partenaire en même temps"
      ],
      "bonnes": [
       2
      ],
      "explication": "Quand les symptômes empirent ou persistent, on revoit le diagnostic : examen physique et analyses de laboratoire avant un nouveau traitement.",
      "pourquoi_pas": {
-      "0": "Un échec remet le diagnostic en question.",
-      "1": "Le diagnostic doit être vérifié d'abord.",
-      "3": "L'attente retarderait le bon diagnostic."
+      "0": "On change de traitement sans avoir vérifié le diagnostic.",
+      "1": "L'aggravation doit faire revoir le diagnostic.",
+      "3": "Le partenaire ne se traite pas d'emblée, et le diagnostic reste incertain."
      },
      "sources": [
       {
@@ -787,7 +787,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -802,9 +802,9 @@
      ],
      "enonce": "Vous demandez aussi une culture d'urine. Quelle consigne améliore la qualité du prélèvement ? Choisissez-en UNE.",
      "choix": [
-      "Recueillir les premières gouttes d'urine",
-      "Vider le flacon à moitié dans un second contenant",
-      "Laisser l'échantillon au soleil une heure",
+      "Boire beaucoup d'eau juste avant",
+      "Recueillir la première partie du jet",
+      "Garder le flacon à la température de la pièce jusqu'au lendemain",
       "Nettoyer la région et recueillir l'urine à mi-jet"
      ],
      "bonnes": [
@@ -812,9 +812,9 @@
      ],
      "explication": "L'urine à mi-jet, après un nettoyage, réduit la contamination par les germes de la peau et du vagin. La première urine du matin est préférable.",
      "pourquoi_pas": {
-      "0": "Elles contiennent les germes de l'urètre.",
-      "1": "Cette manipulation contamine l'échantillon.",
-      "2": "La chaleur multiplie les bactéries."
+      "0": "L'urine diluée réduit la sensibilité de la culture.",
+      "1": "Elle sert à la recherche de Chlamydia, pas à la culture.",
+      "2": "Les bactéries se multiplient ; on le réfrigère."
      },
      "sources": [
       {
@@ -828,7 +828,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

@@ -20,11 +20,11 @@
      "enonce": "Quels éléments de l'histoire orienteraient vers une source haute malgré le sang rouge ? Choisissez-en DEUX.",
      "choix": [
       "Des selles noires les jours précédents",
-      "Une constipation de longue date",
+      "Des hémorroïdes connues",
       "Un ulcère déjà traité",
-      "Une coloscopie normale l'an dernier",
-      "Une douleur à la défécation",
-      "Des hémorroïdes connues"
+      "Une constipation avec de gros efforts",
+      "Des diverticules vus à la coloscopie",
+      "Une diarrhée depuis plusieurs semaines"
      ],
      "bonnes": [
       0,
@@ -33,10 +33,10 @@
      "a_choisir": 2,
      "explication": "Des selles noires ou rouge foncé peuvent venir d'un ulcère. Un ulcère antérieur et la prise d'anti-inflammatoires rendent une source haute plus probable, même si le sang est rouge quand le saignement est abondant.",
      "pourquoi_pas": {
-      "1": "Elle est associée aux diverticules et aux hémorroïdes.",
-      "3": "Elle rend une tumeur colique moins probable, sans orienter vers le haut avec certitude.",
-      "4": "Elle évoque une fissure anale.",
-      "5": "Elles donnent un sang rouge vif à la surface des selles."
+      "1": "Elles saignent en rouge vif et orientent vers le bas.",
+      "3": "Elle évoque une source anale.",
+      "4": "Ils orientent vers une source basse.",
+      "5": "Elle évoque une maladie du côlon."
      },
      "sources": [
       {
@@ -50,7 +50,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -148,19 +148,19 @@
      ],
      "enonce": "Un ulcère duodénal est traité par endoscopie. Avant son congé, il demande comment soulager sa hanche. Que proposez-vous ? Choisissez-en UNE.",
      "choix": [
-      "De l'acétaminophène en premier",
-      "Du naproxène à demi-dose",
-      "De l'ibuprofène au besoin",
-      "De l'acide acétylsalicylique"
+      "De l'acétaminophène, à doses régulières",
+      "Du célécoxib, plus doux pour l'estomac",
+      "Du naproxène avec un inhibiteur de la pompe à protons",
+      "De l'ibuprofène en vente libre, à faible dose"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les anti-inflammatoires non stéroïdiens sont une cause majeure d'ulcère et leur reprise favorise la récidive. On choisit un analgésique sans effet sur la muqueuse gastrique.",
      "pourquoi_pas": {
-      "1": "Le risque persiste à dose réduite après un saignement récent.",
-      "2": "C'est aussi un anti-inflammatoire non stéroïdien.",
-      "3": "Il expose au même risque digestif."
+      "1": "Un ulcère qui vient de saigner reste à risque de récidive.",
+      "2": "La protection est partielle ; l'ulcère est récent.",
+      "3": "Le risque demeure, même à faible dose."
      },
      "sources": [
       {
@@ -174,7 +174,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -235,18 +235,18 @@
      "enonce": "Quel antécédent renforcerait le plus cette hypothèse ? Choisissez-en UNE.",
      "choix": [
       "Une cirrhose connue avec varices dépistées",
-      "Un reflux traité par oméprazole",
-      "Une chirurgie de hernie hiatale",
-      "Un ulcère traité dans l'enfance"
+      "Un ulcère duodénal traité il y a cinq ans",
+      "Des vomissements répétés avant le sang",
+      "Un reflux traité par oméprazole"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le risque de saignement augmente avec la gravité de la maladie du foie et la taille des varices. Un dépistage endoscopique est recommandé dès le diagnostic de cirrhose.",
      "pourquoi_pas": {
-      "1": "Il oriente vers une œsophagite.",
-      "2": "Elle n'est pas associée à l'hypertension portale.",
-      "3": "Il oriente vers une récidive ulcéreuse."
+      "1": "Il oriente vers une autre cause de saignement haut.",
+      "2": "Ils évoquent une déchirure de Mallory-Weiss.",
+      "3": "Il oriente vers une œsophagite."
      },
      "sources": [
       {
@@ -260,7 +260,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -416,14 +416,14 @@
      "enonce": "Quels renseignements aident à évaluer une cause sérieuse chez elle ? Choisissez-en TROIS.",
      "choix": [
       "Un cancer colorectal chez un parent proche",
-      "La taille de ses hémorroïdes à l'effort",
+      "Le nombre d'hémorroïdes vues à l'examen",
       "Une perte de poids involontaire",
-      "L'heure à laquelle elle prend l'apixaban",
+      "Le moment où elle prend l'apixaban",
       "Des douleurs articulaires avec des aphtes",
+      "La durée de sa fibrillation auriculaire",
       "Une brûlure d'estomac après le café",
-      "Son apport en produits laitiers",
-      "Le nombre de ses grossesses",
-      "Une douleur en position assise"
+      "La consistance dure de ses selles",
+      "Un antécédent d'accouchement avec forceps"
      ],
      "bonnes": [
       0,
@@ -433,12 +433,12 @@
      "a_choisir": 3,
      "explication": "Une histoire familiale et une perte de poids orientent vers un cancer. Des arthralgies et des aphtes évoquent une maladie inflammatoire de l'intestin.",
      "pourquoi_pas": {
-      "1": "Des hémorroïdes n'expliquent pas une baisse de l'hémoglobine d'emblée.",
-      "3": "L'heure de la prise compte peu ; la dose et les interactions comptent davantage.",
-      "5": "Elle n'oriente pas vers la source d'un sang rouge.",
-      "6": "Il compte pour une intolérance, pas pour un saignement.",
-      "7": "Il explique les hémorroïdes, déjà connues.",
-      "8": "Elle est liée à la région anale, sans évoquer une cause sérieuse."
+      "1": "Leur présence n'écarte pas une autre source.",
+      "3": "L'anticoagulant révèle une lésion ; l'horaire n'aide pas.",
+      "5": "Elle n'informe pas sur le côlon.",
+      "6": "Elle évoque le tube digestif haut.",
+      "7": "Elle va plutôt avec les hémorroïdes ; or ses selles sont plus fréquentes.",
+      "8": "Il explique les hémorroïdes ou l'incontinence, pas une cause sérieuse."
      },
      "sources": [
       {
@@ -452,7 +452,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

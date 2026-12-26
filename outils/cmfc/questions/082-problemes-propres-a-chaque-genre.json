@@ -63,20 +63,20 @@
      "enonce": "Que faites-vous dans les dix premières minutes ? Choisissez-en UNE.",
      "choix": [
       "Un électrocardiogramme",
-      "Une échographie abdominale",
-      "Un questionnaire sur l'anxiété",
-      "Une radiographie de la colonne",
-      "Un essai d'antiacide"
+      "Un dosage de la troponine",
+      "Une radiographie pulmonaire",
+      "Une angio-TDM de l'aorte",
+      "Une échographie de l'abdomen"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les symptômes atypiques commandent un haut degré de suspicion. L'électrocardiogramme se fait dès l'arrivée, comme pour un homme.",
      "pourquoi_pas": {
-      "1": "L'échographie peut attendre que le cœur soit évalué.",
-      "2": "Le questionnaire retarde le diagnostic.",
-      "3": "La douleur entre les omoplates peut venir du cœur.",
-      "4": "La réponse à un antiacide n'exclut pas un infarctus."
+      "1": "Il est utile, mais l'électrocardiogramme passe avant et ne doit pas l'attendre.",
+      "2": "Elle peut suivre ; elle ne montre pas l'infarctus.",
+      "3": "La dissection est possible, mais l'ECG se fait d'abord.",
+      "4": "Son abdomen est souple ; le cœur passe en premier."
      },
      "sources": [
       {
@@ -90,7 +90,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -153,20 +153,20 @@
      "enonce": "Que retenez-vous de l'étiquette « anxiété » du triage ? Choisissez-en UNE.",
      "choix": [
       "Elle illustre un retard fréquent chez les femmes",
-      "Elle permet d'abaisser la priorité",
-      "Elle est confirmée par ses excuses",
-      "Elle convient, car elle se dit stressée",
-      "Elle évite des examens inutiles"
+      "Elle est plausible, mais à revoir après l'ECG",
+      "Elle reflète ce que la patiente croit elle-même",
+      "Elle aide à la calmer avant les examens",
+      "Elle sera corrigée au dossier après le congé"
      ],
      "bonnes": [
       0
      ],
      "explication": "Chez la moitié des femmes qui font un infarctus, les symptômes ne sont pas reconnus. Une étiquette précoce fausse le raisonnement.",
      "pourquoi_pas": {
-      "1": "La priorité doit suivre le risque.",
-      "2": "S'excuser n'est pas un signe d'anxiété.",
-      "3": "L'explication de la patiente ne remplace pas l'évaluation.",
-      "4": "Les examens sont ici essentiels."
+      "1": "Pâleur, sueurs et facteurs de risque la rendent déjà peu plausible.",
+      "2": "Son explication ne remplace pas l'évaluation.",
+      "3": "L'étiquette abaisse la priorité et n'apaise personne.",
+      "4": "L'équipe doit revoir l'hypothèse maintenant."
      },
      "sources": [
       {
@@ -180,7 +180,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -242,20 +242,20 @@
      "enonce": "Pourquoi le PHQ-9 peut-il être faussement rassurant ici ? Choisissez-en UNE.",
      "choix": [
       "Il ne mesure pas la colère ni les prises de risque",
-      "Il est conçu pour les personnes de plus de 65 ans",
-      "Il exagère la dépression chez l'homme",
-      "Il doit être rempli par la conjointe",
-      "Il mesure surtout la douleur au dos"
+      "Il est peu fiable quand on dort moins de six heures",
+      "Il doit être répété trois fois pour être valable",
+      "Il sous-estime la tristesse chez les gens qui boivent",
+      "Il exige un score de 5 ou moins pour rassurer"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les outils usuels reposent sur les symptômes classiques. Ils n'incluent pas les signes que montrent beaucoup d'hommes.",
      "pourquoi_pas": {
-      "1": "Il s'emploie chez l'adulte de tout âge.",
-      "2": "Il risque plutôt de la sous-estimer.",
-      "3": "C'est un questionnaire rempli par le patient.",
-      "4": "La douleur n'y figure pas."
+      "1": "Le sommeil fait partie de ses questions.",
+      "2": "Une seule passation est utile ; le problème est son contenu.",
+      "3": "L'alcool complique l'évaluation, mais ce n'est pas sa limite principale ici.",
+      "4": "Un score bas pourrait tromper de la même façon."
      },
      "sources": [
       {
@@ -265,7 +265,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -322,21 +322,21 @@
      ],
      "enonce": "Comment lui présentez-vous votre impression ? Choisissez-en UNE.",
      "choix": [
-      "La dépression peut se montrer par de la colère",
-      "Vous êtes en santé, puisque le score est bas",
-      "Votre conjointe exagère peut-être la situation",
-      "Vous devriez mieux contrôler votre humeur",
-      "Un congé réglera probablement le tout"
+      "« La dépression peut se montrer par de la colère. »",
+      "« L'alcool explique la colère ; réglons cela d'abord. »",
+      "« C'est un épuisement ; un congé vous fera du bien. »",
+      "« Vous avez les mêmes symptômes que votre frère. »",
+      "« Votre score est bas, mais je m'inquiète quand même. »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Relier ses symptômes à une dépression, dans ses mots, réduit la honte et ouvre la porte au traitement.",
      "pourquoi_pas": {
-      "1": "Le score n'écarte pas la dépression.",
-      "2": "La conjointe est une source d'information utile.",
-      "3": "Le reproche ferme la discussion.",
-      "4": "Un congé seul ne traite pas une dépression."
+      "1": "L'alcool peut être un signe de la dépression, et les deux se traitent.",
+      "2": "L'explication est plus facile à accepter, mais manque la dépression.",
+      "3": "La comparaison peut l'effrayer et le fermer.",
+      "4": "La phrase ne relie pas ses symptômes à une cause."
      },
      "sources": [
       {
@@ -350,7 +350,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -416,20 +416,20 @@
      "enonce": "Quelle autre possibilité devez-vous explorer ? Choisissez-en UNE.",
      "choix": [
       "Une violence conjugale",
-      "Une dépendance au téléphone",
-      "Un trouble de l'attention",
-      "Une ménopause précoce",
-      "Un trouble obsessionnel"
+      "Un trouble panique",
+      "Une hyperthyroïdie",
+      "Un sevrage de caféine",
+      "Une dépression"
      ],
      "bonnes": [
       0
      ],
      "explication": "Des plaintes répétées et un partenaire qui surveille ses déplacements font penser à un contrôle. Les femmes qui vivent de la violence ont plus de problèmes de santé.",
      "pourquoi_pas": {
-      "1": "Elle répond à une surveillance, elle ne la cherche pas.",
-      "2": "Rien n'indique un trouble depuis l'enfance.",
-      "3": "Ses cycles ne sont pas décrits comme changés.",
-      "4": "Son geste répond à une demande extérieure."
+      "1": "Les palpitations peuvent l'évoquer, mais la surveillance de son conjoint n'est pas expliquée.",
+      "2": "L'examen et les tests sont normaux.",
+      "3": "Le café peut nuire au sommeil, sans expliquer le reste.",
+      "4": "Elle est à chercher aussi, mais l'indice nouveau est le contrôle."
      },
      "sources": [
       {
@@ -443,7 +443,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -459,20 +459,20 @@
      "enonce": "Comment lui posez-vous la question ? Choisissez-en UNE.",
      "choix": [
       "« Vous arrive-t-il d'avoir peur de votre conjoint ? »",
-      "« Votre conjoint est jaloux, c'est normal, non ? »",
-      "« Vous seriez-vous mise dans cette situation ? »",
-      "« Pourquoi acceptez-vous ce contrôle ? »",
-      "« Puis-je l'appeler pour vérifier ? »"
+      "« Pourquoi le laissez-vous vous surveiller ? »",
+      "« Votre conjoint semble s'inquiéter pour vous. »",
+      "« Avez-vous des problèmes de couple ? »",
+      "« Vous a-t-il déjà frappée ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "On pose une question directe, bienveillante et sans jugement, quand elle est seule. La façon de demander compte plus que l'outil.",
      "pourquoi_pas": {
-      "1": "On banalise le contrôle.",
-      "2": "On la blâme.",
-      "3": "« Pourquoi » suggère sa responsabilité.",
-      "4": "Un appel la mettrait en danger."
+      "1": "La question la rend responsable du contrôle.",
+      "2": "La phrase normalise la surveillance.",
+      "3": "La question est vague et réduit la violence à un conflit.",
+      "4": "La violence peut être psychologique ; une seule forme est visée."
      },
      "sources": [
       {
@@ -486,7 +486,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -503,10 +503,10 @@
      "choix": [
       "Nommer ensemble les tâches à partager",
       "Chercher un répit pour les soins à sa mère",
-      "Faire héberger sa mère d'ici un mois",
-      "Refaire les mêmes analyses",
-      "Prendre un sédatif chaque jour",
-      "Attendre les vacances pour en reparler"
+      "Un arrêt de travail de deux semaines",
+      "Un essai de zopiclone le soir",
+      "Une réduction des visites médicales",
+      "Une rencontre avec son conjoint"
      ],
      "bonnes": [
       0,
@@ -515,10 +515,10 @@
      "a_choisir": 2,
      "explication": "On agit sur la surcharge : partage des tâches, répit, horaire. On garde la porte ouverte sur la violence.",
      "pourquoi_pas": {
-      "2": "On commence par du soutien ; cette décision ne se presse pas.",
-      "3": "Les tests sont normaux ; les répéter retarde l'aide.",
-      "4": "Un sédatif masque le problème et crée une dépendance.",
-      "5": "Elle est à bout de forces maintenant."
+      "2": "La charge vient surtout de la maison ; l'arrêt peut l'accroître.",
+      "3": "L'insomnie vient de la surcharge et du café.",
+      "4": "On garderait moins de contacts, alors qu'un contrôle est soupçonné.",
+      "5": "Elle est risquée quand une violence est possible."
      },
      "sources": [
       {
@@ -532,7 +532,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -649,21 +649,21 @@
      ],
      "enonce": "Une patiente refuse le chaperon offert. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Respecter son choix et le noter au dossier",
-      "Refuser de l'examiner, sans autre option",
-      "Faire entrer le chaperon malgré tout",
-      "Placer le chaperon derrière un rideau, à son insu",
-      "Reporter l'examen d'un an"
+      "Respecter son choix et noter le refus au dossier",
+      "Demander à une collègue de se tenir derrière le rideau",
+      "Lui faire signer une décharge avant l'examen",
+      "Reporter l'examen jusqu'à ce qu'elle accepte",
+      "Accepter, sans l'inscrire pour ne pas la gêner"
      ],
      "bonnes": [
       0
      ],
      "explication": "La présence d'un chaperon exige le consentement. On note le refus. Si le médecin est mal à l'aise, il peut proposer un autre moment ou un collègue.",
      "pourquoi_pas": {
-      "1": "On la priverait d'un soin sans solution.",
-      "2": "Sa présence imposée viole l'intimité.",
-      "3": "Une présence cachée est une tromperie.",
-      "4": "Le délai pourrait nuire à sa santé."
+      "1": "Une présence cachée trahit son choix.",
+      "2": "Une note suffit ; la décharge n'est pas exigée.",
+      "3": "Le refus d'un chaperon ne la prive pas de soins.",
+      "4": "Le refus doit être noté."
      },
      "sources": [
       {
@@ -677,7 +677,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -743,20 +743,20 @@
      "enonce": "Que répondez-vous au résident au sujet de la patiente ? Choisissez-en UNE.",
      "choix": [
       "Lui offrir le même traitement éprouvé qu'à un homme",
-      "Attendre des études menées chez des femmes",
-      "Réduire de moitié les doses, par prudence",
-      "Lui prescrire seulement de l'AAS",
-      "Laisser son médecin de famille en décider dans un an"
+      "Ajouter la réadaptation, mais attendre pour la statine",
+      "Offrir la statine à demi-dose, par prudence",
+      "La laisser décider, faute de preuves chez les femmes",
+      "Reporter la décision à la visite chez son médecin"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le manque de femmes dans les études est une limite à connaître, pas une raison de les priver d'un traitement éprouvé. Les femmes reçoivent déjà moins de traitements que les hommes.",
      "pourquoi_pas": {
-      "1": "Attendre la prive d'un traitement qui réduit les récidives.",
-      "2": "Rien n'appuie une demi-dose d'office.",
-      "3": "L'AAS seul est insuffisant après un infarctus.",
-      "4": "Le risque de récidive est élevé dès les premiers mois."
+      "1": "Les deux sont indiquées, avec un LDL à 3,1 mmol/L.",
+      "2": "Une dose plus faible n'est pas justifiée par le sexe.",
+      "3": "Des preuves existent ; on les lui présente et on recommande.",
+      "4": "L'occasion se perd à la sortie de l'hôpital."
      },
      "sources": [
       {
@@ -770,7 +770,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -786,20 +786,20 @@
      "enonce": "Que cherchez-vous dans une étude avant de l'appliquer à une patiente ? Choisissez-en UNE.",
      "choix": [
       "La part de femmes et les résultats selon le sexe",
-      "Le nombre d'auteurs et leur pays",
-      "Le nombre de pages et de figures",
-      "La couverture de l'étude dans les médias",
-      "L'année où la revue a été fondée"
+      "La valeur p du résultat principal chez l'ensemble",
+      "Le nombre total de participants, hommes et femmes",
+      "La présence d'une femme parmi les auteurs",
+      "L'ajustement statistique pour le sexe"
      ],
      "bonnes": [
       0
      ],
      "explication": "Les deux tiers des participants aux études sur le cœur et le cerveau étaient des hommes. L'analyse selon le sexe manque souvent.",
      "pourquoi_pas": {
-      "1": "Ces données n'informent pas sur la population.",
-      "2": "La longueur n'indique pas la qualité.",
-      "3": "L'intérêt des médias ne valide rien.",
-      "4": "L'âge de la revue est sans rapport."
+      "1": "Elle ne dit rien de l'effet chez les femmes.",
+      "2": "Une grande étude peut compter peu de femmes.",
+      "3": "Ce point ne renseigne pas sur les participantes.",
+      "4": "L'ajustement ne montre pas si l'effet diffère."
      },
      "sources": [
       {
@@ -813,7 +813,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

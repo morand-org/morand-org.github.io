@@ -59,20 +59,20 @@
      "enonce": "Vous prévoyez une petite dose de morphine intraveineuse. Quelle question influence le plus la dose ? Choisissez-en UNE.",
      "choix": [
       "« Prenez-vous déjà des opioïdes ? »",
-      "« Avez-vous mangé ce matin ? »",
-      "« Avez-vous un médecin de famille ? »",
-      "« Quel est votre métier ? »",
-      "« Avez-vous déjà été opéré ? »"
+      "« La morphine vous a-t-elle déjà donné des nausées ? »",
+      "« Depuis combien de temps avez-vous mal ? »",
+      "« Avez-vous pris de l'acétaminophène ce matin ? »",
+      "« À combien cotez-vous la douleur si vous bougez ? »"
      ],
      "bonnes": [
       0
      ],
      "explication": "Une personne jamais exposée aux opioïdes reçoit une faible dose, augmentée peu à peu. On demande aussi les maladies rénales et l'apnée du sommeil.",
      "pourquoi_pas": {
-      "1": "Compte pour l'anesthésie, pas pour la dose de morphine.",
-      "2": "Utile au congé.",
-      "3": "Sans effet sur la dose.",
-      "4": "Utile pour le différentiel."
+      "1": "Les nausées se préviennent ; elles ne fixent pas la dose.",
+      "2": "La durée aide au diagnostic, pas au choix de la dose.",
+      "3": "On peut le combiner ; il ne change pas la dose de morphine.",
+      "4": "L'intensité guide l'ajustement, mais la dose de départ dépend de la tolérance."
      },
      "sources": [
       {
@@ -86,7 +86,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -101,21 +101,21 @@
      ],
      "enonce": "Trente minutes après deux doses, il cote toujours 9 sur 10. Son ventre est maintenant dur comme une planche. Que faites-vous ? Choisissez-en UNE.",
      "choix": [
-      "Doubler la dose et le revoir dans deux heures",
-      "Changer d'opioïde",
-      "Conclure à une faible tolérance",
-      "Revoir le diagnostic sans délai",
-      "Ajouter une benzodiazépine"
+      "Donner une troisième dose et le revoir dans une heure",
+      "Remplacer la morphine par l'hydromorphone",
+      "Ajouter du kétorolac pour un effet combiné",
+      "Revoir le diagnostic sans délai avec le chirurgien",
+      "Conclure à une tolérance aux opioïdes"
      ],
      "bonnes": [
       3
      ],
      "explication": "Une douleur qui n'évolue pas comme prévu impose de reconsidérer le diagnostic. Un abdomen rigide évoque une perforation.",
      "pourquoi_pas": {
-      "0": "Retarde une urgence.",
-      "1": "Le problème n'est pas le choix du médicament.",
-      "2": "Un biais dangereux.",
-      "4": "L'association avec un opioïde déprime la respiration."
+      "0": "On soulage, mais l'abdomen rigide n'attend pas une heure.",
+      "1": "Le problème n'est pas le choix de l'opioïde.",
+      "2": "Le soulagement ne règle pas une perforation possible, et une opération approche.",
+      "4": "Il n'en prend pas ; la douleur change parce que la maladie évolue."
      },
      "sources": [
       {
@@ -129,7 +129,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -281,21 +281,21 @@
      ],
      "enonce": "Il urine peu et a une faiblesse de la jambe gauche. Quel examen demandez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Une radiographie dans la semaine",
-      "Un électromyogramme en externe",
+      "Une TDM lombaire sans contraste demain",
+      "Un électromyogramme cette semaine",
       "Une résonance magnétique urgente",
-      "Une densitométrie osseuse",
-      "Une scintigraphie dans un mois"
+      "Une ponction lombaire à l'urgence",
+      "Une scintigraphie osseuse en externe"
      ],
      "bonnes": [
       2
      ],
      "explication": "Un déficit neurologique avec suspicion de compression demande une résonance magnétique en urgence.",
      "pourquoi_pas": {
-      "0": "Peu sensible, et trop tard.",
-      "1": "Ne montre ni abcès ni compression.",
-      "3": "Sans rapport.",
-      "4": "Trop tard."
+      "0": "Elle montre mal un abcès épidural, et le délai est dangereux.",
+      "1": "L'examen ne montre pas la compression et tarde trop.",
+      "3": "Elle peut propager l'infection si un abcès se trouve sur le trajet.",
+      "4": "Elle prend du temps et ne montre pas la moelle."
      },
      "sources": [
       {
@@ -305,7 +305,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -322,20 +322,20 @@
      "enonce": "Pendant l'attente, il demande un analgésique. Comment répondez-vous ? Choisissez-en UNE.",
      "choix": [
       "« Je crois à votre douleur, on va la traiter. »",
-      "« Pas avec votre dossier. »",
-      "« Cessez d'abord la buprénorphine. »",
-      "« Prouvez-moi que vous avez mal. »",
-      "« On verra si le test est positif. »"
+      "« Un AINS suffira, vu votre traitement. »",
+      "« Il faudra d'abord arrêter la buprénorphine. »",
+      "« Attendons l'imagerie pour savoir quoi donner. »",
+      "« Votre médecin prescripteur doit donner son accord. »"
      ],
      "bonnes": [
       0
      ],
      "explication": "On garde le lien thérapeutique et on traite la douleur, avec un plan adapté. Un trouble de l'usage n'enlève pas le droit au soulagement.",
      "pourquoi_pas": {
-      "1": "Une stigmatisation qui rompt le lien.",
-      "2": "L'arrêt expose au sevrage et à la rechute.",
-      "3": "Humiliant.",
-      "4": "La douleur se traite pendant l'investigation."
+      "1": "L'AINS peut aider, mais on ne le prive pas d'un soulagement suffisant.",
+      "2": "On la continue ; on ajoute l'analgésie nécessaire.",
+      "3": "Le soulagement n'attend pas le diagnostic.",
+      "4": "On peut l'aviser, sans retarder le traitement."
      },
      "sources": [
       {
@@ -349,7 +349,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -644,10 +644,10 @@
      ],
      "enonce": "Quel but fixez-vous avec elle ? Choisissez-en UNE.",
      "choix": [
-      "Ne plus avoir de douleur d'ici un mois",
-      "Trouver un opioïde plus puissant",
-      "Éviter le poignet jusqu'à la guérison",
-      "Refaire l'imagerie jusqu'à trouver",
+      "Une douleur à 3 sur 10 ou moins d'ici un mois",
+      "Trouver la cause exacte avant de bouger davantage",
+      "Protéger le poignet jusqu'à la fin de la douleur",
+      "Remplacer l'hydromorphone par un produit plus fort",
       "Reprendre la natation malgré une part de douleur"
      ],
      "bonnes": [
@@ -655,10 +655,10 @@
      ],
      "explication": "En douleur chronique, on vise la fonction et la qualité de vie. Une disparition complète est une attente à revoir avec elle.",
      "pourquoi_pas": {
-      "0": "Un but irréaliste qui mène à l'échec.",
-      "1": "Les bénéfices à long terme sont faibles et les risques, réels.",
-      "2": "L'évitement entretient l'incapacité.",
-      "3": "Multiplie les examens sans changer la conduite."
+      "0": "Le but est chiffré, mais il vise la douleur plutôt que la fonction.",
+      "1": "L'attente entretient la peur et l'inactivité.",
+      "2": "L'immobilisation nuit à la récupération.",
+      "3": "L'opioïde n'a pas amélioré sa fonction."
      },
      "sources": [
       {
@@ -672,7 +672,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -688,12 +688,12 @@
      ],
      "enonce": "Quels moyens non pharmacologiques proposez-vous ? Choisissez-en DEUX.",
      "choix": [
-      "Une orthèse rigide portée jour et nuit",
+      "Une attelle rigide portée la nuit",
       "Une thérapie cognitivo-comportementale",
-      "Le repos du bras pendant six semaines",
+      "Des applications de glace trois fois par jour",
       "Une activité physique graduelle",
-      "Un régime sans gluten et sans lactose",
-      "Un séjour de repos loin de la maison"
+      "Un repos du bras durant six semaines",
+      "Une série d'ultrasons en clinique"
      ],
      "bonnes": [
       1,
@@ -702,10 +702,10 @@
      "a_choisir": 2,
      "explication": "L'activité physique et la thérapie cognitivo-comportementale améliorent la douleur ou la fonction et donnent à la personne un rôle actif.",
      "pourquoi_pas": {
-      "0": "Entretient la raideur et la peur du mouvement.",
-      "2": "Aggrave le déconditionnement.",
-      "4": "Sans lien avec cette douleur.",
-      "5": "N'est pas un traitement reconnu."
+      "0": "L'immobilisation entretient la raideur et la crainte de bouger.",
+      "2": "La glace aide peu une douleur de cinq mois et peut nuire si le poignet est froid.",
+      "4": "Le repos prolongé aggrave la perte de fonction.",
+      "5": "Le traitement est passif, et les preuves sont faibles."
      },
      "sources": [
       {
@@ -719,7 +719,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -735,21 +735,21 @@
      ],
      "enonce": "L'hydromorphone n'a rien changé à sa fonction. Elle en prend chaque jour depuis quatre mois. Que proposez-vous ? Choisissez-en UNE.",
      "choix": [
-      "L'arrêter aujourd'hui",
-      "Doubler la dose pour un essai",
+      "La cesser cette semaine, faute d'effet",
+      "La remplacer par une forme à longue action",
       "La diminuer peu à peu, avec son accord",
-      "La renouveler sans en parler",
-      "L'adresser à un autre médecin"
+      "L'augmenter une dernière fois durant un mois",
+      "La garder au coucher pour l'aider à dormir"
      ],
      "bonnes": [
       2
      ],
      "explication": "Toute ordonnance d'opioïde est un essai thérapeutique. Sans gain, on diminue par étapes, en soutenant la patiente.",
      "pourquoi_pas": {
-      "0": "Un arrêt brusque provoque un sevrage.",
-      "1": "Augmente les risques sans gain probable.",
-      "3": "Prolonge un traitement inefficace.",
-      "4": "Un abandon."
+      "0": "Un arrêt brusque après quatre mois cause un sevrage.",
+      "1": "L'essai a échoué ; on ne prolonge pas l'exposition.",
+      "3": "Sans gain fonctionnel, la hausse ajoute des risques.",
+      "4": "Un opioïde n'est pas un traitement de l'insomnie."
      },
      "sources": [
       {
@@ -763,7 +763,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -872,20 +872,20 @@
      "enonce": "Quelle information aurait pu alerter l'équipe avant la prescription ? Choisissez-en UNE.",
      "choix": [
       "Une sédation à la codéine chez sa sœur",
-      "Une intolérance au lait dans l'enfance",
-      "Une césarienne antérieure",
-      "Un groupe sanguin négatif",
-      "Un diabète gestationnel"
+      "Un allaitement difficile la première fois",
+      "Une allergie à la pénicilline",
+      "Des nausées après la morphine lors d'un autre accouchement",
+      "Une insuffisance hépatique chez sa mère"
      ],
      "bonnes": [
       0
      ],
      "explication": "Le métabolisme ultrarapide est d'origine génétique. Une sédation marquée après de la codéine, chez elle ou un proche, doit alerter.",
      "pourquoi_pas": {
-      "1": "Sans lien avec le métabolisme de la codéine.",
-      "2": "Sans lien, sauf si la codéine y a causé une sédation.",
-      "3": "Sans lien.",
-      "4": "Sans lien."
+      "1": "Il demande un soutien, mais ne révèle pas son métabolisme.",
+      "2": "Elle n'a pas de lien avec la codéine.",
+      "3": "Un effet courant ne signale pas un métabolisme ultrarapide.",
+      "4": "L'antécédent n'oriente pas vers ce trait génétique."
      },
      "sources": [
       {
@@ -895,7 +895,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -911,21 +911,21 @@
      ],
      "enonce": "Quelle analgésie prescrivez-vous à la mère pour la suite ? Choisissez-en UNE.",
      "choix": [
-      "Rien tant qu'elle allaite, par prudence",
-      "Acétaminophène et ibuprofène",
-      "Oxycodone à longue action",
-      "Codéine à demi-dose",
-      "Diclofénac et ibuprofène ensemble"
+      "Acétaminophène seul, au besoin, tant qu'elle allaite",
+      "Acétaminophène et ibuprofène, à doses régulières",
+      "Tramadol à faible dose",
+      "Codéine à demi-dose, avec surveillance du bébé",
+      "Oxycodone à longue action, deux fois par jour"
      ],
      "bonnes": [
       1
      ],
      "explication": "Deux analgésiques non opioïdes de classes différentes suffisent souvent et sont compatibles avec l'allaitement.",
      "pourquoi_pas": {
-      "0": "La douleur mal soulagée nuit aux soins et à l'allaitement.",
-      "2": "Un opioïde à longue action chez une personne sensible.",
-      "3": "Le même risque persiste.",
-      "4": "Deux anti-inflammatoires cumulent les effets indésirables."
+      "0": "Une césarienne de trois jours demande une analgésie combinée.",
+      "2": "Il est transformé par la même enzyme et se retrouve dans le lait.",
+      "3": "Le bébé reste exposé au même danger.",
+      "4": "L'opioïde passe dans le lait, et la patiente est déjà sédatée."
      },
      "sources": [
       {
@@ -939,7 +939,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

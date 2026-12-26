@@ -19,21 +19,21 @@
      ],
      "enonce": "Il vous reste quelques minutes. Que faites-vous au sujet du tabac ? Choisissez-en UNE.",
      "choix": [
-      "Noter le tabagisme et l'aborder à l'examen périodique",
+      "Demander s'il est prêt, et en reparler s'il ne l'est pas",
       "Conseiller l'arrêt et offrir une aide dès aujourd'hui",
-      "Attendre qu'il exprime lui-même le désir d'arrêter",
-      "Proposer d'abord une radiographie pour le motiver",
-      "Remplacer la cigarette par la cigarette électronique"
+      "Lui proposer une TDM de dépistage pour le motiver",
+      "Lui conseiller de diminuer de moitié avant d'en parler",
+      "Lui fixer un rendez-vous consacré au tabac"
      ],
      "bonnes": [
       1
      ],
      "explication": "Le Groupe d'étude canadien recommande d'encourager toute personne qui fume à cesser et de lui offrir une ou plusieurs interventions reconnues. Une consultation pour un autre motif est une occasion.",
      "pourquoi_pas": {
-      "0": "Reporter fait perdre l'occasion ; il n'a pas consulté pour prévention depuis dix ans.",
-      "2": "Le conseil s'adresse à toute personne qui fume, pas seulement à celles qui le demandent.",
-      "3": "La radiographie ne sert pas au dépistage du cancer du poumon.",
-      "4": "La cigarette électronique n'est pas une option de première intention selon le Groupe d'étude."
+      "0": "On offre une aide à toute personne qui fume, même hésitante.",
+      "2": "Le dépistage peut être discuté, mais ne remplace pas l'aide à l'arrêt.",
+      "3": "On offre tout de suite un traitement et du soutien.",
+      "4": "Le suivi est utile, mais l'occasion d'aujourd'hui peut ne pas revenir."
      },
      "sources": [
       {
@@ -47,7 +47,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -660,21 +660,21 @@
      ],
      "enonce": "Elle demande comment parler à ses enfants. Que conseillez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Attendre que l'état s'aggrave pour ne pas les inquiéter",
-      "Garder la version de l'infection jusqu'au congé",
-      "Informer l'adolescent seulement, sous le sceau du secret",
+      "Attendre le résultat du prochain traitement",
+      "Parler à l'aîné et lui demander de préparer le plus jeune",
+      "Leur dire qu'elle va guérir, pour les protéger",
       "Leur parler tôt, avec des mots adaptés à l'âge de chacun",
-      "Laisser l'école leur annoncer la nouvelle"
+      "Confier l'annonce à une psychologue"
      ],
      "bonnes": [
       3
      ],
      "explication": "On conseille de parler aux enfants le plus tôt possible après l'annonce, en adaptant l'information à leur âge, pour qu'ils l'apprennent de leur parent.",
      "pourquoi_pas": {
-      "0": "Les enfants perçoivent le changement ; l'attente nourrit la peur.",
-      "1": "Une fausse explication mine la confiance quand la vérité ressort.",
-      "2": "Le secret charge l'adolescent d'un poids indu.",
-      "4": "L'école peut soutenir, mais l'annonce revient aux parents."
+      "0": "Les enfants sentent le changement et peuvent imaginer pire.",
+      "1": "La charge ne revient pas à l'adolescent.",
+      "2": "Une fausse promesse brise la confiance.",
+      "4": "Une professionnelle peut aider, mais la nouvelle vient d'abord du parent."
      },
      "sources": [
       {
@@ -684,7 +684,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

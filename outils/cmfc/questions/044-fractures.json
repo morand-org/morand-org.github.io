@@ -200,19 +200,19 @@
      ],
      "enonce": "Quelle conduite choisissez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Un bandage élastique et un retour au travail",
+      "Un bandage et une radiographie si la douleur dure un mois",
       "Une attelle du pouce et un contrôle à deux semaines",
-      "Un AINS et un suivi au besoin",
-      "Une physiothérapie précoce et des exercices de force"
+      "Un plâtre pour six semaines, sans autre imagerie",
+      "Une physiothérapie pour une entorse du poignet"
      ],
      "bonnes": [
       1
      ],
      "explication": "La radiographie peut être normale au début. On traite selon la suspicion clinique : immobilisation, puis nouvelle radiographie dans une à deux semaines, ou imagerie avancée.",
      "pourquoi_pas": {
-      "0": "Ce plan traite une entorse et risque une pseudarthrose.",
-      "2": "Une fracture occulte passerait inaperçue.",
-      "3": "Mobiliser une fracture possible du scaphoïde nuit à la guérison."
+      "0": "Une fracture du scaphoïde non traitée peut ne pas guérir.",
+      "2": "On traite d'abord selon le soupçon, puis on vérifie.",
+      "3": "La douleur à la tabatière fait présumer une fracture."
      },
      "sources": [
       {
@@ -226,7 +226,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -414,19 +414,19 @@
      ],
      "enonce": "Sa fille accepte un examen s'il peut changer les soins. Lequel proposez-vous ? Choisissez-en UNE.",
      "choix": [
-      "Une nouvelle radiographie dans un mois",
+      "Une radiographie de contrôle dans une semaine",
       "Une tomodensitométrie du bassin",
-      "Une ostéodensitométrie",
-      "Une échographie du genou"
+      "Une ponction de la hanche",
+      "Une scintigraphie osseuse demain"
      ],
      "bonnes": [
       1
      ],
      "explication": "L'imagerie avancée confirme la fracture. Le résultat change les soins : une chirurgie, même palliative, soulage la douleur et permet la mobilisation.",
      "pourquoi_pas": {
-      "0": "Un mois de douleur et d'alitement aggraverait son état.",
-      "2": "Elle ne cherche pas une fracture.",
-      "3": "Une douleur au genou peut venir de la hanche."
+      "0": "L'attente prolonge la douleur et l'alitement.",
+      "2": "Elle cherche une infection, sans fièvre ni signe ici.",
+      "3": "Elle peut être négative dans les premiers jours chez la personne âgée."
      },
      "sources": [
       {
@@ -440,7 +440,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -498,19 +498,19 @@
      ],
      "enonce": "La fracture est confirmée et opérée. Quelle mesure préventive ajoutez-vous à son retour ? Choisissez-en UNE.",
      "choix": [
-      "Un alitement avec les quatre ridelles levées",
-      "Une culotte de contention pour la nuit",
+      "Des ridelles levées et une surveillance la nuit",
+      "Un fauteuil roulant pour ses déplacements",
       "Un traitement de l'ostéoporose et du risque de chute",
-      "Un arrêt des déplacements sans aide"
+      "Une ostéodensitométrie avant tout traitement"
      ],
      "bonnes": [
       2
      ],
      "explication": "Une fracture de la hanche par chute de sa hauteur est une fracture de fragilisation : on traite l'ostéoporose selon les objectifs de soins et on agit sur les causes de chute.",
      "pourquoi_pas": {
-      "0": "Les ridelles augmentent la hauteur des chutes.",
-      "1": "La contention nuit à la mobilité et à la dignité.",
-      "3": "Limiter la marche accélère la perte d'autonomie."
+      "0": "Les ridelles augmentent la gravité des chutes.",
+      "1": "L'immobilité accroît la perte de force et le risque de chute.",
+      "3": "La fracture de la hanche suffit pour poser l'indication."
      },
      "sources": [
       {
@@ -524,7 +524,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null
@@ -675,9 +675,9 @@
      ],
      "enonce": "Quel plan de congé convient le mieux ? Choisissez-en UNE.",
      "choix": [
-      "Un plâtre au-dessus du genou pendant six semaines",
-      "Un retour immédiat au sport avec un bandage",
-      "Une chirurgie le jour même",
+      "Une botte plâtrée sans appui pendant six semaines",
+      "Un suivi en orthopédie dans les 48 heures",
+      "Un bandage et un retour au soccer dès demain",
       "Un soutien amovible et un suivi en première ligne"
      ],
      "bonnes": [
@@ -685,9 +685,9 @@
      ],
      "explication": "Une lésion non déplacée du péroné distal se traite avec un soutien amovible, un retour graduel aux activités et un suivi dans une à deux semaines.",
      "pourquoi_pas": {
-      "0": "Une immobilisation aussi longue n'est pas nécessaire.",
-      "1": "Elle doit d'abord guérir et marcher sans douleur.",
-      "2": "Rien n'indique une fracture déplacée."
+      "0": "Une lésion non déplacée n'exige pas une immobilisation aussi stricte.",
+      "1": "Le suivi en première ligne suffit.",
+      "2": "L'appui est encore douloureux ; le retour est graduel."
      },
      "sources": [
       {
@@ -701,7 +701,7 @@
      ],
      "statut": {
       "source_verifiee": {
-       "date": "2026-12-22",
+       "date": "2026-12-26",
        "par": "Claude"
       },
       "relue": null

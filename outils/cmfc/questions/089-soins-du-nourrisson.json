@@ -111,10 +111,10 @@
           "choix": [
             "Une recommandation présomptive et claire",
             "Présenter les données de façon positive",
-            "Leur demander ce qu'ils veulent faire",
-            "Évoquer d'autres craintes non soulevées",
-            "Les avertir qu'ils devront changer de médecin",
-            "Parler du « 1 % de risque » d'effets"
+            "Leur laisser le temps d'y penser jusqu'à quatre mois",
+            "Corriger une à une les fausses croyances lues en ligne",
+            "Décrire les cas graves de maladies pour les convaincre",
+            "Leur offrir d'étaler les vaccins sur plus de visites"
           ],
           "bonnes": [
             0,
@@ -123,10 +123,10 @@
           "a_choisir": 2,
           "explication": "Selon la SCP (2026), une approche présomptive (« Noah doit être vacciné aujourd'hui ») mène bien plus souvent à l'acceptation qu'une approche participative. On présente les données clairement et positivement : « sûr à 99 % » plutôt que « 1 % de risque ».",
           "pourquoi_pas": {
-            "2": "L'approche participative mène moins souvent à l'acceptation que l'approche présomptive.",
-            "3": "Évoquer de nouvelles craintes, même non fondées, nourrit l'hésitation.",
-            "4": "Refuser de suivre l'enfant n'amène pas les parents à accepter et peut manquer à l'éthique ; on vise à ne jamais renvoyer une famille.",
-            "5": "On présente les données positivement : « sûr à 99 % » plutôt que « 1 % de risque »."
+            "2": "Le report laisse Noah sans protection à l'âge le plus vulnérable.",
+            "3": "La correction détaillée peut renforcer les craintes.",
+            "4": "La peur peut durcir l'hésitation.",
+            "5": "L'étalement prolonge le risque et multiplie les piqûres."
           },
           "sources": [
             {
@@ -148,7 +148,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -325,21 +325,21 @@
           ],
           "enonce": "Plus tard, elle souhaite sevrer Rosalie progressivement. Comment ? Choisissez-en UNE.",
           "choix": [
-            "Remplacer un boire à la fois",
-            "Arrêter d'un coup, en une journée",
-            "Retirer deux boires chaque jour",
-            "Offrir du jus à la place des boires",
-            "Remplacer les boires par du lait de vache"
+            "Remplacer un boire à la fois, sur des semaines",
+            "Retirer d'abord le boire de la nuit et du matin ensemble",
+            "Espacer les boires en offrant de l'eau entre eux",
+            "Remplacer les boires par des purées",
+            "Remplacer un boire par du lait de vache"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la SCP (Soins de nos enfants), un sevrage brusque ne s'envisage qu'en circonstances extrêmes. On remplace un boire à la fois, en continuant ainsi jusqu'au sevrage voulu.",
           "pourquoi_pas": {
-            "1": "Un sevrage brusque ne s'envisage qu'en circonstances extrêmes.",
-            "2": "On remplace un seul boire à la fois.",
-            "3": "Trop de jus peut causer des caries, l'obésité, un faible gain de poids ou de la diarrhée.",
-            "4": "On attend 9 à 12 mois avant d'introduire le lait de vache entier."
+            "1": "Deux boires à la fois augmentent l'engorgement.",
+            "2": "L'eau ne remplace pas les calories à cet âge.",
+            "3": "À cet âge, le lait reste l'aliment principal.",
+            "4": "Il est trop pauvre en fer avant neuf à douze mois."
           },
           "sources": [
             {
@@ -357,7 +357,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -565,20 +565,20 @@
           "enonce": "Avant chaque vaccin, quelle réaction antérieure recherchez-vous parce qu'elle exige une orientation en clinique spécialisée ? Choisissez-en UNE.",
           "choix": [
             "Une anaphylaxie après une dose antérieure",
-            "Une fièvre légère après une dose",
-            "Une rougeur au point d'injection",
-            "Des pleurs le soir de la vaccination",
-            "Une somnolence le lendemain du vaccin"
+            "Une enflure de toute la cuisse après une dose",
+            "Une fièvre à 39,5 °C le soir d'un vaccin",
+            "Une convulsion fébrile après un vaccin",
+            "Des pleurs de trois heures après une dose"
           ],
           "bonnes": [
             0
           ],
           "explication": "L'anaphylaxie (ou réaction allergique immédiate grave) après une dose antérieure du même vaccin ou d'un produit ayant un composant identique est une contre-indication générale. On dirige alors la personne vers une clinique spécialisée, qui déterminera si le vaccin est en cause, pour qu'elle reçoive la vaccination la plus complète possible.",
           "pourquoi_pas": {
-            "1": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
-            "2": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
-            "3": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ.",
-            "4": "Cette réaction ne figure pas parmi les contre-indications générales du PIQ."
+            "1": "La réaction locale étendue n'est pas une contre-indication.",
+            "2": "La fièvre ne contre-indique pas la dose suivante.",
+            "3": "Elle est inquiétante, mais ne contre-indique pas les vaccins.",
+            "4": "Ils rassurent peu les parents, sans exiger une clinique spécialisée."
           },
           "nuance_qc": "Source : Protocole d'immunisation du Québec.",
           "sources": [
@@ -593,7 +593,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -712,20 +712,20 @@
           "enonce": "Que leur dites-vous au sujet de la circoncision ? Choisissez-en UNE.",
           "choix": [
             "Elle n'est pas recommandée de routine ; parlons-en",
-            "Elle est recommandée chez chaque garçon",
-            "Elle est sans douleur chez le nouveau-né",
-            "Elle est plus risquée chez le jeune bébé",
-            "Elle protège des otites dans l'enfance"
+            "Elle est recommandée pour prévenir les infections urinaires",
+            "Elle est déconseillée, car elle n'a pas d'avantage",
+            "Elle est à faire à l'adolescence, si besoin",
+            "Elle est couverte et sans risque à un mois"
           ],
           "bonnes": [
             0
           ],
           "explication": "Selon la SCP (Soins de nos enfants), la SCP ne recommande pas la circoncision de routine de chaque nouveau-né garçon et invite les parents à demander une information à jour sur ses avantages et ses risques. Le garçon circoncis a moins d'infections urinaires dans l'enfance ; l'intervention est douloureuse, et le risque de complications est plus faible chez le jeune bébé que chez l'enfant plus âgé.",
           "pourquoi_pas": {
-            "1": "La SCP ne recommande pas la circoncision de routine de chaque nouveau-né garçon.",
-            "2": "La circoncision est une intervention douloureuse.",
-            "3": "Le risque de complications est plus faible chez le jeune bébé que chez l'enfant plus âgé.",
-            "4": "L'avantage décrit est une baisse des infections urinaires dans l'enfance."
+            "1": "L'avantage existe, mais il est petit chez un garçon en santé.",
+            "2": "Elle a quelques avantages ; la décision se partage.",
+            "3": "Le moment dépend de l'indication ; ce n'est pas une règle.",
+            "4": "Un saignement ou une infection sont possibles, et la couverture n'est pas assurée."
           },
           "sources": [
             {
@@ -739,7 +739,7 @@
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
