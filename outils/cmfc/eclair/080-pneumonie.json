@@ -757,30 +757,35 @@
       "objectifs": [
         "KE-080-09"
       ],
-      "enonce": "Quel vaccin pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ?",
+      "enonce": "Femme de 67 ans en bonne santé, jamais vaccinée contre le pneumocoque : que lui offrir ?",
       "choix": [
-        "Le vaccin contre l'influenza",
-        "Le vaccin contre le zona",
-        "Le vaccin contre le méningocoque",
-        "Le vaccin contre l'hépatite B"
+        "Une dose de vaccin conjugué",
+        "Une dose de vaccin polysaccharidique",
+        "Un vaccin conjugué chaque automne",
+        "Un polysaccharidique aux cinq ans"
       ],
       "bonnes": [
         0
       ],
-      "explication": "Selon l'INESSS, le vaccin contre l'influenza pourrait protéger contre la pneumonie les personnes de plus de 65 ans vivant dans la communauté ; le vaccin contre le pneumocoque vise les populations à risque.",
+      "explication": "Un vaccin conjugué, en une seule dose, est offert dès 65 ans. Il a remplacé le vaccin polysaccharidique.",
       "sources": [
         {
-          "extrait": "SRC-INESSS-PAC-vaccination",
+          "extrait": "SRC-PIQ-ADU-pneu",
           "role": "principale"
+        },
+        {
+          "extrait": "SRC-PIQ-PNEU-calendrier",
+          "role": "complementaire"
         }
       ],
       "statut": {
         "source_verifiee": {
-          "date": "2026-12-18",
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null
-      }
+      },
+      "nuance_qc": "Au Québec, il s'agit du Pneu-C-21."
     },
     {
       "id": "E-080-025",
@@ -875,6 +880,74 @@
       "statut": {
         "source_verifiee": {
           "date": "2026-12-18",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-028",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-080-04a"
+      ],
+      "enonce": "Pneumonie avec exacerbation de MPOC, traitée à la maison : que prescrire en plus de l'antibiotique et des bronchodilatateurs ?",
+      "choix": [
+        "Prednisone pendant 5 jours",
+        "Prednisone pendant 21 jours",
+        "Corticostéroïde inhalé pendant 5 jours",
+        "Théophylline pendant 14 jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "On traite les deux problèmes en même temps : prednisone de 30 à 50 mg par jour, pas plus de 5 jours.",
+      "sources": [
+        {
+          "extrait": "SRC-PN-prednisone",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-080-029",
+      "format": "eclair",
+      "phase": "prevention",
+      "objectifs": [
+        "KE-080-11"
+      ],
+      "enonce": "Pneumonie à Legionella confirmée chez un résident d'un centre d'hébergement : quelle démarche s'ajoute au traitement ?",
+      "choix": [
+        "Chercher la source d'eau",
+        "Isoler avec un masque N-95",
+        "Donner l'azithromycine aux contacts",
+        "Faire un test cutané aux contacts"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "La maladie s'attrape en respirant des gouttelettes d'eau contaminée. Elle ne se transmet pas d'une personne à l'autre.",
+      "sources": [
+        {
+          "extrait": "SRC-PN-legionelle",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-PN-legionelle-air",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
           "par": "Claude"
         },
         "relue": null

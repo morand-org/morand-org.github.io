@@ -635,6 +635,172 @@
      }
     }
    ]
+  },
+  {
+   "id": "C-037-05",
+   "milieu": "bureau",
+   "vignette": "Mme Dubé, 58 ans, consulte pour des vertiges depuis quatre jours. La pièce tourne pendant environ 30 secondes quand elle se tourne dans son lit ou lève la tête vers une armoire. Entre les épisodes, elle se sent presque bien. Elle a vomi une fois. Elle n'a ni perte auditive, ni acouphène, ni mal de tête, ni vision double, ni trouble de la parole. Elle a une hypothyroïdie traitée par lévothyroxine. Son conjoint a eu un AVC l'an dernier, et elle demande une imagerie de la tête. Tension artérielle : 126/78 mm Hg couchée et 122/76 mm Hg debout. Il n'y a pas de nystagmus au repos. La marche, la coordination, la force et les nerfs crâniens sont normaux.",
+   "questions": [
+    {
+     "id": "Q-037-015",
+     "format": "qcm",
+     "phase": "anamnese",
+     "objectifs": [
+      "KE-037-04"
+     ],
+     "enonce": "Quelle manœuvre faites-vous pour préciser le diagnostic ? Choisissez-en UNE.",
+     "choix": [
+      "Le test de Dix-Hallpike",
+      "L'examen HINTS-plus",
+      "Le massage du sinus carotidien",
+      "Le test de Romberg seul",
+      "Une hyperventilation provoquée"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Des épisodes de moins de deux minutes, déclenchés par la position de la tête et sans nystagmus spontané, appellent un test de Dix-Hallpike des deux côtés.",
+     "pourquoi_pas": {
+      "1": "Il convient au vertige continu avec un nystagmus spontané, pas à de brefs épisodes.",
+      "2": "Il cherche une cause de syncope, pas de vertige positionnel.",
+      "3": "Il évalue l'équilibre sans préciser la cause.",
+      "4": "Elle ne confirme pas un vertige positionnel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VE-dh",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-016",
+     "format": "menu",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-037-04"
+     ],
+     "enonce": "Quels éléments du nystagmus attendez-vous si le test est positif ? Choisissez-en DEUX.",
+     "choix": [
+      "Un délai de quelques secondes",
+      "Un épuisement en moins d'une minute",
+      "Un battement vertical vers le bas",
+      "Une durée de plusieurs minutes",
+      "Un changement de sens selon le regard",
+      "Une présence au repos, tête droite"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Le nystagmus apparaît après quelques secondes, bat vers le haut ou est rotatoire, et s'épuise en 30 à 40 secondes.",
+     "pourquoi_pas": {
+      "2": "Un nystagmus vers le bas oriente vers une cause centrale.",
+      "3": "Le nystagmus du vertige positionnel bénin s'épuise vite.",
+      "4": "Ce signe oriente vers une cause centrale.",
+      "5": "Un nystagmus spontané oriente vers un autre diagnostic."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VE-dhpos",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-017",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-037-08"
+     ],
+     "enonce": "Le test est positif à droite. Que répondez-vous à sa demande d'imagerie ? Choisissez-en UNE.",
+     "choix": [
+      "L'imagerie n'est pas indiquée ici",
+      "Une TDM de la tête cette semaine",
+      "Une IRM du cerveau sans urgence",
+      "Un doppler des carotides",
+      "Des épreuves vestibulaires"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "L'imagerie et les examens vestibulaires ne sont pas indiqués quand les critères du vertige positionnel paroxystique bénin sont remplis.",
+     "pourquoi_pas": {
+      "1": "Le vertige positionnel typique ne demande pas d'imagerie, et la TDM voit mal la fosse postérieure.",
+      "2": "Rien n'évoque une cause centrale.",
+      "3": "Il n'aide pas devant un vertige positionnel typique.",
+      "4": "Elles ne sont pas indiquées quand le tableau est typique."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VE-image",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-037-018",
+     "format": "qcm",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-037-04"
+     ],
+     "enonce": "Quel traitement lui offrez-vous aujourd'hui ? Choisissez-en UNE.",
+     "choix": [
+      "La manœuvre d'Epley",
+      "La bétahistine pendant un mois",
+      "Le dimenhydrinate au coucher",
+      "Le repos au lit pendant trois jours",
+      "La prednisone pendant dix jours"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "La manœuvre d'Epley est recommandée pour traiter le vertige positionnel paroxystique bénin.",
+     "pourquoi_pas": {
+      "1": "Un médicament ne replace pas les cristaux.",
+      "2": "Il masque les symptômes et expose aux chutes.",
+      "3": "L'immobilité n'est pas un traitement.",
+      "4": "Elle ne traite pas le vertige positionnel."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-VE-epley",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
   }
  ]
 }

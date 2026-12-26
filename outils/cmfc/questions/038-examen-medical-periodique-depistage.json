@@ -287,15 +287,20 @@
             {
               "extrait": "SRC-CHOISIR-MF-vitamine-D",
               "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-QC-VPH-5ans",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
-          }
+          },
+          "nuance_qc": "Au Québec, le test VPH remplace le test Pap : tous les 5 ans, de 25 à 65 ans."
         },
         {
           "id": "Q-038-007",
@@ -427,37 +432,41 @@
         {
           "id": "Q-038-009",
           "format": "qcm",
-          "phase": "anamnese",
+          "phase": "prevention",
           "objectifs": [
             "KE-038-02"
           ],
-          "enonce": "Que retenez-vous du cancer colorectal de sa mère ? Choisissez-en UNE.",
+          "enonce": "Que lui proposez-vous, compte tenu du cancer colorectal de sa mère ? Choisissez-en UNE.",
           "choix": [
-            "Les recommandations usuelles ne s'appliquent pas",
-            "Elle sera dépistée à 50 ans comme les autres",
-            "Le dépistage commencera à 60 ans",
-            "Elle n'aura pas besoin de dépistage",
-            "Le dépistage sera une RSOS aux 5 ans"
+            "Une coloscopie dès maintenant",
+            "Une recherche de sang dans les selles à 50 ans",
+            "Une coloscopie dix ans après l'âge de sa mère",
+            "Un dosage annuel de l'ACE",
+            "Une sigmoïdoscopie à 50 ans, puis aux dix ans"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le GÉCSSP, ses recommandations sur le dépistage du cancer colorectal visent les adultes de 50 ans et plus qui ne sont pas à risque élevé ; elles ne s'appliquent pas aux personnes qui ont un parent du premier degré atteint d'un cancer colorectal.",
+          "explication": "Un parent du premier degré atteint : la coloscopie commence entre 40 et 50 ans, ou 10 ans avant l'âge du diagnostic du parent (ici, 44 ans), puis se répète tous les 5 à 10 ans. Le test immunochimique aux 1 à 2 ans est la deuxième option.",
           "pourquoi_pas": {
-            "1": "Les recommandations du GÉCSSP ne s'appliquent pas à une personne dont un parent du premier degré a eu un cancer colorectal.",
-            "2": "Les recommandations du GÉCSSP ne s'appliquent pas à une personne dont un parent du premier degré a eu un cancer colorectal.",
-            "3": "Son antécédent familial augmente son risque ; il ne supprime pas le dépistage.",
-            "4": "Les recommandations habituelles ne s'appliquent pas à elle."
+            "1": "C'est la règle du risque moyen ; elle ne s'applique pas à elle.",
+            "2": "On commence 10 ans avant l'âge du diagnostic de la mère, et non après.",
+            "3": "L'ACE sert au suivi d'un cancer connu ; ce n'est pas un test de dépistage.",
+            "4": "C'est une option du risque moyen, trop tardive pour elle."
           },
           "sources": [
             {
-              "extrait": "SRC-GECSSP-CCR-portee",
+              "extrait": "SRC-FMPE-DC-crc1",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-CCR-portee",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -538,15 +547,20 @@
             {
               "extrait": "SRC-CHOISIR-MF-col",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-QC-VPH-5ans",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
-          }
+          },
+          "nuance_qc": "Au Québec, le test VPH remplace le test Pap : tous les 5 ans, de 25 à 65 ans."
         },
         {
           "id": "Q-038-012",
@@ -700,33 +714,45 @@
           "objectifs": [
             "KE-038-04"
           ],
-          "enonce": "Quel est le statut de la mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein ? Choisissez-en UNE.",
+          "enonce": "Chez l'homme de 70 ans et plus, le GÉCSSP déconseille le dépistage des fractures de fragilité, alors qu'Ostéoporose Canada suggère une densitométrie. Que comparez-vous d'abord ? Choisissez-en UNE.",
           "choix": [
-            "Un projet de recommandations non entériné",
-            "Une recommandation finale en vigueur",
-            "Une norme obligatoire au Québec",
-            "Un guide de pratique de l'INESSS",
-            "Une recommandation retirée pour erreur"
+            "La qualité des preuves et l'équilibre entre bénéfices et méfaits",
+            "La date de publication, pour garder d'office le texte le plus récent",
+            "Le nombre de spécialistes qui ont participé à chaque document",
+            "Le document qui permet de faire le plus d'examens préventifs",
+            "La pratique que suit déjà la majorité des médecins du groupe"
           ],
           "bonnes": [
             0
           ],
-          "explication": "La mise à jour 2024 du GÉCSSP sur le dépistage du cancer du sein est un projet de recommandations ; les projets du GÉCSSP ne sont ni entérinés ni appliqués par l'Agence de la santé publique du Canada.",
+          "explication": "Les deux textes datent de 2023 : la date ne tranche pas. La force d'une recommandation dépend de la qualité des données, de l'équilibre entre bénéfices et méfaits, des valeurs des patients et des ressources. Il faut aussi vérifier la population visée et l'issue mesurée.",
           "pourquoi_pas": {
-            "1": "Il s'agit d'un projet de recommandations, pas d'une recommandation finale.",
-            "2": "Le GÉCSSP est un organisme canadien ; ce projet n'est pas une norme québécoise.",
-            "3": "Le document vient du GÉCSSP, pas de l'INESSS.",
-            "4": "Le document est resté à l'état de projet ; il n'a pas été retiré pour une erreur."
+            "1": "Un texte récent peut reposer sur des preuves plus faibles ; ici, les deux ont le même âge.",
+            "2": "Le nombre d'auteurs ne dit rien de la qualité des preuves.",
+            "3": "Plus d'examens peut vouloir dire plus de surdiagnostic.",
+            "4": "L'habitude n'est pas une preuve ; c'est elle que le protocole doit corriger."
           },
           "sources": [
             {
-              "extrait": "SRC-GECSSP-SEIN-projet",
+              "extrait": "SRC-FMPE-DC-forces",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-GR-force",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-GECSSP-FRAG-contre",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-OC-densitometrie",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
@@ -739,37 +765,46 @@
           "objectifs": [
             "KE-038-04"
           ],
-          "enonce": "Qu'a-t-on annoncé au sujet des travaux du GÉCSSP en mars 2025 ? Choisissez-en UNE.",
+          "enonce": "Une patiente de 44 ans, sans risque particulier, demande une mammographie de dépistage. Que prévoit votre protocole ? Choisissez-en UNE.",
           "choix": [
-            "Une pause temporaire des travaux",
-            "La fusion avec l'INESSS",
-            "Un nouveau mandat de 10 ans",
-            "Le retrait de ses recommandations",
-            "Le transfert au Collège des médecins"
+            "Discuter des avantages et des méfaits, puis respecter son choix",
+            "Refuser l'examen, puisque le programme commence à 50 ans",
+            "Prescrire l'examen sans discussion, puisqu'elle le demande",
+            "Remplacer la mammographie par une échographie des seins",
+            "L'orienter en génétique avant de décider d'une mammographie"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Une pause temporaire des travaux du GÉCSSP a été annoncée en mars 2025 ; certaines lignes directrices, comme celle sur l'abandon du tabac chez l'adulte, avaient déjà été soumises pour publication. Il faut donc vérifier le statut et la date des recommandations utilisées.",
+          "explication": "De 40 à 49 ans, le GÉCSSP suggère de ne pas dépister systématiquement, mais d'offrir la mammographie tous les 2 à 3 ans à la femme informée qui la souhaite. Quand une recommandation est conditionnelle, la décision se prend avec la patiente.",
           "pourquoi_pas": {
-            "1": "Le GÉCSSP n'a pas été fusionné avec l'INESSS.",
-            "2": "C'est une pause des travaux qui a été annoncée.",
-            "3": "Les recommandations publiées n'ont pas été retirées.",
-            "4": "Le GÉCSSP n'a pas été transféré au Collège des médecins."
+            "1": "L'âge du programme n'interdit pas une décision individuelle éclairée.",
+            "2": "Elle doit connaître les faux positifs et le surdiagnostic avant de choisir.",
+            "3": "L'échographie n'est pas un test de dépistage chez la femme à risque moyen.",
+            "4": "Rien dans son histoire n'évoque un risque héréditaire."
           },
           "sources": [
             {
-              "extrait": "SRC-GECSSP-TABAC-pause",
+              "extrait": "SRC-GECSSP-SEIN-40",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-GECSSP-SEIN-information",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-QC-SEIN-PQDCS",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
-          }
+          },
+          "nuance_qc": "Au Québec, le programme de dépistage invite les femmes de 50 à 74 ans."
         },
         {
           "id": "Q-038-017",

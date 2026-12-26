@@ -723,6 +723,110 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-059-023",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-08"
+      ],
+      "enonce": "Insuffisance cardiaque, trois hospitalisations en un an malgré un traitement optimal : que faire en plus des ajustements ?",
+      "choix": [
+        "Parler du pronostic et des objectifs",
+        "Attendre la prochaine décompensation",
+        "Répéter l'échocardiographie chaque mois",
+        "Cesser le bêtabloquant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'absence de réponse à un traitement optimal annonce un pronostic plus sombre. On en parle avant d'offrir d'autres interventions.",
+      "sources": [
+        {
+          "extrait": "SRC-CHOISIR-CARDIO-pronostic",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-IC-avance",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-06a"
+      ],
+      "enonce": "Insuffisance cardiaque, fraction d'éjection de 55 %, déjà sous empagliflozine et furosémide : quelle classe est aussi fortement recommandée ?",
+      "choix": [
+        "Un antagoniste des minéralocorticoïdes",
+        "Un bêtabloquant à dose croissante",
+        "Un inhibiteur calcique non dihydropyridine",
+        "Un dérivé nitré à longue action"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Au-delà de 40 %, la ligne directrice canadienne de 2025 recommande fortement deux classes : l'inhibiteur du SGLT2 et l'antagoniste des minéralocorticoïdes, dont la finérénone.",
+      "sources": [
+        {
+          "extrait": "SRC-CCS-ICFEN-arm",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-CCS-ICFEN-sglt2",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-059-025",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-059-06a"
+      ],
+      "enonce": "Fraction d'éjection de 58 %, IMC de 34, dyspnée malgré empagliflozine et spironolactone : que peut-on ajouter ?",
+      "choix": [
+        "Un agoniste du GLP-1",
+        "Un digitalique",
+        "Un IPDE-5",
+        "Un anticoagulant"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Avec une fraction de 45 % ou plus et un IMC de 30 ou plus, un agoniste du GLP-1 éprouvé réduit les hospitalisations et améliore la qualité de vie.",
+      "sources": [
+        {
+          "extrait": "SRC-CCS-ICFEN-glp1",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

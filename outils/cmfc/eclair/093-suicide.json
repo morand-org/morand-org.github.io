@@ -501,6 +501,78 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-093-016",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-093-06"
+      ],
+      "enonce": "Femme de 22 ans qui avoue une surdose de sertraline seulement, examen normal : que doser aussi d'office ?",
+      "choix": [
+        "Acétaminophène et salicylates",
+        "Lithium et digoxine",
+        "Sertraline et son métabolite",
+        "Fer et plomb"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'intoxication à l'acétaminophène est souvent silencieuse au début, et un antidote en prévient les dommages. Les salicylates sont aussi courants et dangereux.",
+      "sources": [
+        {
+          "extrait": "SRC-SU-acetaminophene",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SU-salicylate",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-093-017",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-093-07"
+      ],
+      "enonce": "Homme de 45 ans stabilisé après une chute du quatrième étage, qui dit être « à bout » : quelle évaluation ajouter ?",
+      "choix": [
+        "Le risque suicidaire",
+        "La densité osseuse",
+        "Le risque de chute",
+        "La fonction cognitive"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Après une chute d'une hauteur, on se demande si le geste était volontaire. On traite les blessures et on évalue le risque suicidaire.",
+      "sources": [
+        {
+          "extrait": "SRC-SU-blessure",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SU-chute",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

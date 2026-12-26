@@ -765,6 +765,42 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-069-024",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-069-05"
+      ],
+      "enonce": "Bouffées de chaleur graves, hormonothérapie contre-indiquée : quel élément contre-indique l'élinzanétant ?",
+      "choix": [
+        "Un inhibiteur puissant du CYP3A4",
+        "Un antécédent de cancer du sein",
+        "Un antécédent de phlébite",
+        "Une densité osseuse basse"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "L'élinzanétant est contre-indiqué avec un inhibiteur puissant du CYP3A4. Ce n'est pas une hormone : un cancer du sein ou une phlébite ne l'écartent pas d'office.",
+      "sources": [
+        {
+          "extrait": "SRC-SC-ELI-prudence",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SC-ELI-autorisation",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

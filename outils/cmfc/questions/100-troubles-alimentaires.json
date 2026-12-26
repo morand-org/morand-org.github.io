@@ -659,6 +659,183 @@
      }
     }
    ]
+  },
+  {
+   "id": "C-100-05",
+   "milieu": "hopital",
+   "vignette": "Une femme de 24 ans atteinte d'anorexie mentale est hospitalisée depuis trois jours sur votre unité. Son indice de masse corporelle était de 13,2 kg/m² à l'arrivée, après une perte de 16 kg en cinq mois. Elle ne mangeait presque rien depuis deux semaines. L'alimentation a repris selon le plan de la nutritionniste, et elle termine ses repas avec l'aide du personnel. À l'arrivée, le potassium était à 3,6 mmol/L et le phosphate à 0,9 mmol/L. Ce matin, elle a les jambes faibles, se sent essoufflée et a les chevilles enflées. Tension artérielle : 96/60 mm Hg ; fréquence cardiaque : 104/min, alors qu'elle était de 46/min hier ; saturation : 95 %. Elle est un peu confuse. Sa mère se réjouit de la voir « enfin manger ».",
+   "questions": [
+    {
+     "id": "Q-100-015",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-05b"
+     ],
+     "enonce": "Quel dosage confirmera le mieux votre hypothèse ? Choisissez-en UNE.",
+     "choix": [
+      "Le phosphate",
+      "Le calcium",
+      "La TSH",
+      "La ferritine",
+      "Le cortisol"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Une faiblesse, une dyspnée et une tachycardie qui apparaissent au début de la réalimentation évoquent un syndrome de renutrition, marqué par une hypophosphatémie.",
+     "pourquoi_pas": {
+      "1": "Il peut baisser, mais la chute du phosphate caractérise le syndrome de renutrition.",
+      "2": "L'accélération du pouls au troisième jour de réalimentation a une cause plus probable.",
+      "3": "Une carence en fer n'explique pas ce changement en trois jours.",
+      "4": "Rien n'évoque une insuffisance surrénalienne nouvelle."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-TA-renutrition",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-016",
+     "format": "qcm",
+     "phase": "diagnostic",
+     "objectifs": [
+      "KE-100-05b"
+     ],
+     "enonce": "Que répondez-vous à une collègue qui attribue la tachycardie à l'anxiété des repas ? Choisissez-en UNE.",
+     "choix": [
+      "Une cause électrolytique est à écarter d'abord",
+      "L'anxiété explique bien ces symptômes",
+      "Le pouls redevient normal avec les repas",
+      "Le phosphate était normal, donc il l'est encore",
+      "Un bêtabloquant permettra de trancher"
+     ],
+     "bonnes": [
+      0
+     ],
+     "explication": "Le syndrome de renutrition peut causer une surcharge liquidienne, des troubles électrolytiques et des arythmies. Un phosphate normal à l'arrivée ne l'exclut pas.",
+     "pourquoi_pas": {
+      "1": "L'œdème, la confusion et la faiblesse ne s'expliquent pas ainsi.",
+      "2": "Passer de 46 à 104 battements par minute en un jour n'est pas une guérison.",
+      "3": "Il chute justement après la reprise de l'alimentation.",
+      "4": "Il masquerait un signe d'alarme et baisserait la tension."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-MERCK-DEN-renutrition",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MERCK-DEN-phosphate",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-017",
+     "format": "menu",
+     "phase": "prise_en_charge",
+     "objectifs": [
+      "KE-100-05b"
+     ],
+     "enonce": "Le phosphate est à 0,4 mmol/L. Que prescrivez-vous dès maintenant ? Choisissez-en DEUX.",
+     "choix": [
+      "Un supplément de phosphate",
+      "Une surveillance cardiaque continue",
+      "Un bolus de dextrose à 50 %",
+      "Un bolus de deux litres de soluté",
+      "Un diurétique à forte dose",
+      "Une hausse rapide des calories"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "On corrige le phosphate, le potassium et le magnésium, et on surveille le rythme cardiaque. La thiamine et une hausse graduelle des calories complètent le traitement.",
+     "pourquoi_pas": {
+      "2": "Un apport rapide de glucose fait baisser davantage le phosphate.",
+      "3": "Elle a déjà des signes de surcharge.",
+      "4": "Il aggraverait les pertes d'électrolytes.",
+      "5": "L'augmentation se fait par paliers, une fois les électrolytes corrigés."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NICE-NUT-soins",
+       "role": "principale"
+      },
+      {
+       "extrait": "SRC-MERCK-DEN-phosphate",
+       "role": "complementaire"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    },
+    {
+     "id": "Q-100-018",
+     "format": "menu",
+     "phase": "prevention",
+     "objectifs": [
+      "KE-100-05b"
+     ],
+     "enonce": "Quels éléments de l'arrivée annonçaient un risque élevé ? Choisissez-en DEUX.",
+     "choix": [
+      "Son indice de masse corporelle",
+      "La durée du jeûne avant l'arrivée",
+      "Son phosphate à l'arrivée",
+      "Son pouls lent à l'arrivée",
+      "Son âge de moins de 25 ans",
+      "L'aide du personnel aux repas"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "a_choisir": 2,
+     "explication": "Un indice de moins de 16 kg/m², une perte de plus de 15 % du poids en 3 à 6 mois ou un jeûne de plus de 10 jours annoncent chacun un risque élevé.",
+     "pourquoi_pas": {
+      "2": "Il était normal ; c'est un phosphate bas avant la réalimentation qui annonce le risque.",
+      "3": "Il montre la gravité de l'anorexie, sans être un critère de ce risque.",
+      "4": "L'âge ne fait pas partie des critères.",
+      "5": "C'est une mesure de soutien, pas un facteur de risque."
+     },
+     "sources": [
+      {
+       "extrait": "SRC-NICE-NUT-risque",
+       "role": "principale"
+      }
+     ],
+     "statut": {
+      "source_verifiee": {
+       "date": "2026-12-26",
+       "par": "Claude"
+      },
+      "relue": null
+     }
+    }
+   ]
   }
  ]
 }

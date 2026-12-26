@@ -772,7 +772,7 @@
           ],
           "enonce": "Quels éléments font de lui un candidat au vaccin contre le pneumocoque ? Choisissez-en DEUX.",
           "choix": [
-            "Son âge de plus de 65 ans",
+            "Son âge de 65 ans et plus",
             "Sa maladie pulmonaire chronique",
             "Son vaccin contre la grippe",
             "Sa cataracte opérée",
@@ -784,7 +784,7 @@
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon l'INESSS (pneumonie acquise en communauté chez l'adulte, 2017), le vaccin contre le pneumocoque vise les populations à risque : personnes de plus de 65 ans, asplénie, immunosuppression, insuffisance rénale, maladie chronique pulmonaire, cardiaque ou hépatique, et diabète. Son insuffisance cardiaque en est aussi une indication.",
+          "explication": "Le vaccin conjugué contre le pneumocoque est offert dès 65 ans, et plus tôt en cas de maladie chronique pulmonaire, cardiaque, rénale ou hépatique, de diabète, d'asplénie ou d'immunosuppression. Son insuffisance cardiaque est donc aussi une indication.",
           "pourquoi_pas": {
             "2": "Il protège contre un autre germe et ne rend pas admissible.",
             "3": "Une cataracte ne fait pas partie des indications du vaccin.",
@@ -795,15 +795,24 @@
             {
               "extrait": "SRC-INESSS-PAC-vaccination",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-PIQ-PNEU-calendrier",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-PIQ-ADU-pneu",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
-          }
+          },
+          "nuance_qc": "Au Québec, on donne une dose de Pneu-C-21 à 65 ans et plus."
         }
       ]
     }

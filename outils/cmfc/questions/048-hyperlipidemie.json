@@ -613,33 +613,37 @@
           "objectifs": [
             "KE-048-06"
           ],
-          "enonce": "Quelle proportion des patients de plus de 65 ans cessent leur statine de prévention primaire en deux ans ? Choisissez-en UNE.",
+          "enonce": "Au contrôle, son cholestérol LDL a à peine baissé. Quelle cause explorez-vous d'abord ? Choisissez-en UNE.",
           "choix": [
-            "Environ 75 %",
-            "Environ 5 %",
-            "Environ 15 %",
-            "Environ 30 %",
-            "Environ 95 %"
+            "Des doses manquées",
+            "Une hypothyroïdie",
+            "Un syndrome néphrotique",
+            "Un diabète méconnu",
+            "Une dose trop faible"
           ],
           "bonnes": [
             0
           ],
-          "explication": "Selon le guide de la Colombie-Britannique sur la prévention primaire des maladies cardiovasculaires (2021), on estime que 75 % des patients de plus de 65 ans qui commencent une statine en prévention primaire l'arrêtent dans les deux ans : l'observance doit être réévaluée.",
+          "explication": "Il avoue sauter des doses, et son pilulier contient encore douze comprimés. La non-observance est fréquente : environ 75 % des patients de plus de 65 ans qui commencent une statine en prévention primaire la cessent dans les deux ans. On en cherche la raison, ici la douleur, avant de changer le traitement.",
           "pourquoi_pas": {
-            "1": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
-            "2": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
-            "3": "On estime que 75 % de ces patients cessent leur statine en deux ans.",
-            "4": "On estime que 75 % de ces patients cessent leur statine en deux ans."
+            "1": "C'est une cause à vérifier, mais rien ne l'évoque, et les doses manquées suffisent à expliquer le résultat.",
+            "2": "Il n'a pas d'œdème ; cette cause est rare.",
+            "3": "Rien ne l'évoque, et il n'expliquerait pas l'absence de réponse.",
+            "4": "On vérifie la prise réelle avant d'augmenter une dose, surtout s'il a mal aux muscles."
           },
           "sources": [
             {
-              "extrait": "SRC-BC-CVP-effets",
+              "extrait": "SRC-BC-CVP-causes",
               "role": "principale"
+            },
+            {
+              "extrait": "SRC-BC-CVP-effets",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-19",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null

@@ -560,7 +560,7 @@
           "enonce": "Une fois rétabli, quelles vaccinations vérifiez-vous dans son dossier ? Choisissez-en DEUX.",
           "choix": [
             "Le vaccin annuel contre l'influenza",
-            "Le vaccin contre le pneumocoque",
+            "Le vaccin conjugué contre le pneumocoque",
             "Le vaccin contre l'hépatite A",
             "Le vaccin contre le méningocoque B",
             "Le vaccin contre la fièvre jaune",
@@ -571,7 +571,7 @@
             1
           ],
           "a_choisir": 2,
-          "explication": "Selon l'INESSS (pneumonie, 2017), la prévention passe par le vaccin contre le pneumocoque chez les populations à risque (plus de 65 ans, maladie pulmonaire chronique) et par le vaccin contre l'influenza, qui pourrait protéger contre la pneumonie les personnes âgées vivant dans la communauté. L'INESSS recommande aussi la vaccination annuelle contre l'influenza dans la bronchite aiguë.",
+          "explication": "À 79 ans, avec une MPOC, il devrait recevoir chaque année le vaccin contre l'influenza et avoir reçu un vaccin conjugué contre le pneumocoque. Les deux préviennent des infections respiratoires graves.",
           "pourquoi_pas": {
             "2": "Le vaccin contre l'hépatite A n'est pas lié à sa MPOC ni à son âge, en l'absence d'autre indication.",
             "3": "Le vaccin contre le méningocoque B n'est pas indiqué chez lui.",
@@ -586,15 +586,24 @@
             {
               "extrait": "SRC-INESSS-BR-prevention",
               "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-PIQ-PNEU-calendrier",
+              "role": "complementaire"
+            },
+            {
+              "extrait": "SRC-PIQ-ADU-pneu",
+              "role": "complementaire"
             }
           ],
           "statut": {
             "source_verifiee": {
-              "date": "2026-12-18",
+              "date": "2026-12-26",
               "par": "Claude"
             },
             "relue": null
-          }
+          },
+          "nuance_qc": "Au Québec, le vaccin conjugué Pneu-C-21 est offert à 65 ans et plus : une seule dose."
         }
       ]
     },

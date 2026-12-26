@@ -681,6 +681,42 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-027-022",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-027-05"
+      ],
+      "enonce": "Après une collision, le profil du cou s'arrête à C6 et paraît normal : quelle est la suite ?",
+      "choix": [
+        "Compléter l'imagerie, collier en place",
+        "Retirer le collier, radiographie normale",
+        "Tester la rotation du cou",
+        "Refaire le profil dans dix jours"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un profil acceptable montre les sept vertèbres et la jonction de C7 et T1. D'ici là, on garde l'immobilisation et on refait des clichés ou une TDM.",
+      "sources": [
+        {
+          "extrait": "SRC-RC-incomplet",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-RC-trois",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

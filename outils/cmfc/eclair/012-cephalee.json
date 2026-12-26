@@ -931,6 +931,74 @@
         },
         "relue": null
       }
+    },
+    {
+      "id": "E-012-029",
+      "format": "eclair",
+      "phase": "prise_en_charge",
+      "objectifs": [
+        "KE-012-05b"
+      ],
+      "enonce": "Homme asthmatique de 38 ans, six migraines invalidantes par mois : quel médicament préventif choisir d'abord ?",
+      "choix": [
+        "Le candésartan",
+        "Le propranolol",
+        "La gabapentine",
+        "Le topiramate"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Le candésartan est fortement recommandé. L'asthme écarte le propranolol, le topiramate n'a plus qu'une recommandation faible et la gabapentine est déconseillée.",
+      "sources": [
+        {
+          "extrait": "SRC-SCCEPH-MP-force",
+          "role": "principale"
+        },
+        {
+          "extrait": "SRC-SCCEPH-MP-debut",
+          "role": "complementaire"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
+    },
+    {
+      "id": "E-012-030",
+      "format": "eclair",
+      "phase": "diagnostic",
+      "objectifs": [
+        "KE-012-02d"
+      ],
+      "enonce": "Céphalée en coup de tonnerre ce matin, disparue après un triptan : que faire à l'urgence ?",
+      "choix": [
+        "Investiguer quand même",
+        "Donner congé avec un triptan",
+        "Commencer un préventif de la migraine",
+        "Observer deux heures, puis congé"
+      ],
+      "bonnes": [
+        0
+      ],
+      "explication": "Un soulagement par un médicament n'écarte pas une cause grave, comme une hémorragie sous-arachnoïdienne.",
+      "sources": [
+        {
+          "extrait": "SRC-AHRQ-analgesique",
+          "role": "principale"
+        }
+      ],
+      "statut": {
+        "source_verifiee": {
+          "date": "2026-12-26",
+          "par": "Claude"
+        },
+        "relue": null
+      }
     }
   ]
 }

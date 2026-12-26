@@ -1358,6 +1358,176 @@
           }
         }
       ]
+    },
+    {
+      "id": "C-019-08",
+      "milieu": "bureau",
+      "vignette": "Mme Tremblay, 39 ans, conductrice d'autobus scolaire, est en arrêt de travail depuis quatre mois pour un premier épisode de dépression majeure. Elle prend de la sertraline (100 mg le matin) et de la trazodone (50 mg au coucher), et voit une psychologue. Son score au PHQ-9 est passé de 19 à 7. Elle se sent prête à reprendre, et son employeur demande un billet « apte, sans restriction ». Elle dort encore mal trois nuits sur sept, se sent endormie le matin et relit souvent les consignes deux fois. Elle a la bouche sèche et a pris 2 kg. Elle n'a ni idées suicidaires ni consommation. Son trajet commence à 6 h 15. L'examen est normal. Elle vous autorise par écrit à parler à son employeur.",
+      "questions": [
+        {
+          "id": "Q-019-029",
+          "format": "menu",
+          "phase": "anamnese",
+          "objectifs": [
+            "KE-019-12a"
+          ],
+          "enonce": "Quels symptômes évaluez-vous de plus près avant son retour ? Choisissez-en DEUX.",
+          "choix": [
+            "La somnolence du matin",
+            "Le manque de concentration",
+            "La sécheresse de la bouche",
+            "La prise de poids récente",
+            "Le score actuel au PHQ-9",
+            "Le nombre de rencontres prévues"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Avant un retour au travail, on cherche ce que les symptômes résiduels limitent dans les tâches réelles. La somnolence et le manque de concentration menacent la sécurité au volant.",
+          "pourquoi_pas": {
+            "2": "Cet effet gêne peu la conduite.",
+            "3": "Elle se surveille, mais ne change pas la sécurité au travail.",
+            "4": "Un score total ne dit pas ce qui limite la conduite d'un autobus.",
+            "5": "Le suivi psychologique n'est pas un symptôme résiduel."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-RT-limites-vie",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-030",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-12a"
+          ],
+          "enonce": "Comment remplissez-vous le formulaire de l'employeur ? Choisissez-en UNE.",
+          "choix": [
+            "Décrire ses limites et leur durée",
+            "La déclarer apte, sans restriction",
+            "La déclarer inapte à tout travail",
+            "Inscrire le diagnostic et les doses",
+            "Le laisser vide et le lui expliquer"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "On décrit les limites fonctionnelles, si elles sont temporaires, leur durée et la date de réévaluation. L'employeur juge si elles conviennent au poste.",
+          "pourquoi_pas": {
+            "1": "Des symptômes touchent encore la conduite.",
+            "2": "On ne se prononce pas sur l'aptitude à travailler, et des tâches adaptées sont possibles.",
+            "3": "L'employeur a besoin des limites, pas du dossier médical.",
+            "4": "L'employeur a besoin d'un écrit clair pour adapter le poste."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-RT-limites",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-RT-dates",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-031",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-12b"
+          ],
+          "enonce": "L'employeur propose un horaire complet dès lundi. Que proposez-vous plutôt ? Choisissez-en UNE.",
+          "choix": [
+            "Un retour progressif, avec des tâches adaptées",
+            "Un retour complet, avec un suivi dans un mois",
+            "Un arrêt prolongé jusqu'à la fin du traitement",
+            "Un retour complet, sans la trazodone du soir",
+            "Un nouvel emploi, sans conduite d'autobus"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le retour au travail se fait par étapes, pour rétablir peu à peu un fonctionnement productif.",
+          "pourquoi_pas": {
+            "1": "Elle a encore des symptômes qui touchent la conduite.",
+            "2": "Le traitement se poursuit des mois ; un retour par étapes est possible avant.",
+            "3": "Cesser le somnifère sans plan peut aggraver l'insomnie.",
+            "4": "Rien n'indique une limite permanente."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-RT-progressif",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-019-032",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-019-12b"
+          ],
+          "enonce": "Vous appelez l'employeur avec son accord. Quel est le but de l'appel ? Choisissez-en UNE.",
+          "choix": [
+            "Vérifier que le plan est clair et réalisable",
+            "Expliquer sa maladie à l'équipe",
+            "Obtenir la garantie qu'elle gardera son poste",
+            "Demander un relevé de ses absences passées",
+            "Confier le suivi médical au service du personnel"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La communication avec l'employeur et le coordonnateur du retour aide à une reprise sûre.",
+          "pourquoi_pas": {
+            "1": "Le diagnostic reste confidentiel.",
+            "2": "Ce n'est pas le rôle du médecin.",
+            "3": "Cette information n'aide pas à bâtir le plan de retour.",
+            "4": "Le suivi médical vous revient."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-RT-employeur",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     }
   ]
 }

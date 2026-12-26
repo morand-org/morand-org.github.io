@@ -1712,6 +1712,344 @@
           }
         }
       ]
+    },
+    {
+      "id": "C-045-13",
+      "milieu": "urgence",
+      "vignette": "Une femme de 36 ans, enceinte de 35 semaines de son premier enfant, vient à l'urgence pour un mal de tête intense depuis ce matin. L'acétaminophène ne l'a pas soulagée. Elle voit des éclairs et a mal sous les côtes à droite. Elle a eu des migraines à l'adolescence, aucune depuis dix ans. Elle prend une multivitamine. Sa tension était de 118/72 mm Hg à 12 semaines. Tension artérielle : 168/112 mm Hg, puis 164/110 mm Hg quinze minutes plus tard ; fréquence cardiaque : 92/min. Les réflexes sont vifs, et le visage et les mains sont enflés. La bandelette urinaire montre des traces de protéines. Plaquettes : 88 × 10⁹/L ; ALT : 142 U/L ; créatinine : 78 µmol/L. Le cœur fœtal est à 140/min, avec une variabilité modérée.",
+      "questions": [
+        {
+          "id": "Q-045-038",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-07a"
+          ],
+          "enonce": "Quel est le diagnostic le plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Une prééclampsie avec signes de gravité",
+            "Une hypertension gestationnelle sans prééclampsie",
+            "Une hypertension chronique mal maîtrisée",
+            "Une migraine avec aura et une tension élevée",
+            "Une hépatite virale aiguë en fin de grossesse"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une pression de 160/110 mm Hg ou plus, des plaquettes basses, une atteinte du foie, une céphalée ou des troubles visuels persistants sont des signes de gravité. L'absence de protéinurie n'exclut pas la prééclampsie.",
+          "pourquoi_pas": {
+            "1": "L'atteinte des plaquettes et du foie suffit au diagnostic, même avec peu de protéines.",
+            "2": "Sa tension était normale à 12 semaines.",
+            "3": "La douleur sous les côtes et le bilan anormal ne s'expliquent pas par une migraine.",
+            "4": "Elle n'explique ni la tension ni les troubles visuels."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-pe-grave",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-039",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-07b"
+          ],
+          "enonce": "Quels médicaments donnez-vous maintenant ? Choisissez-en DEUX.",
+          "choix": [
+            "Du sulfate de magnésium",
+            "Du labétalol",
+            "Du ramipril",
+            "Du sumatriptan",
+            "Du furosémide",
+            "De la phénytoïne"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Le sulfate de magnésium prévient les convulsions, et le labétalol abaisse la pression. La nifédipine et la méthyldopa sont d'autres choix pour l'hypertension.",
+          "pourquoi_pas": {
+            "2": "Un IECA est contre-indiqué pendant la grossesse.",
+            "3": "Il élève la tension et ne traite pas la cause.",
+            "4": "L'enflure de la prééclampsie ne se traite pas par un diurétique, sauf œdème pulmonaire.",
+            "5": "Le sulfate de magnésium est le choix pour prévenir l'éclampsie."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-pe-mg",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OB-pe-pression",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-040",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-07b"
+          ],
+          "enonce": "Son état se stabilise. Quelle est la suite ? Choisissez-en UNE.",
+          "choix": [
+            "Organiser l'accouchement maintenant",
+            "Attendre 37 semaines à l'hôpital",
+            "Attendre la protéinurie de 24 heures",
+            "La revoir à la clinique dans 48 heures",
+            "Refaire le bilan dans une semaine"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Le traitement définitif est l'accouchement, une fois la mère stabilisée : dès 34 semaines quand il y a des signes de gravité.",
+          "pourquoi_pas": {
+            "1": "Avec des signes de gravité, on n'attend pas au-delà de 34 semaines.",
+            "2": "Le diagnostic est déjà posé.",
+            "3": "Une prééclampsie grave ne se suit pas à domicile.",
+            "4": "Son état peut s'aggraver en quelques heures."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-pe-accoucher",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-041",
+          "format": "qcm",
+          "phase": "prevention",
+          "objectifs": [
+            "KE-045-07b"
+          ],
+          "enonce": "Elle quitte l'hôpital deux jours après l'accouchement, avec une tension de 138/86 mm Hg. Quand faire vérifier sa tension ? Choisissez-en UNE.",
+          "choix": [
+            "De 3 à 6 jours après l'accouchement",
+            "À la visite de six semaines",
+            "Deux semaines après l'accouchement",
+            "Si elle a de nouveau mal à la tête"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "La tension se vérifie de 3 à 6 jours après l'accouchement, surtout si la grossesse a été compliquée d'hypertension.",
+          "pourquoi_pas": {
+            "1": "La prééclampsie peut survenir ou s'aggraver dans les jours suivant l'accouchement.",
+            "2": "La mesure est recommandée plus tôt.",
+            "3": "Une tension très élevée peut ne donner aucun symptôme."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-pe-suivi",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "C-045-14",
+      "milieu": "hopital",
+      "vignette": "Une femme de 33 ans, à 38 semaines de sa troisième grossesse, est en travail depuis quatre heures. Ses deux premiers accouchements ont été vaginaux et sans complication. Elle fume dix cigarettes par jour et prend du labétalol pour une hypertension gestationnelle. Son groupe sanguin est A négatif. À 6 cm, la douleur devient constante, même entre les contractions, et elle saigne : environ 50 mL de sang foncé. Tension artérielle : 92/54 mm Hg (128/82 mm Hg il y a une heure) ; fréquence cardiaque : 122/min. L'utérus est dur et sensible. La tête n'est pas remontée. À l'échographie, le placenta est au fond de l'utérus, sans hématome visible. Le tracé fœtal montre des décélérations tardives répétées, sans variabilité.",
+      "questions": [
+        {
+          "id": "Q-045-042",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-09a"
+          ],
+          "enonce": "Quelle complication est la plus probable ? Choisissez-en UNE.",
+          "choix": [
+            "Un décollement placentaire",
+            "Un placenta praevia",
+            "Une rupture de l'utérus",
+            "Une procidence du cordon",
+            "Un travail très rapide"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Un utérus douloureux et irritable, avec une douleur hors de proportion avec le saignement, oriente vers un décollement. L'hypertension et le tabac y exposent.",
+          "pourquoi_pas": {
+            "1": "Le placenta est au fond de l'utérus, et le saignement du praevia est sans douleur.",
+            "2": "La tête n'est pas remontée, et elle n'a pas de cicatrice utérine.",
+            "3": "Elle n'explique ni la douleur, ni le saignement, ni le choc.",
+            "4": "Il n'explique pas une douleur constante avec un choc."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-dp-signes",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-043",
+          "format": "qcm",
+          "phase": "diagnostic",
+          "objectifs": [
+            "KE-045-09a"
+          ],
+          "enonce": "Que concluez-vous de l'échographie ? Choisissez-en UNE.",
+          "choix": [
+            "Elle n'écarte pas un décollement",
+            "Elle oriente vers une rupture utérine",
+            "Elle permet d'attendre une heure",
+            "Elle rend un gros saignement improbable"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Une échographie normale n'exclut pas un décollement placentaire : le diagnostic est surtout clinique.",
+          "pourquoi_pas": {
+            "1": "L'absence d'hématome ne démontre pas une rupture.",
+            "2": "L'état de la mère et du fœtus ne permet pas d'attendre.",
+            "3": "Le sang peut rester caché derrière le placenta."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-dp-echo",
+              "role": "principale"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-044",
+          "format": "menu",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-09b"
+          ],
+          "enonce": "Quelles sont vos deux priorités ? Choisissez-en DEUX.",
+          "choix": [
+            "Soutenir la circulation de la mère",
+            "Préparer une césarienne d'urgence",
+            "Augmenter la perfusion d'ocytocine",
+            "Donner un médicament tocolytique",
+            "Attendre la formule sanguine complète",
+            "Tenter une extraction par forceps"
+          ],
+          "bonnes": [
+            0,
+            1
+          ],
+          "a_choisir": 2,
+          "explication": "Une mère instable ou un tracé fœtal anormal commandent un soutien hémodynamique énergique et une césarienne rapide.",
+          "pourquoi_pas": {
+            "2": "Des contractions plus fortes aggraveraient la souffrance du fœtus.",
+            "3": "Ralentir le travail retarderait l'accouchement nécessaire.",
+            "4": "Le choc et le tracé commandent d'agir tout de suite.",
+            "5": "Le col n'est pas complètement dilaté."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-dp-tx",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OB-dp-soutien",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        },
+        {
+          "id": "Q-045-045",
+          "format": "qcm",
+          "phase": "prise_en_charge",
+          "objectifs": [
+            "KE-045-09b"
+          ],
+          "enonce": "Après l'accouchement, à quoi sert le test de Kleihauer-Betke chez elle ? Choisissez-en UNE.",
+          "choix": [
+            "À ajuster la dose d'immunoglobuline anti-D",
+            "À confirmer que le placenta s'est décollé",
+            "À prédire une coagulation intravasculaire",
+            "À choisir le sang à transfuser"
+          ],
+          "bonnes": [
+            0
+          ],
+          "explication": "Chez une femme Rh négatif, ce test estime la quantité de sang fœtal passée chez la mère et sert à calculer la dose d'immunoglobuline anti-D.",
+          "pourquoi_pas": {
+            "1": "Il mesure les cellules fœtales dans le sang maternel ; il ne confirme pas un décollement.",
+            "2": "Le fibrinogène et ses produits de dégradation servent à cela.",
+            "3": "L'épreuve de compatibilité sert à cela."
+          },
+          "sources": [
+            {
+              "extrait": "SRC-OB-dp-echo",
+              "role": "principale"
+            },
+            {
+              "extrait": "SRC-OB-dp-kb",
+              "role": "complementaire"
+            }
+          ],
+          "statut": {
+            "source_verifiee": {
+              "date": "2026-12-26",
+              "par": "Claude"
+            },
+            "relue": null
+          }
+        }
+      ]
     }
   ]
 }
