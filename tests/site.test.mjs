@@ -3039,8 +3039,8 @@ async function lumisigouin(nav) {
   for (const [largeur, hauteur] of [[390, 844], [1280, 720]]) {
     const o = await ouvrir(nav, "/", { largeur, hauteur });
     const a = await o.p.evaluate(() => { const e = document.querySelector(".point-final"), cs = getComputedStyle(e), r = e.getBoundingClientRect(), t = document.querySelector("h1");
-      return { titre: t.innerText.replace(/\s+/g, " "), lien: !!e.closest("a"), couleur: cs.color === getComputedStyle(t).color, curseur: cs.cursor, seul: r.left <= t.querySelector("em").getBoundingClientRect().right + 2 }; });
-    verifier(`accueil ${largeur} px : le point final du titre reste discret (pas un lien, même couleur, curseur en étoile)`, a.titre === "Six outils pour la pratique." && !a.lien && a.couleur && a.seul && a.curseur.includes("curseur-etoile.svg") && !a.curseur.includes("pointer"), a);
+      return { titre: t.innerText.replace(/\s+/g, " "), lien: !!e.closest("a"), couleur: cs.color === getComputedStyle(t).color, curseur: cs.cursor === getComputedStyle(t).cursor, seul: r.left <= t.querySelector("em").getBoundingClientRect().right + 2 }; });
+    verifier(`accueil ${largeur} px : le point final du titre reste discret (pas un lien, même couleur et même curseur que le titre)`, a.titre === "Six outils pour la pratique." && !a.lien && a.couleur && a.seul && a.curseur, a);
     await o.p.click(".point-final"); await o.p.waitForURL("**/lumisigouin/");
     verifier(`accueil ${largeur} px : le point final ouvre Lumisigouin`, await o.p.textContent("h1") === "Lumisigouin");
     await o.ctx.close();
