@@ -3045,16 +3045,28 @@ async function lumisigouin(nav) {
     verifier(`accueil ${largeur} px : le point final ouvre Lumisigouin`, await o.p.textContent("h1") === "Lumisigouin");
     await o.ctx.close();
   }
+  { const o = await ouvrir(nav, "/lumisigouin/", { largeur: 320, hauteur: 640 });
+    const e = await o.p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("h1")); return document.querySelector("#partager").getBoundingClientRect().left - r.getBoundingClientRect().right; });
+    verifier("Lumisigouin à 320 px : le bouton de partage ne touche pas le titre", e >= 4, e); await o.ctx.close(); }
   const { ctx, p, erreurs } = await ouvrir(nav, "/lumisigouin/", { largeur: 390, hauteur: 700 });
   const g = await p.evaluate(() => ({ cartes: document.querySelectorAll("[data-piste]").length, rangees: document.querySelectorAll(".rangee").length, apk: document.querySelector(".telecharger").getAttribute("href"),
     hz: LUMISIGOUIN.filter(t => t.flashs).flatMap(t => t.flashs.filter(Boolean).map(n => n * t.bpm / 60)) }));
   verifier("Lumisigouin : 16 pistes, 4 rubriques", g.cartes === 16 && g.rangees === 4, g);
-  verifier("Lumisigouin : de 5 à 14 flashs par seconde, jamais plus", Math.min(...g.hz) >= 5 && Math.max(...g.hz) <= 14, [Math.min(...g.hz), Math.max(...g.hz)]);
+  verifier("Lumisigouin : de 8 à 14 flashs par seconde, jamais plus", Math.min(...g.hz) >= 7.8 && Math.max(...g.hz) <= 14, [Math.min(...g.hz), Math.max(...g.hz)]);
   verifier("Lumisigouin : l'app se télécharge depuis l'historique du dépôt ; aucun APK dans le site (publication trop longue)", /^https:\/\/github\.com\/morand-org\/morand-org\.github\.io\/raw\/[0-9a-f]{40}\/lumisigouin\/Lumisigouin-[\d.]+\.apk$/.test(g.apk)
     && !fs.readdirSync(path.join(RACINE, "lumisigouin"), { recursive: true }).some(f => f.endsWith(".apk")), g.apk);
   const vu = () => p.evaluate(() => ({ accord: !document.querySelector("#accord").hidden, seance: !document.querySelector("#seance").hidden, pause: !document.querySelector("#pause").hidden, joue: !document.querySelector("#audio").paused,
     t: document.querySelector("#audio").currentTime, eclat: +document.querySelector("#eclat").style.opacity, message: document.querySelector("#message").textContent }));
-  await p.click('[data-piste="ascension"]'); await p.click('[data-mode="ecran"]'); await p.click("#lancer");
+  // Du départ (3 s) à la dernière mesure : jamais plus d'une période sans flash. Une lampe lente garde le rythme entier le plus rapide.
+  const trous = await p.evaluate(() => LUMISIGOUIN.filter(t => t.flashs).filter(t => { const fin = t.mesures * 240 / t.bpm; let vu = 3, pire = 0;
+    for (let x = 3; x < fin; x += 0.004) { if (lumisigouinLumiere(t, x).allume) vu = x; pire = Math.max(pire, x - vu); } return pire > 0.13 || lumisigouinLumiere(t, 2.9).allume; }).map(t => t.id));
+  verifier("Lumisigouin : la lumière ne s'arrête jamais en cours de piste", !trous.length, trous);
+  const lente = await p.evaluate(() => [99, 11].map(m => lumisigouinLumiere(LUMISIGOUIN[0], 300, m).hz)); verifier("Lumisigouin : une lampe lente joue 10 Hz au lieu de 14, pas un flash sur deux", lente[0] >= 12 && lente[1] === 10, lente);
+  await p.evaluate(() => { navigator.share = async d => { window.partage = d; }; }); await p.click("#partager"); const lien = await p.evaluate(() => window.partage.url);
+  verifier("Lumisigouin : le bouton de partage envoie le lien de la page", lien === "https://www.morand.org/lumisigouin/", lien);
+  await p.click('[data-piste="ascension"]'); await p.click("#partager-piste"); const lien2 = await p.evaluate(() => window.partage.url);
+  verifier("Lumisigouin : on peut partager une piste précise", lien2 === "https://www.morand.org/lumisigouin/#ascension", lien2);
+  await p.click('[data-mode="ecran"]'); await p.click("#lancer");
   let v = await vu(); verifier("Lumisigouin : la lumière demande d'abord l'accord", v.accord && !v.seance && !v.joue && await p.isDisabled("#commencer"), v);
   await p.check("#ok"); await p.click("#commencer"); await p.waitForFunction(() => !document.querySelector("#seance").hidden, null, { timeout: 20000 });
   await p.evaluate(() => { document.querySelector("#audio").currentTime = 60; });

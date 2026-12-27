@@ -16,8 +16,11 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #ffd98a; outline-offset: 3px; }
 
 #galerie { max-width: 1120px; margin: 0 auto; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
-header { display: flex; align-items: center; justify-content: space-between; padding: calc(22px + env(safe-area-inset-top)) var(--marge) 18px; }
-h1 { font-size: 1.65rem; }
+header { display: flex; align-items: center; gap: 10px; padding: calc(22px + env(safe-area-inset-top)) var(--marge) 18px; }
+h1 { font-size: 1.65rem; margin-right: auto; }
+header .rond { flex: none; background: rgba(255, 255, 255, .13); }
+@media (max-width: 374px) { h1 { font-size: 1.22rem; } header { gap: 8px; } .vers-app { padding: 0 14px; } }
+#partage { margin: 0 var(--marge); color: #ffd98a; overflow-wrap: anywhere; } #partage:not(:empty) { margin-bottom: 14px; }
 .vers-app { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255, 255, 255, .13); text-decoration: none; font-weight: 600; }
 .vedette { position: relative; display: block; width: calc(100% - 2 * var(--marge)); height: min(82vw, 430px); margin: 0 var(--marge); border-radius: 46vw 46vw 28px 28px; overflow: hidden; text-align: left; border: 1.5px solid rgba(255, 224, 190, .55); }
 .vedette img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
