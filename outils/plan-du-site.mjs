@@ -25,6 +25,7 @@ const PAGES = [
   ["/guides/ressources-communautaires/", RACINE, "guides/ressources-communautaires/index.html"],
   ["/crds/", RACINE, "crds/crds_data.json"],
   ["/codes/", RACINE, "codes/codes_data.json"],
+  ["/cmfc/", RACINE, "cmfc/index.html"],   // la page d'entrée seulement : le guide, le duel et les statistiques restent « noindex » (choix du propriétaire, 27 déc. 2026)
   ["/confidentialite/", RACINE, "confidentialite/index.html"],
   // Médecine sportive (locomoteur) : l'accueil, la consultation, chaque région et ses fiches, synthèses et documents patients.
   ["/locomoteur/", RACINE, "locomoteur/index.html"],

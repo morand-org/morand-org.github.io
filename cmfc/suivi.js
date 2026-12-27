@@ -6,6 +6,7 @@
    examen : l'examen blanc en cours ou en pause { t : début (ms), ids, rep { question : [choix] }, marq, reste (s), i } ; examens : ceux
    qui sont finis { t, j, pts, max, sec, ph { phase : [points, sur] }, mi { milieu : [points, sur] }, et, pour le dernier, ids et rep }.
    lus { "sujet#section" : date (ms), négative si la marque est retirée } : sections lues du guide de lecture (/cmfc/guide/).
+   but { d : date de l'examen (AAAA-MM-JJ, vide si aucune), t : quand elle a été inscrite (ms) }.
    Comptes : les mêmes que Géographie (capitales/compte/compte.js : connexion Google, pseudo, portrait). Base Firebase :
      cmfc/progres/{uid} : { d : ce progrès (JSON), t }, lisible par son propriétaire seulement ;
      cmfc/classement/{épreuve}/{uid} : { s, p : pseudo, a : portrait, t } ; épreuves : chrono-120, chrono-300, serie (tous les
@@ -22,7 +23,7 @@
   const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
   /* ---------- Progrès sur l'appareil ---------- */
-  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [], lus: {} });
+  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [], lus: {}, but: { d: "", t: 0 } });
   const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
   const garder = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
   const ecrire = m => { m.maj = Date.now(); garder(m); };
@@ -55,6 +56,7 @@
     m.jours = plusDeReponses(ici.jours, l.jours); m.jeux = plusDeReponses(ici.jeux, l.jeux);
     m.duels = { ...l.duels, ...(ici.duels || {}) };
     m.lus = { ...l.lus }; for (const [k, v] of Object.entries(ici.lus || {})) if (!(Math.abs(m.lus[k] || 0) > Math.abs(v))) m.lus[k] = v;   // guide : la dernière marque l'emporte
+    m.but = ((ici.but || {}).t || 0) >= ((l.but || {}).t || 0) ? ici.but || { d: "", t: 0 } : l.but;   // date de l'examen : la dernière inscrite
     m.examen = ici.examen || null;   // un examen blanc en pause se reprend sur l'appareil où il a commencé
     m.examens = rangerExamens([...(ici.examens || []), ...(l.examens || [])]);
     m.maj = Math.max(ici.maj || 0, l.maj || 0);
@@ -232,7 +234,7 @@
   function lecture(m, R) {
     const sujets = Object.entries(R.sujets).sort(([a], [b]) => a.localeCompare(b)).map(([id, s]) => {
       const dates = s.sections.map(x => m.lus[id + "#" + x[0]] || 0), i = dates.findIndex(d => !(d > 0)), lues = dates.filter(d => d > 0).length;
-      return { id, titre: s.titre, min: s.min, n: s.sections.length, lues, vu: Math.max(0, ...dates), page: `/cmfc/guide/${s.slug}/`, lien: `/cmfc/guide/${s.slug}/${lues && i >= 0 ? "#" + s.sections[i][0] : ""}` };
+      return { id, titre: s.titre, min: s.min, son: s.son || 0, n: s.sections.length, lues, vu: Math.max(0, ...dates), page: `/cmfc/guide/${s.slug}/`, lien: `/cmfc/guide/${s.slug}/${lues && i >= 0 ? "#" + s.sections[i][0] : ""}` };
     });
     const k = sujets.reduce((a, x, i) => x.vu > (a < 0 ? 0 : sujets[a].vu) ? i : a, -1), ordre = k < 0 ? sujets : [...sujets.slice(k), ...sujets.slice(0, k)];
     return { sujets, suite: ordre.filter(x => x.lues < x.n), lues: sujets.reduce((a, x) => a + x.lues, 0), total: sujets.reduce((a, x) => a + x.n, 0), finis: sujets.filter(x => x.lues === x.n).length };

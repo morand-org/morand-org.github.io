@@ -6,9 +6,21 @@
 <script src="/morand/plein-ecran.js"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex, nofollow">
-<title>Examen CMFC | Morand</title>
-<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : guide de lecture des 105 sujets, puis cas cliniques au format des SAMP et questions éclair, défi du jour et révision espacée.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.morand.org/cmfc/">
+<title>Examen CMFC : guide de lecture, audio et questions | Morand</title>
+<meta name="description" content="Préparation à l'examen de certification en médecine de famille du CMFC : guide des 105 sujets à lire ou à écouter, cas cliniques au format des SAMP, questions éclair et examen blanc.">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morand">
+<meta property="og:title" content="Examen CMFC : guide de lecture, audio et questions">
+<meta property="og:description" content="Les 105 sujets prioritaires en médecine familiale, à lire ou à écouter, puis plus de 4 400 questions. Gratuit, sans compte.">
+<meta property="og:url" content="https://www.morand.org/cmfc/">
+<meta property="og:image" content="https://www.morand.org/morand/og-cmfc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Examen CMFC, Morand : gravure d'un hibou perché sur trois livres">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -45,7 +57,24 @@
   <section class="cr-intro ml-intro cm-tete">
     <div class="cm-tete-texte">
       <h1 class="cm-titre">Examen <span>CMFC</span></h1>
-      <p class="cm-chapeau">Les 105 sujets prioritaires en médecine familiale : lisez d'abord le guide, puis exercez-vous avec les banques de questions.</p>
+      <p class="cm-chapeau">Les 105 sujets prioritaires en médecine familiale : lisez ou écoutez d'abord le guide, puis exercez-vous avec les banques de questions.</p>
+      <ul class="cm-chiffres">
+        <li><b>105</b> sujets</li>
+        <li><b>27 h</b> d'audio</li>
+        <li><b>4 400</b> questions</li>
+        <li><b>600</b> sources citées</li>
+      </ul>
+      <!-- Pour qui revient : la suite de sa lecture. Puis la date de son examen et le rythme à tenir. -->
+      <section class="cm-reprise" id="cm-reprise" hidden aria-labelledby="cm-reprise-t">
+        <h2 id="cm-reprise-t">Reprendre où vous étiez</h2>
+        <p class="cm-reprise-go"><a class="lo-bouton cm-guide-plein" id="cm-reprise-go" href="/cmfc/guide/"></a><a class="lo-bouton" id="cm-reprise-son" href="/cmfc/guide/" hidden></a></p>
+        <p class="cm-reprise-etat"><span class="cm-guide-piste" aria-hidden="true"><i id="cm-reprise-piste"></i></span><span id="cm-reprise-etat"></span></p>
+      </section>
+      <div class="cm-rebours">
+        <p class="cm-rebours-t" id="cm-rebours-t" hidden></p>
+        <button type="button" class="cm-rebours-b" id="cm-rebours-b" aria-expanded="false" aria-controls="cm-rebours-f">Inscrire la date de mon examen</button>
+        <form class="cm-rebours-f" id="cm-rebours-f" hidden><label for="cm-rebours-d">Date de votre examen</label><input type="date" id="cm-rebours-d" required><button type="submit" class="ml-btn-sec">Enregistrer</button><button type="button" class="ml-btn-sec" id="cm-rebours-x" hidden>Effacer</button></form>
+      </div>
       <div class="mc-barre" data-compte-zone hidden><div class="mc-pastille" data-compte-pastille hidden></div></div>
     </div>
     <span class="cm-grav cm-hibou" data-grav="hibou" role="img" aria-label="Gravure d'un hibou grand-duc perché sur trois livres, avec un stéthoscope et un marteau à réflexes"></span>
@@ -81,10 +110,10 @@
     <section class="cm-guide" aria-labelledby="cm-g-guide">
       <div class="cm-guide-texte">
         <h2 class="cm-titre-2" id="cm-g-guide">Guide <span>de lecture</span></h2>
-        <p><strong>Chaque sujet part des objectifs officiels du CMFC</strong>, puis y répond en sections courtes, avec tableaux, pièges et sources.</p>
+        <p><strong>Chaque sujet part des objectifs officiels du CMFC</strong>, puis y répond en sections courtes, avec tableaux, pièges et sources. Chaque sujet s'écoute aussi, en marchant ou en voiture.</p>
         <p class="cm-guide-etat" id="cm-guide-etat"></p>
         <span class="cm-guide-piste" id="cm-guide-piste" aria-hidden="true" hidden><i></i></span>
-        <p class="cm-guide-go"><a class="lo-bouton cm-guide-plein" id="cm-guide-go" href="/cmfc/guide/">Commencer la lecture</a><a class="lo-bouton" href="/cmfc/guide/">Tous les sujets</a></p>
+        <p class="cm-guide-go"><a class="lo-bouton cm-guide-plein" id="cm-guide-go" href="/cmfc/guide/">Commencer la lecture</a><a class="lo-bouton cm-son" id="cm-guide-son" href="/cmfc/guide/" hidden><span>Écouter</span>&nbsp;<small></small></a><a class="cm-guide-tous" href="/cmfc/guide/">Tous les sujets</a></p>
         <p class="cm-guide-relire" id="cm-guide-relire" hidden><a href="/cmfc/guide/"></a></p>
       </div>
       <span class="cm-grav" data-grav="guide" aria-hidden="true"></span>
@@ -194,7 +223,7 @@
       <p class="cm-sujets-note" id="cm-sujets-note"></p>
     </section>
 
-    <p class="cm-avis" id="cm-avis"><b>Prototype.</b> <span id="cm-avis-sujets">105 sujets</span> sur 105 : <span id="cm-avis-questions">499 cas cliniques, 1925 questions et 2483 questions éclair</span>. Chaque question est vérifiée contre ses sources ; la mention « non relue » reste tant qu'un médecin ne l'a pas relue. Une erreur ? Signalez-la sous la correction.</p>
+    <p class="cm-avis" id="cm-avis"><span id="cm-avis-sujets">105 sujets</span> sur 105 : <span id="cm-avis-questions">499 cas cliniques, 1925 questions et 2483 questions éclair</span>. Chaque question est vérifiée contre ses sources. Une erreur ? Signalez-la sous la correction.</p>
 
     <p class="ml-message" id="cm-chargement" role="status">Chargement des questions…</p>
   </section>
@@ -280,7 +309,7 @@
   <details class="cr-sources">
     <summary><h2>À propos</h2></summary>
     <p class="cr-petit">Objectifs : <i>Les objectifs d'évaluation pour la certification en médecine de famille</i>, 2e éd., Collège des médecins de famille du Canada, 2020. Le texte des éléments clés est reproduit tel quel, à des fins éducatives. Morand n'est pas affilié au CMFC.</p>
-    <p class="cr-petit">Le guide de lecture est l'outil principal : il traite chaque élément clé du CMFC, dans l'ordre officiel, et cite ses sources. Il est comparé à ces sources, mais non relu par un médecin. Les sujets s'ajoutent au fur et à mesure.</p>
+    <p class="cr-petit">Le guide de lecture est l'outil principal : il traite chaque élément clé du CMFC, dans l'ordre officiel, et cite ses sources. Chaque sujet a sa version audio, lue par une voix de synthèse. En cas d'écart, le texte écrit fait foi.</p>
     <p class="cr-petit">Deux formats de questions : les vignettes suivent les Lignes directrices pour la rédaction des SAMP du CMFC (une vignette, de deux à cinq questions, QCM ou menus) ; les questions éclair tiennent en une phrase, avec quatre choix courts et une correction brève. Les deux reposent sur les mêmes sources vérifiées.</p>
     <p class="cr-petit">L'examen blanc tire 10 cas de sujets différents, au plus près du plan directeur des SAMP du CMFC (milieux de soins et phases de la rencontre clinique), et laisse une heure. Aucune correction avant la fin.</p>
     <p class="cr-petit">Les questions sont rédigées pour Morand à partir de lignes directrices canadiennes. Chaque affirmation de l'explication est comparée aux passages cités, montrés sous chaque correction avec le lien vers le document. La bonne réponse suit la norme canadienne ; une particularité québécoise est signalée dans l'explication. Rang des sources : 1, recommandation canadienne officielle ; 2, société médicale canadienne ; 3, organisme national ; 4, guide provincial, régional ou institutionnel ; 5, synthèse ; 6, étude.</p>

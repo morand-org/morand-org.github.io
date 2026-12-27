@@ -73,6 +73,7 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
   par mois ; les 105 sujets en prennent environ 1,7 million. `produire.py` s'arrête à 3,7 millions. Projet Google « guide-audio », sans clé dans le dépôt.
 - **Fichiers** : les MP3 (32 kbit/s, mono) sont dans le dépôt `audio` de la même organisation, servi à `/audio/cmfc/`, pour ne pas alourdir celui-ci.
 - **Contenu lu** : tout le texte du sujet, sauf les énoncés officiels du CMFC, les sources et leurs numéros.
+- Le 27 déc. 2026, la phrase « Il n'a pas été relu par un médecin » a été coupée des 105 enregistrements (environ 2 s, sans réencodage) et retirée de `textes.py`.
 - `audio.json` : durée, début de chaque section, empreinte du texte lu. Un sujet absent n'a pas de bouton. Si le texte change après
   l'enregistrement, la page le dit ; si le nombre de sections change, la construction s'arrête : refaire l'audio du sujet.
 

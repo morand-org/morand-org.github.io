@@ -433,6 +433,10 @@ guide et le bouton aux questions. `#section-NNN-ancre` pose seulement les questi
 ramène à cette section. Même présentation partout (accueil, jeu, duel, statistiques, guide) : double filet, arrondis de 4 à 6 px,
 étiquettes en minuscules, un seul bouton plein par écran.
 
+Depuis le 27 déc. 2026 (choix du propriétaire) : `/cmfc/` est indexée et au plan du site, avec l'image de partage `morand/og-cmfc.png` ; le guide, le duel et les
+statistiques restent non indexés. Pastille « Nouveau » sur l'accueil. En haut de la page : chiffres clés, « Reprendre où vous étiez » (lecture et écoute) et date
+de l'examen (`but` dans le progrès) avec les jours restants et le rythme de lecture. « Écouter » mène à `/cmfc/guide/<sujet>/#ecouter`.
+
 Décisions du propriétaire (15 déc. 2026) : page non indexée, absente du plan du site ; depuis le 19 déc. 2026, seul un petit lien de
 l'accueil y mène (« Examen CMFC » dans l'en-tête sur ordinateur, « CMFC » au téléphone, demande du propriétaire) ; progrès gardés sur
 l'appareil (`localStorage` « morand-cmfc-v2 » ; la v1, en questions isolées numérotées autrement, est abandonnée), sans compte ni
@@ -470,7 +474,8 @@ classement pour l'instant (les comptes de Géographie et les règles de la base 
 - « Signaler une erreur » sous chaque correction (page et duel) : courriel prérempli vers `contact@trouvetaclinique.ca` (l'adresse déjà
   affichée dans le Guide), avec le numéro de la question (`lienErreur`, `suivi.js`).
 - Choix mêlés à l'affichage (dans la banque, la bonne réponse est souvent la première) ; au défi, le même ordre pour tous.
-- Toutes les questions s'affichent, avec « non relue » tant qu'un médecin ne les a pas relues (`statut.relue`).
+- Mention « non relu par un médecin » retirée partout (pages, PDF, audio) à la demande du propriétaire (27 déc. 2026). `statut.relue` reste dans les
+  données : seule une question réellement relue porte « Relue par un médecin ». Ne jamais écrire qu'un texte a été relu s'il ne l'a pas été.
 - Style « Gravures » (approuvé par le propriétaire, 22 déc. 2026) : titre et hibou en en-tête, une gravure au trait par mode
   (`cmfc/gravures/*.webp`, dessinées avec Gemini). Elles servent de masque CSS (`.cm-grav[data-grav]`) : la couleur vient de
   `--cm-gravure`, donc un seul fichier sert au clair et au sombre. Un seul bouton plein par écran, les autres au trait.

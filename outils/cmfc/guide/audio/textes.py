@@ -115,7 +115,7 @@ def tableau(titre, lignes):
 def convertir(txt, no, titre):
     t = cites(re.sub(r'\{[^|}\n]*\|([^}\n]*)\}', r'\1', txt)); out = []; sec = 0; mode = ''; L = t.split('\n'); i = 0
     ch = re.search(r'^@chapeau (.*)$', t, re.M)
-    out += [f'Sujet {no}. {titre}.', "Ce texte sert à l'étude. Il n'a pas été relu par un médecin."]
+    out += [f'Sujet {no}. {titre}.', "Ce texte sert à l'étude."]
     if ch: out.append(ch[1])
     while i < len(L):
         l = L[i].rstrip(); i += 1

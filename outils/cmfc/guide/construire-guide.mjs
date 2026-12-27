@@ -75,7 +75,7 @@ const TETE = (titre, desc, css, js) => `<!doctype html>
   </nav>
 </header>
 `;
-const AVIS = `<p class="gl-avis">Texte comparé à ses sources, mais <strong>non relu par un médecin</strong>. Il sert à l'étude et ne remplace ni les lignes directrices ni le jugement clinique.</p>`;
+const AVIS = `<p class="gl-avis">Texte d'étude comparé à ses sources. Il ne remplace ni les lignes directrices ni le jugement clinique.</p>`;
 
 /* Tableaux à deux colonnes, au téléphone : deux listes côte à côte restent en colonnes (gl-par) ;
    un en-tête qui porte le sens est répété sur chaque ligne (gl-eti). Les autres (« Conduite », « Indices ») se comprennent seuls. */
@@ -159,7 +159,7 @@ function accueil() {
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><span>Guide de lecture</span></nav>
   <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
     <h1 class="cm-titre">Guide de <span>lecture</span></h1>
-    <p class="gl-chapeau">Les ${tot} sujets de l'examen, dans l'ordre officiel. Chacun part des objectifs du CMFC, énoncés en toutes lettres, et chaque affirmation renvoie à sa source.</p>
+    <p class="gl-chapeau">Les ${tot} sujets de l'examen, dans l'ordre officiel. Chacun part des objectifs du CMFC, énoncés en toutes lettres, et chaque affirmation renvoie à sa source.${Object.keys(AUDIO).length === n ? ` Tout le guide s'écoute aussi : ${Math.round(Object.values(AUDIO).reduce((a, x) => a + x.duree, 0) / 3600)} heures d'audio, un enregistrement par sujet.` : ""}</p>
     ${n < tot ? `<p class="gl-etat"><b>${n} sujet${n > 1 ? "s" : ""} sur ${tot}</b> en ligne ; les autres s'ajoutent au fur et à mesure.</p>` : ""}
     <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/${I.get(ecrits[0]).slug}/">Commencer la lecture</a>${aPdf ? `<a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a>` : ""}<a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
     <div class="gl-progres" data-progres hidden><p></p><span class="gl-piste"><i></i></span></div>
@@ -172,7 +172,7 @@ function accueil() {
     <p class="gl-aucun" id="gl-aucun" role="status" hidden></p><ol class="gl-resultats" id="gl-resultats" hidden></ol>
     <div id="gl-sujets">
       <ol class="gl-sujets">
-${info.filter(x => x.ecrit).map(x => { const s = G.get(x.id); return `        <li data-id="${x.id}" data-n="${s.sections.length}"><a href="/cmfc/guide/${x.slug}/"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span><span class="gl-su-p">${minutes(s)} min</span><span class="gl-su-j"></span></a></li>`; }).join("\n")}
+${info.filter(x => x.ecrit).map(x => { const s = G.get(x.id); return `        <li data-id="${x.id}" data-n="${s.sections.length}"><a href="/cmfc/guide/${x.slug}/"><span class="gl-num">${x.rang}</span><span class="gl-su-t">${h(x.titre)}</span><span class="gl-su-p">${minutes(s)} min${AUDIO[x.id] ? `<span class="gl-su-s"> · audio ${Math.round(AUDIO[x.id].duree / 60)} min</span>` : ""}</span><span class="gl-su-j"></span></a></li>`; }).join("\n")}
       </ol>
 ${n < tot ? `      <h3 class="gl-titre-3">À venir</h3>
       <ol class="gl-sujets gl-suite">
@@ -193,7 +193,7 @@ function renvois() {
   for (const id of ecrits) {
     const s = G.get(id), sec = s.sections.map(x => { const T = textes({ sections: [x], blocs: [] }), w = new Map(); for (const m of sac(T.map(y => y.t).join(" "))) w.set(m, (w.get(m) || 0) + 1); return { x, w, c: new Set(T.flatMap(y => (y.c || []).map(z => (resoudre(z, id, E, O) || {}).cle))) }; });
     const df = new Map(); for (const { w } of sec) for (const m of w.keys()) df.set(m, (df.get(m) || 0) + 1);
-    r.sujets[id] = { slug: I.get(id).slug, titre: I.get(id).titre, min: minutes(s), sections: s.sections.map(x => [x.ancre, x.titre]) };
+    r.sujets[id] = { slug: I.get(id).slug, titre: I.get(id).titre, min: minutes(s), ...(AUDIO[id] ? { son: Math.round(AUDIO[id].duree / 60) } : {}), sections: s.sections.map(x => [x.ancre, x.titre]) };
     for (const q of [...B.questions, ...B.eclair].filter(q => q.sujet === id)) {
       const texte = sac([q.enonce, ...q.bonnes.map(k => q.choix[k]), ...q.bonnes.map(k => q.choix[k]), q.explication].join(" ")), uniq = new Set(texte);
       const note = sec.map(({ x, w, c }) => { let p = 0; for (const m of uniq) if (w.has(m)) p += Math.log(1 + sec.length / df.get(m)) * Math.min(2, 1 + w.get(m) / 6); p = p / Math.sqrt(8 + uniq.size);

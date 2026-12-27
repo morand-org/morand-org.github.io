@@ -18,6 +18,7 @@
   const TAILLE_DEFI = 10;                  // questions : en cas entiers de sujets différents, ou 10 questions éclair de sujets variés
   const PAUSE = { bonne: 450, mauvaise: 1500 };   // contre-la-montre : temps d'affichage de la réponse avant la question suivante (ms)
   const RANGS = { 1: "recommandation canadienne officielle", 2: "société médicale canadienne", 3: "organisme national", 4: "guide provincial, régional ou institutionnel", 5: "synthèse", 6: "étude" };
+  const MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."];
 
   const $ = s => document.querySelector(s);
@@ -149,14 +150,40 @@
   // Le guide d'abord : où reprendre, les prochains sujets, les sections à relire selon les erreurs.
   function majGuide(m) {
     L = SU.lecture(m, R); const [x] = L.suite, go = $("#cm-guide-go"), nb = L.sujets.length;
-    $("#cm-guide-etat").textContent = !nb ? "" : L.lues ? typo(`${L.lues} section${L.lues > 1 ? "s" : ""} lue${L.lues > 1 ? "s" : ""} sur ${L.total}${L.finis ? ` · ${pluriel(L.finis, "sujet")} au complet` : ""}`) : nb < B.total_sujets ? `${nb} sujets sur ${B.total_sujets} en ligne` : `${nb} sujets`;
+    $("#cm-guide-etat").textContent = !nb ? "" : L.lues ? typo(`${L.lues} section${L.lues > 1 ? "s" : ""} lue${L.lues > 1 ? "s" : ""} sur ${L.total}${L.finis ? ` · ${pluriel(L.finis, "sujet")} au complet` : ""}`) : nb < B.total_sujets ? `${nb} sujets sur ${B.total_sujets} en ligne` : "";
     $("#cm-guide-piste").hidden = !L.lues; $("#cm-guide-piste i").style.setProperty("--p", 100 * L.lues / (L.total || 1) + "%");
     go.href = x ? x.lien : "/cmfc/guide/"; go.textContent = !x ? "Relire le guide" : x.lues ? "Reprendre la lecture" : L.lues ? "Sujet suivant" : "Commencer la lecture";
     if (x) go.setAttribute("aria-label", `${go.textContent} : ${x.titre}`); else go.removeAttribute("aria-label");
     document.querySelector(".cm-guide-table").hidden = !x;
-    $("#cm-guide-suite").replaceChildren(...L.suite.slice(0, 5).map(s => { const li = el("li"), a = el("a"); a.href = s.lien; a.append(el("b", "", String(Number(s.id))), el("span", "", s.titre), el("small", "", s.lues ? `${s.lues} / ${s.n} lues` : `${s.min} min`)); li.append(a); return li; }));
+    $("#cm-guide-suite").replaceChildren(...L.suite.slice(0, 5).map(s => { const li = el("li"), a = el("a"); a.href = s.lien; a.append(el("b", "", String(Number(s.id))), el("span", "", s.titre), el("small", "", s.lues ? `${s.lues} / ${s.n} lues` : s.son ? `${s.min} min · audio ${s.son} min` : `${s.min} min`)); li.append(a); return li; }));
+    // Le même sujet à écouter ; pour qui a déjà commencé, tout est repris en haut de la page.
+    const son = $("#cm-guide-son"); son.hidden = !x || !x.son; if (x) { son.href = x.page + "#ecouter"; son.lastElementChild.textContent = `${x.son} min`; son.setAttribute("aria-label", `Écouter : ${x.titre}, ${x.son} minutes`); }
+    majReprise(); majRebours(m);
     SU.sectionsFaibles(m, 99).then(l => { const p = $("#cm-guide-relire"); p.hidden = !l.length; p.querySelector("a").textContent = l.length === 1 ? "1 section à relire selon vos erreurs" : `${l.length} sections à relire selon vos erreurs`; });
   }
+  // En haut, pour qui revient : la section où la lecture s'est arrêtée, l'écoute en cours, la progression.
+  function majReprise() {
+    const [x] = L.suite, e = ecoute(), y = e && L.sujets.find(s => s.id === e.sujet && s.son), r = $("#cm-reprise"), go = $("#cm-reprise-go"), son = $("#cm-reprise-son");
+    r.hidden = !(L.lues || y); $("#cm-guide-go").classList.toggle("cm-guide-plein", r.hidden); if (r.hidden) return;
+    const c = !x ? null : R.sujets[x.id].sections.findIndex(s => x.lien.endsWith("#" + s[0]));
+    go.href = x ? x.lien : "/cmfc/guide/"; go.textContent = !x ? "Relire le guide" : typo(x.lues ? `Continuer : ${x.titre}, section ${c + 1}` : L.lues ? `Sujet suivant : ${x.titre}` : `Lire : ${x.titre}`);
+    son.hidden = !y; if (y) { son.href = y.page + "#ecouter"; son.textContent = typo(`Reprendre l'écoute : ${y.titre}, ${minutes(e.t)}`); }
+    $("#cm-reprise-piste").style.setProperty("--p", 100 * L.lues / (L.total || 1) + "%");
+    $("#cm-reprise-etat").textContent = typo(`${pluriel(L.finis, "sujet")} au complet sur ${L.sujets.length} · ${SU.partLue(L.lues, L.total)} % du guide`);
+  }
+  // Écoute la plus récente, gardée sur l'appareil par cmfc/guide/ecoute.js.
+  function ecoute() { try { const m = JSON.parse(localStorage.getItem("morand-cmfc-ecoute")) || {}, t = m.pos && m.pos[m.dernier]; return t > 5 ? { sujet: m.dernier, t } : null; } catch (e) { return null; } }
+  // Date de l'examen : jours restants, et sujets du guide à lire par semaine pour finir à temps.
+  function majRebours(m) {
+    const d = m.but.d, t = $("#cm-rebours-t"), b = $("#cm-rebours-b"), jours = d ? Math.round((Date.parse(d + "T12:00:00Z") - Date.parse(aujourdhui() + "T12:00:00Z")) / 864e5) : 0, reste = L.sujets.length - L.finis;
+    t.hidden = !d; b.textContent = d ? "Modifier la date" : "Inscrire la date de mon examen"; $("#cm-rebours-x").hidden = !d; $("#cm-rebours-d").value = d; $("#cm-rebours-d").min = aujourdhui();
+    if (!d) return;
+    const [an, mo, jo] = d.split("-").map(Number), date = `le ${jo === 1 ? "1er" : jo} ${MOIS_LONGS[mo - 1]} ${an}`, rythme = Math.ceil(reste / Math.max(1, jours / 7));
+    t.replaceChildren(...(jours < 0 ? [el("span", "", `Votre examen était ${date}.`)] : !jours ? [el("b", "", "C'est aujourd'hui."), el("span", "", "Bon examen !")]
+      : [el("b", "", jours === 1 ? "Examen demain" : `Examen dans ${jours} jours`), el("span", "", jours === 1 || !reste ? `${date}${reste ? "" : " · guide lu au complet"}` : jours < 7 ? `${date} · il reste ${pluriel(reste, "sujet")} à lire` : `${date} · ${pluriel(rythme, "sujet")} par semaine pour finir le guide`)]));
+  }
+  function ouvrirRebours(oui) { $("#cm-rebours-f").hidden = !oui; $("#cm-rebours-b").setAttribute("aria-expanded", String(oui)); if (oui) $("#cm-rebours-d").focus(); }
+  function noterDate(d) { const m = lire(); m.but = { d, t: Date.now() }; ecrire(m); SU.pousser(); majRebours(m); ouvrirRebours(false); $("#cm-rebours-b").focus(); }
   function majAccueil() {
     const m = lire(), jour = aujourdhui(), d = defis(m, format)[jour], eclair = format === "eclair";
     majGuide(m); const lus = new Map(L.sujets.map(x => [x.id, x]));
@@ -206,7 +233,7 @@
         const etat = [enCas.length ? `${vues(enCas)} / ${enCas.length} en cas` : "", ecl.length ? `${vues(ecl)} / ${ecl.length} éclair` : ""].filter(Boolean).join(" · ");
         li.dataset.cherche = sansAccent(s.titre); li.dataset.etat = dues ? "revoir" : nv || g && g.lues ? "vu" : "neuf";
         go.type = "button"; e.id = "cm-etat-" + s.id; nom.setAttribute("aria-describedby", e.id); go.title = etat; go.setAttribute("aria-label", `S'exercer : ${s.titre}, ${etat}`); go.addEventListener("click", () => reviserSujet(s.id));
-        e.append(document.createTextNode(!g ? "Guide à venir" : g.lues === g.n ? "Guide lu" : g.lues ? `${g.lues} / ${g.n} sections lues` : typo(`${g.min} min de lecture`))); if (dues) e.append(document.createTextNode(" · "), el("b", "", `${dues} à revoir`));
+        e.append(document.createTextNode(!g ? "Guide à venir" : g.lues === g.n ? "Guide lu" : g.lues ? `${g.lues} / ${g.n} sections lues` : typo(g.son ? `${g.min} min · audio ${g.son} min` : `${g.min} min de lecture`))); if (dues) e.append(document.createTextNode(" · "), el("b", "", `${dues} à revoir`));
         h.append(nom); li.append(h, e, ...(g ? [SU.jauge(el("span"), g.lues, g.n)] : []), go); ul.append(li);
       }
       boite.append(tete, ul); liste.append(boite);
@@ -384,7 +411,7 @@
     $("#cm-etat").textContent = etiquette();
     if (enExamen()) partie.choisi = (partie.ex.rep[q.id] || []).slice();
     if (partie.mode !== "chrono") $("#cm-progres").style.setProperty("--avance", partie.mode === "serie" ? "0%" : Math.round(partie.i / partie.ids.length * 100) + "%");
-    const st = $("#cm-statut-q"); st.textContent = q.relue ? "Relue" : "Non relue"; st.classList.toggle("cm-relue", !!q.relue);
+    const st = $("#cm-statut-q"); st.textContent = q.relue ? "Relue" : ""; st.classList.toggle("cm-relue", !!q.relue);
     const s = S.get(q.sujet), suj = $("#cm-sujet-q"); suj.replaceChildren(icone("cm-i-" + s.domaine, "cm-ico"), el("span", "", s.titre));
     // Le cas : sa vignette et ce que les questions précédentes du cas ont appris (utile quand une question revient seule).
     $("#cm-cas").hidden = eclair;
@@ -523,7 +550,7 @@
     t.push(el("h3", "", q.sources.length > 1 ? "Sources" : "Source"), sources(q));
     const st = el("p", "cm-statuts");
     if (q.verifiee) st.append(el("span", "cm-statut cm-oui", `✓ Vérifiée contre ses sources · ${dateLisible(q.verifiee)}`));
-    st.append(q.relue ? el("span", "cm-statut cm-oui", "✓ Relue par un médecin") : el("span", "cm-statut cm-non", "Relue par un médecin : pas encore"));
+    if (q.relue) st.append(el("span", "cm-statut cm-oui", "✓ Relue par un médecin"));
     t.push(st);
     const e = el("p", "cm-signaler"), a = el("a", "", "Signaler une erreur"); a.href = SU.lienErreur(q.id, s.titre, q.enonce); e.append(a, el("span", "", `question ${q.id}`)); t.push(e);
     return t;
@@ -815,6 +842,10 @@
   for (const i of document.querySelectorAll('input[name="cm-format"]')) i.addEventListener("change", () => changerFormat(i.value));
   for (const i of document.querySelectorAll('input[name="cm-duree"]')) i.addEventListener("change", majReglage);
   $("#cm-sujet").addEventListener("change", majReglage);
+  $("#cm-rebours-b").addEventListener("click", () => ouvrirRebours($("#cm-rebours-f").hidden));
+  $("#cm-rebours-f").addEventListener("submit", e => { e.preventDefault(); if (L) noterDate($("#cm-rebours-d").value); });
+  $("#cm-rebours-x").addEventListener("click", () => noterDate(""));
+  addEventListener("pageshow", e => { if (e.persisted && B && !$("#cm-accueil").hidden) majAccueil(); });   // retour du guide : la reprise est à jour
   $("#cm-cherche").addEventListener("input", filtrerSujets);
   for (const b of document.querySelectorAll(".cm-filtres button")) b.addEventListener("click", () => { filtre = b.dataset.filtre; filtrerSujets(); });
   $("#cm-commencer").addEventListener("click", demarrer);
