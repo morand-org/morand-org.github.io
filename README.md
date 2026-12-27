@@ -108,6 +108,17 @@ Les questions pour OpenEvidence (bouton de la section « Sources et limites ») 
 
 Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil et un cas complet de genou.
 
+## Lumisigouin (page cachée)
+
+`/lumisigouin/` : 16 pistes originales de musique et de lumière (lampe du téléphone ou écran), et l'app Android en
+téléchargement facultatif. On y arrive par le point final du titre de l'accueil (`.point-final`) ; la page est non
+indexée et absente du plan du site. Tout reste dans `lumisigouin/` ; aucune donnée n'est envoyée.
+
+- `pistes.js` : partitions de lumière. Entre 5 et 14 flashs par seconde ; aucune lumière sans l'accord de sécurité.
+- `sons/*.ogg` : environ 80 Mo, chargés une piste à la fois. Le service worker de l'accueil n'y touche pas.
+- `Lumisigouin-1.0.apk` : 92 Mo (GitHub refuse les fichiers de plus de 100 Mo). La clé de signature reste hors du
+  dépôt.
+
 ## Duel des capitales (page cachée)
 
 `/capitales/duel/` : deux ou trois appareils jouent en même temps aux quiz de `/capitales/` (capitales, drapeaux, drapeaux et

@@ -34,7 +34,7 @@ const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/lumisigouin/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -2444,7 +2444,7 @@ function fichiers() {
   }
   verifier("map/index.html : adresse canonique laissée à Trouve ta clinique", lire("map/index.html").includes('<link rel="canonical" href="https://trouvetaclinique.ca/monteregie/">'));
   // Pages écrites pour Morand : politique de sécurité stricte, donc ni style en ligne ni script en ligne.
-  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "capitales/compte/index.html", "capitales/classement/index.html", "capitales/duel/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "contraception/index.html", "contraception/choix/index.html", "guides/aide-decision/index.html"]) {
+  for (const f of ["index.html", "crds/index.html", "codes/index.html", "confidentialite/index.html", "merci/index.html", "locomoteur/index.html", "locomoteur/genou/index.html", "capitales/index.html", "capitales/compte/index.html", "capitales/classement/index.html", "capitales/duel/index.html", "antidepresseurs/index.html", "antidepresseurs/choix/index.html", "anxiete/index.html", "anxiete/choix/index.html", "douleur/index.html", "douleur/choix/index.html", "migraine/index.html", "migraine/choix/index.html", "insomnie/index.html", "insomnie/choix/index.html", "contraception/index.html", "contraception/choix/index.html", "guides/aide-decision/index.html", "lumisigouin/index.html"]) {
     const h = lire(f);
     verifier(`${f} : politique de sécurité du contenu présente`, /Content-Security-Policy" content="default-src 'self'/.test(h));
     verifier(`${f} : aucun attribut style, aucun script en ligne`, !/\sstyle="/.test(h) && !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(h));
@@ -2473,6 +2473,8 @@ function fichiers() {
     fichesLoco.length > 300 && !manquent.length && !caches.length && new Set(plan).size === plan.length && plan.every(u => u === "/wealth/" || fs.existsSync(path.join(RACINE, u.slice(1), "index.html"))),
     { total: fichesLoco.length, manquent, caches });
   verifier("remerciements : page cachée (non indexée, absente du plan du site)", lire("merci/index.html").includes('<meta name="robots" content="noindex,nofollow">') && !plan.includes("/merci/"));
+  verifier("Lumisigouin : page cachée (non indexée, absente du plan du site et de robots.txt), sans clé de signature", lire("lumisigouin/index.html").includes('<meta name="robots" content="noindex,nofollow">') && !plan.some(u => u.startsWith("/lumisigouin")) && !lire("robots.txt").includes("lumisigouin")
+    && !fs.readdirSync(path.join(RACINE, "lumisigouin"), { recursive: true }).some(f => /\.(keystore|jks|properties|zip)$/.test(f)));
   verifier("MSK Morand : pages publiques (indexées, au plan du site et à l'accueil)", ["locomoteur/index.html", "locomoteur/genou/index.html"].every(f => !lire(f).includes("noindex"))
     && plan.includes("/locomoteur/") && plan.includes("/locomoteur/consultation/") && lire("index.html").includes('href="/locomoteur/"'));
   verifier("Quiz et Morandle : pages publiques (indexées, au plan du site, liées du hub MSK et entre elles ; Morandle aussi de l'accueil)",
@@ -3032,7 +3034,40 @@ async function morandle(nav) {
 // La page présente en liste les objectifs qui contiennent des puces : comparer sans puces ni espaces.
 function sansPuces(t) { return t.replace(/•|(?<=[:;.)]) - /g, "").replace(/\s/g, ""); }
 
-const SCENARIOS = { pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+/* Lumisigouin (page cachée) : le point final du titre l'ouvre ; aucune lumière sans l'accord ; un toucher l'éteint ; la nuit reste noire. */
+async function lumisigouin(nav) {
+  for (const [largeur, hauteur] of [[390, 844], [1280, 720]]) {
+    const o = await ouvrir(nav, "/", { largeur, hauteur });
+    const a = await o.p.evaluate(() => { const e = document.querySelector(".point-final"), cs = getComputedStyle(e), r = e.getBoundingClientRect(), t = document.querySelector("h1");
+      return { titre: t.innerText.replace(/\s+/g, " "), lien: !!e.closest("a"), couleur: cs.color === getComputedStyle(t).color, curseur: cs.cursor === getComputedStyle(t).cursor, seul: r.left <= t.querySelector("em").getBoundingClientRect().right + 2 }; });
+    verifier(`accueil ${largeur} px : le point final du titre reste discret (pas un lien, même couleur et même curseur que le titre)`, a.titre === "Six outils pour la pratique." && !a.lien && a.couleur && a.seul && a.curseur, a);
+    await o.p.click(".point-final"); await o.p.waitForURL("**/lumisigouin/");
+    verifier(`accueil ${largeur} px : le point final ouvre Lumisigouin`, await o.p.textContent("h1") === "Lumisigouin");
+    await o.ctx.close();
+  }
+  const { ctx, p, erreurs } = await ouvrir(nav, "/lumisigouin/", { largeur: 390, hauteur: 700 });
+  const g = await p.evaluate(() => ({ cartes: document.querySelectorAll("[data-piste]").length, rangees: document.querySelectorAll(".rangee").length, apk: document.querySelector(".telecharger").getAttribute("href"),
+    hz: LUMISIGOUIN.filter(t => t.flashs).flatMap(t => t.flashs.filter(Boolean).map(n => n * t.bpm / 60)) }));
+  verifier("Lumisigouin : 16 pistes, 4 rubriques", g.cartes === 16 && g.rangees === 4, g);
+  verifier("Lumisigouin : de 5 à 14 flashs par seconde, jamais plus", Math.min(...g.hz) >= 5 && Math.max(...g.hz) <= 14, [Math.min(...g.hz), Math.max(...g.hz)]);
+  verifier("Lumisigouin : l'app à télécharger existe et pèse moins de 100 Mo", fs.existsSync(path.join(RACINE, g.apk)) && fs.statSync(path.join(RACINE, g.apk)).size < 1e8);
+  const vu = () => p.evaluate(() => ({ accord: !document.querySelector("#accord").hidden, seance: !document.querySelector("#seance").hidden, pause: !document.querySelector("#pause").hidden, joue: !document.querySelector("#audio").paused,
+    t: document.querySelector("#audio").currentTime, eclat: +document.querySelector("#eclat").style.opacity, message: document.querySelector("#message").textContent }));
+  await p.click('[data-piste="ascension"]'); await p.click('[data-mode="ecran"]'); await p.click("#lancer");
+  let v = await vu(); verifier("Lumisigouin : la lumière demande d'abord l'accord", v.accord && !v.seance && !v.joue && await p.isDisabled("#commencer"), v);
+  await p.check("#ok"); await p.click("#commencer"); await p.waitForFunction(() => !document.querySelector("#seance").hidden, null, { timeout: 20000 });
+  await p.evaluate(() => { document.querySelector("#audio").currentTime = 60; });
+  let max = 0; for (let i = 0; i < 40; i++) { max = Math.max(max, (await vu()).eclat); await p.waitForTimeout(23); }
+  v = await vu(); verifier("Lumisigouin, écran : la musique joue et l'écran clignote", v.joue && v.t > 59 && max > 0.3, { ...v, max });
+  await p.mouse.click(200, 300); v = await vu(); verifier("Lumisigouin, écran : un toucher éteint la lumière et coupe le son", v.pause && !v.joue && v.eclat === 0, v);
+  await p.click("#terminer"); await p.goBack(); await p.waitForTimeout(200);
+  verifier("Lumisigouin : « Retour » ferme la scène", await p.isHidden("#scene") && !(await vu()).joue);
+  await p.click('[data-piste="abysse"]'); await p.click("#lancer"); await p.waitForFunction(() => !document.querySelector("#audio").paused, null, { timeout: 20000 }); await p.waitForTimeout(400);
+  v = await vu(); verifier("Lumisigouin, nuit : la piste joue sans aucune lumière", v.joue && !v.seance && !v.accord && await p.isHidden("#modes"), v);
+  verifier("Lumisigouin : aucune erreur", !erreurs.length, erreurs); await ctx.close();
+}
+
+const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
