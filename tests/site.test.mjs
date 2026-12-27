@@ -3038,8 +3038,8 @@ async function morandle(nav) {
   const hub = lire("locomoteur/index.html"), acc = lire("index.html");
   verifier("Accueil : « Géographie · Nouveau » et le petit lien « Examen CMFC » (« CMFC » au téléphone) en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><a class="tete-lien tete-cmfc" href="\/cmfc\/"><span class="tete-long">Examen <\/span>CMFC<\/a><\/nav>/.test(acc)
     && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/cmfc\/"><span class="promo-nv">Nouveau<\/span>[\s\S]*?le guide à écouter<\/span>[\s\S]*?<\/a><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
-  // Trois pastilles : jamais plus larges que l'écran ; sur une seule ligne aux petits écrans (27 déc. 2026).
-  for (const [l, h, une] of [[320, 568, true], [320, 844, true], [360, 640, true], [360, 740, true], [375, 667, true], [430, 932, false], [768, 1024, true], [1024, 768, true], [1280, 800, true]]) {
+  // Trois pastilles : jamais plus larges que l'écran ; sur une seule ligne aux petits écrans (27 déc. 2026). Masquées aux écrans très bas (320 x 568) : l'en-tête garde « CMFC ».
+  for (const [l, h, une] of [[320, 640, true], [320, 844, true], [360, 640, true], [360, 740, true], [375, 667, true], [430, 932, false], [768, 1024, true], [1024, 768, true], [1280, 800, true]]) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
     const v = await p.evaluate(() => { const r = [...document.querySelectorAll(".promo a")].map(a => a.getBoundingClientRect()); return { n: r.length, lignes: new Set(r.map(x => Math.round(x.top))).size, droite: Math.max(...r.map(x => x.right)), haut: Math.min(...r.map(x => x.height)), ecran: innerWidth }; });
     verifier(`Accueil : les trois pastilles tiennent dans l'écran (${l} x ${h})`, v.n === 3 && v.droite <= v.ecran && v.haut >= 24 && (!une || v.lignes === 1) && !(await deborde(p)), v);
