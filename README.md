@@ -114,10 +114,10 @@ Le scénario `locomoteur` de `tests/site.test.mjs` vérifie l'accueil de l'outil
 téléchargement facultatif. On y arrive par le point final du titre de l'accueil (`.point-final`) ; la page est non
 indexée et absente du plan du site. Tout reste dans `lumisigouin/` ; aucune donnée n'est envoyée.
 
-- `pistes.js` : partitions de lumière. Entre 5 et 14 flashs par seconde ; aucune lumière sans l'accord de sécurité.
+- `pistes.js` : partitions de lumière. Entre 8 et 14 flashs par seconde, sans pause ; aucune lumière sans l'accord de sécurité.
 - `sons/*.ogg` : environ 55 Mo, chargés une piste à la fois. Le service worker de l'accueil n'y touche pas.
 - L'APK (92 Mo) n'est pas dans le site : avec lui, la publication de GitHub Pages dépassait sa limite de 10 minutes. Le
-  bouton le prend dans l'historique du dépôt, par l'identifiant du commit. La clé de signature reste hors du dépôt.
+  bouton le prend dans l'historique du dépôt, par l'identifiant du commit (un commit l'ajoute, le suivant le retire). La clé de signature reste hors du dépôt.
 
 ## Duel des capitales (page cachée)
 

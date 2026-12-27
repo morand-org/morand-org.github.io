@@ -18,17 +18,20 @@
   let minutes = Number(memo.lire("minutes") ?? 10), T = null, etat = "repos", tour = 0, finA = 0, verrou = null, declencheur = null;
   const eclaire = () => T.groupe !== NUIT && mode !== "son";
 
-  /* ---------- Partition de lumière à l'instant t (s) ; sur : un flash sur n quand la lampe est trop lente ---------- */
-  function lumiere(P, t, sur = 1) {
+  /* ---------- Partition de lumière à l'instant t (s). Noir les 3 premières secondes, puis la lumière ne s'arrête plus.
+     max : vitesse que la lampe peut suivre (Hz) ; au-delà, le rythme entier juste en dessous, toujours calé sur le temps ---------- */
+  const DEBUT = 3;
+  function lumiere(P, t, max = 99) {
     const noir = { hz: 0, allume: false, eclat: 0 };
-    if (!P.flashs || t < 0) return noir;
-    const temps = 60 / P.bpm, mesure = temps * 4, m = Math.floor(t / mesure), n = m < P.mesures ? P.flashs[m >> 3] : 0;
-    if (!n) return noir;
-    const x = (t - m * mesure) / temps, ph = x * n / sur, f = ph - Math.floor(ph), repos = m % 8 === 7 && x >= 3;   // une respiration noire par phrase
+    if (!P.flashs || t < DEBUT) return noir;
+    const temps = 60 / P.bpm, mesure = temps * 4, m = Math.floor(t / mesure);
+    if (m >= P.mesures) return noir;
+    let n = P.flashs[m >> 3]; while (n > 1 && n / temps > max) n--;
+    const x = (t - m * mesure) / temps, ph = x * n, f = ph - Math.floor(ph);
     let i = 1; const F = P.force, b = t / mesure; while (i < F.length - 1 && b > F[i][0]) i++;
     const force = F[i - 1][1] + (F[i][1] - F[i - 1][1]) * borner((b - F[i - 1][0]) / (F[i][0] - F[i - 1][0]));
-    const accent = Math.floor(x * n) % n === 0 ? 1 : 0.78;
-    return { hz: n / temps / sur, allume: !repos && f < 0.18 + 0.2 * force, eclat: repos ? 0 : force * accent * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * f), 1.5) };
+    const accent = Math.floor(ph) % n === 0 ? 1 : 0.78;
+    return { hz: n / temps, allume: f < 0.18 + 0.2 * force, eclat: force * accent * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * f), 1.5) };
   }
   window.lumisigouinLumiere = lumiere;   // pour les tests
 
@@ -90,7 +93,7 @@
       for (let i = 0; i < 6; i++) { const a = performance.now(); await p.applyConstraints({ advanced: [{ torch: i % 2 === 0 }] }); mesures.push(performance.now() - a); await attendre(260); }
       this.delai = mesures.sort((a, b) => a - b)[3] / 1000;
     },
-    sur(hz) { const max = 1 / Math.max(0.02, this.delai * 2.5); return hz <= max ? 1 : hz / 2 <= max ? 2 : 4; },
+    max() { return 1 / Math.max(0.02, this.delai * 2.2); },   // le temps de s'allumer puis de s'éteindre
     mettre(v) {
       if (!this.piste || this.occupee || v === this.etat) return;
       const p = this.piste; this.occupee = true;
@@ -134,22 +137,22 @@
     if (eclaire()) { seconde = -1; boucle(); boucleLampe(); try { verrou = await navigator.wakeLock.request("screen"); } catch (e) { verrou = null; } }
   }
   let seconde = -1;
-  function boucleLampe() { if (etat !== "joue" || !eclaire() || mode !== "lampe") return; const t = horloge() + lampe.delai; lampe.mettre(lumiere(T, t, lampe.sur(lumiere(T, t).hz || 1)).allume); setTimeout(boucleLampe, 2); }
+  function boucleLampe() { if (etat !== "joue" || !eclaire() || mode !== "lampe") return; const t = horloge() + lampe.delai; lampe.mettre(lumiere(T, t, lampe.max()).allume); setTimeout(boucleLampe, 2); }
   function boucle() {
     if (etat !== "joue" || !eclaire()) return;
     const t = horloge(), m = t * T.bpm / 240, e = Math.max(0, T.etapes.findLastIndex(x => x[0] <= m));
     if (mode === "ecran") $("eclat").style.opacity = lumiere(T, t).eclat.toFixed(3);
     if (Math.floor(t) !== seconde) { seconde = Math.floor(t); const c = T.couleurs[e % 4];
       $("eclat").style.background = `radial-gradient(circle, color-mix(in srgb, ${c} 50%, #fff), color-mix(in srgb, ${c} 88%, #fff) 75%)`;
-      $("ligne").textContent = mode === "ecran" && t > 14 ? "" : `${T.etapes[e][1]} · touche pour arrêter`; }
+      $("ligne").textContent = mode === "ecran" && t > DEBUT ? "" : `${T.etapes[e][1]} · touche pour arrêter`; }
     requestAnimationFrame(boucle);
   }
   function eteindre() { $("eclat").style.opacity = 0; lampe.mettre(false); verrou?.release?.().catch(() => {}); verrou = null; }
   function suspendre(titre = "En pause", texte = "La lumière est éteinte.") {
     if (etat !== "joue") return; const lumineux = eclaire(); etat = "pause"; eteindre(); audio.pause(); afficher();
     if (!lumineux) return;
-    const fini = titre !== "En pause", n = lampe.sur(Math.max(...T.flashs) * T.bpm / 60);
-    if (mode === "lampe" && lampe.piste) texte += ` Lampe : ${Math.round(lampe.delai * 1000)} ms par commande, ${lampe.flashs} flashs.${n > 1 ? ` Les passages rapides jouent un flash sur ${n}.` : ""}`;
+    const fini = titre !== "En pause", max = lampe.max();
+    if (mode === "lampe" && lampe.piste) texte += ` Lampe : ${Math.round(lampe.delai * 1000)} ms par commande, ${lampe.flashs} flashs.${max < Math.max(...T.flashs) * T.bpm / 60 ? ` Elle suit jusqu'à ${Math.round(max)} flashs par seconde. L'app Android est souvent plus rapide.` : ""}`;
     $("pause-titre").textContent = titre; $("pause-texte").textContent = texte; $("reprendre").hidden = fini; $("pause").hidden = false; (fini ? $("terminer") : $("reprendre")).focus();
   }
   function arreter() {
@@ -179,5 +182,14 @@
     if (finA) { const reste = (finA - Date.now()) / 1000; if (reste <= 0) return arreter(); audio.volume = borner(reste / 60); }
     if (!glisse) $("position").value = audio.currentTime / (audio.duration || 1) * 1000; $("temps").textContent = duree(audio.currentTime); });
   function annoncer() { try { const s = navigator.mediaSession; s.metadata = new MediaMetadata({ title: T.nom, artist: "Lumisigouin", artwork: [{ src: `/lumisigouin/images/${T.id}-vignette.webp`, type: "image/webp" }] }); s.setActionHandler("play", reprendre); s.setActionHandler("pause", () => suspendre()); s.setActionHandler("stop", arreter); } catch (e) { /* non pris en charge */ } }
+  /* ---------- Partage : le menu du téléphone, sinon le lien copié ---------- */
+  async function partager(url, titre, dire) {
+    const texte = "Musique et lumière, les yeux fermés. À éviter en cas d'épilepsie.";
+    if (navigator.share) { try { await navigator.share({ title: titre, text: `${titre} : ${texte.charAt(0).toLowerCase()}${texte.slice(1)}`, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); dire("Lien copié. Colle-le où tu veux."); } catch (e) { dire(`Lien à copier : ${url}`); }
+  }
+  const PAGE = "https://www.morand.org/lumisigouin/";
+  $("partager").onclick = () => partager(PAGE, "Lumisigouin", m => { $("partage").textContent = m; });
+  $("partager-piste").onclick = () => { const t = T; partager(`${PAGE}#${t.id}`, `${t.nom}, sur Lumisigouin`, m => { if (T === t) $("message").textContent = m; }); };
   suivreAdresse();
 })();
