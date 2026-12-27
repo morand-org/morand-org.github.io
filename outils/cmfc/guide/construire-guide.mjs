@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { RACINE, SUJETS, idDe, slugDe, lire, textes, resoudre, objectifs, sources, sujetsEcrits, texteDe, lireJSON } from "./format.mjs";
 import { lireBanque } from "../lire-banque.mjs";
+import { AUDIO, empreinteTexte } from "./audio.mjs";
 const verifier = process.argv.includes("--verifier"), SORTIE = path.join(RACINE, "cmfc", "guide");
 const O = objectifs(), { S, E } = sources(), ecrits = sujetsEcrits(), erreurs = [];
 const G = new Map(ecrits.map(id => [id, lire(id, texteDe(id), erreurs)]));
@@ -59,7 +60,7 @@ const TETE = (titre, desc, css, js) => `<!doctype html>
 <script src="/capitales/duel/config.js" defer></script>
 <script src="/capitales/compte/compte.js" defer></script>
 <script src="/cmfc/suivi.js" defer></script>
-<script src="/cmfc/guide/guide.js" defer></script>
+<script src="/cmfc/guide/guide.js" defer></script>${css}
 </head>
 <body class="cp-corps cm-corps gl-corps"${js}>
 <header class="cr-tete">
@@ -121,15 +122,17 @@ ${x.blocs.map(bloc).join("\n")}
   const lib = (x, c) => [...new Set(x.o.flatMap(o => (o[c] || []).map(y => y.libelle)))].join(", ").replace(/, (.)/g, (_, c1) => ", " + c1.toLowerCase());
   const exige = `<section class="gl-examen" id="cibles-cmfc" aria-labelledby="cibles-cmfc-t"><h2 id="cibles-cmfc-t">Ce que l'examen évalue</h2><p class="gl-examen-aide">${obs.length > 1 ? `Les ${obs.length} objectifs` : "L'objectif"} du CMFC pour ce sujet, avec ${obs.length > 1 ? "leur" : "son"} énoncé officiel.</p><ol>${obs.map(x => `<li><span class="gl-num">${x.n}</span><div class="gl-ob">${enonce(x, ou)}<p class="gl-ob-p">${["phases", "habiletes"].map(c => [c, lib(x, c)]).filter(([, t]) => t).map(([c, t]) => `<span>${{ phases: "Phase", habiletes: "Compétence" }[c]}${t.includes(",") ? "s" : ""} : ${h(t[0].toLowerCase() + t.slice(1))}</span>`).join(" ")}</p></div></li>`).join("")}</ol></section>`;
   const min = minutes(s), pdf = `/cmfc/guide/pdf/${id}-${t.slug}.pdf`, aPdf = fs.existsSync(path.join(RACINE, pdf));
-  return TETE(t.titre, `Guide de lecture pour l'examen de médecine familiale : ${t.titre}.`, "", ` data-sujet="${id}"`) + `<main class="ml-page cp-page cm-page gl-page">
+  const son = AUDIO[id], perime = son && son.texte !== empreinteTexte(texteDe(id));
+  if (son && son.debuts.length !== s.sections.length) throw new Error(`${id} : ${son.debuts.length} sections dans l'enregistrement, ${s.sections.length} dans le texte. Refaire l'audio ou retirer le sujet de audio.json`);
+  return TETE(t.titre, `Guide de lecture pour l'examen de médecine familiale : ${t.titre}.`, son ? `\n<script src="/cmfc/guide/ecoute.js" defer></script>` : "", ` data-sujet="${id}"`) + `<main class="ml-page cp-page cm-page gl-page">
   <nav class="hy-fil ml-fil" aria-label="Fil d'Ariane"><a href="/">Morand</a><span aria-hidden="true">›</span><a href="/cmfc/">Examen CMFC</a><span aria-hidden="true">›</span><a href="/cmfc/guide/">Guide de lecture</a><span aria-hidden="true">›</span><span>${h(t.titre)}</span></nav>
   <header class="cr-intro cm-tete gl-tete"><div class="cm-tete-texte">
     <p class="gl-rang">Sujet ${t.rang} de ${info.length}</p>
     <h1 class="cm-titre">${h(t.titre).replace(/\//g, "/<wbr>")}</h1>
     <p class="gl-chapeau">${tx(s.chapeau)}</p>
     <p class="gl-meta"><span>${min} minutes de lecture</span><span>${obs.length} objectif${obs.length > 1 ? "s" : ""} du CMFC</span><span>${s.sections.length} sections</span><span>${refs.length} sources</span><span>Mis à jour le ${DATE(s.date)}</span></p>
-    <p class="gl-actions"><a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a>${aPdf ? `<a class="lo-bouton" href="${pdf}" download>PDF</a>` : ""}</p>
-    ${AVIS}
+    <p class="gl-actions">${son ? `<button type="button" class="lo-bouton gl-ecouter" data-audio="/audio/cmfc/${id}-${t.slug}.mp3?v=${son.empreinte.slice(0, 8)}" data-duree="${son.duree}" data-debuts="${son.debuts.join(",")}"><span>Écouter</span>&nbsp;<small>${Math.round(son.duree / 60)} min</small></button>` : ""}<a class="lo-bouton" href="/cmfc/#reviser-${id}">S'exercer sur ce sujet</a>${aPdf ? `<a class="lo-bouton" href="${pdf}" download>PDF</a>` : ""}</p>
+    ${perime ? `<p class="gl-avis gl-perime">Le texte a changé depuis l'enregistrement audio : en cas d'écart, le texte écrit fait foi.</p>` : ""}${AVIS}
   </div><span class="cm-grav gl-livres" data-grav="livres" aria-hidden="true"></span></header>
   <div class="gl-cadre">
     <details class="gl-plan" open><summary>Dans ce sujet <span class="gl-plan-n" data-lu-total></span></summary><span class="gl-piste" aria-hidden="true"><i data-lu-piste></i></span><nav aria-label="Sections"><ol><li><a href="#cibles-cmfc">Ce que l'examen évalue</a></li>${s.sections.map(x => `<li><a href="#${x.ancre}" data-plan="${x.ancre}">${en(x.titre)}</a></li>`).join("")}<li><a href="#liste-sources">Sources</a></li></ol></nav></details>

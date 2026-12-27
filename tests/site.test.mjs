@@ -2224,6 +2224,12 @@ async function cmfcGuide(nav) {
   const fusion = await p.evaluate(() => { const S = window.CmfcSuivi, f = (x, y) => S.reunir({ ...S.vide(), lus: x }, { ...S.vide(), lus: y }).lus; return [f({ a: -5 }, { a: 3 }).a, f({ a: 3 }, { a: -5 }).a, f({}, { b: 2 }).b]; });
   verifier("CMFC, guide : section marquée lue, gardée, comptée à l'accueil, puis retirée ; entre deux appareils, la dernière marque l'emporte", lu[0] === 1 && lu[1].startsWith("1 lue sur") && prog.startsWith("1 section lue") && retire.length === 1 && retire[0] < 0 && fusion.join() === "-5,-5,2", { lu, prog, retire, fusion });
   await ctx.close();
+  { const A = JSON.parse(lire("outils/cmfc/guide/audio.json")), id = Object.keys(A)[0], t = await ouvrir(nav, `/cmfc/guide/${R.sujets[id].slug}/`, { largeur: 320 });
+    await t.p.route("**/audio/cmfc/*.mp3*", r => r.fulfill({ status: 404, body: "" })); await t.p.click(".gl-ecouter"); await t.p.waitForTimeout(400);
+    const m = await t.p.evaluate(() => ({ barre: Boolean(document.querySelector(".ec-barre")), avis: document.querySelector(".ec-avis").textContent, trop: document.documentElement.scrollWidth - innerWidth }));
+    await t.p.click(".ec-fermer"); const ferme = await t.p.evaluate(() => !document.querySelector(".ec-barre") && document.activeElement.classList.contains("gl-ecouter"));
+    const boutons = ids.filter(k => lire(`cmfc/guide/${R.sujets[k].slug}/index.html`).includes("data-audio=")).length;
+    verifier("CMFC, guide : bouton « Écouter » sur chaque sujet enregistré, barre sans débordement à 320 px, message si le fichier manque, fermeture", m.barre && m.avis.includes("pas pu être chargé") && m.trop <= 0 && ferme && boutons === Object.keys(A).length, { ...m, ferme, boutons }); await t.ctx.close(); }
   { const t = await ouvrir(nav, "/cmfc/guide/", { largeur: 320 }), trop = [], pages = await t.p.$$eval(".gl-sujets a[href]", l => l.map(x => x.getAttribute("href")));
     for (const h of pages) { await t.p.goto(BASE + h); const d = await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (d > 0) trop.push([h, d]); }
     verifier("CMFC, guide : aucun sujet ne déborde à 320 px", pages.length === ids.length && !trop.length, { n: pages.length, trop }); await t.ctx.close(); }
