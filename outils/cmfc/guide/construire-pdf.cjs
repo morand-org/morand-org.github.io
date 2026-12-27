@@ -22,7 +22,7 @@ const COUVERTURE = `.pc-couv{display:flex;flex-direction:column;align-items:cent
 .pc-sous{max-width:110mm;margin:5mm 0 0;font:400 13pt/1.4 var(--serif);text-wrap:balance}.pc-avis{max-width:120mm;margin:22mm 0 0;font:400 8.5pt/1.5 var(--sans);color:#444}
 .pc-titre{break-before:page;margin:0 0 5mm;font:500 20pt/1.2 var(--serif);color:#1f4a3a}.pc-table{columns:2;column-gap:10mm;margin:0;padding:0;list-style:none;font:400 7.9pt/1.2 var(--sans)}
 .pc-table li{break-inside:avoid;border-bottom:1px solid #ddd2b8}.pc-table a{display:flex;justify-content:space-between;gap:4mm;padding:.36mm 0;color:#111;text-decoration:none}.pc-page{flex:none;color:#444;font-variant-numeric:tabular-nums}`;
-const pied = titre => `<div style="width:100%;padding:0 16mm;display:flex;justify-content:space-between;font:7.5pt Helvetica,Arial,sans-serif;color:#666"><span>${titre} · Guide de lecture CMFC · Morand · non relu par un médecin</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+const pied = titre => `<div style="width:100%;padding:0 16mm;display:flex;justify-content:space-between;font:7.5pt Helvetica,Arial,sans-serif;color:#666"><span>${titre} · Guide de lecture CMFC · Morand</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
 (async () => {
   const { chromium } = require("playwright"), polices = fs.mkdtempSync(path.join(os.tmpdir(), "polices-")), py = (...a) => execFileSync("python3", ["-I", path.join(__dirname, "polices-pdf.py"), ...a]);
   py("polices", R, polices);

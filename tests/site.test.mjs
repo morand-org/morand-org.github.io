@@ -1963,9 +1963,9 @@ async function cmfc(nav) {
   const a = await p.evaluate(() => ({ cartes: [...document.querySelectorAll("#cm-accueil .cp-mode")].filter(e => e.offsetParent !== null).length, sujets: [...document.querySelectorAll("#cm-sujets h3")].map(h => h.textContent),
     avis: document.querySelector("#cm-avis").textContent, defi: document.querySelector("#cm-defi-etat").textContent, revision: document.querySelector("#cm-revision-etat").textContent,
     robots: document.querySelector('meta[name="robots"]').content }));
-  verifier("CMFC, accueil (vignettes) : défi du jour, révision, examen blanc, duel et statistiques ; les sujets de la banque ; avis « prototype » avec le nombre de cas et de questions ; page non indexée",
-    a.cartes === 5 && a.sujets.slice().sort().join() === B.sujets.map(s => s.titre).sort().join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && a.avis.includes("non relue")
-    && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots === "noindex, nofollow" && !erreurs.length, { ...a, erreurs });
+  verifier("CMFC, accueil (vignettes) : défi du jour, révision, examen blanc, duel et statistiques ; les sujets de la banque ; avis avec le nombre de cas et de questions, sans mention « non relue » (retirée à la demande du propriétaire, 27 déc. 2026) ; page indexée",
+    a.cartes === 5 && a.sujets.slice().sort().join() === B.sujets.map(s => s.titre).sort().join() && a.avis.includes(`${nbCas} cas cliniques, ${B.questions.length} questions`) && !/relu|prototype/i.test(a.avis)
+    && a.defi === "Nouveau défi aujourd'hui" && a.revision === "10 nouvelles" && a.robots.startsWith("index,follow") && !erreurs.length, { ...a, erreurs });
 
   // Défi : bonne réponse aux QCM pairs, mauvaise aux impairs ; menus : une seule bonne réponse choisie (1 point sur 2 à 5).
   await p.click("#cm-defi-go"); await p.waitForTimeout(150);
@@ -1989,8 +1989,8 @@ async function cmfc(nav) {
     const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
       bonnes: document.querySelectorAll("#cm-choix .cm-bonne, #cm-choix .cm-oubliee").length, statut: document.querySelector("#cm-statut-q").textContent }));
     const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
-    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
-      && c.bonnes === q.bonnes.length && c.statut === "Non relue" && (q.format === "menu" ? c.verdict === `1 point sur ${q.a_choisir}.` : c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait."))))
+    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin") === !!q.relue
+      && c.bonnes === q.bonnes.length && c.statut === (q.relue ? "Relue" : "") && (q.format === "menu" ? c.verdict === `1 point sur ${q.a_choisir}.` : c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait."))))
       { corrOk = false; console.error("  correction :", id, c.verdict); }
     await p.click("#cm-suivante"); await p.waitForTimeout(80);
   }
@@ -2001,7 +2001,7 @@ async function cmfc(nav) {
     new Set(vues).size === 10 && groupes.every(g => g.ids.join() === B.cas[g.c].questions.join()) && new Set(sujetsDefi).size === groupes.length && groupes.length >= 2 && mele,
     { groupes, mele });
   verifier("CMFC, défi : au-dessus de chaque question, la vignette du cas (milieu, rang de la question) et ce que les questions précédentes du cas ont appris", casOk);
-  verifier("CMFC, défi : correction à chaque question (verdict en points aux menus, bonne réponse, explication, élément clé du CMFC, source, « non relue ») ; compte des choix", corrOk);
+  verifier("CMFC, défi : correction à chaque question (verdict en points aux menus, bonne réponse, explication, élément clé du CMFC, source) ; compte des choix", corrOk);
   const fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
     cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, partielles: document.querySelectorAll("#cm-fin-cases .cp-case-partiel").length,
     questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
@@ -2212,7 +2212,7 @@ async function cmfcGuide(nav) {
   const re = await p.$$eval("#gl-resultats a", l => l.map(x => x.getAttribute("href")));
   await p.fill("#gl-q", "zzzz"); await p.waitForTimeout(300); const rien = await p.textContent("#gl-aucun");
   await p.fill("#gl-q", ""); await p.waitForTimeout(300);
-  verifier("CMFC, guide : 105 sujets dans l'ordre, ceux qui sont écrits en lien, recherche qui mène à la section, avis « non relu »", a.n === 105 && a.liens === ids.length && a.avis.includes("non relu par un médecin") && re.includes(`${u}#${un.sections[0][0]}`) && rien.includes("Aucune section") && await p.isVisible("#gl-sujets") && !erreurs.length, { ...a, re: re.slice(0, 3), rien, erreurs });
+  verifier("CMFC, guide : 105 sujets dans l'ordre, ceux qui sont écrits en lien, recherche qui mène à la section, avis d'étude", a.n === 105 && a.liens === ids.length && a.avis.includes("ne remplace ni les lignes directrices") && !/relu/.test(a.avis) && re.includes(`${u}#${un.sections[0][0]}`) && rien.includes("Aucune section") && await p.isVisible("#gl-sujets") && !erreurs.length, { ...a, re: re.slice(0, 3), rien, erreurs });
   await p.goto(BASE + u); await p.waitForTimeout(300);
   const s = await p.evaluate(() => ({ doubles: [...document.querySelectorAll("[id]")].map(x => x.id).filter((x, i, t) => t.indexOf(x) !== i), morts: [...document.querySelectorAll('main a[href^="#"]')].filter(x => !document.getElementById(x.hash.slice(1))).length, sec: [...document.querySelectorAll(".gl-section:not(#liste-sources)")].map(x => x.id), sources: document.querySelectorAll("#liste-sources > ol > li").length, notes: Math.max(...[...document.querySelectorAll(".gl-n a")].map(x => Number(x.textContent))) }));
   verifier("CMFC, guide : page d'un sujet, sections de renvois.json, notes vers des sources présentes", !s.morts && !s.doubles.length && s.sec.join() === un.sections.map(x => x[0]).join() && s.sources === s.notes && !erreurs.length, { ...s, erreurs });
@@ -2242,6 +2242,21 @@ async function cmfcGuide(nav) {
   const g1 = await h.p.evaluate(([u, k]) => { const S = window.CmfcSuivi, m = S.lire(); m.lus = Object.fromEntries(k.map(x => [x, 3])); S.ecrire(m); return m.lus; }, [u, Object.keys(lus1)]);
   await h.p.reload(); await h.p.waitForTimeout(500); const g2 = await h.p.evaluate(() => ({ go: document.querySelector("#cm-guide-go").getAttribute("href"), txt: document.querySelector("#cm-guide-go").textContent }));
   verifier("CMFC : le guide vient en premier, chaque sujet écrit y mène, et « Reprendre » ouvre la première section non lue", g0.avant && g0.go.startsWith("/cmfc/guide/") && g0.suite === 5 && g0.sujets.length === ids.length && g0.sujets.includes(u) && g2.go === `${u}#${un.sections.at(-1)[0]}` && /Reprendre/.test(g2.txt) && !h.erreurs.length, { ...g0, sujets: g0.sujets.length, g1, g2, e: h.erreurs });
+  // En haut de la page : les chiffres, la reprise (lecture et écoute), la date de l'examen ; l'audio dans l'encadré du guide.
+  const nbQ = B.questions.length + B.eclair.length, heures = Object.values(JSON.parse(lire("outils/cmfc/guide/audio.json"))).reduce((a, x) => a + x.duree, 0) / 3600, chiffres = [...lire("cmfc/index.html").matchAll(/<li><b>([\d ]+)(?: h)?<\/b>/g)].map(x => Number(x[1].replace(/ /g, "")));
+  verifier("CMFC, chiffres en tête : 105 sujets, heures d'audio, questions et sources justes, jamais surestimées", chiffres.length === 4 && chiffres[0] === ids.length && chiffres[1] === Math.floor(heures) && chiffres[2] <= nbQ && nbQ - chiffres[2] < 100 && chiffres[3] <= JSON.parse(lire("outils/cmfc/sources/sources.json")).sources.length, { chiffres, nbQ, heures });
+  await h.p.evaluate(s => localStorage.setItem("morand-cmfc-ecoute", JSON.stringify({ pos: { [s]: 431 }, dernier: s })), ids[0]); await h.p.reload(); await h.p.waitForTimeout(500);
+  const g3 = await h.p.evaluate(() => { const v = s => document.querySelector(s).offsetParent !== null, a = s => document.querySelector(s); return { vu: v("#cm-reprise"), go: a("#cm-reprise-go").getAttribute("href"), txt: a("#cm-reprise-go").textContent, son: a("#cm-reprise-son").getAttribute("href"), sonT: a("#cm-reprise-son").textContent, guide: a("#cm-guide-son").getAttribute("href"), pleins: document.querySelectorAll(".cm-guide-plein").length }; });
+  verifier("CMFC, reprise en haut de la page : la section suivante, l'écoute où elle s'est arrêtée, un seul bouton plein", g3.vu && g3.go === g2.go && g3.txt.includes(un.titre) && g3.son === `${u}#ecouter` && g3.sonT.includes("7:11") && g3.guide.endsWith("#ecouter") && g3.pleins === 1, g3);
+  const dans = n => { const d = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" }) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }, dates = [];
+  for (const n of [70, 1, 0]) { await h.p.click("#cm-rebours-b"); await h.p.fill("#cm-rebours-d", dans(n)); await h.p.click('#cm-rebours-f button[type="submit"]'); dates.push(await h.p.textContent("#cm-rebours-t")); }
+  await h.p.evaluate(d => { const S = window.CmfcSuivi, m = S.lire(); m.but = { d, t: 5 }; S.ecrire(m); }, dans(-3)); await h.p.reload(); await h.p.waitForTimeout(500); dates.push(await h.p.textContent("#cm-rebours-t"));
+  const but = await h.p.evaluate(() => { const S = window.CmfcSuivi, a = S.vide(), b = S.vide(); a.but = { d: "2027-01-01", t: 1 }; b.but = { d: "2027-02-02", t: 2 }; return [S.reunir(a, b).but.d, S.reunir(b, a).but.d, S.reunir(S.vide(), b).but.d, S.reunir(b, {}).but.d].join(); });
+  await h.p.click("#cm-rebours-b"); await h.p.click("#cm-rebours-x"); const efface = await h.p.evaluate(() => document.querySelector("#cm-rebours-t").hidden && window.CmfcSuivi.lire().but.d === "");
+  verifier("CMFC, compte à rebours : jours restants et sujets par semaine, veille, jour même, date passée, effacement ; la dernière date inscrite l'emporte d'un appareil à l'autre", dates[0].includes("Examen dans 70 jours") && /11 sujets par semaine/.test(dates[0]) && dates[1].includes("Examen demain") && dates[2].includes("C'est aujourd'hui.") && dates[3].includes("Votre examen était") && efface && but === "2027-02-02,2027-02-02,2027-02-02,2027-02-02" && !h.erreurs.length, { dates, efface, but, e: h.erreurs });
+  const ec = await ouvrir(nav, u + "#ecouter", { largeur: 390 }); await ec.p.waitForTimeout(500);
+  const ecv = await ec.p.evaluate(() => ({ barre: !!document.querySelector(".ec-barre"), hash: location.hash })); await ec.ctx.close();
+  verifier("CMFC, guide : « Écouter » depuis la page CMFC ouvre le lecteur du sujet", ecv.barre && ecv.hash === "", ecv);
   const anc = un.sections.find((x, i) => Object.values(R.q).some((k, j) => k === i && Object.keys(R.q)[j].slice(2, 5) === ids[0]))[0], rang = un.sections.findIndex(x => x[0] === anc);
   const attendues = Object.entries(R.q).filter(([q, k]) => q.slice(2, 5) === ids[0] && k === rang).length;
   await h.p.goto(BASE + u); await h.p.click(`#${anc} .gl-ex`); await h.p.waitForSelector("#cm-partie:not([hidden])"); await h.p.waitForTimeout(200);
@@ -2306,7 +2321,7 @@ async function cmfcEclair(nav) {
     const c = await p.evaluate(() => ({ verdict: document.querySelector("#cm-verdict").textContent, corps: document.querySelector("#cm-corr-corps").textContent,
       bonnes: document.querySelectorAll("#cm-choix .cm-bonne").length }));
     const obj = B.objectifs[q.objectifs[0]], src = B.sources[B.extraits[q.sources[0].extrait].source];
-    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin : pas encore")
+    if (!(c.corps.includes(q.explication) && sansPuces(c.corps).includes(sansPuces(obj.element)) && c.corps.includes(src.titre) && c.corps.includes("Relue par un médecin") === !!q.relue
       && c.bonnes === 1 && c.verdict === (attendu[i] ? "Bonne réponse." : "Pas tout à fait.") && (attendu[i] || c.corps.includes(`Bonne réponse : ${q.choix[q.bonnes[0]]} (choix `))))
       { corrOk = false; console.error("  correction :", id, c.verdict); }
     await p.click("#cm-suivante"); await p.waitForTimeout(80);
@@ -2314,7 +2329,7 @@ async function cmfcEclair(nav) {
   const sujets = vues.map(id => E.get(id).sujet);
   verifier("CMFC éclair, défi : 10 questions éclair différentes, sans vignette, un sujet après l'autre ; choix mêlés",
     new Set(vues).size === 10 && new Set(sujets).size === Math.min(10, nSujetsE) && (nSujetsE < 2 || sujets.every((s, i) => !i || s !== sujets[i - 1])) && mele, { sujets, mele });
-  verifier("CMFC éclair, défi : correction à chaque question (verdict, bonne réponse et son numéro, explication, élément clé du CMFC, source, « non relue »)", corrOk);
+  verifier("CMFC éclair, défi : correction à chaque question (verdict, bonne réponse et son numéro, explication, élément clé du CMFC, source)", corrOk);
   const fin = await p.evaluate(() => ({ titre: document.querySelector("#cm-fin-titre").textContent, score: document.querySelector("#cm-fin-score").textContent,
     cases: document.querySelectorAll("#cm-fin-cases .cp-case").length, questions: document.querySelectorAll("#cm-fin-liste li.cm-f-q").length, cas: document.querySelectorAll("#cm-fin-liste li.cm-f-cas").length }));
   verifier("CMFC éclair, défi : fin « Défi éclair terminé », score en points et en pourcentage, une case et une ligne par question, sans cas",
@@ -2507,11 +2522,11 @@ function fichiers() {
   const pays = JSON.parse(lire("capitales/pays.json"));
   verifier("Capitales : non indexée, absente du plan du site ; liée seulement par « Géographie », en tête de l'accueil", lire("capitales/index.html").includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/capitales/")
     && lire("index.html").split('href="/capitales/"').length === 2 && ["locomoteur/index.html", "entrainement/index.html"].every(f => !lire(f).includes("/capitales/")));
-  // Examen CMFC : prototype non indexé, hors du plan du site ; seul le petit lien d'en-tête de l'accueil y mène (19 déc. 2026) ; banque à jour et cohérente.
+  // Examen CMFC : la page d'entrée est indexée et au plan du site (27 déc. 2026) ; le guide, le duel et les statistiques, non. L'accueil y mène (en-tête et pastille). Banque à jour et cohérente.
   const cm = lire("cmfc/index.html"), pagesSite = fs.readdirSync(RACINE, { recursive: true }).filter(f => f.endsWith(".html") && !/^(cmfc|outils|tests|node_modules)\//.test(f));
   const versCmfc = pagesSite.filter(f => /href="\/cmfc\//.test(fs.readFileSync(path.join(RACINE, f), "utf8")));
-  verifier("CMFC : page non indexée, absente du plan du site, seul l'accueil y mène (petit lien d'en-tête), sans style ni script en ligne",
-    cm.includes('<meta name="robots" content="noindex, nofollow">') && !plan.some(u => u.startsWith("/cmfc/")) && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
+  verifier("CMFC : page d'entrée indexée, seule de la section au plan du site, avec image de partage ; seul l'accueil y mène ; sans style ni script en ligne",
+    cm.includes('<meta name="robots" content="index,follow') && cm.includes('<link rel="canonical" href="https://www.morand.org/cmfc/">') && cm.includes("/morand/og-cmfc.png") && fs.existsSync(path.join(RACINE, "morand/og-cmfc.png")) && plan.filter(u => u.startsWith("/cmfc/")).join() === "/cmfc/" && versCmfc.join() === "index.html" && !/ style="|<script(?! src)/.test(cm), versCmfc);
   verifier("CMFC : duel et statistiques non indexés, sans style ni script en ligne, avec les comptes de Géographie", ["cmfc/duel/index.html", "cmfc/statistiques/index.html", "cmfc/relecture/index.html", "cmfc/guide/index.html", ...Object.values(JSON.parse(lire("cmfc/guide/renvois.json")).sujets).map(s => `cmfc/guide/${s.slug}/index.html`)].every(f => { const h = lire(f);
     return h.includes('<meta name="robots" content="noindex, nofollow">') && !/ style="|<script(?! src)/.test(h) && h.includes('src="/capitales/compte/compte.js"') && h.includes('src="/cmfc/suivi.js"'); }));
   const cmOutil = args => { try { execFileSync("node", args, { cwd: RACINE, stdio: "pipe" }); return true; } catch (e) { return String(e.stdout || "") + String(e.stderr || ""); } };
@@ -2557,7 +2572,7 @@ function fichiers() {
   verifier("Antidépresseurs : le tableau d'Eric Teboul (mai 2017) est la première référence", /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017[^<]*— <a href="\/antidepresseurs\/tableau-eric-teboul-mai-2017\.pdf"/.test(refsAD));
   const choix = lire("antidepresseurs/choix/index.html"), AD = donneesAD();
   verifier("Antidépresseurs, outil : non indexé, lié depuis le tableau, la page « Aide à la décision » du Guide et la pastille « Antidépresseur · le comparateur » de l'accueil", choix.includes('<meta name="robots" content="noindex, nofollow">') && !plan.includes("/antidepresseurs/choix/")
-    && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))
+    && ad.includes('href="/antidepresseurs/choix/"') && /class="promo"><a href="\/cmfc\/">[\s\S]*?<\/a><a href="\/locomoteur\/morandle\/">[\s\S]*?<\/a><a href="\/antidepresseurs\/choix\/"><span class="promo-nv">Nouveau<\/span><span class="promo-texte"><strong>Antidépresseur<\/strong><span class="promo-detail"> · le comparateur</.test(lire("index.html"))
     && lire("guides/aide-decision/index.html").includes('href="/antidepresseurs/choix/"')
     && ["locomoteur/index.html", "entrainement/index.html", "guides/index.html"].every(f => !lire(f).includes("/antidepresseurs/")));
   // Anxiété sans dépression : tableau 2026 caché, guide PDF et outil, sur le modèle des antidépresseurs.
@@ -3022,10 +3037,10 @@ async function morandle(nav) {
   // Mise en avant : en-tête et bandeau « Nouveau » de l'accueil, carte en haut du hub MSK (avant « Démarrer la consultation »).
   const hub = lire("locomoteur/index.html"), acc = lire("index.html");
   verifier("Accueil : « Géographie · Nouveau » et le petit lien « Examen CMFC » (« CMFC » au téléphone) en en-tête ; Morandle mis en avant dans le bandeau et en haut du hub MSK", /<nav class="tete-nav" aria-label="Accès rapide"><a class="tete-lien" href="\/capitales\/">Géographie<span class="tete-nv">Nouveau<\/span><\/a><a class="tete-lien tete-cmfc" href="\/cmfc\/"><span class="tete-long">Examen <\/span>CMFC<\/a><\/nav>/.test(acc)
-    && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
+    && !/Montérégie <\/span>|Édition 2026/.test(acc) && /class="promo"><a href="\/cmfc\/"><span class="promo-nv">Nouveau<\/span>[\s\S]*?le guide à écouter<\/span>[\s\S]*?<\/a><a href="\/locomoteur\/morandle\/"/.test(acc) && hub.indexOf('class="lo-ml" href="/locomoteur/morandle/"') > 0 && hub.indexOf('class="lo-ml"') < hub.indexOf("lo-demarrer"));
   for (const [l, h] of [[390, 844], [1280, 800]]) {
     const { ctx, p } = await ouvrir(nav, "/", { largeur: l, hauteur: h });
-    const vu = await p.evaluate(() => { const r = document.querySelector(".promo a").getBoundingClientRect(); return { haut: r.top, bas: r.bottom, larg: r.width, ecran: innerHeight }; });
+    const vu = await p.evaluate(() => { const r = document.querySelector('.promo a[href="/locomoteur/morandle/"]').getBoundingClientRect(); return { haut: r.top, bas: r.bottom, larg: r.width, ecran: innerHeight }; });
     verifier(`Morandle : bandeau « Nouveau » visible à l'accueil sans défiler (${l} px)`, vu.larg > 150 && vu.bas <= vu.ecran && !(await deborde(p)), vu);
     const ad = await p.evaluate(() => { const a = document.querySelector('.promo a[href="/antidepresseurs/choix/"]'), r = a.getBoundingClientRect(), t = a.querySelector(".promo-texte");
       return { larg: r.width, bas: r.bottom, ecran: innerHeight, entier: t.scrollWidth <= t.clientWidth + 1 }; });

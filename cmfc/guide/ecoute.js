@@ -35,7 +35,7 @@
       f("previoustrack", () => { const k = section(a.currentTime); aller(k < 0 ? 0 : a.currentTime - secs[k].d > 4 ? secs[k].d : k ? secs[k - 1].d : 0); }); f("nexttrack", () => { const k = section(a.currentTime) + 1; if (secs[k]) aller(secs[k].d); }); }
   }
   const section = t => { let k = -1; secs.forEach((x, i) => { if (t >= x.d - 0.2) k = i; }); return k; };
-  const noter = () => { vu = a.currentTime; if (a.ended) return; garder(m => { (m.pos = m.pos || {})[sujet] = Math.round(vu); }); };
+  const noter = () => { vu = a.currentTime; if (a.ended) return; garder(m => { (m.pos = m.pos || {})[sujet] = Math.round(vu); m.dernier = sujet; }); };
   const regler = v => { a.defaultPlaybackRate = a.playbackRate = v; vitesse.textContent = String(v).replace(".", ",") + "×"; vitesse.setAttribute("aria-label", `Vitesse : ${String(v).replace(".", ",")}`); };
   const aller = t => { a.currentTime = Math.min(Math.max(0, t), duree - 0.5); afficher(a.currentTime); };
   function afficher(t) {
@@ -47,7 +47,9 @@
     if (a) { jouer.classList.toggle("ec-joue", oui); jouer.setAttribute("aria-label", oui ? "Pause" : "Lire"); }
   }
   function echec() { avis.textContent = "L'enregistrement n'a pas pu être chargé. Vérifiez la connexion, puis réessayez."; avis.hidden = false; etat(); }
-  function basculer() { if (!a.paused) { a.pause(); return; } if (a.error) { const t = a.currentTime; a.load(); a.currentTime = t; } const p = a.play(); if (p) p.catch(e => { if (e.name !== "AbortError") echec(); }); }
+  function basculer() { if (!a.paused) { a.pause(); return; } if (a.error) { const t = a.currentTime; a.load(); a.currentTime = t; } const p = a.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") etat(); else if (e.name !== "AbortError") echec(); }); }
   function fermer() { a.pause(); a.removeAttribute("src"); a.load(); a = null; barre.remove(); document.body.classList.remove("ec-ouvert"); etat(); b.focus(); }
   b.addEventListener("click", () => { if (!a) ouvrir(); basculer(); });
+  // Depuis /cmfc/ (« Écouter ») : la barre s'ouvre ; la lecture part seule si le navigateur l'accepte, sinon au premier appui sur le bouton.
+  if (location.hash === "#ecouter") { history.replaceState(null, "", location.pathname + location.search); ouvrir(); basculer(); }
 })();
