@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lumisigouin</title>
+<!-- Page cachée : on y arrive par le point final du titre de l'accueil. Absente du plan du site, non indexée. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a0f45">
+<link rel="icon" href="/lumisigouin/images/icone.webp" type="image/webp">
+<link rel="preload" href="/lumisigouin/polices/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lumisigouin/lumisigouin.css">
+<script src="/lumisigouin/pistes.js" defer></script>
+<script src="/lumisigouin/lumisigouin.js" defer></script>
+</head>
+<body>
+<div id="galerie">
+  <header><h1>Lumisigouin</h1><a class="vers-app" href="#app">L'app</a></header>
+  <main>
+    <button type="button" class="vedette" data-piste="perihelie"><img src="/lumisigouin/images/accueil.webp" alt=""><span><strong>Périhélie</strong><small>Voyage cosmique · 8 min</small></span></button>
+    <div id="rangees"></div>
+    <section class="bloc" id="app">
+      <h2>L'app Android</h2>
+      <p>Tout fonctionne ici, sans rien installer. L'app est facultative : elle commande la lampe avec plus de précision et joue hors ligne, écran verrouillé.</p>
+      <p><a class="telecharger" href="/lumisigouin/Lumisigouin-1.0.apk" download>Télécharger l'app (92 Mo)</a></p>
+      <p class="doux">Android 8 ou plus récent. Ouvre le fichier, puis autorise l'installation. Android peut afficher un avertissement, car l'app ne vient pas du Play Store. Elle ne demande ni la caméra ni Internet.</p>
+    </section>
+    <section class="bloc" id="prudence">
+      <h2>Avant de fermer les yeux</h2>
+      <p>La lumière clignote de 5 à 14 fois par seconde. Elle peut déclencher une crise chez une personne photosensible, même les yeux fermés et sans antécédent connu.</p>
+      <p>N'utilise pas la lumière si tu as moins de 18 ans, ou si toi ou ta famille proche avez un antécédent d'épilepsie ou de convulsions. Reste assis, et garde quelqu'un près de toi la première fois.</p>
+      <p class="doux">Une expérience de lumière et de musique, pas un soin médical.</p>
+    </section>
+  </main>
+  <footer><a href="/">Morand</a><a href="/lumisigouin/polices/OFL.txt">Polices</a></footer>
+</div>
+
+<div id="scene" role="dialog" aria-modal="true" aria-labelledby="nom" tabindex="-1" hidden>
+  <div class="cadre">
+    <img id="fond" alt="">
+    <div class="voile"></div>
+    <div class="haut"><button type="button" class="rond" id="retour" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="rubrique"></p></div>
+    <div class="bas">
+      <h2 id="nom"></h2>
+      <p id="style"></p><p id="info" class="doux"></p>
+      <div class="choix" id="modes" role="group" aria-label="Source de lumière"><button type="button" data-mode="lampe">Lampe</button><button type="button" data-mode="ecran">Écran</button><button type="button" data-mode="son">Son</button></div>
+      <div class="choix" id="durees" role="group" aria-label="Durée" hidden><button type="button" data-min="10">10 min</button><button type="button" data-min="30">30 min</button><button type="button" data-min="60">1 h</button><button type="button" data-min="0">La nuit</button></div>
+      <p id="aide" class="doux"></p>
+      <button type="button" class="orbe" id="lancer" aria-label="Lancer"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="jouer" d="M8 5l12 7-12 7z"/><path class="arreter" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <p id="message" role="status"></p>
+      <div class="lecture" id="lecture"><span id="temps">0:00</span><input type="range" id="position" min="0" max="1000" value="0" aria-label="Position dans la piste"></div>
+    </div>
+  </div>
+</div>
+
+<div id="accord" class="feuille" role="dialog" aria-modal="true" aria-labelledby="accord-titre" hidden><div>
+  <h2 id="accord-titre">Avant de commencer</h2>
+  <p>La lumière clignote de 5 à 14 fois par seconde. Elle peut déclencher une crise chez une personne photosensible, même les yeux fermés et sans antécédent connu.</p>
+  <p>Reste assis, garde quelqu'un près de toi la première fois et ne regarde jamais la lampe les yeux ouverts.</p>
+  <p>Touche l'écran n'importe où pour tout arrêter, surtout en cas de malaise, de nausée, de secousses ou de mal de tête.</p>
+  <label for="ok"><input type="checkbox" id="ok"><span>J'ai 18 ans ou plus, et ni moi ni ma famille proche n'avons d'antécédent d'épilepsie ou de convulsions.</span></label>
+  <button type="button" class="plein" id="commencer" disabled>Commencer</button>
+  <button type="button" class="discret" id="sans">Écouter sans lumière</button>
+</div></div>
+
+<div id="seance" hidden><div id="eclat"></div><p id="ligne"></p></div>
+<div id="pause" class="feuille" role="dialog" aria-modal="true" aria-labelledby="pause-titre" hidden><div>
+  <h2 id="pause-titre">En pause</h2><p id="pause-texte"></p>
+  <button type="button" class="plein" id="reprendre">Reprendre</button><button type="button" class="discret" id="terminer">Terminer</button>
+</div></div>
+<video id="camera" muted playsinline hidden></video>
+<audio id="audio" preload="auto"></audio>
+</body>
+</html>

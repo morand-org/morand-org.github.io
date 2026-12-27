@@ -90,6 +90,9 @@ h1 em { color: var(--or); }
    Zone de toucher agrandie sans rien déplacer. */
 .pied-point { display: inline-block; padding: 12px 10px; margin: -12px -6px; cursor: url("curseur-etoile.svg") 16 16, url("curseur-etoile.png") 16 16, default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pied-annee { padding: 14px 0 14px 18px; margin-left: -18px; cursor: url("curseur-etoile.svg") 16 16, url("curseur-etoile.png") 16 16, default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* Le point final du titre : même clin d'œil. La zone de toucher déborde du point, sans rien déplacer. */
+.point-final { position: relative; cursor: url("curseur-etoile.svg") 16 16, url("curseur-etoile.png") 16 16, default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.point-final::after { content: ""; position: absolute; left: -4px; right: -30px; top: 0; bottom: -4px; }
 /* « Installer l'app » : sous le titre, au-dessus des outils (à droite du titre sur grand écran) ; seulement là où
    l'installation est possible. */
 .installer-ligne { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: -18px 0 30px; }

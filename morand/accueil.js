@@ -81,6 +81,12 @@ if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.ser
   if (point) point.addEventListener("click", () => { location.href = "/capitales/"; });
 })();
 
+/* Troisième clin d'œil : le point final du titre ouvre Lumisigouin (page cachée, non indexée). Même principe : pas un lien. */
+(() => {
+  const point = document.querySelector(".point-final");
+  if (point) point.addEventListener("click", () => { location.href = "/lumisigouin/"; });
+})();
+
 /* Recherche : ⌘K (Mac) ou Ctrl K place le curseur dans le champ (raccourci discret, sans pastille). */
 (() => {
   const q = document.getElementById("rg-q");
