@@ -3050,7 +3050,8 @@ async function lumisigouin(nav) {
     hz: LUMISIGOUIN.filter(t => t.flashs).flatMap(t => t.flashs.filter(Boolean).map(n => n * t.bpm / 60)) }));
   verifier("Lumisigouin : 16 pistes, 4 rubriques", g.cartes === 16 && g.rangees === 4, g);
   verifier("Lumisigouin : de 5 à 14 flashs par seconde, jamais plus", Math.min(...g.hz) >= 5 && Math.max(...g.hz) <= 14, [Math.min(...g.hz), Math.max(...g.hz)]);
-  verifier("Lumisigouin : l'app à télécharger existe et pèse moins de 100 Mo", fs.existsSync(path.join(RACINE, g.apk)) && fs.statSync(path.join(RACINE, g.apk)).size < 1e8);
+  verifier("Lumisigouin : l'app se télécharge depuis l'historique du dépôt ; aucun APK dans le site (publication trop longue)", /^https:\/\/github\.com\/morand-org\/morand-org\.github\.io\/raw\/[0-9a-f]{40}\/lumisigouin\/Lumisigouin-[\d.]+\.apk$/.test(g.apk)
+    && !fs.readdirSync(path.join(RACINE, "lumisigouin"), { recursive: true }).some(f => f.endsWith(".apk")), g.apk);
   const vu = () => p.evaluate(() => ({ accord: !document.querySelector("#accord").hidden, seance: !document.querySelector("#seance").hidden, pause: !document.querySelector("#pause").hidden, joue: !document.querySelector("#audio").paused,
     t: document.querySelector("#audio").currentTime, eclat: +document.querySelector("#eclat").style.opacity, message: document.querySelector("#message").textContent }));
   await p.click('[data-piste="ascension"]'); await p.click('[data-mode="ecran"]'); await p.click("#lancer");
