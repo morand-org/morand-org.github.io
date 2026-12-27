@@ -89,6 +89,39 @@
 .gl-algo .gl-br li { display: grid; align-content: start; gap: 4px; margin: 0; padding: 11px 16px; border: 1.5px solid var(--cp-sec-bord); border-radius: 4px; }
 .gl-algo .gl-br b { font-weight: 650; }
 
+/* Version audio (ecoute.js) : bouton de l'en-tête, puis barre au bas de l'écran */
+@media screen {
+  .gl-corps .gl-actions .gl-ecouter { gap: 4px; padding-left: 20px; border-color: var(--cm-plein); background: var(--cm-plein); color: var(--cm-plein-texte); cursor: pointer; }
+  .gl-corps .gl-actions .gl-ecouter:hover { border-color: var(--cm-plein-survol); background: var(--cm-plein-survol); color: var(--cm-plein-texte); }
+  .gl-ecouter small { font-size: 0.86rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .gl-ecouter::before, .ec-jouer::before { content: ""; width: 13px; height: 15px; margin-right: 6px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .ec-jouer::before { width: 15px; height: 17px; margin: 0 0 0 3px; }
+  .gl-ecouter.ec-joue::before, .ec-jouer.ec-joue::before { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+  .ec-jouer.ec-joue::before { margin: 0; }
+  .ec-ouvert { padding-bottom: 116px; }
+  .ec-barre { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); box-sizing: border-box; width: min(680px, calc(100vw - 24px)); padding: 12px 16px; border: 1px solid var(--cp-bord); border-radius: 6px; background: var(--cp-carte); color: var(--cp-encre); box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font: 500 0.9rem/1.3 var(--sans); }
+  .ec-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .ec-ou { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cp-encre); text-decoration: none; }
+  .ec-ou:hover { text-decoration: underline; }
+  .ec-temps { flex: none; font-size: 0.84rem; color: var(--cp-encre-2); font-variant-numeric: tabular-nums; }
+  .ec-bas { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+  .ec-b { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 44px; height: 44px; padding: 0 6px; border: 0; border-radius: 4px; background: none; color: var(--cp-encre-2); font: 600 0.88rem/1 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .ec-b:hover { background: var(--cm-beige); color: var(--cp-encre); }
+  .ec-barre :focus-visible { outline: 2.5px solid var(--cp-encre); outline-offset: 2px; border-radius: 4px; }
+  .ec-jouer, .ec-jouer:hover { width: 44px; border-radius: 50%; background: var(--cm-plein); color: var(--cm-plein-texte); }
+  .ec-jouer:hover { background: var(--cm-plein-survol); }
+  .ec-vitesse { min-width: 52px; }
+  .ec-fermer { font-size: 1.4rem; font-weight: 400; }
+  .ec-piste { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0 8px; background: none; cursor: pointer; }
+  .ec-piste::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--cm-accent-2) var(--p, 0%), var(--cp-bord) var(--p, 0%)); }
+  .ec-piste::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--cm-accent-2) var(--p, 0%), var(--cp-bord) var(--p, 0%)); }
+  .ec-piste::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--cm-accent-2); }
+  .ec-piste::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--cm-accent-2); }
+  .ec-avis { margin: 6px 0 2px; font-weight: 400; color: var(--gl-alarme); }
+  @media (max-width: 480px) { .ec-barre { padding: 10px 10px 8px; } .ec-b { min-width: 40px; } .ec-piste { margin: 0 4px; } .ec-vitesse { min-width: 48px; } }
+}
+@media print { .ec-barre, .gl-perime { display: none; } }
+
 /* Fin d'une section : éléments clés du CMFC à gauche, marque de lecture à droite */
 .gl-fin { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin: 22px 0 0; }
 

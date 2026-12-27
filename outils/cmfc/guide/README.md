@@ -64,3 +64,17 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
 
 - `@renvoi Q-001-005 ancre` : force la section « À relire » d'une question quand le calcul automatique se trompe.
 - `{002#medicaments|texte}` ou `{068#|texte}` : lien vers une section ou vers le début d'un autre sujet. Un sujet pas encore écrit donne un texte sans lien.
+
+## Version audio (demande du propriétaire, 27 déc. 2026)
+
+- **Bouton « Écouter »** en tête de chaque sujet, puis une barre au bas de l'écran (`cmfc/guide/ecoute.js`) : 15 secondes de recul ou d'avance,
+  vitesse, section en cours. Position et vitesse restent sur l'appareil (`morand-cmfc-ecoute`).
+- **Voix** : Google Text-to-Speech, `fr-CA-Wavenet-B` (choix du propriétaire). **Règle : rien à payer.** WaveNet offre 4 millions de caractères
+  par mois ; les 105 sujets en prennent environ 1,7 million. `produire.py` s'arrête à 3,7 millions. Projet Google « guide-audio », sans clé dans le dépôt.
+- **Fichiers** : les MP3 (32 kbit/s, mono) sont dans le dépôt `audio` de la même organisation, servi à `/audio/cmfc/`, pour ne pas alourdir celui-ci.
+- **Contenu lu** : tout le texte du sujet, sauf les énoncés officiels du CMFC, les sources et leurs numéros.
+- `audio.json` : durée, début de chaque section, empreinte du texte lu. Un sujet absent n'a pas de bouton. Si le texte change après
+  l'enregistrement, la page le dit ; si le nombre de sections change, la construction s'arrête : refaire l'audio du sujet.
+
+Refaire l'audio : `python3 outils/cmfc/guide/audio/textes.py . <dossier>/textes`, copier `audio/produire.py` dans `<dossier>`, puis dans Cloud Shell
+`python3 produire.py 001 042` (sans numéro : tous les sujets modifiés). Déposer les MP3 dans le dépôt `audio`, mettre à jour `audio.json`, relancer `construire-guide.mjs`.
