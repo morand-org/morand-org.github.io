@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-const F = path.join(path.dirname(fileURLToPath(import.meta.url)), "audio.json");
-export const AUDIO = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, "utf8")) : {};
+export const FICHIER = path.join(path.dirname(fileURLToPath(import.meta.url)), "audio.json");
+export const AUDIO = fs.existsSync(FICHIER) ? JSON.parse(fs.readFileSync(FICHIER, "utf8")) : {};
 // Seul ce qui est lu compte : ni la date, ni les renvois, ni les passages cités.
 export const empreinteTexte = t => crypto.createHash("sha256").update(t.replace(/^@(date|renvoi).*$/gm, "").replace(/\s*\[[^\[\]\n]*\](?=\s*(?:\||$))/gm, "").replace(/\s+/g, " ").trim()).digest("hex").slice(0, 16);

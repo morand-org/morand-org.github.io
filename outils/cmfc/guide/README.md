@@ -77,4 +77,4 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
   l'enregistrement, la page le dit ; si le nombre de sections change, la construction s'arrête : refaire l'audio du sujet.
 
 Refaire l'audio : `python3 outils/cmfc/guide/audio/textes.py . <dossier>/textes`, copier `audio/produire.py` dans `<dossier>`, puis dans Cloud Shell
-`python3 produire.py 001 042` (sans numéro : tous les sujets modifiés). Déposer les MP3 dans le dépôt `audio`, mettre à jour `audio.json`, relancer `construire-guide.mjs`.
+`python3 produire.py 001 042` (sans numéro : tous les sujets modifiés). Déposer les MP3 dans le dépôt `audio` (`cmfc/`), lancer `node outils/cmfc/guide/audio/enregistrer.mjs <audio.json de la production>`, puis `construire-guide.mjs`.
