@@ -76,6 +76,7 @@ def parle(t):
     t = t.replace('β-','bêta ').replace('β','bêta ').replace('bêta-hCG','bêta H C G')
     t = re.sub(r'\s×\s',' fois ',t); t = re.sub(r'\s\+\s',' plus ',t); t = re.sub(r'\s=\s',' égale ',t)
     t = re.sub(r'(\d) ?%', r'\1 pour cent', t); t = re.sub(r'(\d) ?\$', r'\1 dollars', t)
+    t = re.sub(r'(?<=texto au )(\d\d)(\d\d)(\d\d)\b', r'\1, \2, \3', t)
     t = re.sub(r'(?<=\d) (?=\d{3}\b)(?!\d{3},)', ' ', t)
     t = re.sub(r'\bLGBTQ\+|\bMainpro\+|\b[A-Za-zÉéÀ-ÿ₂]*[A-ZÉ₂][A-Za-z0-9É₂]*', sigle, t)
     t = re.sub(r'(?<=[A-Z0-9])-(?=[A-Z0-9]\b)', ' ', t)
