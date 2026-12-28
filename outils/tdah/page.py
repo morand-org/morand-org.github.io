@@ -1,0 +1,210 @@
+# -*- coding: utf-8 -*-
+"""Génère l'outil /tdah/ : index.html (formulaire de la visite) et donnees.js (questions, conduites, checklist, médicaments, sources).
+La logique (tdah/tdah.js) et le style propre (tdah/tdah.css) sont écrits à la main; le style de base est celui des outils d'aide à la
+décision (/antidepresseurs/choix/choix.css et /grossesse/grossesse.css)."""
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import data
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "tdah"))
+e = lambda s: html.escape(s, quote=True)
+
+
+def grp(id_, titre, corps, types="", ages=""):
+    att = (' data-types="%s"' % types if types else "") + (' data-ages="%s"' % ages if ages else "")
+    return ('<fieldset class="grp" id="%s"%s><legend><span class="no"></span><span class="t">%s</span><span class="nb" aria-hidden="true"></span></legend>\n%s\n</fieldset>'
+            % (id_, att, e(titre), "\n".join(corps)))
+
+
+def case(cid, lib, memo="", nom="c"):
+    info = ""
+    if memo:
+        info = (' <button type="button" class="info-i" aria-expanded="false" aria-label="Information : %s">i</button>'
+                '<span class="prec" hidden>%s</span>' % (e(lib), e(memo)))
+    return ('<label class="crit"><span class="lib">%s%s</span><input type="checkbox" name="%s" value="%s" role="switch"></label>' % (e(lib), info, nom, cid))
+
+
+def nombre(id_, lib, unite, mn, mx, pas="1", cls=""):
+    return ('<label class="champ%s"><span>%s</span><input type="number" id="%s" min="%s" max="%s" step="%s" inputmode="%s" autocomplete="off" placeholder="%s"></label>'
+            % (" " + cls if cls else "", e(lib), id_, mn, mx, pas, "decimal" if pas != "1" else "numeric", e(unite)))
+
+
+def pilules(nom, options, aria, cls="choix"):
+    return ('<div class="%s" role="radiogroup" aria-label="%s">' % (cls, e(aria))
+            + "".join('<label class="opt"><input type="radio" name="%s" value="%s"><span>%s</span></label>' % (nom, v, e(t)) for v, t in options) + "</div>")
+
+
+st = lambda t, fac="": '<p class="sous-t">%s%s</p>' % (e(t), ' <span class="fac">%s</span>' % e(fac) if fac else "")
+
+
+def patient():
+    return grp("grp-pt", "Le patient", [
+        st("Visite"), pilules("type", data.TYPES, "Type de visite"),
+        st("Âge"), pilules("age", data.AGES, "Groupe d'âge"),
+        '<div class="champs">' + nombre("ans", "Âge exact", "ans", 1, 110, cls="court") + "</div>"])
+
+
+def criteres():
+    h = []
+    for lst, titre, cid in ((data.INATT, "Inattention", "n-i"), (data.HYPER, "Hyperactivité et impulsivité", "n-h")):
+        h.append('<p class="sous-t">%s <span class="compte-c" id="%s">0 / 9</span></p>' % (titre, cid))
+        h += [case(k, t, nom="d") for k, t in lst]
+    h.append(st("Autres critères"))
+    h += [case(k, t, m, nom="d") for k, t, m, _ in data.AUTRES_CRIT]
+    return grp("grp-dsm", "Critères du DSM-5", h, "eval", "enfant ado adulte")
+
+
+def echelles():
+    h = ['<div class="champs">']
+    for k, lib, ex, ages in data.ECHELLES:
+        h.append('<label class="champ" data-ages="%s"><span>%s</span><input type="text" id="ech-%s" maxlength="30" autocomplete="off" placeholder="%s"></label>'
+                 % (" ".join(ages), e(lib), k, e(ex)))
+    h.append("</div>")
+    h.append('<p class="aide-l">Formulaires : ' + " ".join('<a href="%s" rel="noopener" data-ages="%s">%s</a>' % (e(u), a, e(t)) for t, u, a in data.LIENS_ECHELLES) + "</p>")
+    return grp("grp-ech", "Échelles", h, "", "enfant ado adulte")
+
+
+def actuel():
+    return grp("grp-act", "Traitement actuel", [
+        '<div class="champs"><label class="champ large"><span>Médicament</span><select id="act"><option value="">Aucun ou autre</option>'
+        + "".join('<option value="%s">%s</option>' % (m["id"], e(m["nom"])) for m in data.MEDS) + "</select></label>"
+        '<label class="champ large" id="zone-dose" hidden><span>Dose</span><select id="act-dose"></select></label></div>'], "ajust suivi", "enfant ado adulte")
+
+
+def questions():
+    h = ['<div class="normal-l"><button type="button" class="normal" id="normal">Tout normal</button>'
+         '<span class="aide">Coche la réponse normale aux questions sans réponse.</span></div>']
+    for q in data.QUESTIONS:
+        h.append('<div class="q" data-q="%s" data-types="%s" data-ages="%s"><span class="q-lib" id="ql-%s">%s</span><span class="q-opts" role="radiogroup" aria-labelledby="ql-%s">'
+                 % (q["id"], " ".join(q["types"]), " ".join(q["ages"]), q["id"], e(q["lib"]), q["id"])
+                 + "".join('<label class="opt%s"><input type="radio" name="q_%s" value="%s"><span>%s</span></label>' % (" anormal" if a else "", q["id"], v, e(t)) for v, t, _, a in q["opts"])
+                 + "</span></div>")
+    h.append('<div class="autres" data-types="ajust suivi">' + st("Autres effets") + '<div class="puces" role="group" aria-label="Autres effets">'
+             + "".join('<label class="opt"><input type="checkbox" name="eff" value="%s"><span>%s</span></label>' % (x[0], e(x[1])) for x in data.EFFETS) + "</div></div>")
+    return grp("grp-q", "Questions de la visite", h, "", "enfant ado adulte")
+
+
+def examen():
+    return grp("grp-ex", "Examen", ['<div class="champs">',
+        '<span class="champ ta"><span>TA</span><input type="number" id="tas" min="50" max="260" inputmode="numeric" aria-label="TA systolique" placeholder="sys">'
+        '<span class="sl">/</span><input type="number" id="tad" min="20" max="170" inputmode="numeric" aria-label="TA diastolique" placeholder="dia"></span>',
+        nombre("fc", "FC", "/min", 20, 250, cls="court"), nombre("poids", "Poids", "kg", 8, 300, "0.1", "court"),
+        nombre("poids0", "Poids précédent", "kg", 8, 300, "0.1", "court"), nombre("taille", "Taille", "cm", 60, 230, "0.1", "court"), "</div>"], "", "enfant ado adulte")
+
+
+def profils():
+    return "\n".join(grp("grp-p%d" % i, titre, [case(k, t, m) for k, t, m, _ in lst], "", "enfant ado adulte") for i, (titre, lst) in enumerate(data.PROFIL))
+
+
+def preferences():
+    essais = [("", "Jamais"), ("eff", "Efficace"), ("ech", "Inefficace à dose optimale"), ("into", "Mal toléré")]
+    h = [st("Effet voulu"), pilules("duree", [("court", "Quelques heures"), ("jour", "École ou travail"), ("soir", "Jusqu'au soir"), ("24", "24 heures"), ("reveil", "Dès le réveil")], "Durée d'effet voulue", "choix petit"),
+         st("Avale des comprimés entiers"), pilules("avale", [("oui", "Oui"), ("non", "Non")], "Avale des comprimés entiers", "choix petit"),
+         st("Assurance"), pilules("assur", [("ramq", "Régime public"), ("prive", "Privée")], "Assurance médicaments", "choix petit"),
+         st("Essais antérieurs")]
+    for k, t in (("mph", "Méthylphénidate"), ("amp", "Amphétamine"), ("atx", "Atomoxétine"), ("gxr", "Guanfacine")):
+        h.append('<div class="q"><span class="q-lib" id="el-%s">%s</span><span class="q-opts" role="radiogroup" aria-labelledby="el-%s">' % (k, t, k)
+                 + "".join('<label class="opt"><input type="radio" name="e_%s" value="%s"><span>%s</span></label>' % (k, v or "jam", e(l)) for v, l in essais) + "</span></div>")
+    return grp("grp-pref", "Préférences et essais", h, "", "enfant ado adulte")
+
+
+PAGE = """<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi du TDAH · Aide à la décision | Guide Morand</title>
+<meta name="description" content="Suivi du TDAH dès 6 ans : évaluation, ajustement et suivi stable, questions à cocher, conduite selon les réponses, options de médication selon CADDRA avec doses, et note à copier au dossier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/grossesse/grossesse.css">
+<link rel="stylesheet" href="/tdah/tdah.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Le <em>suivi du TDAH</em></h1>
+<div class="chapeau"><span>Cochez les réponses de la visite : la conduite, les options de médication et la note se remplissent.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Pour les patients de 6 ans et plus en médecine familiale. Trois visites : l'évaluation, l'ajustement de la dose et le suivi stable. Les options de médication suivent le tableau CADDRA de mai 2026 ; chaque ligne cite sa source.</p><p>Choisissez la visite et l'âge. Le reste est facultatif : plus vous en cochez, plus les options sont précises.</p></div></details></div>
+<p class="signature">{maj} · rien n'est transmis ni conservé</p>
+<p class="liens-haut"><a href="{ld}" rel="noopener">Lignes directrices CADDRA</a><a href="{inesss}" rel="noopener">Outil de l'INESSS</a></p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Tout effacer</button>
+</div>
+{form}
+</form>
+<section id="resultats" class="resultats" aria-labelledby="titre-res">
+<div class="tete-col">
+<h2 id="titre-res">Le bilan</h2>
+<span class="sur" id="sur"></span>
+<a class="modifier" href="#profil">Modifier</a>
+</div>
+<p id="etat" class="cache" role="status" aria-live="polite"></p>
+<div id="sortie"><p class="vide">Choisissez le type de visite et l'âge.</p></div>
+<noscript><p class="vide">Cet outil a besoin de JavaScript. Les <a href="{ld}">lignes directrices CADDRA</a> restent consultables.</p></noscript>
+</section>
+</main>
+<a id="voir" class="voir" href="#resultats" hidden><span class="voir-res"><span id="compte"></span></span><span class="voir-go">Voir le bilan ↓</span></a>
+<footer class="pied">
+<details class="methode">
+<summary><h2>Méthode et limites</h2></summary>
+<p><b>Médicaments.</b> Intentions et doses : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Première intention : stimulants à longue action approuvés pour l'âge. Deuxième intention : stimulants à longue action approuvés pour un autre âge, stimulants à courte ou moyenne action, atomoxétine et guanfacine. Aucun profil ne permet de prédire quel stimulant conviendra : essayer les deux classes avant la deuxième intention.</p>
+<p><b>Ordre des options.</b> L'intention d'abord, puis les signes « + » et « - » du profil. À égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
+<p><b>Repères propres à l'outil.</b> FC au repos : élevée à plus de 100/min dès 13 ans et à plus de 120/min avant, basse à moins de 50/min dès 13 ans et à moins de 60/min avant. TA basse sous guanfacine : systolique sous 90. Perte de poids : 5 % chez l'adulte, toute perte chez le jeune. Les lignes directrices ne fixent pas ces seuils.</p>
+<p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent de l'INESSS (mai 2026) et de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
+<p><b>Critères du DSM-5.</b> Libellés abrégés. Le décompte aide le jugement clinique, il ne pose pas le diagnostic.</p>
+<p class="sources">{refs}</p>
+</details>
+<p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la supervision, ni les monographies et protocoles en vigueur.</p>
+</footer>
+<script src="/tdah/donnees.js"></script>
+<script src="/tdah/tdah.js"></script>
+</body>
+</html>
+"""
+
+
+def donnees():
+    cles = ("id", "nom", "dci", "classe", "action", "h", "h0", "h1", "moment", "intention", "depart", "departTxt", "palier", "palierTxt", "max", "maxTxt", "doses", "prise", "priseTxt", "couv", "ramq", "mono")
+    d = {"maj": data.MAJ, "sources": {k: [v[0], v[2]] for k, v in data.SOURCES.items()}, "types": data.TYPES, "ages": data.AGES, "niveaux": data.NIVEAUX,
+         "autresCrit": [[k, n] for k, _, _, n in data.AUTRES_CRIT], "echelles": [[k, l.split(" (")[0]] for k, l, _, _ in data.ECHELLES],
+         "questions": [{k: q[k] for k in ("id", "lib", "opts", "conduites")} for q in data.QUESTIONS], "effets": data.EFFETS, "examen": data.EXAMEN,
+         "court": {k: n for _, lst in data.PROFIL for k, _, _, n in lst}, "meds": [{k: m[k] for k in cles} for m in data.MEDS],
+         "atxPaliers": data.ATX_PALIERS, "gxrCible": data.GXR_CIBLE, "regles": data.REGLES, "cats": data.CATS, "items": data.ITEMS,
+         "impression": data.IMPRESSION, "rv": data.RV, "petit": data.PETIT, "troisieme": data.TROISIEME}
+    return ("/* Produit par outils/tdah/page.py à partir de outils/tdah/data.py : ne pas modifier à la main. */\n"
+            "window.TDAH = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
+def main():
+    os.makedirs(SORTIE, exist_ok=True)
+    form = "\n".join([patient(), criteres(), actuel(), questions(), examen(), echelles(), profils(), preferences()])
+    refs = "<b>Références.</b> " + " · ".join('<a href="%s" rel="noopener">%s</a>' % (e(u), e(l)) for _, l, u in data.SOURCES.values())
+    page = PAGE.replace("{maj}", data.MAJ).replace("{ld}", e(data.LD)).replace("{inesss}", e(data.INESSS)).replace("{refs}", refs).replace("{form}", form)
+    open(os.path.join(SORTIE, "index.html"), "w", encoding="utf-8").write(page)
+    open(os.path.join(SORTIE, "donnees.js"), "w", encoding="utf-8").write(donnees())
+    print("tdah :", len(data.QUESTIONS), "questions,", len(data.MEDS), "médicaments,", len(data.REGLES), "règles,", len(data.ITEMS), "éléments")
+
+
+if __name__ == "__main__":
+    main()
