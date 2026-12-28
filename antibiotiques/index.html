@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Choisir un antibiotique — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Antibiotiques courants selon l'INESSS : raison de consultation, allergies, terrain et médicaments, options classées, doses ajustées et ordonnance à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la raison de consultation</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Choisir un <em>antibiotique</em></h1>
+<div class="chapeau"><span>La raison, le patient, puis les options dans l'ordre de l'INESSS.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>37 raisons de consultation, enfant et adulte. L'ordre suit les guides de l'INESSS; les allergies, contre-indications et interactions déplacent ou écartent une option, avec le motif et la source.</p></div></details></div>
+<p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La raison</h2>
+<button type="reset" class="effacer">Effacer le patient</button>
+</div>
+<div id="etape-raison">
+<label class="cache" for="cherche">Raison de consultation</label>
+<input id="cherche" class="cherche" type="search" placeholder="Bronchite, OMA, cystite…" enterkeyhint="go">
+<div id="raisons"></div>
+</div>
+<div id="raison-choisie" hidden>
+<div class="raison-c"><h3 id="raison-nom"></h3><button type="button" class="lien" id="raison-changer">Changer</button></div>
+<div class="choix" id="var" role="group" aria-label="Situation"></div>
+<div class="choix" id="prec" role="group" aria-label="Précisions"></div>
+</div>
+<fieldset class="grp"><legend><span class="no">I.</span><span class="t">Patient</span></legend>
+<div class="champs">
+<label class="champ">Âge<span class="duo"><input id="age" inputmode="decimal" maxlength="5"><select id="age-u" aria-label="Unité de l'âge"><option value="a">ans</option><option value="m">mois</option></select></span></label>
+<label class="champ">Poids (kg)<input id="poids" inputmode="decimal" maxlength="5"></label>
+<label class="champ">Clairance (ml/min)<input id="clcr" inputmode="decimal" maxlength="5"></label>
+</div>
+<p class="mini" id="age-note"></p>
+<details class="calc"><summary>Calculer la clairance</summary>
+<div class="champs"><label class="champ">Créatinine (µmol/L)<input id="creat" inputmode="decimal" maxlength="5"></label>
+<label class="champ">Sexe<select id="sexe"><option value="f">Femme</option><option value="h">Homme</option></select></label></div>
+<p class="mini"><span id="cl-calc"></span> <button type="button" class="lien" id="cl-prendre" hidden>Utiliser cette valeur</button></p></details>
+<p class="sous">Grossesse et allaitement</p>
+<div class="choix" id="gros" role="group" aria-label="Grossesse et allaitement"></div>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">II.</span><span class="t">Allergies</span></legend>
+<label class="sous" for="pen">Réaction à une pénicilline</label>
+<select id="pen" class="large"></select>
+<p class="sous">Autre classe</p>
+<div class="choix" id="autres" role="group" aria-label="Autres allergies"></div>
+</fieldset>
+<fieldset class="grp"><legend><span class="no">III.</span><span class="t">Antibiotique reçu depuis 3 mois</span></legend>
+<div class="choix" id="recents" role="group" aria-label="Antibiotiques récents"></div>
+</fieldset>
+<fieldset class="grp" id="grp-terrain"><legend><span class="no">IV.</span><span class="t">Comorbidités</span></legend>
+<div class="choix" id="terrain" role="group" aria-label="Comorbidités"></div>
+</fieldset>
+<fieldset class="grp" id="grp-medic"><legend><span class="no">V.</span><span class="t">Médicaments</span></legend>
+<div class="choix" id="medic" role="group" aria-label="Médicaments"></div>
+</fieldset>
+<p><button type="button" class="lien" id="tout-afficher" hidden></button></p>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">Les options</h2><a class="modifier" href="#profil">Modifier</a></div>
+<div class="ordo" id="ordo" hidden>
+<label for="ordo-txt">Ordonnance</label>
+<textarea id="ordo-txt" rows="2" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" data-copie="ordo-txt">Copier l'ordonnance</button><label id="duree-z">Jours <input id="jours" inputmode="numeric" maxlength="2"></label></div>
+<label for="note-txt">Note</label>
+<textarea id="note-txt" rows="4" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" data-copie="note-txt">Copier la note</button></div>
+</div>
+<div id="sortie"></div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Rang.</b> L'ordre des groupes est celui du guide de l'INESSS nommé sous les options. À l'intérieur d'un groupe, les options sont numérotées seulement si le guide écrit une préférence; sinon elles sont à égalité.</p>
+<p><b>Patient.</b> Une contre-indication écarte l'option. Une précaution ou une interaction la fait descendre dans son groupe. Si aucune option de 1re intention n'est sans réserve, les groupes suivants passent devant.</p>
+<p><b>Allergie à la pénicilline.</b> L'outil de l'INESSS de novembre 2025 l'emporte sur les algorithmes d'allergie des guides de 2016 et 2017. Une allergie confirmée ou infirmée en allergologie suit la recommandation de l'allergologue.</p>
+<p><b>Hors INESSS.</b> Les renseignements tirés d'une monographie de Santé Canada ou du guide de l'Hôpital Charles-Le Moyne portent cette étiquette. « À vérifier » : aucune source trouvée.</p>
+<p><b>Doses.</b> Doses pédiatriques avant 18 ans; urinaire et ITSS : doses des guides dès 14 ans. Dose par poids plafonnée au maximum du guide, volume arrondi à 0,1 ml, quantité calculée pour la durée la plus courte. Formats : Base de données sur les produits pharmaceutiques, décembre 2026.</p>
+<p><b>Non couvert.</b> L'INESSS n'a pas de guide pour l'infection urinaire avant 14 ans, la conjonctivite, l'otite externe ni l'impétigo.</p>
+</details>
+<p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la résistance locale, ni les monographies.</p>
+</footer>
+<script src="/antibiotiques/donnees.js"></script>
+<script src="/antibiotiques/raisons.js"></script>
+<script src="/antibiotiques/moteur.js"></script>
+<script src="/antibiotiques/antibiotiques.js"></script>
+</body>
+</html>

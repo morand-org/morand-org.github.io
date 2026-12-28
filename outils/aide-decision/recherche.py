@@ -26,6 +26,7 @@ SUJETS = {
     "/bilan/": "bilan périodique santé prévention préventif dépistage annuel examen vaccins vaccination",
     "/grossesse/": "suivi de grossesse grossesse enceinte prénatal prénatale obstétrique périnatal DPA DDM post-partum",
     "/tdah/": "TDAH TDA ADHD trouble déficit attention hyperactivité impulsivité stimulant psychostimulant non-stimulant CADDRA DSM ritalin strattera intuniv",
+    "/antibiotiques/": "antibiotique antibiotiques antibio antibiothérapie infection infections INESSS allergie pénicilline OMA PAC IU ITSS clairance suspension ordonnance",
 }
 VIDES = {"de", "du", "des", "la", "le", "les", "et", "ou", "si", "au", "aux", "en", "un", "une", "par", "pas", "pour", "sur", "chez", "dans", "avec", "sans",
          "dose", "doses", "faible", "generique", "generiques", "produit", "naturel", "inj", "mg", "ee", "xr", "er", "sr", "xl", "ir", "cr", "iv", "ans", "an", "ne",
@@ -54,6 +55,11 @@ def contenu(u):
         return " ".join(r["titre"] for r in donnees("grossesse/donnees.js")["items"])
     if u == "/tdah/":
         return " ".join(f"{m['nom']} {m['dci']}" for m in donnees("tdah/donnees.js")["meds"])
+    if u == "/antibiotiques/":   # noms des molécules et des raisons de consultation, avec leurs synonymes
+        lire = lambda f: open(os.path.join(R, "antibiotiques", f), encoding="utf-8").read()
+        m = lire("donnees.js")
+        r = lire("raisons.js")
+        return " ".join(re.findall(r'^    \w+: \{ n: "([^"]+)", cl:', m, re.M) + re.findall(r'R\(\{ id: "\w+", g: "[^"]+", n: "([^"]+)"', r) + re.findall(r'mots: "([^"]+)"', r))
     cols = runpy.run_path(os.path.join(R, "outils", u.strip("/").split("/")[0], "data.py"))["COLS"]
     return " ".join(f"{c['dci']} {c['marque']}" for c in cols)
 
