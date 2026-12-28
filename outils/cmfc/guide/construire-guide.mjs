@@ -161,7 +161,7 @@ function accueil() {
     <h1 class="cm-titre">Guide de <span>lecture</span></h1>
     <p class="gl-chapeau">Les ${tot} sujets de l'examen, dans l'ordre officiel. Chacun part des objectifs du CMFC, énoncés en toutes lettres, et chaque affirmation renvoie à sa source.${Object.keys(AUDIO).length === n ? ` Tout le guide s'écoute aussi : ${Math.round(Object.values(AUDIO).reduce((a, x) => a + x.duree, 0) / 3600)} heures d'audio, un enregistrement par sujet.` : ""}</p>
     ${n < tot ? `<p class="gl-etat"><b>${n} sujet${n > 1 ? "s" : ""} sur ${tot}</b> en ligne ; les autres s'ajoutent au fur et à mesure.</p>` : ""}
-    <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/${I.get(ecrits[0]).slug}/">Commencer la lecture</a>${aPdf ? `<a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a>` : ""}<a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
+    <p class="gl-actions"><a class="lo-bouton gl-plein" data-reprendre href="/cmfc/guide/${I.get(ecrits[0]).slug}/">Commencer la lecture</a><a class="lo-bouton" data-reprendre-son href="/cmfc/guide/" hidden>Reprendre l'écoute</a>${aPdf ? `<a class="lo-bouton" href="/cmfc/guide/pdf/guide-cmfc-complet.pdf" download>PDF complet</a>` : ""}<a class="lo-bouton" href="/cmfc/">Banques de questions</a></p>
     <div class="gl-progres" data-progres hidden><p></p><span class="gl-piste"><i></i></span></div>
     ${AVIS}
   </div><span class="cm-grav gl-livres" data-grav="guide" role="img" aria-label="Gravure de vieux livres reliés, dont un marqué d'un signet vert, avec une loupe et une lampe à huile"></span></header>

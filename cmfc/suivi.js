@@ -6,6 +6,8 @@
    examen : l'examen blanc en cours ou en pause { t : début (ms), ids, rep { question : [choix] }, marq, reste (s), i } ; examens : ceux
    qui sont finis { t, j, pts, max, sec, ph { phase : [points, sur] }, mi { milieu : [points, sur] }, et, pour le dernier, ids et rep }.
    lus { "sujet#section" : date (ms), négative si la marque est retirée } : sections lues du guide de lecture (/cmfc/guide/).
+   ecoute { sujet : [seconde, date (ms)] } : où l'écoute de chaque sujet s'est arrêtée (0 : écouté jusqu'au bout). Pendant la lecture, elle est
+   d'abord notée dans « morand-cmfc-ecoute » (cmfc/guide/ecoute.js : pos, quand, vitesse) ; la plus récente des deux l'emporte.
    but { d : date de l'examen (AAAA-MM-JJ, vide si aucune), t : quand elle a été inscrite (ms) }.
    Comptes : les mêmes que Géographie (capitales/compte/compte.js : connexion Google, pseudo, portrait). Base Firebase :
      cmfc/progres/{uid} : { d : ce progrès (JSON), t }, lisible par son propriétaire seulement ;
@@ -23,7 +25,7 @@
   const plusJours = (j, n) => { const d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
   /* ---------- Progrès sur l'appareil ---------- */
-  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [], lus: {}, but: { d: "", t: 0 } });
+  const vide = () => ({ rep: {}, defi: {}, defiE: {}, nouvelles: { jour: "", n: 0 }, nouvellesE: { jour: "", n: 0 }, records: {}, format: "cas", jours: {}, jeux: {}, duels: {}, examen: null, examens: [], lus: {}, but: { d: "", t: 0 }, ecoute: {} });
   const lire = () => { try { const m = JSON.parse(localStorage.getItem(CLE)); if (m && typeof m === "object") return Object.assign(vide(), m); } catch (e) { /* illisible */ } return vide(); };
   const garder = m => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* navigation privée */ } };
   const ecrire = m => { m.maj = Date.now(); garder(m); };
@@ -33,6 +35,18 @@
     m.jours[j] = [a[0] + 1, a[1] + (reussie ? 1 : 0)];
     if (jeu) { const b = m.jeux[jeu] || [0, 0]; m.jeux[jeu] = [b[0] + 1, b[1] + (reussie ? 1 : 0)]; }
   }
+
+  /* ---------- Écoute du guide ---------- */
+  const plusRecente = (a, b) => { const r = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) if (Array.isArray(v) && !(r[k] && r[k][1] >= v[1])) r[k] = v; return r; };
+  // Où chaque écoute s'est arrêtée : le progrès (partagé avec le compte) et ce que le lecteur vient de noter sur l'appareil.
+  function ecoutes(m) {
+    let e = {}; try { e = JSON.parse(localStorage.getItem("morand-cmfc-ecoute")) || {}; } catch (x) { /* illisible */ }
+    const q = e.quand || {}, ici = {}; for (const k of new Set([...Object.keys(e.pos || {}), ...Object.keys(q)])) ici[k] = [(e.pos || {})[k] || 0, q[k] || 1];
+    return plusRecente((m || lire()).ecoute, ici);
+  }
+  const garderEcoute = () => { const m = lire(); m.ecoute = ecoutes(m); ecrire(m); pousser(); };
+  // La dernière écoute en cours : [sujet, seconde], ou null.
+  function derniereEcoute() { const l = Object.entries(ecoutes()).filter(x => x[1][0] > 5).sort((a, b) => b[1][1] - a[1][1])[0]; return l ? { sujet: l[0], t: l[1][0] } : null; }
 
   /* ---------- Réunion de deux appareils ---------- */
   const plusGrand = (a, b) => { const r = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) if (!(r[k] >= v)) r[k] = v; return r; };
@@ -57,6 +71,7 @@
     m.duels = { ...l.duels, ...(ici.duels || {}) };
     m.lus = { ...l.lus }; for (const [k, v] of Object.entries(ici.lus || {})) if (!(Math.abs(m.lus[k] || 0) > Math.abs(v))) m.lus[k] = v;   // guide : la dernière marque l'emporte
     m.but = ((ici.but || {}).t || 0) >= ((l.but || {}).t || 0) ? ici.but || { d: "", t: 0 } : l.but;   // date de l'examen : la dernière inscrite
+    m.ecoute = plusRecente(l.ecoute, ici.ecoute);
     m.examen = ici.examen || null;   // un examen blanc en pause se reprend sur l'appareil où il a commencé
     m.examens = rangerExamens([...(ici.examens || []), ...(l.examens || [])]);
     m.maj = Math.max(ici.maj || 0, l.maj || 0);
@@ -75,7 +90,7 @@
       try {
         const uid = session().uid, loin = await MC.requete("GET", "cmfc/progres/" + uid);
         ouvert = true;
-        let m = lire();   // relu après l'attente du réseau : une réponse donnée entre-temps n'est pas perdue
+        let m = lire(); m.ecoute = ecoutes(m);   // relu après l'attente du réseau : une réponse donnée entre-temps n'est pas perdue
         if (loin && loin.d) { let x = null; try { x = JSON.parse(loin.d); } catch (e) { /* illisible : on garde le progrès d'ici */ } if (x) { m = reunir(m, x); garder(m); } }
         const d = JSON.stringify(m);
         if (!loin || loin.d !== d) await MC.requete("PUT", "cmfc/progres/" + uid, { d, t: SV });
@@ -243,5 +258,5 @@
 
   if (session()) setTimeout(synchroniser, 0);
   window.CmfcSuivi = { CLE, PERMANENTES, DU_JOUR, aujourdhui, plusJours, vide, lire, ecrire, compter, reunir, synchroniser, pousser, classementsOuverts, classement, rang, finDePartie, nomEpreuve, unite,
-    victoires, chargerBanque, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, lecture, partLue, jauge, marquerLu, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
+    victoires, chargerBanque, chargerRenvois, sectionDe, lireSection, sectionsManquees, sectionsFaibles, aRelire, remplirRelire, lecture, partLue, jauge, marquerLu, ecoutes, garderEcoute, derniereEcoute, duelFini, rangerExamens, lienErreur, session, compte: MC, get ouvert() { return ouvert; } };
 })();

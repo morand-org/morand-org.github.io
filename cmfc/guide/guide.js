@@ -30,6 +30,9 @@
     for (const k of l) par[k.slice(0, 3)] = (par[k.slice(0, 3)] || 0) + 1;
     for (const li of tous(".gl-sujets [data-id]")) { const m = Math.min(par[li.dataset.id] || 0, Number(li.dataset.n)); n += m; SU.jauge(li.querySelector(".gl-su-j"), m, Number(li.dataset.n)); }
     SU.chargerRenvois().then(R => { const [x] = Object.keys(R.sujets).length ? SU.lecture(SU.lire(), R).suite : [], b = $("[data-reprendre]"); if (x && n) { b.href = x.lien; b.textContent = `${x.lues ? "Reprendre" : "Lire ensuite"} : ${x.titre}`; } });
+    // L'écoute en cours, sur cet appareil ou un autre du même compte.
+    const e = SU.derniereEcoute(), bs = $("[data-reprendre-son]"), lien = e && $(`.gl-sujets [data-id="${e.sujet}"] a`); bs.hidden = !lien;
+    if (lien) { const m = Math.floor(e.t / 60) % 60, h = Math.floor(e.t / 3600), z = x => String(x).padStart(2, "0"); bs.href = lien.getAttribute("href") + "#ecouter"; bs.textContent = `Reprendre l'écoute : ${lien.querySelector(".gl-su-t").textContent}, ${h ? h + ":" + z(m) : m}:${z(e.t % 60)}`; }
     const p = $("[data-progres]"); p.hidden = !n; if (n) { p.querySelector("p").textContent = `${n} section${s(n)} lue${s(n)} sur ${total} · ${SU.partLue(n, total)}\u00a0%`; p.querySelector("i").style.setProperty("--p", 100 * n / total + "%"); }
   }
   async function relire() {

@@ -68,7 +68,7 @@ l'information utile sur chaque sujet et ses sous-sujets ; les questions manquée
 ## Version audio (demande du propriétaire, 27 déc. 2026)
 
 - **Bouton « Écouter »** en tête de chaque sujet, puis une barre au bas de l'écran (`cmfc/guide/ecoute.js`) : 15 secondes de recul ou d'avance,
-  vitesse, section en cours. Position et vitesse restent sur l'appareil (`morand-cmfc-ecoute`).
+  vitesse, section en cours. La position suit le progrès, donc le compte (`ecoute` de `cmfc/suivi.js`) ; la vitesse reste sur l'appareil (`morand-cmfc-ecoute`).
 - **Voix** : Google Text-to-Speech, `fr-CA-Wavenet-B` (choix du propriétaire). **Règle : rien à payer.** WaveNet offre 4 millions de caractères
   par mois ; les 105 sujets en prennent environ 1,7 million. `produire.py` s'arrête à 3,7 millions. Projet Google « guide-audio », sans clé dans le dépôt.
 - **Fichiers** : les MP3 (32 kbit/s, mono) sont dans le dépôt `audio` de la même organisation, servi à `/audio/cmfc/`, pour ne pas alourdir celui-ci.
