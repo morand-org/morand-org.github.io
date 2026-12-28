@@ -1857,20 +1857,29 @@ async function tdah(nav) {
     return { g, un: g["1re intention"] || [], deux: g["2e intention"] || [], ecarte: g["Écartés pour ce patient"] || [], sur: document.getElementById("sur").textContent, vide: t(document, "#sortie .vide"),
       dsm: t(document, ".dsm-e"), etape: t(document, ".etape-t") + " | " + t(document, ".etape-c .txt"), bouton: t(document, ".etape-c .retenir"), stop: !!document.querySelector(".note-r.stop"),
       conduites: [...document.querySelectorAll(".bloc.conduite .alerte")].map(a => t(a, ".niv") + " | " + t(a, ".quoi") + " | " + t(a, ".txt")), questions: [...document.querySelectorAll(".q[data-q]:not([hidden])")].filter(q => !q.closest("fieldset[hidden]")).map(q => q.dataset.q),
-      doses: [...document.querySelectorAll("#plan-dose option")].map(o => o.textContent), note: (document.getElementById("note-texte") || {}).value || "",
+      doses: [...document.querySelectorAll(".plan-c .prises label:first-child option")].map(o => o.textContent), assoc: [...document.querySelectorAll(".bloc.retenu .alerte")].map(a => t(a, ".niv") + " | " + t(a, ".quoi") + " | " + t(a, ".txt")), plan: [...document.querySelectorAll(".plan-c")].map(c => t(c, ".plan-n") + " | " + t(c, ".verbe")), note: (document.getElementById("note-texte") || {}).value || "",
       sources: [...document.querySelectorAll(".item, .alerte")].every(li => li.querySelectorAll(".src a[href^='https://']").length > 0), deborde: document.documentElement.scrollWidth > innerWidth + 1 };
   });
-  const visite = async (type, age, { ans, med, dose, q = {}, c = [], d = [], essais = {}, champs = {}, radios = {}, normal } = {}) => {
+  const visite = async (type, age, { ans, med, dose, meds = med ? [[med, dose]] : [], q = {}, c = [], d = [], essais = {}, champs = {}, radios = {}, normal } = {}) => {
     await p.click("button[type=reset]"); await p.waitForTimeout(40);
     if (type) await p.check(`input[name="type"][value="${type}"]`);
     if (age) await p.check(`input[name="age"][value="${age}"]`);
     if (ans) await p.fill("#ans", String(ans));
-    if (med) { await p.selectOption("#act", med); if (dose) await p.selectOption("#act-dose", String(dose)); }
+    for (const [i, [id, d]] of meds.entries()) {
+      if (i) await p.click("#plus-act");
+      await p.selectOption("#act-" + i, id);
+      for (const [k, v] of Object.entries(typeof d === "object" ? d : d ? { am: d } : {})) await p.selectOption(`#act-${i}-${k}`, String(v));
+    }
     if (normal) await p.click("#normal");
     for (const k in q) await p.check(`input[name="q_${k}"][value="${q[k]}"]`);
     for (const k of c) await p.check(`input[name="c"][value="${k}"]`);
     for (const k of d) await p.check(`input[name="d"][value="${k}"]`);
-    for (const k in essais) await p.check(`input[name="e_${k}"][value="${essais[k]}"]`);
+    for (const [i, [id, o]] of Object.entries(essais).entries()) {
+      await p.click("#plus-ess"); await p.selectOption("#ess-" + i, id);
+      if (o.dose) await p.selectOption(`#ess-${i}-dose`, String(o.dose));
+      if (o.nom) await p.fill(`#ess-${i}-nom`, o.nom);
+      for (const k of o.res || []) await p.check(`#ess-${i}-${k}`);
+    }
     for (const k in radios) await p.check(`input[name="${k}"][value="${radios[k]}"]`);
     for (const k in champs) await p.fill("#" + k, String(champs[k]));
     await p.waitForTimeout(60); return etat();
@@ -1899,7 +1908,7 @@ async function tdah(nav) {
   verifier("TDAH : tics et anxiété n'écartent aucun stimulant (CADDRA)", !e.ecarte.length, e.ecarte);
   e = await visite("eval", "enfant", { radios: { avale: "non" } });
   verifier("TDAH : ne peut avaler un comprimé entier → Concerta, atomoxétine et guanfacine écartés", e.ecarte.slice().sort().join() === "Atomoxétine,Concerta,Guanfacine XR", e.ecarte);
-  e = await visite("ajust", "adulte", { essais: { mph: "ech" } });
+  e = await visite("ajust", "adulte", { essais: { mph: { res: ["manque"] } } });
   verifier("TDAH, échec du méthylphénidate : les amphétamines à longue action restent seules en 1re intention", e.un.slice().sort().join() === "Adderall XR,Dyanavel XR,Vyvanse", e.g);
   // Prochaine étape
   const et = async (o, age = "adulte") => { const x = await visite("ajust", age, Object.assign({ normal: true }, o)); return x; };
@@ -1907,13 +1916,13 @@ async function tdah(nav) {
   verifier("TDAH, Concerta 36 mg, réponse partielle : monter à 54 mg", /^Monter au palier suivant/.test(e.etape) && /Concerta 54 mg/.test(e.bouton), e);
   await p.click(".etape-c .retenir"); await p.click('[data-imp="partiel"]'); await p.click('[data-rv="4 sem"]'); e = await etat();
   verifier("TDAH : la dose retenue s'écrit au plan de la note", /\nImpression : TDAH partiellement maîtrisé\.\nPlan : augmenter Concerta à 54 mg le matin ; RV 4 sem\.$/.test(e.note), e.note);
-  verifier("TDAH : la liste des doses s'arrête au maximum de l'âge", e.doses[e.doses.length - 1].startsWith("72 mg"), e.doses);
+  verifier("TDAH : la liste des doses s'arrête au maximum de l'âge", e.doses[e.doses.length - 1] === "72", e.doses);
   for (const [nom, o, age, titre, bouton] of [
     ["Concerta 54 mg à 10 ans, réponse nulle : maximum atteint", { med: "concerta", dose: 54, q: { rep: "nul" } }, "enfant", /^Dose maximale atteinte/, /^$/],
     ["Concerta 72 mg à 15 ans : dose au-delà du maximum", { med: "concerta", dose: 72 }, "ado", /^Dose au-delà du maximum/, /54 mg/],
     ["Vyvanse 30 mg, bonne réponse, effets limitants : réduire", { med: "vyvanse", dose: 30, q: { ei: "lim" } }, "adulte", /^Réduire la dose/, /Vyvanse 20 mg/],
     ["Vyvanse 30 mg, réponse nulle, effets limitants : changer d'agent", { med: "vyvanse", dose: 30, q: { ei: "lim", rep: "nul" } }, "adulte", /^Changer d'agent/, /./],
-    ["Dexedrine 15 mg BID chez l'adulte, réponse partielle : palier de 5 mg", { med: "dexedrine", dose: 30, q: { rep: "part" } }, "adulte", /^Monter/, /17,5 mg BID/],
+    ["Dexedrine 15 mg BID chez l'adulte, réponse partielle : palier de 5 mg", { med: "dexedrine", dose: { am: 15, midi: 15 }, q: { rep: "part" } }, "adulte", /^Monter/, /17,5 mg BID/],
     ["TA 146/92 : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part" }, champs: { tas: 146, tad: 92 } }, "adulte", /^Attendre avant d'augmenter \| .*TA ou FC élevée/, /^$/],
     ["perte de poids : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part", app: "perte" } }, "enfant", /^Attendre avant d'augmenter \| .*perte de poids/, /^$/],
     ["symptômes cardiaques : l'urgence d'abord", { med: "vyvanse", dose: 30, q: { rep: "part", card: "oui" } }, "adulte", /^Régler l'urgence d'abord/, /^$/],
@@ -1934,10 +1943,34 @@ async function tdah(nav) {
   for (const g of G) for (const m of D.meds) {
     await visite("eval", g, m.id === "atx" ? { champs: { poids: 40 } } : {});
     await p.click(`.retenir[data-med="${m.id}"]`); await p.waitForTimeout(20);
-    const v = await p.evaluate(() => [...document.querySelectorAll("#plan-dose option")].map(o => +o.value));
+    const v = await p.evaluate(() => [...document.querySelectorAll(".plan-c select option")].map(o => +o.value));
     if (!v.length || v.some(x => x > (m.id === "atx" ? 56 : CADDRA[m.id][1][G.indexOf(g)]) + 1e-6)) trop.push([g, m.id, v]);
   }
   verifier("TDAH : aucune dose offerte ne dépasse le maximum (13 médicaments, 3 groupes d'âge)", !trop.length, trop);
+  // Plusieurs médicaments, une dose par prise, vérification de l'association.
+  e = await visite("ajust", "ado", { normal: true, meds: [["concerta", 36], ["ritalin", { pm: 10 }]], q: { rep: "part" } });
+  verifier("TDAH, deux médicaments : note, total de la molécule sous le maximum, appoint de courte action reconnu", e.note.includes("Tx actuel : Concerta 36 mg le matin ; Méthylphénidate à courte action 10 mg en PM.") && e.assoc.some(x => /^À noter \| Appoint de courte action/.test(x)) && e.assoc.some(x => /Total de méthylphénidate \| 46 mg\/j, sous le maximum de 60/.test(x)) && /^Maximum atteint avec l'association/.test(e.etape) && !e.bouton, [e.etape, e.note, e.assoc, e.bouton]);
+  e = await visite("ajust", "adulte", { normal: true, meds: [["concerta", 54], ["ritalin", { midi: 10, pm: 10 }]] });
+  verifier("TDAH, Concerta 54 mg et 20 mg de courte action : total au-delà de 72 mg/j, averti", e.assoc.some(x => /^Avant de poursuivre \| Dose au-delà/.test(x) && /74 mg\/j au total, maximum 72/.test(x)) && /^Dose au-delà du maximum/.test(e.etape), [e.assoc, e.etape]);
+  await p.click('[data-poursuivre="concerta"]'); await p.click('[data-cesser="ritalin"]'); await p.click('.retenir[data-med="gxr"]'); e = await etat();
+  verifier("TDAH : poursuivre l'un, cesser l'autre, ajouter un troisième ; la note le dit et l'association hors indication est signalée", /\nPlan : poursuivre Concerta 54 mg le matin ; débuter Guanfacine XR 1 mg le matin ; cesser Méthylphénidate à courte action\.$/.test(e.note) && e.assoc.length === 1 && /Guanfacine et stimulant chez l'adulte/.test(e.assoc[0]), [e.note, e.assoc]);
+  await p.selectOption("#plan-gxr-am", ""); await p.selectOption("#plan-gxr-soir", "2"); await p.selectOption("#plan-concerta-am", "36"); e = await etat();
+  verifier("TDAH : une dose du plan se change prise par prise", e.note.includes("Plan : réduire Concerta à 36 mg le matin ; débuter Guanfacine XR 2 mg le soir ;"), e.note);
+  for (const [nom, age, meds, attendu] of [["guanfacine 5 mg en appoint à 15 ans", "ado", [["vyvanse", 40], ["gxr", { soir: 5 }]], /Guanfacine XR : 5 mg\/j au total, maximum 4 mg\/j en appoint/], ["atomoxétine et stimulant", "adulte", [["vyvanse", 40], ["atx", 40]], /Association non approuvée, réservée aux cas complexes/],
+    ["deux classes de stimulants", "adulte", [["vyvanse", 40], ["concerta", 36]], /Effets sympathiques additifs/], ["deux longues actions de la même classe", "adulte", [["concerta", 36], ["foquest", 25]], /doublon/], ["Vyvanse et Dexedrine", "adulte", [["vyvanse", 40], ["dexedrine", { pm: 5 }]], /ne s'additionnent pas/]]) {
+    e = await visite("suivi", age, { meds }); verifier("TDAH, association signalée avec sa source : " + nom, e.assoc.some(x => attendu.test(x)) && e.sources, e.assoc);
+  }
+  e = await visite("ajust", "ado", { normal: true, meds: [["vyvanse", 40], ["gxr", { soir: 3 }]], q: { rep: "part" } });
+  await p.click('[data-vise="gxr"]'); e = await etat();
+  verifier("TDAH : choisir le médicament à ajuster ; la guanfacine en appoint s'arrête à 4 mg et garde sa prise du soir", /4 mg\/j avec les autres/.test(e.etape) && /Guanfacine XR 4 mg le soir/.test(e.bouton), [e.etape, e.bouton]);
+  e = await visite("ajust", "adulte", { normal: true, meds: [["ritalin", { am: 20, midi: 10 }]], q: { rep: "part" } });
+  verifier("TDAH, prises inégales : le palier s'ajoute à la plus petite prise, sans changer les moments", /Méthylphénidate à courte action 20 mg BID/.test(e.bouton) && e.note.includes("20 mg le matin, 10 mg le midi (30 mg/j)"), [e.bouton, e.note]);
+  // Essais antérieurs : produit, dose, raison.
+  e = await visite("eval", "adulte", { essais: { concerta: { dose: 36, res: ["manque"] }, vyvanse: { dose: 30, res: ["ei", "f-ins", "f-app"] }, autre: { nom: "bupropion 150 mg", res: ["manque"] } } });
+  verifier("TDAH, essais antérieurs : dose et raison de l'échec dans la note", e.note.includes("Essais antérieurs : Concerta 36 mg/j : manque d'effet ; Vyvanse 30 mg/j : effets secondaires (perte d'appétit ou de poids, insomnie) ; bupropion 150 mg : manque d'effet."), e.note);
+  verifier("TDAH, essais antérieurs : manque d'effet écarte la classe de la 1re intention, effets secondaires seulement le produit", e.un.slice().sort().join() === "Adderall XR,Dyanavel XR" && ["Vyvanse", "Concerta", "Foquest"].every(x => (e.g["Déjà essayés"] || []).includes(x)) && (await p.textContent('.item.med:has([data-med="concerta"]) .motifs')).includes("sous le maximum de 72 mg/j"), e.g);
+  await p.click('[data-oter="e0"]'); e = await etat();
+  verifier("TDAH : retirer un essai le retire de la note et rend la classe", !e.note.includes("Concerta") && e.un.includes("Concerta") && e.note.includes("Vyvanse 30 mg/j") && !e.deborde, e.note);
   e = await visite("suivi", "enfant");
   verifier("TDAH : pas de question de conduite automobile, de consommation ni de grossesse chez l'enfant", !e.questions.some(q => ["cond", "cons", "gros", "det"].includes(q)) && e.questions.includes("app"), e.questions);
   e = await visite("eval", null, { ans: 9, normal: true, champs: { tas: 104, tad: 62, fc: 84, poids: 28, taille: 133 } });

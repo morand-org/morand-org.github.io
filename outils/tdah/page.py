@@ -65,11 +65,18 @@ def echelles():
     return grp("grp-ech", "Échelles", h, "", "enfant ado adulte")
 
 
+def lignes(cle, titre, types, bouton, aide):
+    """Section à lignes répétées (un médicament par ligne) : tdah.js écrit les lignes."""
+    return grp("grp-" + cle, titre, ['<div id="l-%s" class="lignes"></div>' % cle,
+        '<button type="button" class="plus" id="plus-%s">%s</button>' % (cle, e(bouton)), '<p class="aide-l">%s</p>' % e(aide)], types, "enfant ado adulte")
+
+
 def actuel():
-    return grp("grp-act", "Traitement actuel", [
-        '<div class="champs"><label class="champ large"><span>Médicament</span><select id="act"><option value="">Aucun ou autre</option>'
-        + "".join('<option value="%s">%s</option>' % (m["id"], e(m["nom"])) for m in data.MEDS) + "</select></label>"
-        '<label class="champ large" id="zone-dose" hidden><span>Dose</span><select id="act-dose"></select></label></div>'], "ajust suivi", "enfant ado adulte")
+    return lignes("act", "Traitement actuel", "ajust suivi", "Ajouter un médicament", "Inscrivez la dose de chaque prise ; le total se calcule.")
+
+
+def essais():
+    return lignes("ess", "Essais antérieurs", "", "Ajouter un essai", "Un médicament déjà essayé change l'ordre des options et s'écrit dans la note.")
 
 
 def questions():
@@ -98,15 +105,10 @@ def profils():
 
 
 def preferences():
-    essais = [("", "Jamais"), ("eff", "Efficace"), ("ech", "Inefficace à dose optimale"), ("into", "Mal toléré")]
     h = [st("Effet voulu"), pilules("duree", [("court", "Quelques heures"), ("jour", "École ou travail"), ("soir", "Jusqu'au soir"), ("24", "24 heures"), ("reveil", "Dès le réveil")], "Durée d'effet voulue", "choix petit"),
          st("Avale des comprimés entiers"), pilules("avale", [("oui", "Oui"), ("non", "Non")], "Avale des comprimés entiers", "choix petit"),
-         st("Assurance"), pilules("assur", [("ramq", "Régime public"), ("prive", "Privée")], "Assurance médicaments", "choix petit"),
-         st("Essais antérieurs")]
-    for k, t in (("mph", "Méthylphénidate"), ("amp", "Amphétamine"), ("atx", "Atomoxétine"), ("gxr", "Guanfacine")):
-        h.append('<div class="q"><span class="q-lib" id="el-%s">%s</span><span class="q-opts" role="radiogroup" aria-labelledby="el-%s">' % (k, t, k)
-                 + "".join('<label class="opt"><input type="radio" name="e_%s" value="%s"><span>%s</span></label>' % (k, v or "jam", e(l)) for v, l in essais) + "</span></div>")
-    return grp("grp-pref", "Préférences et essais", h, "", "enfant ado adulte")
+         st("Assurance"), pilules("assur", [("ramq", "Régime public"), ("prive", "Privée")], "Assurance médicaments", "choix petit")]
+    return grp("grp-pref", "Préférences", h, "", "enfant ado adulte")
 
 
 PAGE = """<!doctype html>
@@ -169,6 +171,8 @@ PAGE = """<!doctype html>
 <summary><h2>Méthode et limites</h2></summary>
 <p><b>Médicaments.</b> Intentions et doses : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Première intention : stimulants à longue action approuvés pour l'âge. Deuxième intention : stimulants à longue action approuvés pour un autre âge, stimulants à courte ou moyenne action, atomoxétine et guanfacine. Aucun profil ne permet de prédire quel stimulant conviendra : essayer les deux classes avant la deuxième intention.</p>
 <p><b>Ordre des options.</b> L'intention d'abord, puis les signes « + » et « - » du profil. À égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
+<p><b>Plusieurs médicaments.</b> Les doses d'une même molécule s'additionnent (tous les méthylphénidates, ou les deux présentations de Dexedrine) et le total est comparé au maximum le plus élevé des produits choisis. L'outil avertit, il ne bloque pas. Les interactions avec les autres médicaments du patient se cochent dans le profil.</p>
+<p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
 <p><b>Repères propres à l'outil.</b> FC au repos : élevée à plus de 100/min dès 13 ans et à plus de 120/min avant, basse à moins de 50/min dès 13 ans et à moins de 60/min avant. TA basse sous guanfacine : systolique sous 90. Perte de poids : 5 % chez l'adulte, toute perte chez le jeune. Les lignes directrices ne fixent pas ces seuils.</p>
 <p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent de l'INESSS (mai 2026) et de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
 <p><b>Critères du DSM-5.</b> Libellés abrégés. Le décompte aide le jugement clinique, il ne pose pas le diagnostic.</p>
@@ -191,14 +195,14 @@ def donnees():
          "questions": [{k: q[k] for k in ("id", "lib", "opts", "conduites")} for q in data.QUESTIONS], "effets": data.EFFETS, "examen": data.EXAMEN,
          "court": {k: n for _, lst in data.PROFIL for k, _, _, n in lst}, "meds": [{k: m[k] for k in cles} for m in data.MEDS],
          "atxPaliers": data.ATX_PALIERS, "gxrCible": data.GXR_CIBLE, "regles": data.REGLES, "cats": data.CATS, "items": data.ITEMS,
-         "impression": data.IMPRESSION, "rv": data.RV, "petit": data.PETIT, "troisieme": data.TROISIEME}
+         "impression": data.IMPRESSION, "rv": data.RV, "petit": data.PETIT, "moments": data.MOMENTS, "prises": data.PRISES, "repartition": data.REPARTITION, "essaisPlus": data.ESSAIS_PLUS, "essaisEffets": data.ESSAIS_EFFETS, "associations": data.ASSOCIATIONS, "troisieme": data.TROISIEME}
     return ("/* Produit par outils/tdah/page.py à partir de outils/tdah/data.py : ne pas modifier à la main. */\n"
             "window.TDAH = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def main():
     os.makedirs(SORTIE, exist_ok=True)
-    form = "\n".join([patient(), criteres(), actuel(), questions(), examen(), echelles(), profils(), preferences()])
+    form = "\n".join([patient(), criteres(), actuel(), essais(), questions(), examen(), echelles(), profils(), preferences()])
     refs = "<b>Références.</b> " + " · ".join('<a href="%s" rel="noopener">%s</a>' % (e(u), e(l)) for _, l, u in data.SOURCES.values())
     page = PAGE.replace("{maj}", data.MAJ).replace("{ld}", e(data.LD)).replace("{inesss}", e(data.INESSS)).replace("{refs}", refs).replace("{form}", form)
     open(os.path.join(SORTIE, "index.html"), "w", encoding="utf-8").write(page)

@@ -75,7 +75,14 @@
 <label class="crit"><span class="lib">Pas mieux expliqués par une autre cause <button type="button" class="info-i" aria-expanded="false" aria-label="Information : Pas mieux expliqués par une autre cause">i</button><span class="prec" hidden>Critère E : trouble anxieux, de l&#x27;humeur ou psychotique, intoxication, sommeil, thyroïde, audition, vision, médicament.</span></span><input type="checkbox" name="d" value="cr_autre" role="switch"></label>
 </fieldset>
 <fieldset class="grp" id="grp-act" data-types="ajust suivi" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Traitement actuel</span><span class="nb" aria-hidden="true"></span></legend>
-<div class="champs"><label class="champ large"><span>Médicament</span><select id="act"><option value="">Aucun ou autre</option><option value="adderall">Adderall XR</option><option value="dyanavel">Dyanavel XR</option><option value="vyvanse">Vyvanse</option><option value="spansule">Dexedrine Spansule</option><option value="dexedrine">Dexedrine, comprimés</option><option value="biphentin">Biphentin</option><option value="concerta">Concerta</option><option value="foquest">Foquest</option><option value="jornay">Jornay PM</option><option value="quillivant">Quillivant ER</option><option value="ritalin">Méthylphénidate à courte action</option><option value="atx">Atomoxétine</option><option value="gxr">Guanfacine XR</option></select></label><label class="champ large" id="zone-dose" hidden><span>Dose</span><select id="act-dose"></select></label></div>
+<div id="l-act" class="lignes"></div>
+<button type="button" class="plus" id="plus-act">Ajouter un médicament</button>
+<p class="aide-l">Inscrivez la dose de chaque prise ; le total se calcule.</p>
+</fieldset>
+<fieldset class="grp" id="grp-ess" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Essais antérieurs</span><span class="nb" aria-hidden="true"></span></legend>
+<div id="l-ess" class="lignes"></div>
+<button type="button" class="plus" id="plus-ess">Ajouter un essai</button>
+<p class="aide-l">Un médicament déjà essayé change l&#x27;ordre des options et s&#x27;écrit dans la note.</p>
 </fieldset>
 <fieldset class="grp" id="grp-q" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Questions de la visite</span><span class="nb" aria-hidden="true"></span></legend>
 <div class="normal-l"><button type="button" class="normal" id="normal">Tout normal</button><span class="aide">Coche la réponse normale aux questions sans réponse.</span></div>
@@ -154,18 +161,13 @@
 <label class="crit"><span class="lib">Warfarine</span><input type="checkbox" name="c" value="aco" role="switch"></label>
 <label class="crit"><span class="lib">Phénytoïne, phénobarbital, primidone ou acide valproïque</span><input type="checkbox" name="c" value="aed" role="switch"></label>
 </fieldset>
-<fieldset class="grp" id="grp-pref" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Préférences et essais</span><span class="nb" aria-hidden="true"></span></legend>
+<fieldset class="grp" id="grp-pref" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Préférences</span><span class="nb" aria-hidden="true"></span></legend>
 <p class="sous-t">Effet voulu</p>
 <div class="choix petit" role="radiogroup" aria-label="Durée d&#x27;effet voulue"><label class="opt"><input type="radio" name="duree" value="court"><span>Quelques heures</span></label><label class="opt"><input type="radio" name="duree" value="jour"><span>École ou travail</span></label><label class="opt"><input type="radio" name="duree" value="soir"><span>Jusqu&#x27;au soir</span></label><label class="opt"><input type="radio" name="duree" value="24"><span>24 heures</span></label><label class="opt"><input type="radio" name="duree" value="reveil"><span>Dès le réveil</span></label></div>
 <p class="sous-t">Avale des comprimés entiers</p>
 <div class="choix petit" role="radiogroup" aria-label="Avale des comprimés entiers"><label class="opt"><input type="radio" name="avale" value="oui"><span>Oui</span></label><label class="opt"><input type="radio" name="avale" value="non"><span>Non</span></label></div>
 <p class="sous-t">Assurance</p>
 <div class="choix petit" role="radiogroup" aria-label="Assurance médicaments"><label class="opt"><input type="radio" name="assur" value="ramq"><span>Régime public</span></label><label class="opt"><input type="radio" name="assur" value="prive"><span>Privée</span></label></div>
-<p class="sous-t">Essais antérieurs</p>
-<div class="q"><span class="q-lib" id="el-mph">Méthylphénidate</span><span class="q-opts" role="radiogroup" aria-labelledby="el-mph"><label class="opt"><input type="radio" name="e_mph" value="jam"><span>Jamais</span></label><label class="opt"><input type="radio" name="e_mph" value="eff"><span>Efficace</span></label><label class="opt"><input type="radio" name="e_mph" value="ech"><span>Inefficace à dose optimale</span></label><label class="opt"><input type="radio" name="e_mph" value="into"><span>Mal toléré</span></label></span></div>
-<div class="q"><span class="q-lib" id="el-amp">Amphétamine</span><span class="q-opts" role="radiogroup" aria-labelledby="el-amp"><label class="opt"><input type="radio" name="e_amp" value="jam"><span>Jamais</span></label><label class="opt"><input type="radio" name="e_amp" value="eff"><span>Efficace</span></label><label class="opt"><input type="radio" name="e_amp" value="ech"><span>Inefficace à dose optimale</span></label><label class="opt"><input type="radio" name="e_amp" value="into"><span>Mal toléré</span></label></span></div>
-<div class="q"><span class="q-lib" id="el-atx">Atomoxétine</span><span class="q-opts" role="radiogroup" aria-labelledby="el-atx"><label class="opt"><input type="radio" name="e_atx" value="jam"><span>Jamais</span></label><label class="opt"><input type="radio" name="e_atx" value="eff"><span>Efficace</span></label><label class="opt"><input type="radio" name="e_atx" value="ech"><span>Inefficace à dose optimale</span></label><label class="opt"><input type="radio" name="e_atx" value="into"><span>Mal toléré</span></label></span></div>
-<div class="q"><span class="q-lib" id="el-gxr">Guanfacine</span><span class="q-opts" role="radiogroup" aria-labelledby="el-gxr"><label class="opt"><input type="radio" name="e_gxr" value="jam"><span>Jamais</span></label><label class="opt"><input type="radio" name="e_gxr" value="eff"><span>Efficace</span></label><label class="opt"><input type="radio" name="e_gxr" value="ech"><span>Inefficace à dose optimale</span></label><label class="opt"><input type="radio" name="e_gxr" value="into"><span>Mal toléré</span></label></span></div>
 </fieldset>
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
@@ -185,6 +187,8 @@
 <summary><h2>Méthode et limites</h2></summary>
 <p><b>Médicaments.</b> Intentions et doses : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Première intention : stimulants à longue action approuvés pour l'âge. Deuxième intention : stimulants à longue action approuvés pour un autre âge, stimulants à courte ou moyenne action, atomoxétine et guanfacine. Aucun profil ne permet de prédire quel stimulant conviendra : essayer les deux classes avant la deuxième intention.</p>
 <p><b>Ordre des options.</b> L'intention d'abord, puis les signes « + » et « - » du profil. À égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
+<p><b>Plusieurs médicaments.</b> Les doses d'une même molécule s'additionnent (tous les méthylphénidates, ou les deux présentations de Dexedrine) et le total est comparé au maximum le plus élevé des produits choisis. L'outil avertit, il ne bloque pas. Les interactions avec les autres médicaments du patient se cochent dans le profil.</p>
+<p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
 <p><b>Repères propres à l'outil.</b> FC au repos : élevée à plus de 100/min dès 13 ans et à plus de 120/min avant, basse à moins de 50/min dès 13 ans et à moins de 60/min avant. TA basse sous guanfacine : systolique sous 90. Perte de poids : 5 % chez l'adulte, toute perte chez le jeune. Les lignes directrices ne fixent pas ces seuils.</p>
 <p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent de l'INESSS (mai 2026) et de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
 <p><b>Critères du DSM-5.</b> Libellés abrégés. Le décompte aide le jugement clinique, il ne pose pas le diagnostic.</p>

@@ -224,7 +224,7 @@ MEDS = [
     dict(id="dexedrine", nom="Dexedrine, comprimés", dci="dextroamphétamine", classe="amp", action="court", h="4 h", h0=4, h1=4, moment="",
          intention=par(2, 2, 2), depart=par(5, 5, 5), departTxt="2,5 à 5 mg, 2 fois par jour", palier=[5, 5], palierTxt="5 mg aux 7 jours",
          max=par(30, 30, 50), maxTxt=par("20 à 30 mg/j", "20 à 30 mg/j", "50 mg/j (monographie : rarement plus de 40 mg/j)"),
-         doses=[[5, "2,5 mg BID"], [10, "5 mg BID"], [15, "7,5 mg BID"], [20, "10 mg BID"], [25, "12,5 mg BID"], [30, "15 mg BID"], [35, "17,5 mg BID"], [40, "20 mg BID"], [45, "22,5 mg BID"], [50, "25 mg BID"]],
+         doses=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
          prise="ouvre", priseTxt="Comprimé sécable de 5 mg.", couv="oui",
          ramq=("Couvert selon une trousse québécoise de 2024 : à confirmer dans la liste en vigueur.", ["ramq24"]), mono="m_dex"),
     dict(id="biphentin", nom="Biphentin", dci="méthylphénidate", classe="mph", action="long", h="10 à 12 h", h0=10, h1=12, moment="le matin",
@@ -253,7 +253,7 @@ MEDS = [
     dict(id="ritalin", nom="Méthylphénidate à courte action", dci="Ritalin et génériques", classe="mph", action="court", h="3 à 4 h", h0=3, h1=4, moment="",
          intention=par(2, 2, 2), depart=par(10, 10, 10), departTxt="5 mg, 2 à 3 fois par jour", palier=[5, 10], palierTxt="5 à 10 mg/j aux 7 jours",
          max=par(60, 60, 60), maxTxt=par("60 mg/j", "60 mg/j", "60 mg/j"),
-         doses=[[10, "5 mg BID"], [15, "5 mg TID"], [20, "10 mg BID"], [30, "10 mg TID"], [40, "20 mg BID"], [50, "20 mg matin et midi, 10 mg PM"], [60, "20 mg TID"]],
+         doses=[10, 15, 20, 30, 40, 50, 60],
          prise="ouvre", priseTxt="Comprimé sécable, qui peut être écrasé.", couv="oui",
          ramq=("Couvert selon des documents de 2019 et 2024 : à confirmer dans la liste en vigueur.", ["ramq19", "ramq24"]), mono=None),
     dict(id="atx", nom="Atomoxétine", dci="Strattera et génériques", classe="atx", action="24", h="jusqu'à 24 h", h0=24, h1=24, moment="",
@@ -269,6 +269,29 @@ MEDS = [
          ramq=("Médicament d'exception en association avec un stimulant. Seule : mesure du patient d'exception ; inscription recommandée en mai 2026, décision à confirmer.", ["gxr26"]), mono="m_gxr"),
 ]
 ATX_PALIERS = [[20, 30, [10, 18, 25]], [30, 45, [18, 25, 40]], [45, 65, [25, 40, 60]], [65, 70.01, [40, 60, 80]]]
+# Une dose par moment de la journée. PRISES : doses offertes à chaque prise (à défaut, les doses du jour). REPARTITION : comment se divise la dose du
+# jour des comprimés à courte action (matin, midi, PM), selon le tableau CADDRA et les monographies.
+MOMENTS = [["am", "Matin", "le matin"], ["midi", "Midi", "le midi"], ["pm", "PM", "en PM"], ["soir", "Soir", "le soir"]]
+PRISES = {"dexedrine": [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25], "ritalin": [2.5, 5, 7.5, 10, 15, 20, 25, 30], "concerta": [18, 27, 36, 45, 54, 63, 72], "atx": [10, 18, 25, 35, 36, 40, 50, 60, 80, 100]}
+REPARTITION = {"dexedrine": {str(v): [v / 2, v / 2] for v in range(5, 55, 5)},
+               "ritalin": {"10": [5, 5], "15": [5, 5, 5], "20": [10, 10], "30": [10, 10, 10], "40": [20, 20], "50": [20, 20, 10], "60": [20, 20, 20]}}
+# Essais antérieurs : produits sans précision, et effets secondaires en cause [clé, libellé, note].
+ESSAIS_PLUS = [["mph", "Méthylphénidate, produit inconnu"], ["amp", "Amphétamine, produit inconnu"], ["autre", "Autre médicament"]]
+ESSAIS_EFFETS = [["app", "Appétit ou poids", "perte d'appétit ou de poids"], ["ins", "Insomnie", "insomnie"], ["irr", "Irritabilité ou rebond", "irritabilité ou rebond"], ["anx", "Anxiété", "anxiété"],
+                 ["hum", "Tristesse ou émoussement", "tristesse ou émoussement"], ["tic", "Tics", "tics"], ["cep", "Céphalées", "céphalées"], ["gi", "Digestifs", "troubles digestifs"],
+                 ["cv", "Palpitations, TA ou FC", "palpitations, TA ou FC"], ["som", "Somnolence", "somnolence"], ["aut", "Autre effet", "autre effet"]]
+# Association de médicaments du TDAH : [niveau, titre, texte, sources]. niveau : note (appuyée), 48h (prudence ou maximum dépassé).
+ASSOCIATIONS = {
+    "court": ["note", "Appoint de courte action", "Courte action ajoutée à un stimulant prolongé de la même classe : couvre la partie de la journée qui ne l'est pas. Plus de risque de mésusage qu'avec une longue action.", ["ld"]],
+    "memeclasse": ["48h", "Deux stimulants de la même classe", "L'appoint décrit par CADDRA est une courte action ajoutée à une longue action. Vérifier qu'il ne s'agit pas d'un doublon.", ["ld"]],
+    "deuxclasses": ["48h", "Méthylphénidate et amphétamine ensemble", "Effets sympathiques additifs : surveillance étroite de la TA et de la FC, ou association à éviter. Avis spécialisé à envisager.", ["ld"]],
+    "gxr_jeune": ["note", "Guanfacine en appoint d'un stimulant", "Association approuvée de 6 à 17 ans quand la réponse au stimulant est insuffisante. Maximum de la guanfacine en appoint : 4 mg/j.", ["ld", "m_gxr", "tab"]],
+    "gxr_adulte": ["48h", "Guanfacine et stimulant chez l'adulte", "Association non approuvée après 17 ans : avis spécialisé.", ["ld", "m_gxr"]],
+    "atx_stim": ["48h", "Atomoxétine et stimulant", "Association non approuvée, réservée aux cas complexes et réfractaires. Effets sympathiques additifs : surveiller la TA et la FC.", ["ld"]],
+    "atx_gxr": ["48h", "Atomoxétine et guanfacine", "Association non approuvée : seule la guanfacine ajoutée à un stimulant l'est. Avis spécialisé.", ["ld"]],
+    "max": ["48h", "Dose au-delà du maximum", "", ["tab", "ld"]],
+    "amp": ["note", "Total des amphétamines", "Les mg de ces produits ne s'additionnent pas d'une amphétamine à l'autre : l'outil ne vérifie pas leur total.", ["tab"]],
+}
 GXR_CIBLE = [[25, 34, "2 à 3"], [34, 41.5, "2 à 4"], [41.5, 49.5, "3 à 5"], [49.5, 58.5, "3 à 6"], [58.5, 999, "4 à 7"]]
 
 # Règles : si (id du profil), cibles (classe, action, id ou « tous »), effet : X écarte, sinon points ; prudence : le motif s'affiche en alerte.
