@@ -141,3 +141,6 @@
   body.doc-seul #imprime { display: block; }
   #imprime pre { margin: 0; color: #000; font: 400 12pt/1.5 var(--sans); white-space: pre-wrap; }
 }
+
+.voie-t { margin: 0 0 8px; font-weight: 600; }
+.voie-g { display: flex; flex-wrap: wrap; gap: 8px; }

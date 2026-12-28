@@ -1855,7 +1855,7 @@ async function tdah(nav) {
     let c = "";
     document.querySelectorAll(".bloc.options .st-g, .bloc.options .item.med").forEach(n => { if (n.matches(".st-g")) g[c = n.textContent] = []; else g[c].push(n.querySelector(".ti").textContent); });
     return { g, un: g["1re intention"] || [], deux: g["2e intention"] || [], ecarte: g["Écartés pour ce patient"] || [], sur: document.getElementById("sur").textContent, vide: t(document, "#sortie .vide"),
-      dsm: t(document, ".dsm-e"), etape: t(document, ".etape-t") + " | " + t(document, ".etape-c .txt"), bouton: t(document, ".etape-c .retenir"), stop: !!document.querySelector(".note-r.stop"),
+      dsm: t(document, ".dsm-e"), etape: t(document, ".etape-t") + " | " + t(document, ".etape-c .txt"), bouton: t(document, ".etape-c .retenir"), voies: [...document.querySelectorAll(".voie .retenir")].map(b => (t(b.closest(".voie"), ".voie-t") + " > " + b.textContent)), stop: !!document.querySelector(".note-r.stop"),
       conduites: [...document.querySelectorAll(".bloc.conduite .alerte")].map(a => t(a, ".niv") + " | " + t(a, ".quoi") + " | " + t(a, ".txt")), questions: [...document.querySelectorAll(".q[data-q]:not([hidden])")].filter(q => !q.closest("fieldset[hidden]")).map(q => q.dataset.q),
       doses: [...document.querySelectorAll(".plan-c .prises label:first-child option")].map(o => o.textContent), assoc: [...document.querySelectorAll(".bloc.retenu .alerte")].map(a => t(a, ".niv") + " | " + t(a, ".quoi") + " | " + t(a, ".txt")), plan: [...document.querySelectorAll(".plan-c")].map(c => t(c, ".plan-n") + " | " + t(c, ".verbe")), note: (document.getElementById("note-texte") || {}).value || "",
       sources: [...document.querySelectorAll(".item, .alerte")].every(li => li.querySelectorAll(".src a[href^='https://']").length > 0), deborde: document.documentElement.scrollWidth > innerWidth + 1 };
@@ -1919,10 +1919,10 @@ async function tdah(nav) {
   verifier("TDAH : la liste des doses s'arrête au maximum de l'âge", e.doses[e.doses.length - 1] === "72", e.doses);
   for (const [nom, o, age, titre, bouton] of [
     ["Concerta 54 mg à 10 ans, réponse nulle : maximum atteint", { med: "concerta", dose: 54, q: { rep: "nul" } }, "enfant", /^Dose maximale atteinte/, /^$/],
-    ["Concerta 72 mg à 15 ans : dose au-delà du maximum", { med: "concerta", dose: 72 }, "ado", /^Dose au-delà du maximum/, /54 mg/],
-    ["Vyvanse 30 mg, bonne réponse, effets limitants : réduire", { med: "vyvanse", dose: 30, q: { ei: "lim" } }, "adulte", /^Réduire la dose/, /Vyvanse 20 mg/],
-    ["Vyvanse 30 mg, réponse nulle, effets limitants : changer d'agent", { med: "vyvanse", dose: 30, q: { ei: "lim", rep: "nul" } }, "adulte", /^Changer d'agent/, /./],
-    ["Dexedrine 15 mg BID chez l'adulte, réponse partielle : palier de 5 mg", { med: "dexedrine", dose: { am: 15, midi: 15 }, q: { rep: "part" } }, "adulte", /^Monter/, /17,5 mg BID/],
+    ["Concerta 72 mg à 15 ans : dose au-delà du maximum", { med: "concerta", dose: 72 }, "ado", /^Dose au-delà du maximum/, /> 54 mg le matin/],
+    ["Vyvanse 30 mg, bonne réponse, effets limitants : la baisse reste offerte", { med: "vyvanse", dose: 30, q: { ei: "lim" } }, "adulte", /^Revoir l'agent \| .*autre classe.*autre libération/, /^Réduire Vyvanse à > 20 mg/],
+    ["Vyvanse 30 mg, réponse nulle, effets limitants : autre classe", { med: "vyvanse", dose: 30, q: { ei: "lim", rep: "nul" } }, "adulte", /^Revoir l'agent/, /^Autre classe de stimulants > Concerta 18 mg/],
+    ["Dexedrine 15 mg BID chez l'adulte, réponse partielle : palier de 5 mg, prise au choix", { med: "dexedrine", dose: { am: 15, midi: 15 }, q: { rep: "part" } }, "adulte", /^Monter/, /> 15 mg le matin, 20 mg le midi/],
     ["TA 146/92 : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part" }, champs: { tas: 146, tad: 92 } }, "adulte", /^Attendre avant d'augmenter \| .*TA ou FC élevée/, /^$/],
     ["perte de poids : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part", app: "perte" } }, "enfant", /^Attendre avant d'augmenter \| .*perte de poids/, /^$/],
     ["symptômes cardiaques : l'urgence d'abord", { med: "vyvanse", dose: 30, q: { rep: "part", card: "oui" } }, "adulte", /^Régler l'urgence d'abord/, /^$/],
@@ -1932,7 +1932,7 @@ async function tdah(nav) {
     ["guanfacine 4 mg à 9 ans : maximum atteint", { med: "gxr", dose: 4, q: { rep: "part" } }, "enfant", /^Dose maximale atteinte/, /^$/],
     ["bonne réponse : garder la dose", { med: "foquest", dose: 45 }, "adulte", /^Garder la même dose/, /Poursuivre Foquest 45 mg/]]) {
     e = await et(o, age);
-    verifier("TDAH, " + nom, titre.test(e.etape) && bouton.test(e.bouton), [e.etape, e.bouton]);
+    verifier("TDAH, " + nom, titre.test(e.etape) && (bouton.test(e.bouton) || e.voies.some(v => bouton.test(v))), [e.etape, e.bouton, e.voies]);
   }
   e = await visite("eval", "adulte", { normal: true, q: { suic: "plan" } });
   verifier("TDAH, idées suicidaires avec plan : urgence en premier, et rien ne se commence", /1 866 APPELLE/.test(e.conduites[0] || "") && e.stop, e.conduites);
@@ -1964,7 +1964,7 @@ async function tdah(nav) {
   await p.click('[data-vise="gxr"]'); e = await etat();
   verifier("TDAH : choisir le médicament à ajuster ; la guanfacine en appoint s'arrête à 4 mg et garde sa prise du soir", /4 mg\/j avec les autres/.test(e.etape) && /Guanfacine XR 4 mg le soir/.test(e.bouton), [e.etape, e.bouton]);
   e = await visite("ajust", "adulte", { normal: true, meds: [["ritalin", { am: 20, midi: 10 }]], q: { rep: "part" } });
-  verifier("TDAH, prises inégales : le palier s'ajoute à la plus petite prise, sans changer les moments", /Méthylphénidate à courte action 20 mg BID/.test(e.bouton) && e.note.includes("20 mg le matin, 10 mg le midi (30 mg/j)"), [e.bouton, e.note]);
+  verifier("TDAH, prises inégales : chaque prise peut recevoir le palier, sans choix d'office", !e.bouton && ["> 20 mg BID", "> 30 mg le matin, 10 mg le midi", "> 20 mg le matin, 10 mg le midi, 5 mg en PM"].every(x => e.voies.some(v => v.includes(x))) && e.note.includes("20 mg le matin, 10 mg le midi (30 mg/j)"), [e.bouton, e.note]);
   // Essais antérieurs : produit, dose, raison.
   e = await visite("eval", "adulte", { essais: { concerta: { dose: 36, res: ["manque"] }, vyvanse: { dose: 30, res: ["ei", "f-ins", "f-app"] }, autre: { nom: "bupropion 150 mg", res: ["manque"] } } });
   verifier("TDAH, essais antérieurs : dose et raison de l'échec dans la note", e.note.includes("ESSAIS ANTÉRIEURS\n• Concerta 36 mg/j : manque d'effet\n• Vyvanse 30 mg/j : effets secondaires (perte d'appétit ou de poids, insomnie)\n• bupropion 150 mg : manque d'effet"), e.note);
@@ -1981,18 +1981,24 @@ async function tdah(nav) {
   // Prochaine étape : chaque changement proposé est un bouton qui s'écrit au plan.
   const voie = async (cle, o, age) => { const x = await visite("ajust", age, Object.assign({ normal: true }, o)), n = p.locator(`[data-voie^="${cle}"]`).first(), t = await n.count() ? await n.textContent() : ""; if (t) { await n.click(); return { t, note: (await etat()).note, avant: x }; } return { t, note: "", avant: x }; };
   let w = await voie("appoint", { med: "vyvanse", dose: 40, q: { duree: "court" } }, "adulte");
-  verifier("TDAH, Vyvanse 40 mg, effet trop court : petite dose de la même molécule en PM, écrite au plan", w.t === "Ajouter Dexedrine, comprimés 2,5 mg en PM" && w.note.endsWith("PLAN\n• Poursuivre Vyvanse 40 mg le matin\n• Débuter Dexedrine, comprimés 2,5 mg en PM"), w);
-  await p.click('[data-voie="appoint"]'); e = await etat();
+  verifier("TDAH, Vyvanse 40 mg, effet trop court : petite dose de la même molécule en PM, écrite au plan", w.t === "2,5 mg en PM" && w.avant.voies.filter(v => /^Ajouter en fin de journée : Dexedrine, comprimés > (2,5|5) mg en PM$/.test(v)).length === 2 && w.note.endsWith("PLAN\n• Poursuivre Vyvanse 40 mg le matin\n• Débuter Dexedrine, comprimés 2,5 mg en PM"), w);
+  await p.locator('[data-voie^="appoint"]').first().click(); e = await etat();
   verifier("TDAH : un second clic retire l'appoint du plan", !/PLAN/.test(e.note) && e.note === w.avant.note, e.note);
   w = await voie("longue", { med: "biphentin", dose: 20, q: { rep: "part", duree: "court" } }, "adulte");
-  verifier("TDAH, effet trop court et réponse partielle : palier, appoint et libération plus longue offerts ensemble", /^Monter au palier suivant/.test(w.avant.etape) && await p.locator('[data-voie="appoint"]').count() === 1 && /\n• Débuter (Concerta|Foquest) .*\n• Cesser Biphentin$/.test(w.note), w);
+  verifier("TDAH, effet trop court et réponse partielle : palier, appoint et libération plus longue offerts ensemble", /^Monter au palier suivant/.test(w.avant.etape) && await p.locator('[data-voie^="appoint"]').count() === 1 && /\n• Débuter (Concerta|Foquest) .*\n• Cesser Biphentin$/.test(w.note), w);
   for (const [nom, o, age] of [["TA élevée", { champs: { tas: 146, tad: 92 } }, "adulte"], ["perte de poids", { q: { app: "perte" } }, "enfant"], ["consommation problématique", { q: { cons: "prob" } }, "ado"]]) {
     w = await voie("appoint", { med: "vyvanse", dose: 40, ...o, q: { duree: "court", ...o.q } }, age); verifier("TDAH, effet trop court avec " + nom + " : aucun appoint de courte action", !w.t, w);
   }
   w = await voie("gxr", { med: "concerta", dose: 54, q: { rep: "part" } }, "enfant");
-  verifier("TDAH, Concerta au maximum à 6 à 12 ans : guanfacine en appoint, sans dépasser", /\n• Poursuivre Concerta 54 mg le matin\n• Débuter Guanfacine XR 1 mg le soir$/.test(w.note), w);
+  verifier("TDAH, Concerta au maximum à 6 à 12 ans : guanfacine en appoint, sans dépasser", /\n• Poursuivre Concerta 54 mg le matin\n• Débuter Guanfacine XR 1 mg le matin$/.test(w.note) && w.avant.voies.includes("Ajouter Guanfacine XR 1 mg > Le soir"), w);
   w = await voie("tot", { med: "foquest", dose: 45, q: { duree: "long" } }, "adulte");
-  verifier("TDAH, effet trop long : devancer la prise s'écrit au plan ; une libération plus courte est offerte", /\n• Prendre Foquest plus tôt dans la journée$/.test(w.note) && await p.locator('[data-voie^="courte"]').count() === 1, w);
+  verifier("TDAH, effet trop long : devancer la prise s'écrit au plan ; une libération plus courte est offerte", /\n• Prendre Foquest plus tôt dans la journée$/.test(w.note) && await p.locator('[data-voie^="courte"]').count() > 2, w);
+  e = await visite("ajust", "adulte", { med: "vyvanse", dose: 40, normal: true, q: { rep: "perdu" } });
+  verifier("TDAH, effet perdu : une pause plutôt qu'une hausse (CADDRA)", /pause du stimulant plutôt qu'une hausse/.test(e.etape) && e.voies.join() === " > Pause du stimulant" && /Poursuivre Vyvanse 40 mg/.test(e.bouton), [e.etape, e.voies]);
+  e = await visite("ajust", "adulte", { med: "vyvanse", dose: 40, normal: true, champs: { fc: 130, poids: 60, poids0: 66 } });
+  verifier("TDAH : aucun seuil maison pour la FC ou la perte de poids de l'adulte", !e.conduites.length, e.conduites);
+  e = await visite("ajust", "enfant", { med: "concerta", dose: 36, normal: true, q: { fcj: "haute" } });
+  verifier("TDAH : TA ou FC jugée trop élevée : guanfacine offerte de 6 à 17 ans, aucune hausse", /^Évaluer la TA et la FC/.test(e.etape) && e.voies.join() === "Agent non stimulant > Guanfacine XR 1 mg le matin (2e intention)", [e.etape, e.voies]);
   // HEADS et section confidentielle (13 à 17 ans).
   e = await visite("suivi", "enfant"); verifier("TDAH : pas d'entrevue HEADS avant 13 ans", !await p.isVisible("#grp-heads") && !await p.locator("#copier-sans").count(), e.sur);
   e = await visite("suivi", "ado", { med: "concerta", dose: 36, normal: true, q: { cons: "leg" }, c: ["tus"] });
