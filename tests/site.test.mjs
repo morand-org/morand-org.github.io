@@ -34,7 +34,7 @@ const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/lumisigouin/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/antibiotiques/", "/lumisigouin/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1834,6 +1834,38 @@ async function grossesse(nav) {
   await ctx.close();
 }
 
+/* Antibiotiques : structure des données (outils/antibiotiques/verifier.cjs), moteur sur des patients types, puis la page. */
+async function antibiotiques(nav) {
+  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/antibiotiques/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
+  verifier("Antibiotiques : données cohérentes pour tous les profils", /^37 raisons/.test(sortie) && !/ERREUR/.test(sortie), sortie.slice(0, 400));
+  const E = createRequire(import.meta.url)("../antibiotiques/moteur.js"), par = Object.fromEntries(E.RAISONS.map(r => [r.id, r]));
+  const ev = (id, x) => { const q = Object.assign(E.vide(), x); q.enf = q.age != null && q.age < 18; const r = E.evaluer(par[id], q); return { r, q, noms: r.g.filter(g => !g.replie).flatMap(g => g.opts.map(o => o.o.comp.map(c => c.m).join("+"))), ec: r.ecartes.flatMap(o => o.o.comp.map(c => c.m)) }; };
+  const S = (...a) => new Set(a); let t;
+  t = ev("bronchite", { age: 40, v: "court" }); verifier("Antibiotiques : bronchite de moins de 3 semaines, antibiotique non recommandé", t.r.b[0].n === "stop" && t.r.g[0].k === "non", t.r.b);
+  t = ev("bronchite", { age: 40, v: "long" }); verifier("Antibiotiques : toux de plus de 3 semaines, quatre options à égalité", t.r.b[0].n === "att" && t.noms.join() === "clarithro,clarithroxl,azithro,doxy" && t.r.g[0].rang === "egal", t.noms);
+  t = ev("oma", { age: 3, kg: 15, v: "ns" }); verifier("Antibiotiques : OMA, amoxicilline 90 mg/kg/jour et volume calculé", E.ligne(t.r.g[0].opts[0].o.comp[0], t.q, null, 0, null) === "Amoxicilline 250 mg/5 ml : 13,5 ml (675 mg) PO BID pendant 5 jours. Quantité : 135 ml.", E.ligne(t.r.g[0].opts[0].o.comp[0], t.q, null, 0, null));
+  t = ev("oma", { age: 10, kg: 60, v: "ns" }); verifier("Antibiotiques : dose pédiatrique plafonnée au maximum du guide", E.doseMg(t.r.g[0].opts[0].o.comp[0].ph[0], t.q, null) === 2000);
+  t = ev("oma", { age: 3, kg: 15, v: "ns", pen: "ana" }); verifier("Antibiotiques : anaphylaxie à la pénicilline, le céfuroxime passe devant et l'amoxicilline descend", t.noms[0] === "cefurox" && t.noms.at(-1) === "amox", t.noms);
+  t = ev("pharyngite", { age: 30, v: "pos", pen: "choc" }); verifier("Antibiotiques : choc avec intubation, toute pénicilline écartée", ["penv", "amox"].every(m => t.ec.includes(m)), t.ec);
+  t = ev("pharyngite", { age: 30, v: "pos" }); verifier("Antibiotiques : pharyngite, pénicilline V avant amoxicilline", t.noms.join() === "penv,amox" && t.r.g[0].rang === "ordre", t.noms);
+  t = ev("cystite", { age: 70, v: "f", cl: 25 }); verifier("Antibiotiques : clairance de 25, nitrofurantoïne écartée et doses ajustées", t.ec.includes("nitro") && t.ec.includes("nitroma") && /300 mg PO DIE/.test(E.dosage(t.r.g[1].opts.find(o => o.o.comp[0].m === "cefixime").o.comp[0], t.q)[0]), t.ec);
+  t = ev("cystite", { age: 30, v: "f", g: "t2" }); verifier("Antibiotiques : cystite de la grossesse, source hors INESSS nommée", t.r.s === "clm" && E.SRC.clm.hors && t.noms.join() === "cefadroxil,nitro,fosfo", t.noms);
+  t = ev("chlamydia", { age: 25, v: "ct", g: "t1" }); verifier("Antibiotiques : chlamydia et grossesse, azithromycine sans doxycycline", t.noms[0] === "azithro" && !t.noms.includes("doxy"), t.noms);
+  t = ev("eampoc", { age: 70, v: "fai", r: S("mac"), md: S("warf") }); verifier("Antibiotiques : macrolide récent et warfarine, les macrolides et le TMP-SMX descendent", t.noms.slice(0, 2).join() === "amox,doxy", t.noms);
+  const { ctx, p, erreurs } = await ouvrir(nav, "/antibiotiques/", { largeur: 390 });
+  await p.fill("#cherche", "bronchite > 14j"); const l = await p.locator(".res").allTextContents();
+  verifier("Antibiotiques : « bronchite > 14j » trouve la bronchite", l.length === 2 && l.every(x => x.startsWith("Bronchite")), l);
+  await p.fill("#cherche", "OMA non perforée"); await p.press("#cherche", "Enter"); await p.fill("#age", "3"); await p.fill("#poids", "15"); await p.click("[data-opt]");
+  verifier("Antibiotiques : ordonnance et note", (await p.inputValue("#ordo-txt")).startsWith("Amoxicilline 250 mg/5 ml : 13,5 ml") && /3 ans, 15 kg/.test(await p.inputValue("#note-txt")), await p.inputValue("#note-txt"));
+  await p.fill("#jours", "7"); verifier("Antibiotiques : durée modifiable, quantité recalculée", /7 jours\. Quantité : 189 ml/.test(await p.inputValue("#ordo-txt")), await p.inputValue("#ordo-txt"));
+  await p.selectOption("#pen", "choc"); verifier("Antibiotiques : une option écartée retire l'ordonnance", await p.isHidden("#ordo") && /Amoxicilline/.test(await p.textContent(".ecartees")));
+  let casse = [];
+  for (const r of E.RAISONS) { await p.goto(BASE + "/antibiotiques/#" + r.id); for (const b of await p.locator("#var .pil").all()) { await b.click(); if (!(await p.textContent("#sortie")).trim() || /undefined|NaN|null/.test(await p.textContent("#sortie"))) casse.push(r.id); } }
+  verifier("Antibiotiques : chaque raison et chaque variante s'affichent", !casse.length, casse);
+  verifier("Antibiotiques : aucun débordement à 390 px, aucune erreur, page non indexée", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && !erreurs.length && lire("antibiotiques/index.html").includes('content="noindex, nofollow"'), erreurs);
+  await ctx.close();
+}
+
 /* Suivi du TDAH : critères du DSM-5 selon l'âge, conduites, options de médication classées (outils/tdah/data.py → donnees.js), prochaine
    étape de dose et note. Les doses de départ et maximales sont recopiées ici du tableau CADDRA de mai 2026 : un écart doit faire échouer. */
 const donneesTDAH = () => JSON.parse(lire("tdah/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.TDAH = /, "").replace(/;\s*$/, ""));
@@ -2900,9 +2932,9 @@ function fichiers() {
   verifier("Comparateurs : la section « Méthode et limites » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode et limites</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : neuf outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 9 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
-    && lire("guides/aide-decision/index.html").includes('href="/grossesse/"') && lire("guides/aide-decision/index.html").includes('href="/tdah/"')
+  verifier("Aide à la décision : dix outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH, antibiotiques), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 10 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
+    && lire("guides/aide-decision/index.html").includes('href="/grossesse/"') && lire("guides/aide-decision/index.html").includes('href="/tdah/"') && lire("guides/aide-decision/index.html").includes('href="/antibiotiques/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
   {
     // Cartes courtes : chiffre romain (I. à IX.) et domaine, sans icône ; titre et « Ouvrir l'outil » vers le même outil, but en une
@@ -2915,9 +2947,10 @@ function fichiers() {
       no: (c.match(/<div class="haut"><span class="no" aria-hidden="true">([IVX]+)\.<\/span>/) || [])[1], sansIcone: !/<svg|class="ico"/.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
       info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c)
         // Le TDAH n'a pas de guide maison : son « i » mène aux lignes directrices.
-        || (c.includes('href="/tdah/"') && /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+\.pdf" type="application\/pdf">Lignes directrices CADDRA \(PDF\)<\/a><\/p>/.test(c)) }));
-    verifier("Aide à la décision : cartes courtes (chiffre romain I à IX sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 9 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII,VIII,IX"
+        || (c.includes('href="/tdah/"') && /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+\.pdf" type="application\/pdf">Lignes directrices CADDRA \(PDF\)<\/a><\/p>/.test(c))
+        || (c.includes('href="/antibiotiques/"') && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/www\.inesss\.qc\.ca\/[^"]+\.pdf" type="application\/pdf">/.test(c)) }));
+    verifier("Aide à la décision : cartes courtes (chiffre romain I à X sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
+      lues.length === 10 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII,VIII,IX,X"
       && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
       && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }
@@ -3319,7 +3352,7 @@ async function lumisigouin(nav) {
   verifier("Lumisigouin : aucune erreur", !erreurs.length, erreurs); await ctx.close();
 }
 
-const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, sombre };
+const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

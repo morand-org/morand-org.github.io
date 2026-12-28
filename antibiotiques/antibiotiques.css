@@ -1,0 +1,82 @@
+/* Antibiotiques courants : complète /antidepresseurs/choix/choix.css. */
+.cherche { width: 100%; min-height: 50px; margin: 12px 0 0; padding: 0 16px; border: 1px solid var(--encre); border-radius: 14px; background: var(--carte); color: var(--encre); font: 400 1.15rem/1.2 var(--serif); }
+.cherche::placeholder { color: var(--discret); }
+.fam { margin: 18px 0 0; }
+.fam h3, .lbl { margin: 0 0 8px; font: 500 10px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.choix[hidden] { display: none; }
+.choix .lbl { margin: 0 4px 0 0; }
+.grp legend + .choix, .grp legend + .champs { padding-top: 12px; }
+#prec { margin-top: 10px; }
+.pil { min-height: 38px; padding: 7px 14px; border: 1px solid var(--filet); border-radius: 19px; background: var(--carte); color: var(--encre); font: 400 .88rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.pil:hover { border-color: var(--or); }
+.pil.on { border-color: var(--encre); background: var(--encre); color: var(--papier); }
+@media (pointer: coarse) { .pil { min-height: 44px; border-radius: 22px; } }
+.trouve { display: grid; margin-top: 10px; border-top: 1px solid var(--filet); }
+.res { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; min-height: 48px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--filet); background: none; color: var(--encre); font: 400 .92rem/1.35 var(--sans); text-align: left; cursor: pointer; }
+.res b { font: 400 1.12rem/1.25 var(--serif); }
+.res span { color: var(--encre-2); }
+.res:hover b { color: var(--or-texte); }
+.raison-c { display: flex; align-items: baseline; gap: 14px; margin: 14px 0 12px; }
+.raison-c h3 { flex: 1; margin: 0; font: 400 1.5rem/1.15 var(--serif); }
+#raison-choisie[hidden], #etape-raison[hidden] { display: none; }
+.lien { padding: 8px 0; border: 0; background: none; color: var(--or-texte); font: 500 .86rem/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.champs { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; }
+.champ { display: grid; gap: 6px; font: 500 10px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--discret); }
+.champ .duo { display: flex; gap: 6px; }
+.champ :is(input, select), .large { min-height: 44px; padding: 0 12px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte); color: var(--encre); font: 400 1rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; }
+.champ input { width: 92px; }
+.large { width: 100%; }
+.grp legend + .large { margin-top: 12px; }
+.sous { margin: 14px 0 8px; font: 500 .84rem/1.4 var(--sans); color: var(--encre-2); }
+.mini { margin: 8px 0 0; font-size: .86rem; color: var(--encre-2); }
+.calc { margin: 12px 0 0; }
+.calc .champs { padding: 10px 0; }
+.ban { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--or); border-radius: 0 12px 12px 0; background: var(--beige); font-size: .94rem; line-height: 1.45; }
+.b-stop { border-left-color: var(--alerte); background: var(--alerte-fond); color: var(--alerte); font-weight: 600; }
+.b-att { border-left-color: var(--jaune); background: var(--jaune-fond); font-weight: 500; }
+.rgr { margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--encre); }
+.gt { margin: 0 0 4px; font: 400 1.3rem/1.2 var(--serif); }
+summary.gt { min-height: 34px; padding: 4px 0; list-style: none; font: 400 1.16rem/1.25 var(--serif); }
+summary.gt::-webkit-details-marker { display: none; }
+summary.gt::after { content: " ▾"; color: var(--or-texte); font-size: .8em; }
+details[open] > summary.gt::after { content: " ▴"; }
+.intro-r { margin: 0 0 10px; font: italic 400 .95rem/1.45 var(--serif); color: var(--encre-2); }
+.atb { margin: 0 0 12px; }
+.atb .tete-carte h3 { font-size: 1.35rem; line-height: 1.15; }
+.atb .rang { min-width: 0; }
+.atb .rang:empty { display: none; }
+.atb .rang:empty + h3 { grid-column: 1 / 3; }
+.atb .poso { margin: 12px 0 8px; }
+.atb .poso b { font-weight: 600; }
+.atb .choix, .atb .note-r { margin: 10px 0; }
+.calc-d { color: var(--or-texte); font-weight: 600; }
+#grp-terrain[hidden], #grp-medic[hidden] { display: none; }
+.pt { color: var(--discret); }
+.rein { color: var(--jaune); font-weight: 600; }
+.choisie { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+.n-nec .tete-carte h3, .n-prec .tete-carte h3 { color: var(--encre-2); }
+.motifs { list-style: none; margin: 8px 0 0; padding: 0; font-size: .87rem; }
+.motifs li { padding: 5px 0 5px 12px; border-left: 2px solid var(--filet); margin: 4px 0; }
+.m-prec, .m-nec { border-left-color: var(--jaune) !important; }
+.m-ci { border-left-color: var(--alerte) !important; }
+.src { color: var(--discret); font-size: .8rem; text-underline-offset: 2px; }
+a.src:hover { color: var(--or-texte); }
+.hors { padding: 2px 7px; border-radius: 999px; background: var(--jaune-fond); color: var(--jaune); font: 600 9.5px/1.5 var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.suite h3 { margin: 24px 0 4px; padding-top: 10px; border-top: 1px solid var(--encre); font: 400 1.3rem/1.2 var(--serif); }
+.suite ul { margin: 6px 0 0; padding-left: 18px; font-size: .92rem; }
+.suite li { margin: 5px 0; }
+.source-g { margin: 18px 0 0; font-size: .84rem; color: var(--encre-2); }
+.source-g .src { font-size: .84rem; }
+.ordo { margin: 14px 0 6px; padding: 16px; border: 1px solid var(--or); border-radius: 16px; background: var(--carte); }
+.ordo[hidden] { display: none; }
+.ordo label { display: block; font: 500 10px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte); }
+.ordo textarea { display: block; width: 100%; min-height: 48px; margin: 6px 0 8px; padding: 10px 12px; border: 1px solid var(--filet); border-radius: 10px; background: var(--papier); color: var(--encre); font: 400 .95rem/1.5 var(--sans); resize: vertical; }
+.ordo .bas { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 14px; }
+.ordo .bas:last-child { margin-bottom: 0; }
+.ordo .bas label { display: flex; align-items: center; gap: 8px; }
+.ordo .bas label[hidden] { display: none; }
+.ordo .bas input { width: 64px; min-height: 40px; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--papier); color: var(--encre); font: 400 1rem/1 var(--serif); }
+.copier { min-height: 42px; padding: 0 18px; border: 1px solid var(--encre); border-radius: 999px; background: var(--encre); color: var(--papier); font: 500 .86rem/1 var(--sans); cursor: pointer; }
+.copier:hover { background: var(--or-texte); border-color: var(--or-texte); }
+@media (max-width: 480px) { .atb .poso { grid-template-columns: minmax(0, 1fr); gap: 2px; } .atb .poso dd { margin-bottom: 8px; } }
