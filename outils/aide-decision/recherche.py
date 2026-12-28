@@ -25,6 +25,7 @@ SUJETS = {
     "/contraception/choix/": "contraception contraceptif contraceptive pilule stérilet DIU implant timbre anneau injection COC",
     "/bilan/": "bilan périodique santé prévention préventif dépistage annuel examen vaccins vaccination",
     "/grossesse/": "suivi de grossesse grossesse enceinte prénatal prénatale obstétrique périnatal DPA DDM post-partum",
+    "/tdah/": "TDAH TDA ADHD trouble déficit attention hyperactivité impulsivité stimulant psychostimulant non-stimulant CADDRA DSM ritalin strattera intuniv",
 }
 VIDES = {"de", "du", "des", "la", "le", "les", "et", "ou", "si", "au", "aux", "en", "un", "une", "par", "pas", "pour", "sur", "chez", "dans", "avec", "sans",
          "dose", "doses", "faible", "generique", "generiques", "produit", "naturel", "inj", "mg", "ee", "xr", "er", "sr", "xl", "ir", "cr", "iv", "ans", "an", "ne",
@@ -51,6 +52,8 @@ def contenu(u):
         return " ".join(r["titre"] for r in donnees("bilan/donnees.js")["regles"])
     if u == "/grossesse/":
         return " ".join(r["titre"] for r in donnees("grossesse/donnees.js")["items"])
+    if u == "/tdah/":
+        return " ".join(f"{m['nom']} {m['dci']}" for m in donnees("tdah/donnees.js")["meds"])
     cols = runpy.run_path(os.path.join(R, "outils", u.strip("/").split("/")[0], "data.py"))["COLS"]
     return " ".join(f"{c['dci']} {c['marque']}" for c in cols)
 

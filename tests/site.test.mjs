@@ -34,7 +34,7 @@ const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/lumisigouin/"];
+const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/lumisigouin/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1818,6 +1818,7 @@ async function grossesse(nav) {
   verifier("Grossesse, post-partum après un diabète gestationnel : HGOP 75 g, contraception, acide folique pendant l'allaitement; questions du post-partum",
     e.sur === "Post-partum" && a(e, "HGOP 75 g entre 6 sem et 6 mois post-partum") && a(e, "Contraception") && a(e, "Acide folique 0,4 mg et multivitamine pendant l'allaitement")
     && e.questions.join(",") === "humeur,pp_saign,pp_allait_q" && /^Visite post-partum\./.test(e.note), e);
+  await p.fill("#tas", "118"); // Un nombre tapé juste avant le clic : le clic ne doit pas être perdu.
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   await p.click("#copier"); await p.waitForTimeout(200);
   const copie = await p.evaluate(() => navigator.clipboard.readText());
@@ -1830,6 +1831,121 @@ async function grossesse(nav) {
   verifier("Grossesse : carte dans l'aide à la décision, avec l'outil et le guide PDF",
     hub.includes('href="/grossesse/"') && hub.includes('href="/grossesse/guide-grossesse-2026.pdf"') && fs.existsSync(path.join(RACINE, "grossesse/guide-grossesse-2026.pdf")));
   verifier("Grossesse, outil : aucune erreur de script", erreurs.length === 0, erreurs);
+  await ctx.close();
+}
+
+/* Suivi du TDAH : critères du DSM-5 selon l'âge, conduites, options de médication classées (outils/tdah/data.py → donnees.js), prochaine
+   étape de dose et note. Les doses de départ et maximales sont recopiées ici du tableau CADDRA de mai 2026 : un écart doit faire échouer. */
+const donneesTDAH = () => JSON.parse(lire("tdah/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.TDAH = /, "").replace(/;\s*$/, ""));
+async function tdah(nav) {
+  const D = donneesTDAH();
+  // Tableau CADDRA, mai 2026 : [intention enfant, ado, adulte], maximum en mg par jour [enfant, ado, adulte].
+  const CADDRA = { adderall: [[1, 1, 1], [30, 30, 30]], dyanavel: [[1, 2, 1], [20, 20, 20]], vyvanse: [[1, 1, 1], [60, 60, 60]], spansule: [[2, 2, 2], [30, 30, 50]], dexedrine: [[2, 2, 2], [30, 30, 50]],
+    biphentin: [[1, 1, 1], [60, 60, 80]], concerta: [[1, 1, 1], [54, 54, 72]], foquest: [[1, 1, 1], [70, 70, 100]], jornay: [[1, 2, 2], [100, 100, 100]], quillivant: [[1, 2, 2], [60, 60, 60]],
+    ritalin: [[2, 2, 2], [60, 60, 60]], atx: [[2, 2, 2], [100, 100, 100]], gxr: [[2, 2, 3], [4, 7, 4]] };
+  const G = ["enfant", "ado", "adulte"];
+  verifier("TDAH, données : intentions et maximums identiques au tableau CADDRA de mai 2026 (13 médicaments, 3 groupes d'âge)",
+    D.meds.length === 13 && D.meds.every(m => CADDRA[m.id] && G.every((g, i) => m.intention[g] === CADDRA[m.id][0][i] && m.max[g] === CADDRA[m.id][1][i])), D.meds.filter(m => !CADDRA[m.id]).map(m => m.id));
+  verifier("TDAH, données : chaque source a un lien https ; chaque règle, conduite et élément cite une source connue",
+    Object.values(D.sources).every(s => /^https:\/\//.test(s[1])) && D.regles.every(r => r.src.length && r.src.every(k => D.sources[k])) && D.items.every(i => i[7].length && i[7].every(k => D.sources[k]))
+    && D.questions.every(q => Object.values(q.conduites).flat().every(c => c.src.length && c.src.every(k => D.sources[k]))) && Object.values(D.examen).every(c => c.src.every(k => D.sources[k])));
+  const { ctx, p, erreurs } = await ouvrir(nav, "/tdah/", { largeur: 390 });
+  const etat = () => p.evaluate(() => {
+    const t = (n, s) => (n.querySelector(s) || {}).textContent || "", g = {};
+    let c = "";
+    document.querySelectorAll(".bloc.options .st-g, .bloc.options .item.med").forEach(n => { if (n.matches(".st-g")) g[c = n.textContent] = []; else g[c].push(n.querySelector(".ti").textContent); });
+    return { g, un: g["1re intention"] || [], deux: g["2e intention"] || [], ecarte: g["Écartés pour ce patient"] || [], sur: document.getElementById("sur").textContent, vide: t(document, "#sortie .vide"),
+      dsm: t(document, ".dsm-e"), etape: t(document, ".etape-t") + " | " + t(document, ".etape-c .txt"), bouton: t(document, ".etape-c .retenir"), stop: !!document.querySelector(".note-r.stop"),
+      conduites: [...document.querySelectorAll(".bloc.conduite .alerte")].map(a => t(a, ".niv") + " | " + t(a, ".quoi") + " | " + t(a, ".txt")), questions: [...document.querySelectorAll(".q[data-q]:not([hidden])")].filter(q => !q.closest("fieldset[hidden]")).map(q => q.dataset.q),
+      doses: [...document.querySelectorAll("#plan-dose option")].map(o => o.textContent), note: (document.getElementById("note-texte") || {}).value || "",
+      sources: [...document.querySelectorAll(".item, .alerte")].every(li => li.querySelectorAll(".src a[href^='https://']").length > 0), deborde: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const visite = async (type, age, { ans, med, dose, q = {}, c = [], d = [], essais = {}, champs = {}, radios = {}, normal } = {}) => {
+    await p.click("button[type=reset]"); await p.waitForTimeout(40);
+    if (type) await p.check(`input[name="type"][value="${type}"]`);
+    if (age) await p.check(`input[name="age"][value="${age}"]`);
+    if (ans) await p.fill("#ans", String(ans));
+    if (med) { await p.selectOption("#act", med); if (dose) await p.selectOption("#act-dose", String(dose)); }
+    if (normal) await p.click("#normal");
+    for (const k in q) await p.check(`input[name="q_${k}"][value="${q[k]}"]`);
+    for (const k of c) await p.check(`input[name="c"][value="${k}"]`);
+    for (const k of d) await p.check(`input[name="d"][value="${k}"]`);
+    for (const k in essais) await p.check(`input[name="e_${k}"][value="${essais[k]}"]`);
+    for (const k in radios) await p.check(`input[name="${k}"][value="${radios[k]}"]`);
+    for (const k in champs) await p.fill("#" + k, String(champs[k]));
+    await p.waitForTimeout(60); return etat();
+  };
+  const CR = ["cr_debut", "cr_duree", "cr_ctx", "cr_fct", "cr_autre"], I5 = ["i1", "i2", "i4", "i5", "i8"];
+  let e = await etat();
+  verifier("TDAH : au départ, l'outil demande la visite et l'âge", /type de visite et l'âge/.test(e.vide) && !e.un.length, e.vide);
+  e = await visite("eval", null, { ans: 4 });
+  verifier("TDAH, 4 ans : aucun médicament ni note, mesures psychosociales d'abord", e.sur === "Moins de 6 ans" && !e.un.length && !e.note && await p.locator(".bloc.petit .alerte").count() === 3, e);
+  e = await visite("eval", null, { ans: 9, d: [...I5, ...CR] });
+  verifier("TDAH, 9 ans : 5 symptômes d'inattention sous le seuil de 6", /sous le seuil/.test(e.dsm), e.dsm);
+  await p.check('input[name="d"][value="i9"]'); e = await etat();
+  verifier("TDAH, 9 ans : 6 symptômes et critères B à E → présentation inattentive prédominante", /remplis : présentation inattentive prédominante/.test(e.dsm), e.dsm);
+  verifier("TDAH, 6 à 12 ans : 1re intention = les 8 stimulants à longue action approuvés pour l'âge", e.un.slice().sort().join() === "Adderall XR,Biphentin,Concerta,Dyanavel XR,Foquest,Jornay PM,Quillivant ER,Vyvanse" && e.deux.includes("Atomoxétine") && e.deux.includes("Guanfacine XR"), e.g);
+  verifier("TDAH : chaque ligne a au moins une source (lien https), sans défilement horizontal à 390 px", e.sources && !e.deborde, e.deborde);
+  e = await visite("eval", null, { ans: 17, d: [...I5, ...CR] });
+  verifier("TDAH, 17 ans : 5 symptômes suffisent ; Dyanavel, Jornay et Quillivant passent en 2e intention", /remplis/.test(e.dsm) && e.un.slice().sort().join() === "Adderall XR,Biphentin,Concerta,Foquest,Vyvanse" && ["Dyanavel XR", "Jornay PM", "Quillivant ER"].every(x => e.deux.includes(x)), e);
+  e = await visite("eval", "adulte");
+  verifier("TDAH, adulte : Dyanavel en 1re intention, guanfacine hors indication", e.un.includes("Dyanavel XR") && (e.g["Hors indication, avis spécialisé"] || []).join() === "Guanfacine XR", e.g);
+  const STIM = ["Adderall XR", "Biphentin", "Concerta", "Dexedrine Spansule", "Dexedrine, comprimés", "Dyanavel XR", "Foquest", "Jornay PM", "Méthylphénidate à courte action", "Quillivant ER", "Vyvanse"];
+  for (const [k, attendus] of [["imao", [...STIM, "Atomoxétine"]], ["glau", [...STIM, "Atomoxétine"]], ["thyr", [...STIM, "Atomoxétine"]], ["pheo", [...STIM, "Atomoxétine"]], ["hta", [...STIM, "Atomoxétine"]], ["cardio", [...STIM, "Atomoxétine"]], ["psych", STIM], ["inobs", ["Guanfacine XR"]]]) {
+    e = await visite("eval", "ado", { c: [k] });
+    verifier(`TDAH, contre-indication « ${D.court[k]} » : les bons médicaments sont écartés`, e.ecarte.slice().sort().join() === attendus.slice().sort().join(), e.ecarte);
+  }
+  e = await visite("eval", "adulte", { c: ["tics", "anx"] });
+  verifier("TDAH : tics et anxiété n'écartent aucun stimulant (CADDRA)", !e.ecarte.length, e.ecarte);
+  e = await visite("eval", "enfant", { radios: { avale: "non" } });
+  verifier("TDAH : ne peut avaler un comprimé entier → Concerta, atomoxétine et guanfacine écartés", e.ecarte.slice().sort().join() === "Atomoxétine,Concerta,Guanfacine XR", e.ecarte);
+  e = await visite("ajust", "adulte", { essais: { mph: "ech" } });
+  verifier("TDAH, échec du méthylphénidate : les amphétamines à longue action restent seules en 1re intention", e.un.slice().sort().join() === "Adderall XR,Dyanavel XR,Vyvanse", e.g);
+  // Prochaine étape
+  const et = async (o, age = "adulte") => { const x = await visite("ajust", age, Object.assign({ normal: true }, o)); return x; };
+  e = await et({ med: "concerta", dose: 36, q: { rep: "part" } });
+  verifier("TDAH, Concerta 36 mg, réponse partielle : monter à 54 mg", /^Monter au palier suivant/.test(e.etape) && /Concerta 54 mg/.test(e.bouton), e);
+  await p.click(".etape-c .retenir"); await p.click('[data-imp="partiel"]'); await p.click('[data-rv="4 sem"]'); e = await etat();
+  verifier("TDAH : la dose retenue s'écrit au plan de la note", /\nImpression : TDAH partiellement maîtrisé\.\nPlan : augmenter Concerta à 54 mg le matin ; RV 4 sem\.$/.test(e.note), e.note);
+  verifier("TDAH : la liste des doses s'arrête au maximum de l'âge", e.doses[e.doses.length - 1].startsWith("72 mg"), e.doses);
+  for (const [nom, o, age, titre, bouton] of [
+    ["Concerta 54 mg à 10 ans, réponse nulle : maximum atteint", { med: "concerta", dose: 54, q: { rep: "nul" } }, "enfant", /^Dose maximale atteinte/, /^$/],
+    ["Concerta 72 mg à 15 ans : dose au-delà du maximum", { med: "concerta", dose: 72 }, "ado", /^Dose au-delà du maximum/, /54 mg/],
+    ["Vyvanse 30 mg, bonne réponse, effets limitants : réduire", { med: "vyvanse", dose: 30, q: { ei: "lim" } }, "adulte", /^Réduire la dose/, /Vyvanse 20 mg/],
+    ["Vyvanse 30 mg, réponse nulle, effets limitants : changer d'agent", { med: "vyvanse", dose: 30, q: { ei: "lim", rep: "nul" } }, "adulte", /^Changer d'agent/, /./],
+    ["Dexedrine 15 mg BID chez l'adulte, réponse partielle : palier de 5 mg", { med: "dexedrine", dose: 30, q: { rep: "part" } }, "adulte", /^Monter/, /17,5 mg BID/],
+    ["TA 146/92 : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part" }, champs: { tas: 146, tad: 92 } }, "adulte", /^Attendre avant d'augmenter \| .*TA ou FC élevée/, /^$/],
+    ["perte de poids : pas de palier de plus", { med: "vyvanse", dose: 30, q: { rep: "part", app: "perte" } }, "enfant", /^Attendre avant d'augmenter \| .*perte de poids/, /^$/],
+    ["symptômes cardiaques : l'urgence d'abord", { med: "vyvanse", dose: 30, q: { rep: "part", card: "oui" } }, "adulte", /^Régler l'urgence d'abord/, /^$/],
+    ["traitement actuel contre-indiqué : le revoir, jamais le poursuivre", { med: "vyvanse", dose: 30, c: ["imao"] }, "adulte", /^Revoir le traitement actuel \| .*IMAO/, /^$/],
+    ["atomoxétine 25 mg à 40 kg : palier de 40 mg", { med: "atx", dose: 25, q: { rep: "part" }, champs: { poids: 40 } }, "enfant", /^Monter/, /40 mg/],
+    ["atomoxétine 25 mg sans poids : demander le poids", { med: "atx", dose: 25, q: { rep: "part" } }, "enfant", /^Entrer le poids/, /^$/],
+    ["guanfacine 4 mg à 9 ans : maximum atteint", { med: "gxr", dose: 4, q: { rep: "part" } }, "enfant", /^Dose maximale atteinte/, /^$/],
+    ["bonne réponse : garder la dose", { med: "foquest", dose: 45 }, "adulte", /^Garder la même dose/, /Poursuivre Foquest 45 mg/]]) {
+    e = await et(o, age);
+    verifier("TDAH, " + nom, titre.test(e.etape) && bouton.test(e.bouton), [e.etape, e.bouton]);
+  }
+  e = await visite("eval", "adulte", { normal: true, q: { suic: "plan" } });
+  verifier("TDAH, idées suicidaires avec plan : urgence en premier, et rien ne se commence", /1 866 APPELLE/.test(e.conduites[0] || "") && e.stop, e.conduites);
+  e = await visite("eval", "ado", { champs: { tas: 134, tad: 80 } });
+  verifier("TDAH, 13 à 17 ans, TA 134/80 : au-dessus de 130/85, rien ne se commence", /^Avant de poursuivre \| TA 134\/80/.test(e.conduites[0] || "") && e.stop, e.conduites);
+  // Aucune option ni dose retenue ne dépasse le maximum, à tous les âges.
+  const trop = [];
+  for (const g of G) for (const m of D.meds) {
+    await visite("eval", g, m.id === "atx" ? { champs: { poids: 40 } } : {});
+    await p.click(`.retenir[data-med="${m.id}"]`); await p.waitForTimeout(20);
+    const v = await p.evaluate(() => [...document.querySelectorAll("#plan-dose option")].map(o => +o.value));
+    if (!v.length || v.some(x => x > (m.id === "atx" ? 56 : CADDRA[m.id][1][G.indexOf(g)]) + 1e-6)) trop.push([g, m.id, v]);
+  }
+  verifier("TDAH : aucune dose offerte ne dépasse le maximum (13 médicaments, 3 groupes d'âge)", !trop.length, trop);
+  e = await visite("suivi", "enfant");
+  verifier("TDAH : pas de question de conduite automobile, de consommation ni de grossesse chez l'enfant", !e.questions.some(q => ["cond", "cons", "gros", "det"].includes(q)) && e.questions.includes("app"), e.questions);
+  e = await visite("eval", null, { ans: 9, normal: true, champs: { tas: 104, tad: 62, fc: 84, poids: 28, taille: 133 } });
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  await p.click("#copier"); await p.waitForTimeout(200);
+  const copie = await p.evaluate(() => navigator.clipboard.readText());
+  verifier("TDAH : « Copier la note » copie la note (âge, réponses, examen, IMC)", copie === (await etat()).note && /^Évaluation TDAH : 9 ans\.\nFonctionnement bon, sommeil bon, pas de sx cardiaques[\s\S]*\nTA 104\/62, FC 84, poids 28 kg, taille 133 cm, IMC 15,8\.$/.test(copie), copie);
+  verifier("TDAH : aucune erreur de script, page non indexée", erreurs.length === 0 && lire("tdah/index.html").includes('content="noindex, nofollow"'), erreurs);
   await ctx.close();
 }
 
@@ -2691,12 +2807,12 @@ function fichiers() {
   verifier("Comparateurs : la section « Méthode et limites » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode et limites</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : huit outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 8 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
-    && lire("guides/aide-decision/index.html").includes('href="/grossesse/"')
+  verifier("Aide à la décision : neuf outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 9 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
+    && lire("guides/aide-decision/index.html").includes('href="/grossesse/"') && lire("guides/aide-decision/index.html").includes('href="/tdah/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
   {
-    // Cartes courtes : chiffre romain (I. à VIII.) et domaine, sans icône ; titre et « Ouvrir l'outil » vers le même outil, but en une
+    // Cartes courtes : chiffre romain (I. à IX.) et domaine, sans icône ; titre et « Ouvrir l'outil » vers le même outil, but en une
     // ligne, deux chiffres, révision ; le détail (description, auteur, tableau, guide PDF) replié derrière le « i ».
     const aideHtml = lire("guides/aide-decision/index.html");
     const cartes = aideHtml.split('<li class="carte">').slice(1).map(c => c.slice(0, c.indexOf("\n</li>")));
@@ -2704,9 +2820,11 @@ function fichiers() {
       outil: (c.match(/<h3><a href="([^"]+)">/) || [])[1], ouvrir: (c.match(/<a class="ouvrir" href="([^"]+)">Ouvrir l'outil/) || [])[1],
       but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), chiffres: /<p class="chiffres">[^<·]+ · [^<·]+<\/p>/.test(c),
       no: (c.match(/<div class="haut"><span class="no" aria-hidden="true">([IVX]+)\.<\/span>/) || [])[1], sansIcone: !/<svg|class="ico"/.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
-      info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c) }));
-    verifier("Aide à la décision : cartes courtes (chiffre romain I à VIII sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 8 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII,VIII"
+      info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c)
+        // Le TDAH n'a pas de guide maison : son « i » mène aux lignes directrices.
+        || (c.includes('href="/tdah/"') && /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+\.pdf" type="application\/pdf">Lignes directrices CADDRA \(PDF\)<\/a><\/p>/.test(c)) }));
+    verifier("Aide à la décision : cartes courtes (chiffre romain I à IX sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
+      lues.length === 9 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII,VIII,IX"
       && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
       && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }
@@ -3108,7 +3226,7 @@ async function lumisigouin(nav) {
   verifier("Lumisigouin : aucune erreur", !erreurs.length, erreurs); await ctx.close();
 }
 
-const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, sombre };
+const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

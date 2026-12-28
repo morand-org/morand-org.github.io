@@ -543,7 +543,9 @@
     new IntersectionObserver(e => { resultatsVisibles = e[0].isIntersecting; voir.hidden = !aResultat || resultatsVisibles; }).observe(resultats);
   }
 
+  // Les champs numériques sont suivis par « input » : les relire au « change » referait le bilan pendant le clic qui suit, et le clic serait perdu.
   form.addEventListener("change", e => {
+    if (e.target.type === "number" || e.target.type === "date") return;
     if (e.target.name === "type") typeChoisi = true;
     afficher();
   });
