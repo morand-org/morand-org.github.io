@@ -3,6 +3,8 @@
 Doses et intentions : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Conduites : lignes directrices CADDRA 4.1,
 outil de l'INESSS (2024), modules PABP. Après un changement : sh outils/tdah/construire.sh, puis les tests (scénario tdah)."""
 
+import plus
+
 MAJ = "Décembre 2026"
 LD = "https://adhdlearn.caddra.ca/wp-content/uploads/2022/08/Canadian-ADHD-Practice-Guidelines-French-4.1_Final_6_1_21.pdf"
 INESSS = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/ServicesSociaux/INESSS_TDAH_Outil_Prise_en_charge.pdf"
@@ -58,6 +60,10 @@ LIENS_ECHELLES = [("ASRS (Harvard et OMS)", "https://www.hcp.med.harvard.edu/ncs
 
 
 # ---------------------------------------------------------------- questions et conduites
+SOURCES.update(plus.SOURCES)
+HEADS, HEADS_AIDE, MESURES, DOCS, RESSOURCES = plus.HEADS, plus.HEADS_AIDE, plus.MESURES, plus.DOCS, plus.RESSOURCES
+
+
 def c(niveau, texte, *src, ages=None, meds=None):
     d = {"niveau": niveau, "texte": texte, "src": list(src)}
     if ages:
@@ -77,9 +83,9 @@ QUESTIONS = [
          conduites={
              "part": [c("traiter", "Revoir l'observance, l'heure de prise et les objectifs, puis monter au palier suivant si le médicament est toléré.", "ld")],
              "nul": [c("traiter", "Monter jusqu'à la dose optimale ou au maximum toléré. Sans effet : passer à l'autre classe de stimulants avant la 2e intention. Revoir aussi le diagnostic et les comorbidités.", "ld")],
-             "perdu": [c("traiter", "Chercher un nouveau stresseur, un trouble du sommeil ou de l'humeur, la consommation, une mauvaise observance ou un changement de générique avant de modifier la dose.", "ld")]}),
+             "perdu": [c("traiter", "Chercher une nouvelle condition, une mauvaise observance ou un changement de générique. Dose auparavant efficace : une pause du stimulant est conseillée plutôt qu'une hausse.", "ld")]}),
     dict(id="ei", types=TS, ages=A3, lib="Effets indésirables", opts=[("non", "Aucun", "pas d'EI", 0), ("leg", "Tolérables", "EI tolérables", 0), ("lim", "Limitants", "EI limitants", 1)],
-         conduites={"lim": [c("traiter", "Ne pas augmenter la dose. Revenir au palier précédent, changer l'heure ou la libération, ou passer à une autre classe.", "ld")]}),
+         conduites={"lim": [c("traiter", "Effets plus que légers ou à risque : passer à une autre classe. Effets légers ou liés à la libération : même molécule, autre libération. La dose peut aussi être réduite.", "ld")]}),
     dict(id="fct", types=T3, ages=A3, lib="Fonctionnement (école, travail, relations)", opts=[("bon", "Bon", "fonctionnement bon", 0), ("diff", "Difficile", "fonctionnement atteint", 1)],
          conduites={"diff": [c("traiter", "Préciser un ou deux objectifs mesurables. Enfant et adolescent : entraînement aux habiletés parentales, mesures à l'école, plan d'intervention.", "ld", "inesss", ages=["enfant", "ado"]),
                              c("traiter", "Préciser un ou deux objectifs mesurables. Psychoéducation, TCC en appoint, mesures d'adaptation au travail ou aux études.", "ld", "pabpa", ages=["adulte"])]}),
@@ -98,16 +104,16 @@ QUESTIONS = [
     dict(id="som", types=T3, ages=A3, lib="Sommeil", opts=[("bon", "Bon", "sommeil bon", 0), ("ins", "Insomnie", "insomnie", 1), ("somn", "Somnolence", "somnolence", 1), ("ronf", "Ronflements", "ronflements", 1)],
          conduites={
              "ins": [c("traiter", "Hygiène du sommeil. Sous stimulant : prise plus tôt, libération plus courte ou autre agent. Vérifier si l'insomnie précédait le traitement.", "ld")],
-             "somn": [c("traiter", "Guanfacine : fréquente au début de la titration. Prise le soir, montée plus lente, prudence au volant.", "ld", "m_gxr", meds=["gxr"]),
-                      c("traiter", "Chercher un manque de sommeil, une apnée, un médicament sédatif ou une dose trop élevée.", "ld")],
+             "somn": [c("traiter", "Guanfacine : fréquente au début et aux changements de dose. Elle se prend le matin ou le soir ; la fractionner réduit parfois les effets indésirables. Prudence au volant.", "ld", "m_gxr", meds=["gxr"]),
+                      c("traiter", "Chercher un trouble du sommeil, une apnée ou un médicament sédatif.", "ld")],
              "ronf": [c("traiter", "Chercher une apnée du sommeil : elle peut imiter ou aggraver le TDAH.", "ld")]}),
     dict(id="hum", types=TS, ages=A3, lib="Humeur sous traitement", opts=[("ok", "Stable", "humeur stable", 0), ("reb", "Irritable en fin d'effet", "rebond en fin de journée", 1), ("plat", "Éteint, trop concentré", "émoussement", 1), ("trist", "Triste ou anxieux", "tristesse ou anxiété", 1)],
          conduites={
              "reb": [c("traiter", "Effet de rebond : libération plus longue, ou petite dose à courte action avant la fin de l'effet. Offrir une collation.", "ld", meds=STIM), c("traiter", "Situer l'irritabilité par rapport à la prise et chercher une autre cause.", "ld", meds=["atx", "gxr"])],
-             "plat": [c("traiter", "Signe d'une dose trop élevée : réduire au palier précédent ou changer d'agent.", "ld")],
+             "plat": [c("traiter", "Apathie sous traitement : signe possible d'une dose trop élevée. Si le malaise survient quand l'effet diminue, penser plutôt au sevrage de fin de dose.", "ld")],
              "trist": [c("traiter", "Évaluer un trouble anxieux ou dépressif et le risque suicidaire. Traiter d'abord le trouble le plus invalidant.", "ld")]}),
     dict(id="tic", types=TS, ages=A3, lib="Tics", opts=[("non", "Aucun", "pas de tics", 0), ("oui", "Nouveaux ou accrus", "tics nouveaux ou accrus", 1)],
-         conduites={"oui": [c("traiter", "Les tics fluctuent : observer d'abord s'ils sont légers. S'ils nuisent, réduire la dose ou passer à l'atomoxétine ou à la guanfacine.", "ld")]}),
+         conduites={"oui": [c("traiter", "Les tics fluctuent : observer d'abord s'ils sont légers. Aggravés par un stimulant : l'atomoxétine peut être envisagée ; la guanfacine est prometteuse.", "ld")]}),
     dict(id="card", types=T3, ages=A3, lib="Syncope, douleur thoracique ou dyspnée à l'effort, palpitations", opts=[("non", "Non", "pas de sx cardiaques", 0), ("oui", "Oui", "sx cardiaques", 1)],
          conduites={"oui": [c("jour", "Ne pas commencer ni augmenter. Suspendre le stimulant ou l'atomoxétine et évaluer rapidement : examen, ECG, avis en cardiologie. Symptômes actifs ou instabilité : urgence.", "ld", "m_con"),
                             c("jour", "Guanfacine : chercher une hypotension ou une bradycardie. Ne pas cesser d'un coup.", "ld", "m_gxr", meds=["gxr"])]}),
@@ -125,19 +131,25 @@ QUESTIONS = [
          conduites={"oui": [c("48h", "En parler ouvertement. Entente de traitement, ordonnances à intervalles courts, passage à une longue action ou à un non-stimulant.", "ld", "pabpa")]}),
     dict(id="cond", types=T3, ages=["ado", "adulte"], lib="Conduite automobile", opts=[("non", "Ne conduit pas", "ne conduit pas", 0), ("ok", "Sécuritaire", "conduite sécuritaire", 0), ("risq", "Accidents ou infractions", "conduite à risque", 1)],
          conduites={"risq": [c("traiter", "Le TDAH non traité augmente le risque d'accident. Couvrir les heures de conduite, y compris le soir. Pas de cellulaire, d'alcool ni de drogue. Le signalement à la SAAQ relève du jugement du médecin.", "ld")]}),
+    dict(id="fcj", types=TS, ages=A3, lib="TA et FC sous traitement", opts=[("ok", "Attendues", "TA et FC attendues", 0), ("haute", "Trop élevées", "TA ou FC trop élevée", 1), ("basse", "Trop basses", "TA ou FC trop basse", 1)],
+         conduites={
+             "haute": [c("48h", "Comparer aux valeurs d'avant le traitement et, sous stimulant, avant et après une dose le même jour. Chercher la caféine, un décongestionnant ou un autre sympathomimétique. Effet qui pose un risque : passer à une autre classe.", "ld")],
+             "basse": [c("48h", "Guanfacine : chercher des étourdissements, une syncope ou une déshydratation. Ne pas cesser d'un coup : 1 mg au plus aux 3 à 7 jours.", "ld", "m_gxr", meds=["gxr"]),
+                       c("48h", "La guanfacine abaisse la TA et la FC : prudence avant de la commencer.", "ld", "m_gxr")]}),
     dict(id="gros", types=T3, ages=["ado", "adulte"], lib="Grossesse en cours, projet ou contraception absente", opts=[("so", "Sans objet", "", 0), ("non", "Non", "pas de projet de grossesse", 0), ("oui", "Oui", "grossesse ou projet", 1)],
          conduites={"oui": [c("48h", "Soupeser avec la personne les bienfaits du traitement et les risques pour le fœtus. Mesures non pharmacologiques d'abord si le fonctionnement le permet. Allaitement : méthylphénidate préféré.", "pabpa", "ld")]}),
 ]
 
 EFFETS = [
     ("gi", "Nausées ou douleurs abdominales", "nausées ou douleurs abdominales", "Prendre avec de la nourriture. Atomoxétine : fréquent au début, monter plus lentement.", ["ld", "m_atx"]),
-    ("cep", "Céphalées", "céphalées", "Vérifier l'hydratation, les repas et la TA. Souvent passager. Réduire la dose si elles persistent.", ["ld"]),
-    ("bou", "Bouche sèche", "bouche sèche", "Eau, gomme sans sucre, suivi dentaire.", ["ld"]),
+    ("cep", "Céphalées", "céphalées", "Souvent passager : s'atténue parfois en quelques jours ou semaines à dose stable.", ["ld"]),
+    ("bou", "Bouche sèche", "bouche sèche", "Effet fréquent des trois classes. S'atténue parfois à dose stable.", ["ld"]),
     ("etour", "Étourdissements au lever", "étourdissements au lever", "Mesurer la TA couché et debout. Guanfacine : hydratation, montée plus lente ou dose réduite.", ["ld", "m_gxr"]),
     ("ray", "Doigts froids ou qui changent de couleur", "Raynaud", "Phénomène de Raynaud possible sous stimulant ou atomoxétine : examiner les doigts, réduire la dose ou changer d'agent.", ["ld"]),
     ("pri", "Érection prolongée ou douloureuse", "priapisme", "Plus de 4 heures : urgence. Cesser le stimulant ou l'atomoxétine.", ["ld"]),
     ("uri", "Difficulté à uriner", "rétention urinaire", "Atomoxétine : réduire la dose ou cesser. Rétention complète : urgence.", ["ld", "m_atx"]),
     ("ict", "Jaunisse, urines foncées, prurit", "sx hépatiques", "Atomoxétine : cesser et mesurer les enzymes hépatiques le jour même.", ["ld", "m_atx"]),
+    ("sex", "Baisse de la libido ou troubles sexuels", "baisse de la libido ou troubles sexuels", "Surtout sous atomoxétine. Effet trop incommodant : essayer une autre classe.", ["ld", "m_atx", "inesss"], ["ado", "adulte"]),
 ]
 
 EXAMEN = {
@@ -145,9 +157,6 @@ EXAMEN = {
     "ta_adulte": c("48h", "TA ≥ 140/90 : reprendre la mesure. Ne pas commencer ni augmenter un stimulant ou l'atomoxétine avant l'évaluation. L'hypertension modérée à grave est une contre-indication.", "ld", "hta"),
     "ta_ado": c("48h", "TA > 130/85 (12 à 17 ans) : reprendre la mesure à trois visites et comparer au 95e percentile. Ne pas commencer ni augmenter un stimulant ou l'atomoxétine d'ici là.", "hta", "ld"),
     "ta_enfant": c("48h", "TA > 120/80 (6 à 11 ans) : reprendre la mesure à trois visites et comparer au 95e percentile. Ne pas commencer ni augmenter un stimulant ou l'atomoxétine d'ici là.", "hta", "ld"),
-    "ta_basse": c("traiter", "TA basse sous guanfacine : chercher des étourdissements ou une syncope. Ne pas augmenter ; réduire par paliers de 1 mg au plus aux 3 à 7 jours au besoin.", "m_gxr", "ld"),
-    "fc_haute": c("48h", "Fréquence cardiaque élevée au repos : reprendre la mesure. Chercher caféine, décongestionnant, anémie, hyperthyroïdie. Ne pas augmenter un stimulant ou l'atomoxétine.", "ld"),
-    "fc_basse": c("48h", "Fréquence cardiaque basse : ne pas commencer ni augmenter la guanfacine. ECG si elle persiste ou s'il y a des symptômes.", "ld", "m_gxr"),
     "poids": c("traiter", "Perte de poids depuis la dernière mesure : revoir l'appétit, l'horaire des repas et la dose. Enfant et adolescent : tracer la courbe de croissance.", "ld", "inesss"),
 }
 
@@ -224,7 +233,7 @@ MEDS = [
     dict(id="dexedrine", nom="Dexedrine, comprimés", dci="dextroamphétamine", classe="amp", action="court", h="4 h", h0=4, h1=4, moment="",
          intention=par(2, 2, 2), depart=par(5, 5, 5), departTxt="2,5 à 5 mg, 2 fois par jour", palier=[5, 5], palierTxt="5 mg aux 7 jours",
          max=par(30, 30, 50), maxTxt=par("20 à 30 mg/j", "20 à 30 mg/j", "50 mg/j (monographie : rarement plus de 40 mg/j)"),
-         doses=[[5, "2,5 mg BID"], [10, "5 mg BID"], [15, "7,5 mg BID"], [20, "10 mg BID"], [25, "12,5 mg BID"], [30, "15 mg BID"], [35, "17,5 mg BID"], [40, "20 mg BID"], [45, "22,5 mg BID"], [50, "25 mg BID"]],
+         doses=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
          prise="ouvre", priseTxt="Comprimé sécable de 5 mg.", couv="oui",
          ramq=("Couvert selon une trousse québécoise de 2024 : à confirmer dans la liste en vigueur.", ["ramq24"]), mono="m_dex"),
     dict(id="biphentin", nom="Biphentin", dci="méthylphénidate", classe="mph", action="long", h="10 à 12 h", h0=10, h1=12, moment="le matin",
@@ -253,7 +262,7 @@ MEDS = [
     dict(id="ritalin", nom="Méthylphénidate à courte action", dci="Ritalin et génériques", classe="mph", action="court", h="3 à 4 h", h0=3, h1=4, moment="",
          intention=par(2, 2, 2), depart=par(10, 10, 10), departTxt="5 mg, 2 à 3 fois par jour", palier=[5, 10], palierTxt="5 à 10 mg/j aux 7 jours",
          max=par(60, 60, 60), maxTxt=par("60 mg/j", "60 mg/j", "60 mg/j"),
-         doses=[[10, "5 mg BID"], [15, "5 mg TID"], [20, "10 mg BID"], [30, "10 mg TID"], [40, "20 mg BID"], [50, "20 mg matin et midi, 10 mg PM"], [60, "20 mg TID"]],
+         doses=[10, 15, 20, 30, 40, 50, 60],
          prise="ouvre", priseTxt="Comprimé sécable, qui peut être écrasé.", couv="oui",
          ramq=("Couvert selon des documents de 2019 et 2024 : à confirmer dans la liste en vigueur.", ["ramq19", "ramq24"]), mono=None),
     dict(id="atx", nom="Atomoxétine", dci="Strattera et génériques", classe="atx", action="24", h="jusqu'à 24 h", h0=24, h1=24, moment="",
@@ -269,6 +278,29 @@ MEDS = [
          ramq=("Médicament d'exception en association avec un stimulant. Seule : mesure du patient d'exception ; inscription recommandée en mai 2026, décision à confirmer.", ["gxr26"]), mono="m_gxr"),
 ]
 ATX_PALIERS = [[20, 30, [10, 18, 25]], [30, 45, [18, 25, 40]], [45, 65, [25, 40, 60]], [65, 70.01, [40, 60, 80]]]
+# Une dose par moment de la journée. PRISES : doses offertes à chaque prise (à défaut, les doses du jour). REPARTITION : comment se divise la dose du
+# jour des comprimés à courte action (matin, midi, PM), selon le tableau CADDRA et les monographies.
+MOMENTS = [["am", "Matin", "le matin"], ["midi", "Midi", "le midi"], ["pm", "PM", "en PM"], ["soir", "Soir", "le soir"]]
+PRISES = {"dexedrine": [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25], "ritalin": [2.5, 5, 7.5, 10, 15, 20, 25, 30], "concerta": [18, 27, 36, 45, 54, 63, 72], "atx": [10, 18, 25, 35, 36, 40, 50, 60, 80, 100]}
+REPARTITION = {"dexedrine": {str(v): [v / 2, v / 2] for v in range(5, 55, 5)},
+               "ritalin": {"10": [5, 5], "15": [5, 5, 5], "20": [10, 10], "30": [10, 10, 10], "40": [20, 20], "50": [20, 20, 10], "60": [20, 20, 20]}}
+# Essais antérieurs : produits sans précision, et effets secondaires en cause [clé, libellé, note].
+ESSAIS_PLUS = [["mph", "Méthylphénidate, produit inconnu"], ["amp", "Amphétamine, produit inconnu"], ["autre", "Autre médicament"]]
+ESSAIS_EFFETS = [["app", "Appétit ou poids", "perte d'appétit ou de poids"], ["ins", "Insomnie", "insomnie"], ["irr", "Irritabilité ou rebond", "irritabilité ou rebond"], ["anx", "Anxiété", "anxiété"],
+                 ["hum", "Tristesse ou émoussement", "tristesse ou émoussement"], ["tic", "Tics", "tics"], ["cep", "Céphalées", "céphalées"], ["gi", "Digestifs", "troubles digestifs"],
+                 ["cv", "Palpitations, TA ou FC", "palpitations, TA ou FC"], ["som", "Somnolence", "somnolence"], ["aut", "Autre effet", "autre effet"]]
+# Association de médicaments du TDAH : [niveau, titre, texte, sources]. niveau : note (appuyée), 48h (prudence ou maximum dépassé).
+ASSOCIATIONS = {
+    "court": ["note", "Appoint de courte action", "Courte action ajoutée à un stimulant prolongé de la même classe : couvre la partie de la journée qui ne l'est pas. Plus de risque de mésusage qu'avec une longue action.", ["ld"]],
+    "memeclasse": ["48h", "Deux stimulants de la même classe", "L'appoint décrit par CADDRA est une courte action ajoutée à une longue action. Vérifier qu'il ne s'agit pas d'un doublon.", ["ld"]],
+    "deuxclasses": ["48h", "Méthylphénidate et amphétamine ensemble", "Effets sympathiques additifs : surveillance étroite de la TA et de la FC, ou association à éviter. Avis spécialisé à envisager.", ["ld"]],
+    "gxr_jeune": ["note", "Guanfacine en appoint d'un stimulant", "Association approuvée de 6 à 17 ans quand la réponse au stimulant est insuffisante. Maximum de la guanfacine en appoint : 4 mg/j.", ["ld", "m_gxr", "tab"]],
+    "gxr_adulte": ["48h", "Guanfacine et stimulant chez l'adulte", "Association non approuvée après 17 ans : avis spécialisé.", ["ld", "m_gxr"]],
+    "atx_stim": ["48h", "Atomoxétine et stimulant", "Association non approuvée, réservée aux cas complexes et réfractaires. Effets sympathiques additifs : surveiller la TA et la FC.", ["ld"]],
+    "atx_gxr": ["48h", "Atomoxétine et guanfacine", "Association non approuvée : seule la guanfacine ajoutée à un stimulant l'est. Avis spécialisé.", ["ld"]],
+    "max": ["48h", "Dose au-delà du maximum", "", ["tab", "ld"]],
+    "amp": ["note", "Total des amphétamines", "Les mg de ces produits ne s'additionnent pas d'une amphétamine à l'autre : l'outil ne vérifie pas leur total.", ["tab"]],
+}
 GXR_CIBLE = [[25, 34, "2 à 3"], [34, 41.5, "2 à 4"], [41.5, 49.5, "3 à 5"], [49.5, 58.5, "3 à 6"], [58.5, 999, "4 à 7"]]
 
 # Règles : si (id du profil), cibles (classe, action, id ou « tous »), effet : X écarte, sinon points ; prudence : le motif s'affiche en alerte.
@@ -363,21 +395,23 @@ ITEMS = [
     ("obj", "agir", ["eval", "ajust"], A3, "Fixer un ou deux objectifs mesurables", "objectifs fixés",
      "Exemples : devoirs remis, retards au travail, crises du matin. Ils servent à juger la réponse.", ["ld", "pabpa"]),
     ("educ", "agir", ["eval"], A3, "Expliquer le TDAH et les traitements", "psychoéducation faite",
-     "Forces et difficultés, effet attendu, effets indésirables. Le médicament fait partie d'un plan qui comprend aussi des mesures psychosociales.", ["ld", "inesss"]),
+     "Forces et difficultés, effet attendu, effets indésirables. Le médicament fait partie d'un plan qui comprend aussi des mesures psychosociales. Les tests pharmacogénomiques ne sont pas recommandés pour choisir le médicament.", ["ld", "inesss"]),
     ("psyj", "agir", ["eval", "ajust"], ["enfant", "ado"], "Offrir les mesures psychosociales", "mesures psychosociales offertes",
-     "Entraînement aux habiletés parentales, organisation, mesures à l'école. Lettre pour le plan d'intervention.", ["ld", "inesss"]),
+     "Entraînement aux habiletés parentales, organisation, mesures à l'école. Voir « Mesures concrètes et lettres » plus bas.", ["ld", "inesss"]),
     ("psya", "agir", ["eval", "ajust"], ["adulte"], "Offrir la TCC et des mesures d'adaptation", "TCC et adaptations discutées",
-     "TCC en appoint du médicament, stratégies d'organisation, adaptations au travail ou aux études.", ["ld", "pabpa"]),
+     "TCC en appoint du médicament, stratégies d'organisation, adaptations au travail ou aux études. Voir « Mesures concrètes et lettres » plus bas.", ["ld", "pabpa"]),
     ("hygiene", "agir", ["eval", "suivi"], A3, "Revoir sommeil, activité physique, alimentation et écrans", "habitudes de vie revues",
      "Utiles pour le fonctionnement et la tolérance, sans remplacer le traitement.", ["ld", "inesss"]),
     ("secur", "agir", T3, ["ado", "adulte"], "Parler de mésusage et rangement sûr", "mésusage discuté",
-     "Ne pas partager ni vendre, ranger sous clé, éviter alcool et cannabis. Le risque est plus élevé de 18 à 25 ans.", ["ld", "inesss"]),
+     "Ne pas partager ni vendre, ranger sous clé, éviter alcool et cannabis. Le risque est plus élevé de 18 à 25 ans.", ["ld", "inesss", "m_dya"]),
     ("route", "agir", ["eval", "suivi"], ["ado", "adulte"], "Parler de conduite automobile", "conduite automobile discutée",
      "Prendre le médicament les jours de conduite, y compris le soir, ranger le cellulaire. Guanfacine : prudence pendant la montée des doses.", ["ld"]),
     ("besoin", "agir", ["suivi"], A3, "Réévaluer le besoin du traitement chaque année", "besoin du tx réévalué",
      "Moments utiles chez le jeune : 11 à 12 ans, 15 à 16 ans, 18 à 25 ans. Si un arrêt est essayé, réévaluer symptômes et fonctionnement. Guanfacine : réduire graduellement.", ["inesss", "ld"]),
     ("trans", "organiser", ["suivi"], ["ado"], "Préparer le passage aux soins adultes", "transition planifiée",
      "Commencer 12 à 24 mois avant le 18e anniversaire. Un médicament efficace avant 18 ans peut être poursuivi, sauf avis contraire.", ["inesss"]),
+    ("surv", "organiser", T3, A3, "Prévoir ce qui sera surveillé", "surveiller TA, FC, poids, appétit, sommeil et humeur",
+     "TA et FC à chaque changement de dose. Poids, appétit, sommeil et humeur à chaque visite ; taille aussi chez le jeune.", ["ld", "inesss"]),
     ("rv_e", "organiser", ["eval", "ajust"], A3, "Revoir dans 2 à 4 semaines pendant l'ajustement", "RV 2 à 4 sem",
      "Un contact téléphonique entre les visites aide à décider du palier suivant. Atomoxétine : juger l'effet complet après 6 à 8 semaines.", ["ld", "pabpe"]),
     ("rv_s", "organiser", ["suivi"], A3, "Fixer le prochain suivi", "prochain suivi fixé",
@@ -389,5 +423,6 @@ IMPRESSION["suivi"] = IMPRESSION["ajust"]
 RV = [("2 sem", "2 sem"), ("4 sem", "4 sem"), ("3 mois", "3 mois"), ("6 mois", "6 mois"), ("12 mois", "12 mois")]
 PETIT = [("Mesures psychosociales d'abord", "Entraînement aux habiletés parentales et soutien au milieu de garde. C'est le traitement de première intention avant 6 ans.", ["pabpe", "inesss"]),
          ("Référer si le fonctionnement reste atteint", "Un médicament ne s'envisage qu'en médecine spécialisée, quand les mesures psychosociales n'ont pas suffi.", ["inesss", "ld"]),
+         ("Stimulant déjà prescrit : surveiller le poids de près", "Aucun stimulant n'est autorisé au Canada avant 6 ans. Santé Canada (2026) y voit un risque possible de perte de poids plus élevé que chez l'enfant plus vieux, à la même dose.", ["sc26"]),
          ("Chercher une autre cause", "Audition, vision, langage, sommeil, développement, anxiété, milieu de vie.", ["ld"])]
 TROISIEME = ("3e intention : bupropion, clonidine, imipramine, modafinil et doses au-delà du maximum. À réserver à la médecine spécialisée.", ["ld", "inesss"])
