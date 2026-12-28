@@ -163,7 +163,7 @@
   }
   // En haut, pour qui revient : la section où la lecture s'est arrêtée, l'écoute en cours, la progression.
   function majReprise() {
-    const [x] = L.suite, e = ecoute(), y = e && L.sujets.find(s => s.id === e.sujet && s.son), r = $("#cm-reprise"), go = $("#cm-reprise-go"), son = $("#cm-reprise-son");
+    const [x] = L.suite, e = SU.derniereEcoute(), y = e && L.sujets.find(s => s.id === e.sujet && s.son), r = $("#cm-reprise"), go = $("#cm-reprise-go"), son = $("#cm-reprise-son");
     r.hidden = !(L.lues || y); $("#cm-guide-go").classList.toggle("cm-guide-plein", r.hidden); if (r.hidden) return;
     const c = !x ? null : R.sujets[x.id].sections.findIndex(s => x.lien.endsWith("#" + s[0]));
     go.href = x ? x.lien : "/cmfc/guide/"; go.textContent = !x ? "Relire le guide" : typo(x.lues ? `Continuer : ${x.titre}, section ${c + 1}` : L.lues ? `Sujet suivant : ${x.titre}` : `Lire : ${x.titre}`);
@@ -171,8 +171,6 @@
     $("#cm-reprise-piste").style.setProperty("--p", 100 * L.lues / (L.total || 1) + "%");
     $("#cm-reprise-etat").textContent = typo(`${pluriel(L.finis, "sujet")} au complet sur ${L.sujets.length} · ${SU.partLue(L.lues, L.total)} % du guide`);
   }
-  // Écoute la plus récente, gardée sur l'appareil par cmfc/guide/ecoute.js.
-  function ecoute() { try { const m = JSON.parse(localStorage.getItem("morand-cmfc-ecoute")) || {}, t = m.pos && m.pos[m.dernier]; return t > 5 ? { sujet: m.dernier, t } : null; } catch (e) { return null; } }
   // Date de l'examen : jours restants, et sujets du guide à lire par semaine pour finir à temps.
   function majRebours(m) {
     const d = m.but.d, t = $("#cm-rebours-t"), b = $("#cm-rebours-b"), jours = d ? Math.round((Date.parse(d + "T12:00:00Z") - Date.parse(aujourdhui() + "T12:00:00Z")) / 864e5) : 0, reste = L.sujets.length - L.finis;
