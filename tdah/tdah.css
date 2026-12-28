@@ -112,3 +112,32 @@
 
 @media (max-width: 480px) { .prises { grid-template-columns: repeat(4, minmax(0, 1fr)); } .prises .tot { grid-column: 1 / -1; padding-top: 0; } }
 .plan-c .prises + .aide-l { margin-top: 10px; }
+
+/* Entrevue HEADS, textes libres, choix de la prochaine étape, mesures et documents */
+.libres { grid-template-columns: 1fr; margin-top: 10px; }
+.champ.libre { flex: 1 1 100%; max-width: none; width: 100%; }
+.champ.libre input { width: 100%; }
+.h-t { padding: 12px 0; border-top: 1px solid var(--filet); }
+.h-t .sous-t { margin-top: 0; }
+.h-txt { width: 100%; min-height: 40px; margin-top: 8px; padding: 0 12px; border: 1px solid var(--filet); border-radius: 8px; background: var(--papier); color: var(--encre); font: 400 .92rem var(--sans); }
+.h-t .opt.anormal:has(input:checked) { background: var(--alerte); border-color: var(--alerte); color: var(--papier); }
+.h-t .opt.ras:has(input:checked) { background: var(--ok); border-color: var(--ok); color: var(--papier); }
+.voies { display: grid; gap: 14px; margin: 10px 0 0; padding: 0; list-style: none; }
+.voie { padding: 14px 16px; border: 1px solid var(--filet); border-radius: 10px; }
+.voie .retenir { max-width: 100%; margin: 0; min-height: 40px; text-transform: none; letter-spacing: 0; font: 500 .92rem/1.3 var(--sans); text-align: left; }
+.voie .txt { margin: 8px 0 4px; color: var(--encre-2); }
+.voie .src { margin: 0; }
+#grp-heads .aide-l { margin-bottom: 10px; }
+.mes .puces { margin: 10px 0; }
+.mes .puces .opt { max-width: 100%; }
+.doc-texte { display: block; width: 100%; margin: 12px 0 0; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); color: var(--encre); font: 400 .92rem/1.5 var(--sans); resize: vertical; }
+.doc-texte:focus { border-color: var(--or); outline: none; box-shadow: 0 0 0 2px var(--or); }
+.copies { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.copies .copier { margin: 0; }
+.copier.sec { background: none; color: var(--encre); border: 1px solid var(--or); }
+#imprime { display: none; }
+@media print {
+  body.doc-seul > *:not(#imprime) { display: none !important; }
+  body.doc-seul #imprime { display: block; }
+  #imprime pre { margin: 0; color: #000; font: 400 12pt/1.5 var(--sans); white-space: pre-wrap; }
+}

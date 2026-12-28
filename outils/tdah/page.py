@@ -38,11 +38,32 @@ def pilules(nom, options, aria, cls="choix"):
 st = lambda t, fac="": '<p class="sous-t">%s%s</p>' % (e(t), ' <span class="fac">%s</span>' % e(fac) if fac else "")
 
 
+def libre(id_, lib, ex, types="", ages="", n=200):
+    att = (' data-types="%s"' % types if types else "") + (' data-ages="%s"' % ages if ages else "")
+    return '<label class="champ libre"%s><span>%s</span><input type="text" id="%s" maxlength="%d" autocomplete="off" placeholder="%s"></label>' % (att, e(lib), id_, n, e(ex))
+
+
+def heads():
+    aide, src = data.HEADS_AIDE
+    h = ['<p class="aide-l">%s Ces réponses vont dans une section confidentielle, à la fin de la note.</p>' % e(aide),
+         '<div class="puces" role="group" aria-label="Cadre de l\'entrevue"><label class="opt"><input type="checkbox" name="h_cadre" value="seul"><span>Rencontré seul</span></label>'
+         '<label class="opt"><input type="checkbox" name="h_cadre" value="conf"><span>Confidentialité et limites expliquées</span></label></div>',
+         '<div class="normal-l"><button type="button" class="normal" id="heads-ras">Rien à signaler</button><span class="aide">Pour les thèmes sans réponse.</span></div>']
+    for tid, titre, items, *_ in data.HEADS:
+        ras = "" if tid == "force" else '<label class="opt ras"><input type="checkbox" name="h_%s" value="ras"><span>Rien à signaler</span></label>' % tid
+        h.append('<div class="h-t" data-h="%s"><p class="sous-t" id="hl-%s">%s</p><div class="puces" role="group" aria-labelledby="hl-%s">%s' % (tid, tid, e(titre), tid, ras)
+                 + "".join('<label class="opt%s"><input type="checkbox" name="h_%s" value="%s"><span>%s</span></label>' % (" anormal" if cd else "", tid, k, e(t)) for k, t, cd in items)
+                 + '</div><input type="text" class="h-txt" id="ht-%s" maxlength="160" autocomplete="off" aria-label="Précisions : %s" placeholder="Précisions"></div>' % (tid, e(titre)))
+    h.append('<p class="src"><span class="src-t">Sources</span>' + " · ".join('<a href="%s" rel="noopener">%s</a>' % (e(data.SOURCES[k][2]), e(data.SOURCES[k][0])) for k in src) + "</p>")
+    return grp("grp-heads", "Entrevue HEADS", h, "", "ado")
+
+
 def patient():
     return grp("grp-pt", "Le patient", [
         st("Visite"), pilules("type", data.TYPES, "Type de visite"),
         st("Âge"), pilules("age", data.AGES, "Groupe d'âge"),
-        '<div class="champs">' + nombre("ans", "Âge exact", "ans", 1, 110, cls="court") + "</div>"])
+        '<div class="champs">' + nombre("ans", "Âge exact", "ans", 1, 110, cls="court") + "</div>",
+        '<div class="champs libres" data-ages="enfant ado adulte">' + libre("t-hist", "Histoire et attentes", "p. ex. devoirs longs, retards", n=300) + libre("t-meds", "Autres médicaments et allergies", "p. ex. sertraline 50 mg ; pénicilline") + "</div>"])
 
 
 def criteres():
@@ -88,7 +109,8 @@ def questions():
                  + "".join('<label class="opt%s"><input type="radio" name="q_%s" value="%s"><span>%s</span></label>' % (" anormal" if a else "", q["id"], v, e(t)) for v, t, _, a in q["opts"])
                  + "</span></div>")
     h.append('<div class="autres" data-types="ajust suivi">' + st("Autres effets") + '<div class="puces" role="group" aria-label="Autres effets">'
-             + "".join('<label class="opt"><input type="checkbox" name="eff" value="%s"><span>%s</span></label>' % (x[0], e(x[1])) for x in data.EFFETS) + "</div></div>")
+             + "".join('<label class="opt"%s><input type="checkbox" name="eff" value="%s"><span>%s</span></label>' % (' data-ages="%s"' % " ".join(x[5]) if len(x) > 5 else "", x[0], e(x[1])) for x in data.EFFETS) + "</div></div>")
+    h.append('<div class="champs libres">' + libre("t-fin", "L'effet s'estompe vers", "p. ex. 15 h", "ajust suivi", n=40) + libre("t-prec", "Précisions", "ce qui n'entre pas dans les cases", n=300) + "</div>")
     return grp("grp-q", "Questions de la visite", h, "", "enfant ado adulte")
 
 
@@ -121,7 +143,7 @@ PAGE = """<!doctype html>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Suivi du TDAH · Aide à la décision | Guide Morand</title>
-<meta name="description" content="Suivi du TDAH dès 6 ans : évaluation, ajustement et suivi stable, questions à cocher, conduite selon les réponses, options de médication selon CADDRA avec doses, et note à copier au dossier.">
+<meta name="description" content="Suivi du TDAH dès 6 ans : évaluation, ajustement et suivi stable, questions à cocher, entrevue HEADS, conduite selon les réponses, options de médication selon CADDRA avec doses, mesures à la maison et à l'école, lettres et note à copier au dossier.">
 <meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
@@ -172,6 +194,9 @@ PAGE = """<!doctype html>
 <p><b>Médicaments.</b> Intentions et doses : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Première intention : stimulants à longue action approuvés pour l'âge. Deuxième intention : stimulants à longue action approuvés pour un autre âge, stimulants à courte ou moyenne action, atomoxétine et guanfacine. Aucun profil ne permet de prédire quel stimulant conviendra : essayer les deux classes avant la deuxième intention.</p>
 <p><b>Ordre des options.</b> L'intention d'abord, puis les signes « + » et « - » du profil. À égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
 <p><b>Plusieurs médicaments.</b> Les doses d'une même molécule s'additionnent (tous les méthylphénidates, ou les deux présentations de Dexedrine) et le total est comparé au maximum le plus élevé des produits choisis. L'outil avertit, il ne bloque pas. Les interactions avec les autres médicaments du patient se cochent dans le profil.</p>
+<p><b>Prochaine étape.</b> Chaque changement proposé est un bouton : il s'écrit au plan et à la note. Un appoint de courte action reste sous le maximum de la molécule ; il n'est pas offert en cas de TA élevée, de perte de poids, de consommation problématique ou de détournement.</p>
+<p><b>HEADS et confidentialité.</b> De 13 à 17 ans, les réponses HEADS, la consommation, la grossesse, la sexualité, le détournement et les idées suicidaires vont dans une section à part. Le bouton « Copier sans HEADS » la laisse de côté.</p>
+<p><b>Mesures et lettres.</b> Mesures tirées des tableaux 4.2 à 4.4 de CADDRA et de l'INESSS. Les lettres sont des modèles à relire et à signer ; elles ne nomment pas le TDAH sans votre choix.</p>
 <p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
 <p><b>Repères propres à l'outil.</b> FC au repos : élevée à plus de 100/min dès 13 ans et à plus de 120/min avant, basse à moins de 50/min dès 13 ans et à moins de 60/min avant. TA basse sous guanfacine : systolique sous 90. Perte de poids : 5 % chez l'adulte, toute perte chez le jeune. Les lignes directrices ne fixent pas ces seuils.</p>
 <p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent de l'INESSS (mai 2026) et de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
@@ -191,18 +216,18 @@ PAGE = """<!doctype html>
 def donnees():
     cles = ("id", "nom", "dci", "classe", "action", "h", "h0", "h1", "moment", "intention", "depart", "departTxt", "palier", "palierTxt", "max", "maxTxt", "doses", "prise", "priseTxt", "couv", "ramq", "mono")
     d = {"maj": data.MAJ, "sources": {k: [v[0], v[2]] for k, v in data.SOURCES.items()}, "types": data.TYPES, "ages": data.AGES, "niveaux": data.NIVEAUX,
-         "autresCrit": [[k, n] for k, _, _, n in data.AUTRES_CRIT], "echelles": [[k, l.split(" (")[0]] for k, l, _, _ in data.ECHELLES],
+         "inatt": data.INATT, "hyper": data.HYPER, "autresCrit": [[k, n] for k, _, _, n in data.AUTRES_CRIT], "echelles": [[k, l.split(" (")[0]] for k, l, _, _ in data.ECHELLES],
          "questions": [{k: q[k] for k in ("id", "lib", "opts", "conduites")} for q in data.QUESTIONS], "effets": data.EFFETS, "examen": data.EXAMEN,
          "court": {k: n for _, lst in data.PROFIL for k, _, _, n in lst}, "meds": [{k: m[k] for k in cles} for m in data.MEDS],
          "atxPaliers": data.ATX_PALIERS, "gxrCible": data.GXR_CIBLE, "regles": data.REGLES, "cats": data.CATS, "items": data.ITEMS,
-         "impression": data.IMPRESSION, "rv": data.RV, "petit": data.PETIT, "moments": data.MOMENTS, "prises": data.PRISES, "repartition": data.REPARTITION, "essaisPlus": data.ESSAIS_PLUS, "essaisEffets": data.ESSAIS_EFFETS, "associations": data.ASSOCIATIONS, "troisieme": data.TROISIEME}
+         "impression": data.IMPRESSION, "rv": data.RV, "petit": data.PETIT, "moments": data.MOMENTS, "prises": data.PRISES, "repartition": data.REPARTITION, "essaisPlus": data.ESSAIS_PLUS, "essaisEffets": data.ESSAIS_EFFETS, "associations": data.ASSOCIATIONS, "heads": data.HEADS, "mesures": data.MESURES, "docs": data.DOCS, "ressources": data.RESSOURCES, "troisieme": data.TROISIEME}
     return ("/* Produit par outils/tdah/page.py à partir de outils/tdah/data.py : ne pas modifier à la main. */\n"
             "window.TDAH = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def main():
     os.makedirs(SORTIE, exist_ok=True)
-    form = "\n".join([patient(), criteres(), actuel(), essais(), questions(), examen(), echelles(), profils(), preferences()])
+    form = "\n".join([patient(), criteres(), actuel(), essais(), questions(), heads(), examen(), echelles(), profils(), preferences()])
     refs = "<b>Références.</b> " + " · ".join('<a href="%s" rel="noopener">%s</a>' % (e(u), e(l)) for _, l, u in data.SOURCES.values())
     page = PAGE.replace("{maj}", data.MAJ).replace("{ld}", e(data.LD)).replace("{inesss}", e(data.INESSS)).replace("{refs}", refs).replace("{form}", form)
     open(os.path.join(SORTIE, "index.html"), "w", encoding="utf-8").write(page)
