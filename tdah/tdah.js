@@ -49,18 +49,6 @@
     return l ? Object.fromEntries(l.map((x, i) => [MOM[i], x])) : { [m.moment === "le soir" ? "soir" : "am"]: v };
   }
   // Passer de d à la dose du jour v en gardant les moments de prise du patient. null : aucune répartition simple.
-  function ajuster(m, d, v) {
-    const t = total(d), ks = MOM.filter(k => d[k]);
-    if (v === t) return Object.assign({}, d);
-    // Répartition habituelle, sauf si une baisse ajoutait une prise.
-    if ((D.repartition[m.id] || {})[v] && pareil(d, repartir(m, t)) && (v > t || MOM.filter(k => repartir(m, v)[k]).length <= ks.length)) return repartir(m, v);
-    if (ks.length === 1) return prises(m).includes(v) ? { [ks[0]]: v } : null;
-    for (const k of (v > t ? ks.slice() : ks.slice().reverse()).sort((a, b) => (d[a] - d[b]) * (v > t ? 1 : -1))) {
-      const x = Math.round((d[k] + v - t) * 10) / 10;
-      if (x === 0 || prises(m).includes(x)) { const n = Object.assign({}, d); if (x) n[k] = x; else delete n[k]; return n; }
-    }
-    return null;
-  }
   // « 54 mg le matin », « 10 mg BID », « 20 mg le matin, 10 mg le midi (30 mg/j) ».
   function posologie(d) {
     const ks = MOM.filter(k => d[k]), mg = k => fr(d[k]) + " mg", egal = ks.every(k => d[k] === d[ks[0]]);
@@ -103,19 +91,25 @@
     if (!l.length || (m.id === "atx" && (!paliersAtx(p) || p.prof.has("foie")))) return {};
     return repartir(m, m.id === "atx" ? l[0] : l.find(v => v >= m.depart[p.age]) || l[0]);
   }
-  function palierSuivant(m, v, p, avec) {
-    const l = dosesPossibles(m, p, avec).filter(x => x > v);
-    if (!l.length) return null;
-    if (m.id === "atx") return paliersAtx(p) && !p.prof.has("foie") ? l[0] : null;
-    const [bas, haut] = m.palier;
-    return l.find(x => x - v >= bas - 1e-6 && x - v <= haut + 1e-6) || l.filter(x => x - v <= haut + 1e-6).pop() || l[0];
-  }
-  function palierPrecedent(m, v, p, avec) {
-    const l = dosesPossibles(m, p, avec).filter(x => x < v);
-    if (!l.length) return null;
-    // Palier fixe (18 mg pour Concerta) : redescendre d'autant. Sinon, la dose juste en dessous.
-    const fixe = m.palier[0] === m.palier[1] && m.id !== "atx" ? l.find(x => v - x <= m.palier[1] + 1e-6) : null;
-    return fixe || l[l.length - 1];
+  // Doses voisines permises par les paliers de CADDRA, à la hausse (1) ou à la baisse (-1). Plusieurs prises : une possibilité par prise, sans choisir pour le clinicien.
+  function pas(m, doses, p, avec, sens) {
+    const v = total(doses), ks = MOM.filter(k => doses[k]), [bas, haut] = m.palier, max = plafond(m, p, avec) + 1e-6, out = [];
+    const mettre = d => { if (total(d) && total(d) <= max && !out.some(x => pareil(x, d))) out.push(d); };
+    if (m.id === "atx" && (p.prof.has("foie") || !paliersAtx(p))) return out;
+    if (ks.length === 1 && (m.action !== "court" || sens < 0)) {
+      const l = dosesPossibles(m, p, avec).filter(x => sens * (x - v) > 1e-6 && prises(m).includes(x)).sort((a, b) => sens * (a - b));
+      const e = m.id === "atx" ? [] : l.filter(x => { const d = sens * (x - v); return d >= bas - 1e-6 && d <= haut + 1e-6; });
+      (e.length ? e : l.slice(0, 1)).forEach(x => mettre({ [ks[0]]: x }));
+      return out;
+    }
+    const libre = sens > 0 && m.action === "court" && ks.length < (m.id === "ritalin" ? 3 : 2) ? ["am", "midi", "pm"].find(k => !doses[k]) : null;
+    [...new Set([bas, haut])].forEach(x => ks.concat(libre || []).forEach(k => {
+      const y = Math.round(((doses[k] || 0) + sens * x) * 10) / 10;
+      if (y !== 0 && !prises(m).includes(y)) return;
+      const d = Object.assign({}, doses); if (y) d[k] = y; else delete d[k];
+      mettre(d);
+    }));
+    return out;
   }
 
   /* ------------------------------------------------------------ association de médicaments du TDAH */
@@ -283,14 +277,8 @@
       else if (!jeune && (s >= 140 || d >= 90)) E("ta_adulte", ta);
       else if (jeune && !petit && (s > 130 || d > 85)) E("ta_ado", ta);
       else if (petit && (s > 120 || d > 80)) E("ta_enfant", ta);
-      else if (p.acts.some(a => a.id === "gxr") && p.tas != null && s < 90) E("ta_basse", ta);
     }
-    if (p.fc != null) {
-      const [bas, haut] = p.age === "enfant" ? [60, 120] : [50, 100];
-      if (p.fc > haut) E("fc_haute", "FC " + p.fc + "/min");
-      else if (p.fc < bas) E("fc_basse", "FC " + p.fc + "/min");
-    }
-    if (p.poids != null && p.poids0 != null && (jeune ? p.poids < p.poids0 : p.poids <= p.poids0 * .95)) E("poids", "Poids : " + fr(p.poids0) + " à " + fr(p.poids) + " kg");
+    if (p.poids != null && p.poids0 != null && jeune && p.poids < p.poids0) E("poids", "Poids : " + fr(p.poids0) + " à " + fr(p.poids) + " kg");
     return l.sort((a, b) => ORDRE.indexOf(a.niveau) - ORDRE.indexOf(b.niveau));
   }
   // Situations qui passent avant tout ajustement de dose.
@@ -299,8 +287,8 @@
   // Ce qui empêche de monter la dose, à régler d'abord.
   function freins(p, cond) {
     const l = [], examen = cond.some(c => c.cle), g = p.act === "gxr", a = k => cond.some(c => c.cle === k);
-    if (examen && !g && ["ta_adulte", "ta_ado", "ta_enfant", "fc_haute"].some(a)) l.push("TA ou FC élevée");
-    if (g && ["ta_basse", "fc_basse"].some(a)) l.push("TA ou FC basse");
+    if (examen && !g && ["ta_adulte", "ta_ado", "ta_enfant"].some(a) || !g && p.rep.fcj === "haute") l.push("TA ou FC élevée");
+    if (g && p.rep.fcj === "basse") l.push("TA ou FC basse");
     if (p.rep.obs === "oubli") l.push("oublis");
     if (p.rep.app === "perte" || a("poids")) l.push("perte de poids");
     if (aHeads(p, "alim", "tca") && stimulant(M[p.act].classe)) l.push("trouble alimentaire soupçonné");
@@ -315,6 +303,8 @@
   const attendre = cond => cond.some(c => !c.libre && (c.niveau === "urgence" || c.niveau === "jour") || /^Mort subite/.test(c.quoi) || (c.cle && c.niveau === "48h"));
 
   /* ------------------------------------------------------------ options de médication */
+  // Favorisée par une source pour ce profil, neutre (ou partagée), puis précaution.
+  const rang = o => 1 - (o.pour.length ? 1 : 0) + (o.contre.length || o.prud.some(x => x.n < 0) ? 1 : 0);
   function options(p) {
     const prof = new Set(p.prof), echecs = {};
     if (p.rep.psy === "oui") prof.add("psych");
@@ -364,39 +354,38 @@
       o.prud.sort((a, b) => a.n - b.n);
       o.groupe = o.exclu.length ? "ecarte" : o.essaye ? "essaye" : o.intention === 1 ? "un" : o.intention === 2 ? "deux" : "trois";
       return o;
-    }).sort((a, b) => b.pts - a.pts || a.intention - b.intention || a.m.nom.localeCompare(b.m.nom, "fr"));
+    }).sort((a, b) => rang(a) - rang(b) || a.intention - b.intention || a.m.nom.localeCompare(b.m.nom, "fr"));
   }
 
   /* ------------------------------------------------------------ prochaine étape (ajustement et suivi) */
   function etape(p, cond, opts) {
     if (!p.act || p.actDose == null || p.type === "eval") return null;
     const m = M[p.act], ligne = p.acts.find(a => a.id === p.act), avec = p.acts.filter(a => a !== ligne), v = p.actDose, rep = p.rep.rep, lim = p.rep.ei === "lim", max = plafond(m, p, avec);
-    const D1 = x => { const d = x == null ? null : ajuster(m, ligne.doses, x); return d ? { doses: d, t: posologie(d) } : null; }, up = D1(palierSuivant(m, v, p, avec)), down = D1(palierPrecedent(m, v, p, avec));
-    const E = (titre, texte, src, dose, verbe) => ({ titre, texte, src, dose, verbe, m }), hausse = palierSuivant(m, v, p, avec) != null;
+    const hauts = pas(m, ligne.doses, p, avec, 1);
+    const E = (titre, texte, src, dose, verbe) => ({ titre, texte, src, dose, verbe, m }), hausse = hauts.length > 0;
     const combi = max < maxDose(m, p) - 1e-6 || (avec.length && m.id === "gxr"), plaf = combi ? fr(Math.round(max * 10) / 10) + " mg/j avec les autres médicaments" : m.maxTxt[p.age];
     const retrait = p.acts.some(a => a.id === "gxr") ? " Ne pas cesser la guanfacine d'un coup." : "";
     if (arret(p, cond)) return E("Régler l'urgence d'abord", "Aucun changement de dose à la hausse avant l'évaluation indiquée plus haut." + retrait, ["ld"]);
     const exclu = opts.find(o => o.m.id === m.id).exclu.filter(x => !x.avale);
     if (exclu.length) return E("Revoir le traitement actuel", m.nom + " est à éviter chez ce patient. " + exclu.map(x => x.t).join(" ") + (m.id === "gxr" ? " Réduire de 1 mg au plus aux 3 à 7 jours." : ""), exclu.flatMap(x => x.src).filter((x, i, l) => l.indexOf(x) === i));
-    if (v > max + 1e-6) return E("Dose au-delà du maximum", "Maximum pour l'âge : " + plaf + ". Revenir sous ce seuil ou demander un avis spécialisé.", ["tab", "ld"], down, "Réduire à");
-    if (lim && (rep === "part" || rep === "nul" || rep === "perdu")) return E("Changer d'agent", "Réponse insuffisante et effets limitants : " + (stimulant(m.classe) ? "essayer l'autre classe de stimulants ou une autre libération." : "revoir les options plus bas.") + retrait, ["ld"], down, "En attendant, réduire à");
-    const baisser = t => down ? E("Réduire la dose", t, ["ld"], down, "Réduire à") : E("Changer d'agent", t + " Déjà à la plus petite dose offerte.", ["ld"]);
-    if (lim) return baisser((rep === "bon" ? "Bonne réponse, mais effets limitants" : "Effets limitants") + " : revenir au palier précédent, changer l'heure de prise ou la libération.");
-    if (rep === "part" || rep === "nul" || rep === "perdu") {
+    if (v > max + 1e-6) return E("Dose au-delà du maximum", "Maximum pour l'âge : " + plaf + ". Revenir sous ce seuil ou demander un avis spécialisé.", ["tab", "ld"]);
+    if (lim) return E("Revoir l'agent", "Effets plus que légers ou à risque : autre classe. Effets légers ou liés à la libération : même molécule, autre libération. La dose peut aussi être réduite." + retrait, ["ld"]);
+    if (rep === "perdu") return E("Chercher la cause avant d'augmenter", "Nouvelle condition, observance, changement de générique, objectifs du traitement." + (stimulant(m.classe) ? " CADDRA conseille une pause du stimulant plutôt qu'une hausse d'une dose auparavant efficace." : "") + retrait, ["ld"], { doses: ligne.doses, t: posologie(ligne.doses) }, "Poursuivre");
+    if (rep === "part" || rep === "nul") {
       const fr1 = freins(p, cond);
       if (fr1.length) return E("Attendre avant d'augmenter", "À régler d'abord : " + fr1.join(", ") + ". Voir la conduite plus haut." + retrait, ["ld"]);
-      if (rep === "perdu") return E("Chercher la cause avant d'augmenter", "Observance, sommeil, humeur, consommation, stresseur, changement de générique. Si rien n'explique la perte d'effet, monter d'un palier.", ["ld"], up, "Si rien ne l'explique, monter à");
-      if (hausse) return E("Monter au palier suivant", "Paliers : " + m.palierTxt + ". Maximum : " + plaf + "." + (m.id === "atx" ? " Juger l'effet complet après 6 à 8 semaines." : ""), ["tab", "ld"], up, "Monter à");
+      if (hausse) return Object.assign(E("Monter au palier suivant", "Paliers : " + m.palierTxt + ". Maximum : " + plaf + "." + (m.id === "atx" ? " L'effet maximal peut prendre 6 à 8 semaines." : "") + (hauts.length > 1 ? " Choisir la dose ci-dessous." : ""), ["tab", "ld"], hauts.length === 1 ? { doses: hauts[0], t: posologie(hauts[0]) } : null, "Monter à"), { hausse: true });
       if (m.id === "atx" && !paliersAtx(p)) return E("Entrer le poids", "Le palier de l'atomoxétine dépend du poids.", ["m_atx"]);
       if (combi && v < maxDose(m, p) - 1e-6) return E("Maximum atteint avec l'association", "Pour " + m.nom + " : " + plaf + ". Réduire l'autre médicament avant d'augmenter celui-ci, ou revoir l'association." + retrait, ["tab", "ld"]);
       return E("Dose maximale atteinte", stimulant(m.classe) ? "Revoir le diagnostic, l'observance et les comorbidités, puis essayer l'autre classe de stimulants. Après les deux classes : atomoxétine, ou guanfacine en appoint (6 à 17 ans)."
         : "Revoir le diagnostic, l'observance et les comorbidités, puis changer d'agent. Avis spécialisé si les symptômes persistent.", ["ld", "inesss"]);
     }
-    const st = stimulant(m.classe), dur = p.rep.duree, bon = rep === "bon" ? "Bonne réponse, mais " : "", garder = [D1(v), "Poursuivre"];
-    if (p.rep.app === "perte" || cond.some(c => c.cle === "poids") && p.age !== "adulte") return E("Freiner la perte de poids", bon + (bon ? "perte" : "Perte") + " de poids : repas et courbe de croissance d'abord. Si elle continue, réduire la dose ou changer d'agent.", ["ld", "inesss"], down, "Réduire à");
-    if (p.rep.hum === "plat") return baisser(bon + (bon ? "l'émoussement" : "L'émoussement") + " signale une dose trop élevée.");
-    if (st && (dur === "court" || p.rep.hum === "reb")) return E("Prolonger l'effet", bon + (dur === "court" ? (bon ? "l'effet" : "L'effet") + " s'estompe trop tôt." : (bon ? "rebond" : "Rebond") + " à la fin de l'effet.") + " Choisir ci-dessous l'appoint en fin de journée ou une libération plus longue.", ["ld"], ...garder);
-    if (st && (dur === "long" || p.rep.som === "ins")) return E("Écourter l'effet du soir", bon + (dur === "long" ? (bon ? "l'effet" : "L'effet") + " dure trop longtemps." : (bon ? "l'insomnie" : "L'insomnie") + " persiste.") + " Devancer la prise d'abord, puis choisir une libération plus courte.", ["ld"], ...garder);
+    const st = stimulant(m.classe), dur = p.rep.duree, bon = rep === "bon" ? "Bonne réponse, mais " : "", garder = [{ doses: ligne.doses, t: posologie(ligne.doses) }, "Poursuivre"];
+    if (p.rep.app === "perte" || cond.some(c => c.cle === "poids") && p.age !== "adulte") return E("Agir sur la perte de poids", bon + (bon ? "perte" : "Perte") + " de poids : " + (p.age === "adulte" ? "envisager une dose réduite ou un autre médicament." : "envisager une dose réduite, un autre médicament ou un congé du psychostimulant. Tracer la courbe."), ["ld", "inesss"], ...garder);
+    if (p.rep.hum === "plat") return E("Vérifier si la dose est trop élevée", bon + (bon ? "l'apathie" : "L'apathie") + " peut signaler une dose trop élevée, sauf si elle survient quand l'effet diminue.", ["ld"], ...garder);
+    if (p.rep.fcj === "haute" || p.rep.fcj === "basse") return E("Évaluer la TA et la FC", "Voir la conduite plus haut avant de changer la dose.", ["ld"], ...garder);
+    if (st && (dur === "court" || p.rep.hum === "reb")) return E("Prolonger l'effet", bon + (dur === "court" ? (bon ? "l'effet" : "L'effet") + " s'estompe trop tôt." : (bon ? "rebond" : "Rebond") + " à la fin de l'effet.") + " Possibilités : appoint de courte action en fin de journée ou libération plus longue.", ["ld"], ...garder);
+    if (st && (dur === "long" || p.rep.som === "ins")) return E("Écourter l'effet du soir", bon + (dur === "long" ? (bon ? "l'effet" : "L'effet") + " dure trop longtemps." : (bon ? "l'insomnie" : "L'insomnie") + " persiste.") + " Prendre le médicament le plus tôt possible le matin, ou choisir un agent à durée d'action plus courte.", ["ld"], ...garder);
     if (rep === "bon") return E("Garder la même dose", "La dose est optimale quand un palier de plus n'apporte rien. Revoir le besoin du traitement chaque année.", ["ld", "inesss"], ...garder);
     if (Object.keys(p.rep).some(k => ["tic", "obs", "som", "cons", "det"].includes(k) && ["oui", "oubli", "somn", "prob"].includes(p.rep[k]))) return E("Ajuster la prise ou l'agent", "Préciser la réponse au traitement pour obtenir le palier suivant.", ["ld"], ...garder);
     return null;
@@ -407,67 +396,65 @@
     const m = M[p.act], ligne = p.acts.find(a => a.id === p.act), autres = p.acts.filter(a => a !== ligne), st = stimulant(m.classe), r = p.rep, L = [], bloque = attendre(cond), frein = freins(p, cond);
     const actuel = id => p.acts.some(a => a.id === id), permis = o => o.groupe !== "ecarte" && !o.essaye && !actuel(o.m.id), O = id => opts.find(o => o.m.id === id);
     const V = (cle, t, txt, src, x) => { if (!L.some(y => y.cle === cle)) L.push(Object.assign({ cle, t, txt, src, gestes: [], cesser: [] }, x)); };
-    const remplacer = (cle, o, txt, src) => {
-      const d = doseDepart(o.m, p), t = posologie(d);
-      V(cle + ":" + o.m.id, "Passer à " + o.m.nom + (t ? " " + t : ""), txt + (t ? "" : o.m.id === "atx" ? " Entrez le poids pour obtenir la dose." : ""), src, { gestes: [{ id: o.m.id, doses: d }], cesser: [m.id], hausse: true });
-    };
+    // Plusieurs possibilités égales selon la source : un groupe, un bouton chacune.
+    const G = (grp, titre, txt, src, l) => l.forEach((x, i) => V(grp + ":" + (x.id || i), x.t, txt, src, Object.assign({ grp, titre }, x)));
+    const nomI = o => o.intention === 1 ? "" : o.intention === 2 ? " (2e intention)" : " (hors indication)";
+    const passer = (grp, titre, l, txt, src) => G(grp, titre, txt, src, l.map(o => { const d = doseDepart(o.m, p), t = posologie(d); return { id: o.m.id, t: o.m.nom + (t ? " " + t : o.m.id === "atx" ? " (entrer le poids)" : "") + nomI(o), gestes: [{ id: o.m.id, doses: d }], cesser: [m.id], hausse: true }; }));
     const consigne = (cle, t, txt, note, src) => V(cle, t, txt, src, { consigne: note });
-    const fam = c => c === "mph" ? "méthylphénidate" : "amphétamine";
+    const parIntention = l => l.slice().sort((a, b) => a.intention - b.intention), DEPART = " Repartir à la dose de départ.";
     const appoint = () => {
-      const id = m.classe === "amp" ? "dexedrine" : "ritalin", c = M[id], dej = p.acts.find(a => a.id === id), d = Object.assign({}, dej && dej.doses), avant = d.pm || 0, o = O(id);
+      const id = m.classe === "amp" ? "dexedrine" : "ritalin", c = M[id], dej = p.acts.find(a => a.id === id), avant = dej && dej.doses.pm || 0, o = O(id), lui = m.id === id;
       if (o.groupe === "ecarte" || (!dej && o.essaye) || frein.length) return;
-      const x = prises(c).find(y => y >= avant + (id === "ritalin" ? 5 : 2.5) - 1e-6);
-      if (!x) return;
-      d.pm = x;
-      if (total(d) > plafond(c, p, p.acts) + 1e-6) return;
-      const lui = m.id === id;
-      V("appoint", (avant ? "Porter " + c.nom + " à " : "Ajouter " + (lui ? "une prise de " : "") + c.nom + " ") + fr(x) + " mg en PM", "Même molécule, à courte action, juste avant la fin de l'effet. Petite dose à ajuster ; surveiller l'appétit du soir et le sommeil.", ["ld", "tab"],
-        { gestes: (lui ? [] : [{ id: m.id, doses: ligne.doses, garde: true }]).concat({ id, doses: d }), hausse: true });
+      const l = (avant ? c.palier.map(x => avant + x) : id === "ritalin" ? [5] : [2.5, 5]).filter((x, i, a) => a.indexOf(x) === i && prises(c).includes(x)).map(x => Object.assign({}, dej && dej.doses, { pm: x })).filter(d => total(d) <= plafond(c, p, p.acts) + 1e-6);
+      G("appoint", (avant ? "Augmenter l'appoint : " : "Ajouter en fin de journée : ") + c.nom, "Même molécule, à courte action, qui chevauche la fin de l'effet. " + (avant ? "Palier de CADDRA." : "Dose de départ de CADDRA, y compris en appoint."), ["ld", "tab"],
+        l.map(d => ({ id: String(d.pm), t: fr(d.pm) + " mg en PM", gestes: (lui ? [] : [{ id: m.id, doses: ligne.doses, garde: true }]).concat({ id, doses: d }), hausse: true })));
     };
-    const plusLongue = () => { const o = opts.find(o => permis(o) && o.m.classe === m.classe && o.m.action === "long" && o.m.id !== "jornay" && o.m.h0 + o.m.h1 > m.h0 + m.h1); if (o) remplacer("longue", o, "Libération plus longue, même classe (" + o.m.h + "). Repartir à la dose de départ, puis monter selon la réponse.", ["tab", "ld"]); };
-    const plusCourte = () => { const o = opts.filter(o => permis(o) && o.m.classe === m.classe && o.m.action !== "court" && o.m.id !== "jornay" && o.m.h0 + o.m.h1 < m.h0 + m.h1).sort((a, b) => a.intention - b.intention || b.pts - a.pts)[0]; if (o) remplacer("courte", o, "Libération plus courte, même classe (" + o.m.h + "). Repartir à la dose de départ.", ["tab", "ld"]); };
-    const baisse = () => {
-      const x = palierPrecedent(m, p.actDose, p, autres), d = x == null ? null : ajuster(m, ligne.doses, x);
-      if (d) V("baisse", "Réduire " + m.nom + " à " + posologie(d), "Palier précédent. Revoir la réponse dans 2 à 4 semaines.", ["ld"], { gestes: [{ id: m.id, doses: d }] });
-    };
-    const autreClasse = (n, src) => {
+    const memeClasse = f => parIntention(opts.filter(o => permis(o) && o.m.classe === m.classe && f(o.m)));
+    const plusLongue = () => passer("longue", "Libération plus longue, même molécule ou classe", memeClasse(x => x.action === "long" && x.h0 + x.h1 > m.h0 + m.h1), "Durées selon le tableau de CADDRA." + DEPART, ["tab", "ld"]);
+    const plusCourte = () => passer("courte", "Durée d'action plus courte, même classe", memeClasse(x => x.h0 + x.h1 < m.h0 + m.h1), "Durées selon le tableau de CADDRA." + DEPART, ["tab", "ld"]);
+    const baisse = () => G("baisse", "Réduire " + m.nom + " à", "Revoir la réponse dans 2 à 4 semaines.", ["ld"], pas(m, ligne.doses, p, autres, -1).map(d => ({ t: posologie(d), gestes: [{ id: m.id, doses: d }] })));
+    const autreClasse = txt => {
       const l = opts.filter(o => permis(o) && o.m.classe !== m.classe && o.m.action !== "court" && o.intention < 3), un = l.filter(o => o.intention === 1);
-      (un.length ? un : l).slice(0, n).forEach(o => remplacer("autre", o, (stimulant(o.m.classe) ? (st ? "Autre classe de stimulants (" + fam(o.m.classe) + ")." : "Stimulant à longue action (" + fam(o.m.classe) + ").") : "Pas un stimulant.") + (m.id === "gxr" ? " Cesser la guanfacine par paliers de 1 mg aux 3 à 7 jours." : ""), src || ["ld"]));
+      passer("autre", st ? "Autre classe de stimulants" : "Autre agent", un.length ? un : parIntention(l), (txt || "Options de la plus haute intention qui reste.") + (m.id === "gxr" ? " Cesser la guanfacine par paliers de 1 mg au plus aux 3 à 7 jours." : "") + DEPART, ["ld", "tab"]);
     };
-    const nonStimulants = txt => opts.filter(o => permis(o) && !stimulant(o.m.classe) && o.intention < 3).forEach(o => remplacer("autre", o, txt, ["ld"]));
+    const nonStimulants = (txt, f = () => true) => passer("nonstim", "Agent non stimulant", opts.filter(o => permis(o) && !stimulant(o.m.classe) && o.intention < 3 && f(o.m)), txt + DEPART, ["ld", "tab"]);
     const max = et.titre === "Dose maximale atteinte";
-    if (et.titre === "Revoir le traitement actuel") autreClasse(2);
+    if (et.titre === "Revoir le traitement actuel") autreClasse();
+    else if (et.titre === "Dose au-delà du maximum") baisse();
     else {
-      if (st && (r.duree === "court" || r.hum === "reb")) { appoint(); plusLongue(); }
+      if (et.hausse && !et.dose) G("palier", "Monter " + m.nom + " à", "Paliers : " + m.palierTxt + ".", ["tab", "ld"], pas(m, ligne.doses, p, autres, 1).map(d => ({ t: posologie(d), gestes: [{ id: m.id, doses: d }], hausse: true })));
+      if (r.rep === "perdu" && st) consigne("pause", "Pause du stimulant", "Conseillée plutôt qu'une hausse d'une dose auparavant efficace ; phénomène peu étudié. De préférence pendant les vacances.", "pause planifiée du stimulant", ["ld"]);
+      if (st && (r.duree === "court" || r.hum === "reb")) {
+        appoint(); plusLongue();
+        if (r.hum === "reb" && m.action === "long" && ligne.doses.am) consigne("diviser", "Diviser la dose du matin", "Deux prises à 20 ou 30 minutes d'intervalle : l'effet s'épuise plus lentement.", "diviser la dose du matin en deux prises, à 20 ou 30 minutes d'intervalle", ["ld"]);
+      }
       if (st && (r.duree === "long" || r.som === "ins")) {
-        if (ligne.doses.am || m.action === "court") consigne("tot", "Prendre " + m.nom + " plus tôt", "Avancer la dernière prise avant de changer de produit.", "prendre " + m.nom + " plus tôt dans la journée", ["ld"]);
-        const ap = autres.find(a => stimulant(M[a.id].classe) && M[a.id].action === "court");
-        if (ap) V("retrait", "Cesser l'appoint : " + M[ap.id].nom, "Retirer d'abord ce qui prolonge l'effet en fin de journée.", ["ld"], { gestes: [{ id: m.id, doses: ligne.doses, garde: true }], cesser: [ap.id] });
-        else if (m.action === "court" && (ligne.doses.soir || ligne.doses.pm) && MOM.filter(k => ligne.doses[k]).length > 1) {
-          const d = Object.assign({}, ligne.doses); delete d[d.soir ? "soir" : "pm"];
-          V("retrait", "Retirer la dernière prise : " + posologie(d), "La prise de fin de journée prolonge l'effet au coucher.", ["ld"], { gestes: [{ id: m.id, doses: d }] });
-        }
+        if (ligne.doses.am || m.action === "court") consigne("tot", "Prendre " + m.nom + " plus tôt", "Le plus tôt possible le matin.", "prendre " + m.nom + " plus tôt dans la journée", ["ld"]);
         plusCourte();
       }
-      if (st && r.app === "bas") consigne("repas", "Prendre après le déjeuner, collation en soirée", "Bon déjeuner avant la prise, souper nourrissant et collation quand l'effet s'estompe.", "prendre " + m.nom + " après le déjeuner, collation en soirée", ["ld"]);
-      if (r.obs === "oubli") { consigne("routine", "Associer la prise à une routine", "Même moment chaque jour, rappel au téléphone ou aide d'un proche.", "prise associée à une routine, avec rappel", ["ld"]); if (st && m.action === "court") plusLongue(); }
+      if (st && (r.app === "bas" || r.app === "perte")) consigne("repas", "Maximiser le déjeuner et la soirée", "Manger avant l'effet du médicament et une fois l'effet épuisé ; collation en soirée.", "repas au déjeuner et en soirée, collation en soirée", ["ld", "inesss"]);
+      if (r.obs === "oubli") { consigne("routine", "Rappels et alarmes", "Calendrier, rappels et alarmes de téléphone.", "rappels et alarmes pour la prise", ["pabpa"]); if (st && m.action === "court") plusLongue(); }
       if (st && m.action === "court" && (r.cons === "prob" || r.det === "oui")) plusLongue();
-      if (r.cons === "prob" || r.det === "oui") { if (st) nonStimulants("Pas un stimulant : risque de mésusage faible."); }
-      if (m.id === "gxr" && r.som === "somn" && !ligne.doses.soir) V("soir", "Prendre Guanfacine XR " + fr(p.actDose) + " mg le soir", "La somnolence est fréquente au début ; la prise le soir peut aider.", ["ld", "m_gxr"], { gestes: [{ id: "gxr", doses: { soir: p.actDose } }] });
-      if (m.id === "atx" && (p.eff.includes("gi") || r.som === "ins" || r.som === "somn" || r.ei === "lim")) consigne("deux", "Prendre l'atomoxétine en deux prises", "Matin et soir : peut réduire les effets indésirables.", "prendre l'atomoxétine en deux prises, matin et soir", ["ld"]);
-      if (r.hum === "plat" || r.app === "perte" || r.tic === "oui" || r.som === "somn" || r.ei === "lim" || cond.some(c => c.cle && c.niveau === "48h")) baisse();
+      if ((r.cons === "prob" || r.det === "oui") && st) nonStimulants("Aucun risque d'abus connu.");
+      if (m.id === "gxr" && r.som === "somn") {
+        if (!ligne.doses.soir) V("soir", "Prendre Guanfacine XR " + fr(p.actDose) + " mg le soir", "Elle peut se prendre le matin ou le soir.", ["ld", "m_gxr"], { gestes: [{ id: "gxr", doses: { soir: p.actDose } }] });
+        if (p.actDose >= 2) consigne("deuxg", "Fractionner, matin et soir", "Réduit parfois les effets indésirables. Comprimés entiers seulement.", "prendre la guanfacine en deux prises, matin et soir", ["ld"]);
+      }
+      if (m.id === "atx" && (p.eff.includes("gi") || r.som === "ins" || r.som === "somn" || r.ei === "lim")) consigne("deux", "Prendre l'atomoxétine en deux prises", "Matin et soir : réduit parfois les effets indésirables.", "prendre l'atomoxétine en deux prises, matin et soir", ["ld"]);
       if (r.tic === "oui" && st) nonStimulants("Option quand un stimulant aggrave les tics.");
-      if (max && st && p.age !== "adulte" && permis(O("gxr"))) V("gxr", "Ajouter Guanfacine XR 1 mg le soir", "Appoint approuvé de 6 à 17 ans quand la réponse au stimulant est insuffisante. Maximum en appoint : 4 mg/j.", ["ld", "m_gxr"], { gestes: [{ id: m.id, doses: ligne.doses, garde: true }, { id: "gxr", doses: { soir: 1 } }], hausse: true });
-      if (max || et.titre === "Changer d'agent") autreClasse(2);
-      else if (r.ei === "lim" || r.hum === "plat") autreClasse(1);
+      if (r.fcj === "haute" && st && p.age !== "adulte") nonStimulants("La guanfacine abaisse la TA et la FC : option si l'élévation est intolérable.", x => x.id === "gxr");
+      if (r.ei === "lim") { autreClasse("Effets plus que légers ou à risque."); passer("liberation", "Même classe, autre libération", memeClasse(x => x.id !== m.id && x.action !== "court"), "Effets légers ou liés à la libération." + DEPART, ["ld", "tab"]); }
+      if (r.hum === "plat" || r.app === "perte" || r.ei === "lim" || cond.some(c => c.cle === "poids")) baisse();
+      if (max && st && p.age !== "adulte" && permis(O("gxr"))) G("gxr", "Ajouter Guanfacine XR 1 mg", "Appoint approuvé de 6 à 17 ans quand la réponse au stimulant est insuffisante. Maximum en appoint : 4 mg/j.", ["ld", "m_gxr", "tab"],
+        [["am", "Le matin"], ["soir", "Le soir"]].map(([k, t]) => ({ id: k, t, gestes: [{ id: m.id, doses: ligne.doses, garde: true }, { id: "gxr", doses: { [k]: 1 } }], hausse: true })));
+      if (max) autreClasse(st ? "À essayer avant la 2e intention." : "");
       if (r.app === "perte" || cond.some(c => c.cle === "poids")) {
-        if (st && p.age !== "adulte") consigne("conge", "Congé du stimulant pendant les vacances", "Quand la croissance ou le poids en souffre et que le fonctionnement le permet. Jamais avec l'atomoxétine ou la guanfacine.", "congé du stimulant pendant les vacances scolaires", ["inesss", "ld"]);
-        const g = O("gxr");
-        if (m.id !== "gxr" && g.intention < 3 && permis(g)) remplacer("autre", g, "Pas un stimulant ; peu d'effet sur l'appétit.", ["ld"]); else if (r.app === "perte" && m.id !== "gxr") autreClasse(1);
+        if (st && p.age !== "adulte") { consigne("conge", "Congé du stimulant pendant les vacances", "Quand la croissance est compromise. Jamais avec l'atomoxétine ou la guanfacine.", "congé du stimulant pendant les vacances scolaires", ["inesss", "ld"]); nonStimulants("Chez l'enfant, un non-stimulant est une option en cas de retard de croissance. L'atomoxétine peut aussi réduire l'appétit et le poids."); }
+        else if (r.app === "perte" && r.ei !== "lim") autreClasse("Changer de médicament est une option.");
       }
     }
     const d = et.dose && et.dose.doses;
-    return L.filter(v => !(bloque && v.hausse) && !(d && v.gestes.length === 1 && !v.cesser.length && v.gestes[0].id === m.id && pareil(v.gestes[0].doses, d))).slice(0, 5);
+    return L.filter(v => !(bloque && v.hausse) && !(d && v.gestes.length === 1 && !v.cesser.length && v.gestes[0].id === m.id && pareil(v.gestes[0].doses, d)));
   }
   const enPlan = g => { const l = plan.find(x => x.id === g.id); return !!l && (g.garde || pareil(l.doses, g.doses)); };
   const voieOn = v => v.consigne ? consignes.has(v.cle) : v.gestes.every(enPlan) && v.cesser.every(id => cesses.has(id));
@@ -641,9 +628,9 @@
   function blocMesures(p) {
     const G = D.mesures.filter(g => g[2].includes(p.age)), b = bloc("mesures", "Mesures concrètes et lettres", mesures.size || null, "Ce qui est coché va dans la note et dans le document à remettre."), ul = el("ul", "items");
     G.forEach(([id, titre, , src, aide, items]) => {
-      const li = el("li", "item mes"), d = deplie(el("details"), "g:" + id), s = el("summary"), det = el("div", "det"), g = el("div", "puces"), n = items.filter(x => mesures.has(x[0])).length, tous = items.filter(x => x[3]).every(x => mesures.has(x[0]));
+      const li = el("li", "item mes"), d = deplie(el("details"), "g:" + id), s = el("summary"), det = el("div", "det"), g = el("div", "puces"), n = items.filter(x => mesures.has(x[0])).length, tous = items.every(x => mesures.has(x[0]));
       s.append(el("span", "ti", titre), el("span", "meta", n ? n + " sur " + items.length : aide));
-      const x = el("button", "normal", tous ? "Tout décocher" : "Cocher l'essentiel"); x.type = "button"; x.dataset.ess = id;
+      const x = el("button", "normal", tous ? "Tout décocher" : "Tout cocher"); x.type = "button"; x.dataset.ess = id;
       g.setAttribute("role", "group"); g.setAttribute("aria-label", titre);
       items.forEach(([k, t, phrase]) => { const l = puce("mes-" + k, t, mesures.has(k)); l.firstChild.dataset.mes = k; l.title = phrase; g.append(l); });
       det.append(x, g, sources(src)); d.append(s, det); li.append(d); ul.append(li);
@@ -667,8 +654,8 @@
     b.append(u2);
     return b;
   }
-  // Mesures d'un groupe : celles qui sont cochées, sinon l'essentiel.
-  const choisies = g => { const l = g[5].filter(x => mesures.has(x[0])); return l.length ? l : g[5].filter(x => x[3]); };
+  // Mesures d'un groupe : seulement celles que vous cochez.
+  const choisies = g => { const l = g[5].filter(x => mesures.has(x[0])); return l.length ? l : [["", "", "[Cochez les mesures voulues plus haut]"]]; };
   function docTexte(id, p) {
     if (doc(id).texte != null) return doc(id).texte;
     const [, , , groupes] = D.docs.find(x => x[0] === id), G = groupes.map(k => D.mesures.find(g => g[0] === k)).filter(g => g[2].includes(p.age)), puces = l => l.map(x => "• " + x).join("\n");
@@ -784,10 +771,12 @@
       c.append(sources(et.src)); b.append(c);
       if (vs.length) {
         const ul = el("ul", "voies");
-        vs.forEach(v => {
-          const li = el("li", "voie"), on = voieOn(v), x = el("button", "retenir" + (on ? " on" : ""), (on ? "Retenu : " : "") + v.t);
-          x.type = "button"; x.dataset.voie = v.cle; x.setAttribute("aria-pressed", String(on));
-          li.append(x, el("p", "txt", v.txt), sources(v.src)); ul.append(li);
+        const bouton = v => { const on = voieOn(v), x = el("button", "retenir" + (on ? " on" : ""), (on ? "Retenu : " : "") + v.t); x.type = "button"; x.dataset.voie = v.cle; x.setAttribute("aria-pressed", String(on)); return x; };
+        vs.forEach((v, i) => {
+          if (v.grp && vs.findIndex(x => x.grp === v.grp) < i) return;
+          const li = el("li", "voie");
+          if (v.grp) { const g = el("div", "voie-g"); g.setAttribute("role", "group"); g.setAttribute("aria-label", v.titre); vs.filter(x => x.grp === v.grp).forEach(x => g.append(bouton(x))); li.append(el("p", "voie-t", v.titre), g); } else li.append(bouton(v));
+          li.append(el("p", "txt", v.txt), sources(v.src)); ul.append(li);
         });
         b.append(el("h4", "st-g", et.dose ? "Autres choix possibles" : "Choix possibles"), ul);
       }
@@ -840,7 +829,7 @@
 
   /* ------------------------------------------------------------ note au dossier */
   // Une puce par réponse, normale ou non, regroupées par thème. De 13 à 17 ans, ce qui est confidentiel va dans la section HEADS, à la fin.
-  const THEMES = [["Réponse et fonctionnement", ["rep", "fct", "duree", "obs"]], ["Effets indésirables et santé physique", ["ei", "app", "som", "hum", "tic", "card", "fam"]], ["Santé mentale et sécurité", ["suic", "psy", "cons", "det", "cond", "gros"]]];
+  const THEMES = [["Réponse et fonctionnement", ["rep", "fct", "duree", "obs"]], ["Effets indésirables et santé physique", ["ei", "app", "som", "hum", "tic", "fcj", "card", "fam"]], ["Santé mentale et sécurité", ["suic", "psy", "cons", "det", "cond", "gros"]]];
   const CONF_Q = ["suic", "cons", "det", "gros"], CONF_P = ["tus", "gross", "allait"], CONF_E = ["sex", "pri"];
   const min1 = t => /^[A-ZÉÀ][A-Z]/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
   function note({ p, listeA }, sansHeads) {
@@ -935,7 +924,7 @@
     if (D1.imprimer) { imprimer(D.docs.find(x => x[0] === D1.imprimer)[1], $("doc-" + D1.imprimer).value); return noterDoc(D1.imprimer); }
     if (D1.refaire) { doc(D1.refaire).texte = null; return afficher(); }
     if (D1.ess) {
-      const l = D.mesures.find(g => g[0] === D1.ess)[5], e1 = l.filter(x => x[3]);
+      const l = D.mesures.find(g => g[0] === D1.ess)[5], e1 = l;
       if (e1.every(x => mesures.has(x[0]))) l.forEach(x => mesures.delete(x[0])); else e1.forEach(x => mesures.add(x[0]));
       return afficher();
     }
