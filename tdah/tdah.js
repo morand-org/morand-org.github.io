@@ -1,13 +1,13 @@
 /* Suivi du TDAH : lit la visite (âge, critères, questions, examen, profil), donne la conduite des réponses anormales, classe les
-   options de médication à partir de donnees.js (produit par outils/tdah/page.py à partir de outils/tdah/data.py) et rédige une note à
-   copier au dossier. Rien n'est transmis ni conservé. */
+   options de médication à partir de donnees.js (produit par outils/tdah/page.py à partir de outils/tdah/data.py et plus.py), rédige une note
+   par thème, une feuille de conseils et des lettres. Rien n'est transmis ni conservé. */
 (() => {
   "use strict";
   const D = window.TDAH, form = document.getElementById("profil");
   if (!D || !form) return;
   const $ = id => document.getElementById(id);
   const sortie = $("sortie"), etat = $("etat"), sur = $("sur"), voir = $("voir"), compte = $("compte"), resultats = $("resultats");
-  const ORDRE = ["urgence", "jour", "48h", "traiter", "note"], ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  const ORDRE = ["urgence", "jour", "48h", "traiter", "note"], ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"];
   const TYPES = Object.fromEntries(D.types), M = Object.fromEntries(D.meds.map(m => [m.id, m])), Q = Object.fromEntries(D.questions.map(q => [q.id, q]));
   const CLASSE = { mph: "méthylphénidate", amp: "amphétamine", atx: "atomoxétine", gxr: "guanfacine" };
   const stimulant = c => c === "mph" || c === "amp";
@@ -33,7 +33,11 @@
   // plan : ce qui est retenu [{ id, doses }] ; cesses : médicaments actuels à cesser ; actifs, passes : lignes du formulaire ; aAjuster : médicament visé par la prochaine étape.
   let plan = [], actifs = [{ id: "", doses: {} }], passes = [], aAjuster = "";
   const cesses = new Set();
-  let impression = "", rv = "", toutOuvert = false, dernier = null;
+  let impression = "", rv = "", autrePlan = "", toutOuvert = false, dernier = null;
+  // consignes : changements de prise retenus à « Prochaine étape » ; mesures : mesures concrètes cochées ; docs : feuille et lettres (texte retouché, inscrites à la note).
+  const consignes = new Map(), mesures = new Set(), docs = {}, reglages = new Set();
+  let present = null;
+  const doc = id => docs[id] || (docs[id] = { texte: null, note: false });
 
   /* ------------------------------------------------------------ doses */
   const MOM = D.moments.map(x => x[0]), prises = m => D.prises[m.id] || m.doses;
@@ -48,9 +52,10 @@
   function ajuster(m, d, v) {
     const t = total(d), ks = MOM.filter(k => d[k]);
     if (v === t) return Object.assign({}, d);
-    if ((D.repartition[m.id] || {})[v] && pareil(d, repartir(m, t))) return repartir(m, v);
+    // Répartition habituelle, sauf si une baisse ajoutait une prise.
+    if ((D.repartition[m.id] || {})[v] && pareil(d, repartir(m, t)) && (v > t || MOM.filter(k => repartir(m, v)[k]).length <= ks.length)) return repartir(m, v);
     if (ks.length === 1) return prises(m).includes(v) ? { [ks[0]]: v } : null;
-    for (const k of ks.slice().sort((a, b) => (d[a] - d[b]) * (v > t ? 1 : -1))) {
+    for (const k of (v > t ? ks.slice() : ks.slice().reverse()).sort((a, b) => (d[a] - d[b]) * (v > t ? 1 : -1))) {
       const x = Math.round((d[k] + v - t) * 10) / 10;
       if (x === 0 || prises(m).includes(x)) { const n = Object.assign({}, d); if (x) n[k] = x; else delete n[k]; return n; }
     }
@@ -228,6 +233,7 @@
         const vis = [...g.querySelectorAll(".q")].filter(q => !q.hidden);
         txt = vis.filter(q => q.querySelector("input:checked")).length + " / " + vis.length;
       }
+      if (g.id === "grp-heads") { const t = [...g.querySelectorAll(".h-t")]; txt = t.filter(x => x.querySelector("input:checked") || x.querySelector(".h-txt").value.trim()).length + " / " + t.length; }
       nb.textContent = txt;
       nb.classList.toggle("actif", !!txt && !/^0 /.test(txt));
     });
@@ -238,6 +244,8 @@
     const visible = i => !i.closest("[hidden]"), coches = nom => [...form.querySelectorAll('input[name="' + nom + '"]:checked')].filter(visible).map(i => i.value);
     const rep = {};
     form.querySelectorAll(".q[data-q]").forEach(q => { const i = q.querySelector("input:checked"); if (i && visible(i)) rep[q.dataset.q] = i.value; });
+    const texte = id => { const i = $(id); return visible(i) ? i.value.trim().replace(/[.;\s]+$/, "") : ""; };
+    const heads = age === "ado" ? D.heads.map(h => ({ id: h[0], titre: h[1], items: h[2].filter(x => coches("h_" + h[0]).includes(x[0])), ras: coches("h_" + h[0]).includes("ras"), txt: texte("ht-" + h[0]) })) : [];
     const dsm = coches("d"), n = x => dsm.filter(d => d[0] === x && /^\w\d$/.test(d)).length, ech = {};
     D.echelles.forEach(([k]) => { const i = $("ech-" + k); if (visible(i) && i.value.trim()) ech[k] = i.value.trim(); });
     const vus = id => !$(id).closest("[hidden]"), acts = vus("l-act") ? actifs.filter(x => x.id).map(x => ({ id: x.id, doses: x.doses })) : [];
@@ -245,7 +253,8 @@
     const vise = acts.find(x => x.id === aAjuster) || acts[0], ans = nombre("ans");
     return { type, age, ans, dsm, inatt: n("i"), hyper: n("h"), seuil: age === "adulte" || (ans != null && ans >= 17) ? 5 : 6, ech, rep, eff: coches("eff"), prof: new Set(coches("c")),
       passes: vus("l-ess") ? passes.filter(x => x.id) : [], acts, act: vise ? vise.id : "", actDose: vise && total(vise.doses) || null, duree: valeur("duree"), avale: valeur("avale"), assur: valeur("assur"),
-      tas: nombre("tas"), tad: nombre("tad"), fc: nombre("fc"), poids: nombre("poids"), poids0: nombre("poids0"), taille: nombre("taille") };
+      tas: nombre("tas"), tad: nombre("tad"), fc: nombre("fc"), poids: nombre("poids"), poids0: nombre("poids0"), taille: nombre("taille"),
+      heads, cadre: age === "ado" ? coches("h_cadre") : [], hist: texte("t-hist"), autresMeds: texte("t-meds"), fin: texte("t-fin"), prec: texte("t-prec") };
   }
 
   /* ------------------------------------------------------------ critères du DSM-5 */
@@ -265,6 +274,7 @@
       (propres.length && id !== "obs" ? propres : propres.concat(communes)).concat(!communes.length && !classes.length ? liste.slice(0, 1) : [])
         .forEach(c => l.push(Object.assign({}, c, { quoi: q.lib + " : " + o[1].toLowerCase() })));
     });
+    p.heads.forEach(h => h.items.forEach(([, t, cd]) => { if (cd) l.push(Object.assign({}, cd, { quoi: h.titre + " : " + t.toLowerCase() })); }));
     const E = (cle, quoi) => l.push(Object.assign({ cle }, D.examen[cle], { quoi }));
     if (p.tas != null || p.tad != null) {
       const s = p.tas || 0, d = p.tad || 0, ta = "TA " + (p.tas != null ? p.tas : "?") + "/" + (p.tad != null ? p.tad : "?");
@@ -284,7 +294,8 @@
     return l.sort((a, b) => ORDRE.indexOf(a.niveau) - ORDRE.indexOf(b.niveau));
   }
   // Situations qui passent avant tout ajustement de dose.
-  const arret = (p, cond) => cond.some(c => c.niveau === "urgence" || c.niveau === "jour") || p.eff.includes("pri") || p.eff.includes("ict");
+  const arret = (p, cond) => cond.some(c => !c.libre && (c.niveau === "urgence" || c.niveau === "jour")) || p.eff.includes("pri") || p.eff.includes("ict");
+  const aHeads = (p, theme, item) => p.heads.some(h => h.id === theme && h.items.some(x => x[0] === item));
   // Ce qui empêche de monter la dose, à régler d'abord.
   function freins(p, cond) {
     const l = [], examen = cond.some(c => c.cle), g = p.act === "gxr", a = k => cond.some(c => c.cle === k);
@@ -292,6 +303,7 @@
     if (g && ["ta_basse", "fc_basse"].some(a)) l.push("TA ou FC basse");
     if (p.rep.obs === "oubli") l.push("oublis");
     if (p.rep.app === "perte" || a("poids")) l.push("perte de poids");
+    if (aHeads(p, "alim", "tca") && stimulant(M[p.act].classe)) l.push("trouble alimentaire soupçonné");
     if (p.rep.hum === "plat") l.push("émoussement");
     if (p.rep.hum === "trist") l.push("tristesse ou anxiété");
     if (p.rep.tic === "oui" && stimulant(M[p.act].classe)) l.push("tics nouveaux ou accrus");
@@ -300,7 +312,7 @@
     return l;
   }
   // Rien ne se commence avant d'avoir réglé ces situations.
-  const attendre = cond => cond.some(c => c.niveau === "urgence" || c.niveau === "jour" || /^Mort subite/.test(c.quoi) || (c.cle && c.niveau === "48h"));
+  const attendre = cond => cond.some(c => !c.libre && (c.niveau === "urgence" || c.niveau === "jour") || /^Mort subite/.test(c.quoi) || (c.cle && c.niveau === "48h"));
 
   /* ------------------------------------------------------------ options de médication */
   function options(p) {
@@ -311,6 +323,7 @@
     if (p.rep.tic === "oui") prof.add("tics");
     if (p.rep.som === "ins") prof.add("insom");
     if (p.rep.obs === "oubli") prof.add("inobs");
+    if (aHeads(p, "alim", "tca")) prof.add("alim");
     // Par classe : un manque d'effet l'emporte sur une intolérance, qui l'emporte sur un essai efficace.
     const resultat = x => x.manque ? "ech" : x.ei ? "into" : x.bon ? "eff" : "", RANG = ["", "eff", "into", "ech"];
     p.passes.forEach(x => { const c = CLASSE[x.id] ? x.id : M[x.id] ? M[x.id].classe : ""; if (c && RANG.indexOf(resultat(x)) > RANG.indexOf(echecs[c] || "")) echecs[c] = resultat(x); });
@@ -367,7 +380,8 @@
     if (exclu.length) return E("Revoir le traitement actuel", m.nom + " est à éviter chez ce patient. " + exclu.map(x => x.t).join(" ") + (m.id === "gxr" ? " Réduire de 1 mg au plus aux 3 à 7 jours." : ""), exclu.flatMap(x => x.src).filter((x, i, l) => l.indexOf(x) === i));
     if (v > max + 1e-6) return E("Dose au-delà du maximum", "Maximum pour l'âge : " + plaf + ". Revenir sous ce seuil ou demander un avis spécialisé.", ["tab", "ld"], down, "Réduire à");
     if (lim && (rep === "part" || rep === "nul" || rep === "perdu")) return E("Changer d'agent", "Réponse insuffisante et effets limitants : " + (stimulant(m.classe) ? "essayer l'autre classe de stimulants ou une autre libération." : "revoir les options plus bas.") + retrait, ["ld"], down, "En attendant, réduire à");
-    if (lim) return E("Réduire la dose", "Bonne réponse, mais effets limitants : revenir au palier précédent, changer l'heure de prise ou la libération.", ["ld"], down, "Réduire à");
+    const baisser = t => down ? E("Réduire la dose", t, ["ld"], down, "Réduire à") : E("Changer d'agent", t + " Déjà à la plus petite dose offerte.", ["ld"]);
+    if (lim) return baisser((rep === "bon" ? "Bonne réponse, mais effets limitants" : "Effets limitants") + " : revenir au palier précédent, changer l'heure de prise ou la libération.");
     if (rep === "part" || rep === "nul" || rep === "perdu") {
       const fr1 = freins(p, cond);
       if (fr1.length) return E("Attendre avant d'augmenter", "À régler d'abord : " + fr1.join(", ") + ". Voir la conduite plus haut." + retrait, ["ld"]);
@@ -378,8 +392,95 @@
       return E("Dose maximale atteinte", stimulant(m.classe) ? "Revoir le diagnostic, l'observance et les comorbidités, puis essayer l'autre classe de stimulants. Après les deux classes : atomoxétine, ou guanfacine en appoint (6 à 17 ans)."
         : "Revoir le diagnostic, l'observance et les comorbidités, puis changer d'agent. Avis spécialisé si les symptômes persistent.", ["ld", "inesss"]);
     }
-    if (rep === "bon") return E("Garder la même dose", "La dose est optimale quand un palier de plus n'apporte rien. Revoir le besoin du traitement chaque année.", ["ld", "inesss"], D1(v), "Poursuivre");
+    const st = stimulant(m.classe), dur = p.rep.duree, bon = rep === "bon" ? "Bonne réponse, mais " : "", garder = [D1(v), "Poursuivre"];
+    if (p.rep.app === "perte" || cond.some(c => c.cle === "poids") && p.age !== "adulte") return E("Freiner la perte de poids", bon + (bon ? "perte" : "Perte") + " de poids : repas et courbe de croissance d'abord. Si elle continue, réduire la dose ou changer d'agent.", ["ld", "inesss"], down, "Réduire à");
+    if (p.rep.hum === "plat") return baisser(bon + (bon ? "l'émoussement" : "L'émoussement") + " signale une dose trop élevée.");
+    if (st && (dur === "court" || p.rep.hum === "reb")) return E("Prolonger l'effet", bon + (dur === "court" ? (bon ? "l'effet" : "L'effet") + " s'estompe trop tôt." : (bon ? "rebond" : "Rebond") + " à la fin de l'effet.") + " Choisir ci-dessous l'appoint en fin de journée ou une libération plus longue.", ["ld"], ...garder);
+    if (st && (dur === "long" || p.rep.som === "ins")) return E("Écourter l'effet du soir", bon + (dur === "long" ? (bon ? "l'effet" : "L'effet") + " dure trop longtemps." : (bon ? "l'insomnie" : "L'insomnie") + " persiste.") + " Devancer la prise d'abord, puis choisir une libération plus courte.", ["ld"], ...garder);
+    if (rep === "bon") return E("Garder la même dose", "La dose est optimale quand un palier de plus n'apporte rien. Revoir le besoin du traitement chaque année.", ["ld", "inesss"], ...garder);
+    if (Object.keys(p.rep).some(k => ["tic", "obs", "som", "cons", "det"].includes(k) && ["oui", "oubli", "somn", "prob"].includes(p.rep[k]))) return E("Ajuster la prise ou l'agent", "Préciser la réponse au traitement pour obtenir le palier suivant.", ["ld"], ...garder);
     return null;
+  }
+  // Autres changements possibles, chacun prêt à inscrire au plan : { cle, t, txt, src, gestes: [{ id, doses, garde }], cesser: [id], consigne }.
+  function voies(p, cond, opts, et) {
+    if (!et || arret(p, cond)) return [];
+    const m = M[p.act], ligne = p.acts.find(a => a.id === p.act), autres = p.acts.filter(a => a !== ligne), st = stimulant(m.classe), r = p.rep, L = [], bloque = attendre(cond), frein = freins(p, cond);
+    const actuel = id => p.acts.some(a => a.id === id), permis = o => o.groupe !== "ecarte" && !o.essaye && !actuel(o.m.id), O = id => opts.find(o => o.m.id === id);
+    const V = (cle, t, txt, src, x) => { if (!L.some(y => y.cle === cle)) L.push(Object.assign({ cle, t, txt, src, gestes: [], cesser: [] }, x)); };
+    const remplacer = (cle, o, txt, src) => {
+      const d = doseDepart(o.m, p), t = posologie(d);
+      V(cle + ":" + o.m.id, "Passer à " + o.m.nom + (t ? " " + t : ""), txt + (t ? "" : o.m.id === "atx" ? " Entrez le poids pour obtenir la dose." : ""), src, { gestes: [{ id: o.m.id, doses: d }], cesser: [m.id], hausse: true });
+    };
+    const consigne = (cle, t, txt, note, src) => V(cle, t, txt, src, { consigne: note });
+    const fam = c => c === "mph" ? "méthylphénidate" : "amphétamine";
+    const appoint = () => {
+      const id = m.classe === "amp" ? "dexedrine" : "ritalin", c = M[id], dej = p.acts.find(a => a.id === id), d = Object.assign({}, dej && dej.doses), avant = d.pm || 0, o = O(id);
+      if (o.groupe === "ecarte" || (!dej && o.essaye) || frein.length) return;
+      const x = prises(c).find(y => y >= avant + (id === "ritalin" ? 5 : 2.5) - 1e-6);
+      if (!x) return;
+      d.pm = x;
+      if (total(d) > plafond(c, p, p.acts) + 1e-6) return;
+      const lui = m.id === id;
+      V("appoint", (avant ? "Porter " + c.nom + " à " : "Ajouter " + (lui ? "une prise de " : "") + c.nom + " ") + fr(x) + " mg en PM", "Même molécule, à courte action, juste avant la fin de l'effet. Petite dose à ajuster ; surveiller l'appétit du soir et le sommeil.", ["ld", "tab"],
+        { gestes: (lui ? [] : [{ id: m.id, doses: ligne.doses, garde: true }]).concat({ id, doses: d }), hausse: true });
+    };
+    const plusLongue = () => { const o = opts.find(o => permis(o) && o.m.classe === m.classe && o.m.action === "long" && o.m.id !== "jornay" && o.m.h0 + o.m.h1 > m.h0 + m.h1); if (o) remplacer("longue", o, "Libération plus longue, même classe (" + o.m.h + "). Repartir à la dose de départ, puis monter selon la réponse.", ["tab", "ld"]); };
+    const plusCourte = () => { const o = opts.filter(o => permis(o) && o.m.classe === m.classe && o.m.action !== "court" && o.m.id !== "jornay" && o.m.h0 + o.m.h1 < m.h0 + m.h1).sort((a, b) => a.intention - b.intention || b.pts - a.pts)[0]; if (o) remplacer("courte", o, "Libération plus courte, même classe (" + o.m.h + "). Repartir à la dose de départ.", ["tab", "ld"]); };
+    const baisse = () => {
+      const x = palierPrecedent(m, p.actDose, p, autres), d = x == null ? null : ajuster(m, ligne.doses, x);
+      if (d) V("baisse", "Réduire " + m.nom + " à " + posologie(d), "Palier précédent. Revoir la réponse dans 2 à 4 semaines.", ["ld"], { gestes: [{ id: m.id, doses: d }] });
+    };
+    const autreClasse = (n, src) => {
+      const l = opts.filter(o => permis(o) && o.m.classe !== m.classe && o.m.action !== "court" && o.intention < 3), un = l.filter(o => o.intention === 1);
+      (un.length ? un : l).slice(0, n).forEach(o => remplacer("autre", o, (stimulant(o.m.classe) ? (st ? "Autre classe de stimulants (" + fam(o.m.classe) + ")." : "Stimulant à longue action (" + fam(o.m.classe) + ").") : "Pas un stimulant.") + (m.id === "gxr" ? " Cesser la guanfacine par paliers de 1 mg aux 3 à 7 jours." : ""), src || ["ld"]));
+    };
+    const nonStimulants = txt => opts.filter(o => permis(o) && !stimulant(o.m.classe) && o.intention < 3).forEach(o => remplacer("autre", o, txt, ["ld"]));
+    const max = et.titre === "Dose maximale atteinte";
+    if (et.titre === "Revoir le traitement actuel") autreClasse(2);
+    else {
+      if (st && (r.duree === "court" || r.hum === "reb")) { appoint(); plusLongue(); }
+      if (st && (r.duree === "long" || r.som === "ins")) {
+        if (ligne.doses.am || m.action === "court") consigne("tot", "Prendre " + m.nom + " plus tôt", "Avancer la dernière prise avant de changer de produit.", "prendre " + m.nom + " plus tôt dans la journée", ["ld"]);
+        const ap = autres.find(a => stimulant(M[a.id].classe) && M[a.id].action === "court");
+        if (ap) V("retrait", "Cesser l'appoint : " + M[ap.id].nom, "Retirer d'abord ce qui prolonge l'effet en fin de journée.", ["ld"], { gestes: [{ id: m.id, doses: ligne.doses, garde: true }], cesser: [ap.id] });
+        else if (m.action === "court" && (ligne.doses.soir || ligne.doses.pm) && MOM.filter(k => ligne.doses[k]).length > 1) {
+          const d = Object.assign({}, ligne.doses); delete d[d.soir ? "soir" : "pm"];
+          V("retrait", "Retirer la dernière prise : " + posologie(d), "La prise de fin de journée prolonge l'effet au coucher.", ["ld"], { gestes: [{ id: m.id, doses: d }] });
+        }
+        plusCourte();
+      }
+      if (st && r.app === "bas") consigne("repas", "Prendre après le déjeuner, collation en soirée", "Bon déjeuner avant la prise, souper nourrissant et collation quand l'effet s'estompe.", "prendre " + m.nom + " après le déjeuner, collation en soirée", ["ld"]);
+      if (r.obs === "oubli") { consigne("routine", "Associer la prise à une routine", "Même moment chaque jour, rappel au téléphone ou aide d'un proche.", "prise associée à une routine, avec rappel", ["ld"]); if (st && m.action === "court") plusLongue(); }
+      if (st && m.action === "court" && (r.cons === "prob" || r.det === "oui")) plusLongue();
+      if (r.cons === "prob" || r.det === "oui") { if (st) nonStimulants("Pas un stimulant : risque de mésusage faible."); }
+      if (m.id === "gxr" && r.som === "somn" && !ligne.doses.soir) V("soir", "Prendre Guanfacine XR " + fr(p.actDose) + " mg le soir", "La somnolence est fréquente au début ; la prise le soir peut aider.", ["ld", "m_gxr"], { gestes: [{ id: "gxr", doses: { soir: p.actDose } }] });
+      if (m.id === "atx" && (p.eff.includes("gi") || r.som === "ins" || r.som === "somn" || r.ei === "lim")) consigne("deux", "Prendre l'atomoxétine en deux prises", "Matin et soir : peut réduire les effets indésirables.", "prendre l'atomoxétine en deux prises, matin et soir", ["ld"]);
+      if (r.hum === "plat" || r.app === "perte" || r.tic === "oui" || r.som === "somn" || r.ei === "lim" || cond.some(c => c.cle && c.niveau === "48h")) baisse();
+      if (r.tic === "oui" && st) nonStimulants("Option quand un stimulant aggrave les tics.");
+      if (max && st && p.age !== "adulte" && permis(O("gxr"))) V("gxr", "Ajouter Guanfacine XR 1 mg le soir", "Appoint approuvé de 6 à 17 ans quand la réponse au stimulant est insuffisante. Maximum en appoint : 4 mg/j.", ["ld", "m_gxr"], { gestes: [{ id: m.id, doses: ligne.doses, garde: true }, { id: "gxr", doses: { soir: 1 } }], hausse: true });
+      if (max || et.titre === "Changer d'agent") autreClasse(2);
+      else if (r.ei === "lim" || r.hum === "plat") autreClasse(1);
+      if (r.app === "perte" || cond.some(c => c.cle === "poids")) {
+        if (st && p.age !== "adulte") consigne("conge", "Congé du stimulant pendant les vacances", "Quand la croissance ou le poids en souffre et que le fonctionnement le permet. Jamais avec l'atomoxétine ou la guanfacine.", "congé du stimulant pendant les vacances scolaires", ["inesss", "ld"]);
+        const g = O("gxr");
+        if (m.id !== "gxr" && g.intention < 3 && permis(g)) remplacer("autre", g, "Pas un stimulant ; peu d'effet sur l'appétit.", ["ld"]); else if (r.app === "perte" && m.id !== "gxr") autreClasse(1);
+      }
+    }
+    const d = et.dose && et.dose.doses;
+    return L.filter(v => !(bloque && v.hausse) && !(d && v.gestes.length === 1 && !v.cesser.length && v.gestes[0].id === m.id && pareil(v.gestes[0].doses, d))).slice(0, 5);
+  }
+  const enPlan = g => { const l = plan.find(x => x.id === g.id); return !!l && (g.garde || pareil(l.doses, g.doses)); };
+  const voieOn = v => v.consigne ? consignes.has(v.cle) : v.gestes.every(enPlan) && v.cesser.every(id => cesses.has(id));
+  function defaire(v) {
+    if (v.consigne) return void consignes.delete(v.cle);
+    plan = plan.filter(l => !v.gestes.some(g => g.id === l.id));
+    v.cesser.forEach(id => cesses.delete(id));
+  }
+  function faire(v, toutes) {
+    if (v.consigne) return void consignes.set(v.cle, v.consigne);
+    toutes.filter(x => x !== v && !x.consigne && voieOn(x)).forEach(defaire);
+    v.gestes.forEach(g => { cesses.delete(g.id); if (enPlan(g)) return; plan = plan.filter(l => l.id !== g.id); plan.push({ id: g.id, doses: Object.assign({}, g.doses) }); });
+    v.cesser.forEach(id => { plan = plan.filter(l => l.id !== id); cesses.add(id); });
   }
 
   /* ------------------------------------------------------------ affichage */
@@ -529,6 +630,88 @@
     return pareil(l.doses, a.doses) ? ["Poursuivre", "poursuivre " + nom + " " + t] : ["Répartir", "répartir " + nom + " autrement : " + t];
   }
 
+  const hauteurs = d => d.querySelectorAll(".doc-texte").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; });
+  function retablir(garde, haut) {
+    hauteurs(sortie);
+    if (garde) { const n = sortie.querySelector(garde); if (n) n.focus({ preventScroll: true }); }
+    resultats.scrollTop = haut;
+  }
+
+  /* ------------------------------------------------------------ mesures concrètes, feuille et lettres */
+  function blocMesures(p) {
+    const G = D.mesures.filter(g => g[2].includes(p.age)), b = bloc("mesures", "Mesures concrètes et lettres", mesures.size || null, "Ce qui est coché va dans la note et dans le document à remettre."), ul = el("ul", "items");
+    G.forEach(([id, titre, , src, aide, items]) => {
+      const li = el("li", "item mes"), d = deplie(el("details"), "g:" + id), s = el("summary"), det = el("div", "det"), g = el("div", "puces"), n = items.filter(x => mesures.has(x[0])).length, tous = items.filter(x => x[3]).every(x => mesures.has(x[0]));
+      s.append(el("span", "ti", titre), el("span", "meta", n ? n + " sur " + items.length : aide));
+      const x = el("button", "normal", tous ? "Tout décocher" : "Cocher l'essentiel"); x.type = "button"; x.dataset.ess = id;
+      g.setAttribute("role", "group"); g.setAttribute("aria-label", titre);
+      items.forEach(([k, t, phrase]) => { const l = puce("mes-" + k, t, mesures.has(k)); l.firstChild.dataset.mes = k; l.title = phrase; g.append(l); });
+      det.append(x, g, sources(src)); d.append(s, det); li.append(d); ul.append(li);
+    });
+    b.append(ul, el("h4", "st-g", "À remettre"));
+    const u2 = el("ul", "items");
+    D.docs.filter(x => x[2].includes(p.age)).forEach(([id, titre]) => {
+      const li = el("li", "item mes"), d = deplie(el("details"), "d:" + id), s = el("summary"), det = el("div", "det"), o = doc(id), ta = el("textarea", "note-texte doc-texte"), pied = el("div", "copies");
+      s.append(el("span", "ti", titre), el("span", "meta", o.note ? "Inscrite à la note" : "À relire, puis copier ou imprimer"));
+      if (id !== "feuille") {
+        const g = el("div", "puces"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Contenu de la lettre");
+        [["diag", "Nommer le TDAH"], ["med", "Mentionner le traitement"]].forEach(([k, t]) => { const l = puce(id + "-" + k, t, reglages.has(id + "-" + k)); l.firstChild.dataset.opt = id + "-" + k; g.append(l); });
+        det.append(g, el("p", "aide-l", p.age === "adulte" ? "Avec l'accord de la personne seulement." : p.age === "ado" ? "Avec l'accord du jeune dès 14 ans, sinon des parents." : "Avec l'accord des parents seulement."));
+      }
+      ta.id = "doc-" + id; ta.value = docTexte(id, p); ta.setAttribute("aria-label", titre); 
+      [["copierdoc", "Copier", "copier"], ["imprimer", "Imprimer", "copier sec"], ["refaire", "Refaire à partir des cases", "tout"]].forEach(([k, t, c]) => { const x = el("button", c, t); x.type = "button"; x.dataset[k] = id; if (k === "refaire") x.hidden = o.texte == null; pied.append(x); });
+      const n = puce("docnote-" + id, "Inscrire à la note", o.note); n.firstChild.dataset.docnote = id;
+      det.append(ta, pied, n, sources(id === "feuille" ? ["ld", "inesss"] : ["ld"]));
+      d.append(s, det); li.append(d); u2.append(li);
+    });
+    b.append(u2);
+    return b;
+  }
+  // Mesures d'un groupe : celles qui sont cochées, sinon l'essentiel.
+  const choisies = g => { const l = g[5].filter(x => mesures.has(x[0])); return l.length ? l : g[5].filter(x => x[3]); };
+  function docTexte(id, p) {
+    if (doc(id).texte != null) return doc(id).texte;
+    const [, , , groupes] = D.docs.find(x => x[0] === id), G = groupes.map(k => D.mesures.find(g => g[0] === k)).filter(g => g[2].includes(p.age)), puces = l => l.map(x => "• " + x).join("\n");
+    if (id === "feuille") {
+      const T = [p.age === "adulte" ? "CONSEILS POUR S'ORGANISER" : "CONSEILS POUR LA FAMILLE"], coches = G.filter(g => g[5].some(x => mesures.has(x[0])));
+      (coches.length ? coches : G).forEach(g => T.push((g[0] === "maison" ? "À la maison" : p.age === "ado" ? "Pour le jeune" : "Au quotidien") + "\n" + puces(choisies(g).map(x => x[2]))));
+      const l = p.age === "petit" || !p.type ? [] : regime(p), st = l.some(x => stimulant(M[x.id].classe));
+      if (l.length || cesses.size) {
+        const t = l.map(x => (M[x.id].nom + " " + posologie(x.doses)).trim() + ".").concat([...cesses].map(k => "Cesser " + M[k].nom + (k === "gxr" ? " par étapes, comme expliqué à la visite." : ".")), [...consignes.values()].map(x => maj1(x) + "."));
+        if (st && !consignes.has("repas")) t.push("L'appétit peut baisser le midi : bon déjeuner avant la prise, souper nourrissant et collation en soirée.");
+        if (l.some(x => x.id === "gxr")) t.push("Guanfacine : à prendre tous les jours. Ne l'arrêtez jamais d'un coup.");
+        t.push("Rangez le médicament sous clé et ne le partagez pas.");
+        T.push("Le médicament\n" + puces(t));
+        T.push("Consultez sans attendre\n" + puces(["Évanouissement, douleur à la poitrine ou palpitations.", "Idées suicidaires, hallucinations ou changement marqué de l'humeur."]));
+      }
+      T.push("Où trouver de l'aide\n" + puces(D.ressources.filter(x => x[1].includes(p.age)).map(x => x[0])));
+      if (rv && p.age !== "petit") T.push("Prochain rendez-vous : dans " + rv.replace("sem", "semaines") + ".");
+      return T.join("\n\n");
+    }
+    const nommer = reglages.has(id + "-diag"), traite = reglages.has(id + "-med"), eleve = id === "ecole", qui = eleve ? "[Nom de l'élève]" : "[Nom]", mes = puces(choisies(G[0]).map(x => x[2]));
+    const accord = !eleve ? "Avec son accord" : p.age === "ado" && p.ans != null && p.ans >= 14 ? "Avec son accord" : p.age === "ado" ? "Avec l'accord [du jeune ou de ses parents]" : "Avec l'accord de ses parents";
+    const sante = nommer ? "a un trouble du déficit de l'attention avec ou sans hyperactivité (TDAH)" : "a un problème de santé qui nuit à son attention et à son organisation";
+    const T = ["Date : ____________________", { ecole: "À la direction de l'école ____________________", etudes: "Aux services adaptés de ____________________", travail: "À ____________________" }[id],
+      "Objet : " + { ecole: "mesures d'aide à l'école", etudes: "mesures d'adaptation aux études", travail: "mesures d'adaptation au travail" }[id] + "\n" + qui + (id === "travail" ? "" : ", date de naissance : ____________________"), "Bonjour,",
+      "Je suis " + qui + " en clinique. " + accord + ", je vous écris pour appuyer la mise en place de mesures d'" + (eleve ? "aide" : "adaptation") + ".",
+      { ecole: "Cet élève ", etudes: "Cette personne ", travail: "Cette personne " }[id] + sante + "." + (id === "travail" ? " Des adaptations simples l'aident à bien faire son travail." : "")];
+    if (traite) T.push(eleve ? "Un traitement est en cours d'ajustement. Vos observations nous aideraient : attention le matin et en après-midi, travail remis, comportement, humeur et appétit au dîner." : "Un traitement est en cours. Les mesures suivantes le complètent.");
+    T.push("Mesures suggérées :\n" + mes);
+    T.push({ ecole: "Je propose d'en discuter avec la famille et l'élève, dans le cadre d'un plan d'intervention au besoin, puis de revoir ce qui aide après quelques semaines.", etudes: "Je propose d'en discuter avec la personne pour choisir les mesures utiles dans chaque cours, puis de les revoir à chaque session.", travail: "Je propose d'en discuter ensemble, de choisir ce qui est réalisable dans son poste, puis de revoir le tout après quelques semaines." }[id]);
+    T.push("Merci de votre collaboration.", "Signature : ____________________\nNom et numéro de permis : ____________________\nTéléphone : ____________________");
+    return T.join("\n\n");
+  }
+  function imprimer(titre, texte) {
+    let z = $("imprime");
+    if (!z) { z = el("section"); z.id = "imprime"; document.body.append(z); }
+    z.textContent = "";
+    z.append(el("pre", null, texte)); z.setAttribute("aria-label", titre);
+    document.body.classList.add("doc-seul");
+    const fin = () => { document.body.classList.remove("doc-seul"); z.textContent = ""; window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin);
+    window.print();
+  }
+
   function pilules(nom, liste, val, aria) {
     const d = el("div", "choix petit");
     d.setAttribute("role", "group"); d.setAttribute("aria-label", aria);
@@ -544,15 +727,17 @@
     const p = lire(synchroniser(cible));
     $("n-i").textContent = p.inatt + " / 9"; $("n-h").textContent = p.hyper + " / 9";
     $("n-i").classList.toggle("ok", p.inatt >= p.seuil); $("n-h").classList.toggle("ok", p.hyper >= p.seuil);
-    const actif = document.activeElement, garde = actif && sortie.contains(actif) ? (actif.id ? "#" + actif.id : ["med", "imp", "rv", "id", "etape", "retirer", "poursuivre", "cesser", "vise"].map(k => actif.dataset[k] != null ? "[data-" + k + '="' + actif.dataset[k] + '"]' : "").join("")) : "";
+    const actif = document.activeElement, garde = actif && sortie.contains(actif) ? (actif.id ? "#" + actif.id : ["med", "imp", "rv", "id", "etape", "retirer", "poursuivre", "cesser", "vise", "voie", "mes", "ess", "opt", "docnote", "copierdoc", "imprimer", "refaire"].map(k => actif.dataset[k] != null ? "[data-" + k + '="' + actif.dataset[k] + '"]' : "").join("")) : "";
     const haut = resultats.scrollTop;
     sortie.textContent = "";
-    dernier = null;
+    dernier = null; present = p;
+    D.mesures.forEach(g => { if (!g[2].includes(p.age)) g[5].forEach(x => mesures.delete(x[0])); });
+    if (present.age !== docs.age) { D.docs.forEach(x => { delete docs[x[0]]; }); docs.age = p.age; }
     if (p.age === "petit") {
       sur.textContent = "Moins de 6 ans";
       const b = bloc("petit", "Avant 6 ans"), ul = el("ul", "alertes");
       D.petit.forEach(([t, x, src]) => ul.append(carte("", t, x, src)));
-      b.append(ul); sortie.append(b); etat.textContent = "Avant 6 ans : mesures psychosociales d'abord.";
+      b.append(ul); sortie.append(b, blocMesures(p)); retablir(garde, haut); etat.textContent = "Avant 6 ans : mesures psychosociales d'abord.";
       majBarre(null); return;
     }
     if (!p.type || !p.age) {
@@ -564,7 +749,9 @@
     plan = plan.filter(l => (opts.find(o => o.m.id === l.id) || {}).groupe !== "ecarte");
     cesses.forEach(id => { if (!p.acts.some(a => a.id === id)) cesses.delete(id); });
     if (!(D.impression[p.type] || []).some(x => x[0] === impression)) impression = "";
-    dernier = { p, cond, opts, et, listeA };
+    const vs = voies(p, cond, opts, et);
+    [...consignes.keys()].forEach(k => { if (!vs.some(v => v.cle === k)) consignes.delete(k); });
+    dernier = { p, cond, opts, et, vs, listeA };
     sur.textContent = TYPES[p.type] + " · " + (p.ans != null ? p.ans + " ans" : D.ages.find(a => a[0] === p.age)[1]);
 
     const outils = el("div", "barre-bilan"), copier = el("button", "copier", "Copier la note"), tout = el("button", "tout", toutOuvert ? "Masquer les détails" : "Afficher les détails");
@@ -594,7 +781,17 @@
         x.type = "button"; x.dataset.etape = et.m.id; x.setAttribute("aria-pressed", String(!!on));
         c.append(x);
       }
-      c.append(sources(et.src)); b.append(c); sortie.append(b);
+      c.append(sources(et.src)); b.append(c);
+      if (vs.length) {
+        const ul = el("ul", "voies");
+        vs.forEach(v => {
+          const li = el("li", "voie"), on = voieOn(v), x = el("button", "retenir" + (on ? " on" : ""), (on ? "Retenu : " : "") + v.t);
+          x.type = "button"; x.dataset.voie = v.cle; x.setAttribute("aria-pressed", String(on));
+          li.append(x, el("p", "txt", v.txt), sources(v.src)); ul.append(li);
+        });
+        b.append(el("h4", "st-g", et.dose ? "Autres choix possibles" : "Choix possibles"), ul);
+      }
+      sortie.append(b);
     } else if (p.type !== "eval") {
       const manque = !p.act ? "le traitement actuel" : p.actDose == null ? "la dose actuelle" + (p.acts.length > 1 ? " de " + M[p.act].nom : "") : "la réponse au traitement";
       sortie.append(el("p", "vide", "Indiquez " + manque + " pour obtenir la prochaine étape."));
@@ -622,57 +819,90 @@
     });
     sortie.append(fa);
 
-    const nb = el("section", "bloc note-bloc"), ta = el("textarea", "note-texte"), c2 = el("button", "copier", "Copier la note");
+    sortie.append(blocMesures(p));
+
+    const nb = el("section", "bloc note-bloc"), ta = el("textarea", "note-texte"), c2 = el("button", "copier", "Copier la note"), ap = el("input"), pied = el("div", "copies");
+    ap.type = "text"; ap.id = "autre-plan"; ap.maxLength = 200; ap.autocomplete = "off"; ap.placeholder = "p. ex. demande en psychologie"; ap.value = autrePlan;
     ta.id = "note-texte"; ta.readOnly = true; ta.setAttribute("aria-label", "Note au dossier");
     c2.type = "button"; c2.id = "copier-bas";
-    nb.append(el("h3", null, "Note au dossier"), el("p", "sous-t", "Impression"), pilules("imp", D.impression[p.type], impression, "Impression"), el("p", "sous-t", "Prochain rendez-vous"), pilules("rv", D.rv, rv, "Prochain rendez-vous"), ta, c2);
+    nb.append(el("h3", null, "Note au dossier"), el("p", "sous-t", "Impression"), pilules("imp", D.impression[p.type], impression, "Impression"), el("p", "sous-t", "Prochain rendez-vous"), pilules("rv", D.rv, rv, "Prochain rendez-vous"), champ("Autre élément du plan", ap, "libre"), ta, pied);
+    pied.append(c2);
+    if (p.age === "ado") {
+      const c3 = el("button", "copier sec", "Copier sans HEADS"); c3.type = "button"; c3.id = "copier-sans"; pied.append(c3);
+      nb.append(el("p", "aide-l", "La section HEADS contient les réponses confidentielles : consommation, grossesse, sexualité, détournement, idées suicidaires."));
+    }
     sortie.append(nb);
     majNote();
-    if (garde) { const n = sortie.querySelector(garde); if (n) n.focus({ preventScroll: true }); }
-    resultats.scrollTop = haut;
+    retablir(garde, haut);
     etat.textContent = "Bilan mis à jour : " + (cond.length + effets.length) + " conduite" + (cond.length + effets.length > 1 ? "s" : "") + ".";
     majBarre(dernier);
   }
 
   /* ------------------------------------------------------------ note au dossier */
-  function note({ p, cond, listeA }) {
-    const L = [], qui = p.ans != null ? p.ans + " ans" : { enfant: "6 à 12 ans", ado: "13 à 17 ans", adulte: "adulte" }[p.age], phrase = l => maj1(l.join(", ")) + ".";
-    L.push({ eval: "Évaluation TDAH", ajust: "Suivi TDAH, ajustement", suivi: "Suivi TDAH" }[p.type] + " : " + qui + ".");
+  // Une puce par réponse, normale ou non, regroupées par thème. De 13 à 17 ans, ce qui est confidentiel va dans la section HEADS, à la fin.
+  const THEMES = [["Réponse et fonctionnement", ["rep", "fct", "duree", "obs"]], ["Effets indésirables et santé physique", ["ei", "app", "som", "hum", "tic", "card", "fam"]], ["Santé mentale et sécurité", ["suic", "psy", "cons", "det", "cond", "gros"]]];
+  const CONF_Q = ["suic", "cons", "det", "gros"], CONF_P = ["tus", "gross", "allait"], CONF_E = ["sex", "pri"];
+  const min1 = t => /^[A-ZÉÀ][A-Z]/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  function note({ p, listeA }, sansHeads) {
+    const S = [], ado = p.age === "ado", conf = [], qui = p.ans != null ? p.ans + " ans" : { enfant: "6 à 12 ans", ado: "13 à 17 ans", adulte: "adulte" }[p.age];
+    const sec = (t, l) => { l = l.filter(Boolean); if (l.length) S.push(t.toUpperCase() + "\n" + l.map(x => "• " + x).join("\n")); };
+    const rep = id => { const v = p.rep[id]; if (!v || (id === "gros" && v === "so")) return ""; return Q[id].lib + " : " + min1(Q[id].opts.find(o => o[0] === v)[1]); };
+    S.push({ eval: "Évaluation TDAH", ajust: "Suivi TDAH, ajustement", suivi: "Suivi TDAH" }[p.type] + " : " + qui);
+    const cles = Object.keys(D.court).filter(k => p.prof.has(k)), prive = k => ado && CONF_P.includes(k), prof = cles.filter(k => !prive(k)).map(k => D.court[k]);
+    sec("Contexte", [p.hist && "Histoire et attentes : " + p.hist, prof.length && "ATCD et profil : " + prof.join(", "), p.autresMeds && "Autres médicaments et allergies : " + p.autresMeds].concat(D.echelles.filter(([k]) => p.ech[k]).map(([k, t]) => t + " : " + p.ech[k])));
     if (p.type === "eval" && p.dsm.length) {
-      const c = criteres(p);
-      L.push("DSM-5 : inattention " + p.inatt + "/9, hyperactivité-impulsivité " + p.hyper + "/9" + (c.autres.length ? ", " + c.autres.map(x => x[1]).join(", ") : "") + ".");
+      const c = criteres(p), sx = (l, x) => l.filter(([k]) => p.dsm.includes(k)).map(y => min1(y[1])).join(" ; ");
+      sec("Critères du DSM-5", ["Inattention : " + p.inatt + "/9" + (p.inatt ? " (" + sx(D.inatt) + ")" : ""), "Hyperactivité et impulsivité : " + p.hyper + "/9" + (p.hyper ? " (" + sx(D.hyper) + ")" : ""),
+        c.autres.length && "Autres critères présents : " + c.autres.map(x => x[1]).join(", "), c.manque.length && "À confirmer : " + c.manque.map(x => x[1]).join(", ")]);
     }
-    const ech = D.echelles.filter(([k]) => p.ech[k]).map(([k, t]) => t + " " + p.ech[k]);
-    if (ech.length) L.push("Échelles : " + ech.join(", ") + ".");
-    const prof = Object.keys(D.court).filter(k => p.prof.has(k)).map(k => D.court[k]);
-    if (prof.length) L.push("ATCD et profil : " + prof.join(", ") + ".");
-    const es = p.passes.map(x => {
-      const nom = x.id === "autre" ? (x.nom || "").trim() || "autre médicament" : M[x.id] ? M[x.id].nom : CLASSE[x.id], f = D.essaisEffets.filter(y => x.effets.includes(y[0])).map(y => y[2]);
+    sec("Médication actuelle", p.acts.map(a => (M[a.id].nom + " " + posologie(a.doses)).trim()));
+    sec("Essais antérieurs", p.passes.map(x => {
+      const nom = x.id === "autre" ? (x.nom || "").trim() || "Autre médicament" : M[x.id] ? M[x.id].nom : maj1(CLASSE[x.id]), f = D.essaisEffets.filter(y => x.effets.includes(y[0])).map(y => y[2]);
       const res = [x.bon ? "efficace" : "", x.manque ? "manque d'effet" : "", x.ei ? "effets secondaires" + (f.length ? " (" + f.join(", ") + ")" : "") : ""].filter(Boolean).join(", ");
       return nom + (x.dose ? " " + fr(x.dose) + " mg/j" : "") + (res ? " : " + res : "");
+    }));
+    const eff = D.effets.filter(x => p.eff.includes(x[0])), effP = eff.filter(x => !(ado && CONF_E.includes(x[0]))).map(x => x[2]);
+    THEMES.forEach(([t, ids], i) => {
+      const l = ids.filter(id => !(ado && CONF_Q.includes(id))).map(rep);
+      if (i === 0) l.push(p.fin && "L'effet s'estompe vers " + p.fin);
+      if (i === 1) l.push(effP.length && "Autres effets : " + effP.join(", "));
+      sec(p.type === "eval" ? ["Fonctionnement", "Santé physique", t][i] : t, l);
     });
-    if (es.length) L.push("Essais antérieurs : " + es.join(" ; ") + ".");
-    if (p.acts.length) L.push("Tx actuel : " + p.acts.map(a => (M[a.id].nom + " " + posologie(a.doses)).trim()).join(" ; ") + ".");
-    const rep = D.questions.filter(q => p.rep[q.id]).map(q => q.opts.find(o => o[0] === p.rep[q.id])[2]).filter(Boolean).concat(D.effets.filter(x => p.eff.includes(x[0])).map(x => x[2]));
-    if (rep.length) L.push(phrase(rep));
-    const e = [];
-    if (p.tas != null || p.tad != null) e.push("TA " + (p.tas != null ? p.tas : "?") + "/" + (p.tad != null ? p.tad : "?"));
-    if (p.fc != null) e.push("FC " + p.fc);
-    if (p.poids != null) e.push("poids " + fr(p.poids) + " kg" + (p.poids0 != null ? " (" + (p.poids - p.poids0 >= 0 ? "+" : "-") + fr(Math.abs(Math.round((p.poids - p.poids0) * 10) / 10)) + " kg)" : ""));
-    if (p.taille != null) e.push("taille " + fr(p.taille) + " cm");
-    if (p.poids != null && p.taille != null) e.push("IMC " + fr(Math.round(p.poids / (p.taille / 100) ** 2 * 10) / 10));
-    if (e.length) L.push(phrase(e));
-    const fait = listeA.filter(i => faits.has(i[0]) && !/^rv_/.test(i[0])).map(i => i[5]);
-    if (fait.length) L.push("Fait : " + fait.join(", ") + ".");
+    if (p.prec) sec("Précisions", [p.prec]);
+    const ex = [];
+    if (p.tas != null || p.tad != null) ex.push("TA : " + (p.tas != null ? p.tas : "?") + "/" + (p.tad != null ? p.tad : "?"));
+    if (p.fc != null) ex.push("FC : " + p.fc + "/min");
+    if (p.poids != null) { const d = p.poids0 != null ? Math.round((p.poids - p.poids0) * 10) / 10 : null; ex.push("Poids : " + fr(p.poids) + " kg" + (d != null ? " (" + (d >= 0 ? "+" : "-") + fr(Math.abs(d)) + " kg, " + (d >= 0 ? "+" : "-") + fr(Math.abs(Math.round(d / p.poids0 * 1000) / 10)) + " %)" : "")); }
+    if (p.taille != null) ex.push("Taille : " + fr(p.taille) + " cm" + (p.poids != null ? ", IMC " + fr(Math.round(p.poids / (p.taille / 100) ** 2 * 10) / 10) : ""));
+    sec("Examen", ex);
+    const coche = cats => listeA.filter(i => cats.includes(i[1]) && faits.has(i[0]) && !/^(rv_|surv)/.test(i[0])).map(i => maj1(i[5]));
+    sec("Fait à cette visite", coche(["eval", "mesure"]));
     if (impression) {
       const c = criteres(p), t = D.impression[p.type].find(x => x[0] === impression)[1];
-      L.push("Impression : " + (p.type === "eval" ? { conf: "TDAH" + (c.pres ? ", présentation " + c.pres : ""), prob: "TDAH probable, évaluation à compléter", non: "TDAH non retenu" }[impression] : "TDAH " + t.toLowerCase()) + ".");
+      sec("Impression", [p.type === "eval" ? { conf: "TDAH" + (c.pres ? ", présentation " + c.pres : ""), prob: "TDAH probable, évaluation à compléter", non: "TDAH non retenu" }[impression] : "TDAH " + t.toLowerCase()]);
     }
-    const suite = plan.map(l => action(l, p)[1]).concat(p.acts.filter(a => cesses.has(a.id)).map(a => (a.id === "gxr" ? "cesser graduellement " : "cesser ") + M[a.id].nom));
+    const suite = plan.map(l => maj1(action(l, p)[1])).concat(p.acts.filter(a => cesses.has(a.id)).map(a => (a.id === "gxr" ? "Cesser graduellement " : "Cesser ") + M[a.id].nom), [...consignes.values()].map(maj1));
+    const conseils = coche(["agir", "organiser"]);
+    if (conseils.length) suite.push("Conseils : " + conseils.map(min1).join(", "));
+    D.mesures.forEach(g => { const l = g[5].filter(x => mesures.has(x[0])).map(x => min1(x[1])); if (l.length && g[2].includes(p.age)) suite.push("Mesures " + { maison: "à la maison", ecole: "à l'école", etudes: "aux études", travail: "au travail", perso: "au quotidien" }[g[0]] + " : " + l.join(" ; ")); });
+    const remis = D.docs.filter(x => x[2].includes(p.age) && doc(x[0]).note).map(x => min1(x[1]));
+    if (remis.length) suite.push("Remis : " + remis.join(", "));
+    if (faits.has("surv")) suite.push("Surveiller : TA, FC, poids, appétit, sommeil et humeur");
+    if (autrePlan.trim()) suite.push(maj1(autrePlan.trim().replace(/[.;\s]+$/, "")));
     if (rv) suite.push("RV " + rv);
     else if (faits.has("rv_e") && p.type !== "suivi") suite.push("RV 2 à 4 sem");
-    if (suite.length) L.push("Plan : " + suite.join(" ; ") + ".");
-    return L.join("\n");
+    sec("Plan", suite);
+    if (ado && !sansHeads) {
+      const cadre = [p.cadre.includes("seul") ? "rencontré seul une partie de la visite" : "", p.cadre.includes("conf") ? "confidentialité et limites expliquées" : ""].filter(Boolean).join(", ");
+      if (cadre) conf.push(maj1(cadre));
+      p.heads.forEach(h => { const l = h.items.map(x => min1(x[1])).concat(h.txt || []); if (l.length || h.ras) conf.push(h.titre + " : " + (l.length ? l.join(" ; ") : "rien à signaler")); });
+      CONF_Q.forEach(id => conf.push(rep(id)));
+      const pr = cles.filter(prive).map(k => D.court[k]), ef = eff.filter(x => CONF_E.includes(x[0])).map(x => x[2]);
+      if (pr.length) conf.push("ATCD et profil : " + pr.join(", "));
+      if (ef.length) conf.push("Autres effets : " + ef.join(", "));
+      sec("HEADS (confidentiel)", conf);
+    }
+    return S.join("\n\n");
   }
   function majNote() {
     const ta = $("note-texte");
@@ -681,17 +911,17 @@
     ta.style.height = "auto";
     ta.style.height = ta.scrollHeight + 4 + "px";
   }
-  function copierNote(bouton) {
-    if (!dernier) return;
-    const texte = note(dernier), lib = bouton.textContent;
-    const ok = () => { bouton.textContent = "Note copiée ✓"; etat.textContent = "Note copiée dans le presse-papiers."; setTimeout(() => { bouton.textContent = lib; }, 2200); };
+  function copier(bouton, texte, idTexte) {
+    const lib = bouton.textContent, quoi = idTexte === "note-texte" ? "Note" : "Texte";
+    const ok = () => { bouton.textContent = "Copié ✓"; etat.textContent = quoi + " copié dans le presse-papiers."; setTimeout(() => { bouton.textContent = lib; }, 2200); };
     const repli = () => {
-      const ta = $("note-texte");
+      const ta = $(idTexte);
       if (!ta) return;
+      if (ta.value !== texte) { const v = ta.value; ta.value = texte; setTimeout(() => { if (ta.isConnected && ta.value === texte) ta.value = v; }, 8000); }
       ta.focus(); ta.select();
       let reussi = false;
       try { reussi = document.execCommand("copy"); } catch (e) { reussi = false; }
-      if (reussi) ok(); else { bouton.textContent = "Sélectionnez la note"; etat.textContent = "Copie impossible : la note est sélectionnée plus bas."; }
+      if (reussi) ok(); else { bouton.textContent = "Texte sélectionné"; etat.textContent = "Copie impossible : le texte est sélectionné, copiez-le à la main."; }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(ok, repli); else repli();
   }
@@ -699,9 +929,20 @@
   /* ------------------------------------------------------------ gestes */
   sortie.addEventListener("click", e => {
     const b = e.target.closest("button");
-    if (!b || !dernier) return;
+    if (!b || !present) return;
+    const D1 = b.dataset, noterDoc = id => { if (!doc(id).note) { doc(id).note = true; const i = $("docnote-" + id); if (i) i.checked = true; majNote(); } };
+    if (D1.copierdoc) { copier(b, $("doc-" + D1.copierdoc).value, "doc-" + D1.copierdoc); return noterDoc(D1.copierdoc); }
+    if (D1.imprimer) { imprimer(D.docs.find(x => x[0] === D1.imprimer)[1], $("doc-" + D1.imprimer).value); return noterDoc(D1.imprimer); }
+    if (D1.refaire) { doc(D1.refaire).texte = null; return afficher(); }
+    if (D1.ess) {
+      const l = D.mesures.find(g => g[0] === D1.ess)[5], e1 = l.filter(x => x[3]);
+      if (e1.every(x => mesures.has(x[0]))) l.forEach(x => mesures.delete(x[0])); else e1.forEach(x => mesures.add(x[0]));
+      return afficher();
+    }
+    if (!dernier) return;
     const p = dernier.p;
-    if (b.id === "copier" || b.id === "copier-bas") return copierNote(b);
+    if (b.id === "copier" || b.id === "copier-bas") return copier(b, note(dernier), "note-texte");
+    if (b.id === "copier-sans") return copier(b, note(dernier, true), "note-texte");
     if (b.id === "tout") {
       toutOuvert = !toutOuvert;
       if (!toutOuvert) ouverts.clear();
@@ -715,8 +956,10 @@
       if (plan.some(l => l.id === id)) oter(id); else mettre(id, a && total(a.doses) ? Object.assign({}, a.doses) : doseDepart(M[id], p));
     } else if (b.dataset.etape) {
       const id = b.dataset.etape, d = dernier.et.dose.doses;
+      dernier.vs.filter(v => v.cesser.includes(id) && voieOn(v)).forEach(defaire);
       if (plan.some(l => l.id === id && pareil(l.doses, d))) oter(id); else mettre(id, Object.assign({}, d));
     } else if (b.dataset.poursuivre) mettre(b.dataset.poursuivre, Object.assign({}, actuel(b.dataset.poursuivre).doses));
+    else if (b.dataset.voie) { const v = dernier.vs.find(x => x.cle === b.dataset.voie); if (voieOn(v)) defaire(v); else faire(v, dernier.vs); }
     else if (b.dataset.cesser) { if (!cesses.delete(b.dataset.cesser)) cesses.add(b.dataset.cesser); }
     else if (b.dataset.vise) aAjuster = b.dataset.vise;
     else if (b.dataset.imp) impression = impression === b.dataset.imp ? "" : b.dataset.imp;
@@ -728,14 +971,23 @@
     const t = e.target;
     const x = /^plan-(.+)-(am|midi|pm|soir)$/.exec(t.id), l = x && plan.find(y => y.id === x[1]);
     if (l) { if (t.value) l.doses[x[2]] = +t.value; else delete l.doses[x[2]]; return afficher(); }
+    if (t.dataset.mes) { if (t.checked) mesures.add(t.dataset.mes); else mesures.delete(t.dataset.mes); return afficher(); }
+    if (t.dataset.opt) { if (t.checked) reglages.add(t.dataset.opt); else reglages.delete(t.dataset.opt); return afficher(); }
+    if (t.dataset.docnote) { doc(t.dataset.docnote).note = t.checked; return majNote(); }
     if (!t.dataset.id) return;
     if (t.checked) faits.add(t.dataset.id); else faits.delete(t.dataset.id);
     t.closest(".item").classList.toggle("fait", t.checked);
     majNote(); majBarre(dernier);
   });
+  sortie.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id === "autre-plan") { autrePlan = t.value; majNote(); }
+    else if (/^doc-/.test(t.id)) { const id = t.id.slice(4); doc(id).texte = t.value; sortie.querySelector('[data-refaire="' + id + '"]').hidden = false; }
+  });
   sortie.addEventListener("toggle", e => {
     const d = e.target;
     if (!d.dataset || !d.dataset.cle || !d.isConnected) return;
+    if (d.open) hauteurs(d);
     if (d.open) ouverts.add(d.dataset.cle); else ouverts.delete(d.dataset.cle);
   }, true);
 
@@ -764,6 +1016,10 @@
     }
     if (e.target.id === "plus-act") { actifs.push({ id: "", doses: {} }); return neuf("a", "act-" + (actifs.length - 1)); }
     if (e.target.id === "plus-ess") { passes.push({ id: "", effets: [] }); return neuf("e", "ess-" + (passes.length - 1)); }
+    if (e.target.closest("#heads-ras")) {
+      form.querySelectorAll(".h-t").forEach(h => { const r = h.querySelector('input[value="ras"]'); if (r && !h.querySelector("input:checked") && !h.querySelector(".h-txt").value.trim()) r.checked = true; });
+      afficher();
+    }
     if (e.target.closest("#normal")) {
       form.querySelectorAll(".q[data-q]").forEach(q => { if (!q.hidden && !q.querySelector("input:checked")) q.querySelector("input").checked = true; });
       afficher();
@@ -771,12 +1027,16 @@
   });
   // Les champs à taper sont suivis par « input » : les relire au « change » referait le bilan pendant le clic qui suit, et le clic serait perdu.
   const tape = i => i.type === "number" || i.type === "text";
+  form.addEventListener("change", e => {
+    const t = e.target;
+    if (/^h_/.test(t.name) && t.checked && t.name !== "h_cadre") form.querySelectorAll('input[name="' + t.name + '"]').forEach(i => { if (i !== t && (t.value === "ras" || i.value === "ras")) i.checked = false; });
+  });
   form.addEventListener("change", e => { if (tape(e.target)) return; if (majLigne(e.target)) ecrireLignes(); afficher(e.target); });
   form.addEventListener("input", e => { if (!tape(e.target)) return; majLigne(e.target); afficher(e.target); });
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("reset", () => setTimeout(() => {
     form.querySelectorAll(".info-i").forEach(b => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
-    faits.clear(); ouverts.clear(); plan = []; cesses.clear(); actifs = [{ id: "", doses: {} }]; passes = []; aAjuster = ""; impression = rv = ""; toutOuvert = false;
+    faits.clear(); ouverts.clear(); plan = []; cesses.clear(); actifs = [{ id: "", doses: {} }]; passes = []; aAjuster = ""; impression = rv = autrePlan = ""; consignes.clear(); mesures.clear(); reglages.clear(); D.docs.forEach(x => { delete docs[x[0]]; }); toutOuvert = false;
     ecrireLignes();
     afficher();
   }, 0));

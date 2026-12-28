@@ -3,6 +3,8 @@
 Doses et intentions : tableau CADDRA de mai 2026, comparé aux monographies de Santé Canada. Conduites : lignes directrices CADDRA 4.1,
 outil de l'INESSS (2024), modules PABP. Après un changement : sh outils/tdah/construire.sh, puis les tests (scénario tdah)."""
 
+import plus
+
 MAJ = "Décembre 2026"
 LD = "https://adhdlearn.caddra.ca/wp-content/uploads/2022/08/Canadian-ADHD-Practice-Guidelines-French-4.1_Final_6_1_21.pdf"
 INESSS = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/ServicesSociaux/INESSS_TDAH_Outil_Prise_en_charge.pdf"
@@ -58,6 +60,10 @@ LIENS_ECHELLES = [("ASRS (Harvard et OMS)", "https://www.hcp.med.harvard.edu/ncs
 
 
 # ---------------------------------------------------------------- questions et conduites
+SOURCES.update(plus.SOURCES)
+HEADS, HEADS_AIDE, MESURES, DOCS, RESSOURCES = plus.HEADS, plus.HEADS_AIDE, plus.MESURES, plus.DOCS, plus.RESSOURCES
+
+
 def c(niveau, texte, *src, ages=None, meds=None):
     d = {"niveau": niveau, "texte": texte, "src": list(src)}
     if ages:
@@ -138,6 +144,7 @@ EFFETS = [
     ("pri", "Érection prolongée ou douloureuse", "priapisme", "Plus de 4 heures : urgence. Cesser le stimulant ou l'atomoxétine.", ["ld"]),
     ("uri", "Difficulté à uriner", "rétention urinaire", "Atomoxétine : réduire la dose ou cesser. Rétention complète : urgence.", ["ld", "m_atx"]),
     ("ict", "Jaunisse, urines foncées, prurit", "sx hépatiques", "Atomoxétine : cesser et mesurer les enzymes hépatiques le jour même.", ["ld", "m_atx"]),
+    ("sex", "Baisse de la libido ou troubles sexuels", "baisse de la libido ou troubles sexuels", "Surtout sous atomoxétine. Chercher aussi un antidépresseur ou une dépression. Réduire la dose ou changer d'agent si la gêne persiste.", ["ld", "m_atx", "inesss"], ["ado", "adulte"]),
 ]
 
 EXAMEN = {
@@ -386,11 +393,11 @@ ITEMS = [
     ("obj", "agir", ["eval", "ajust"], A3, "Fixer un ou deux objectifs mesurables", "objectifs fixés",
      "Exemples : devoirs remis, retards au travail, crises du matin. Ils servent à juger la réponse.", ["ld", "pabpa"]),
     ("educ", "agir", ["eval"], A3, "Expliquer le TDAH et les traitements", "psychoéducation faite",
-     "Forces et difficultés, effet attendu, effets indésirables. Le médicament fait partie d'un plan qui comprend aussi des mesures psychosociales.", ["ld", "inesss"]),
+     "Forces et difficultés, effet attendu, effets indésirables. Le médicament fait partie d'un plan qui comprend aussi des mesures psychosociales. Les tests pharmacogénomiques ne sont pas recommandés pour choisir le médicament.", ["ld", "inesss"]),
     ("psyj", "agir", ["eval", "ajust"], ["enfant", "ado"], "Offrir les mesures psychosociales", "mesures psychosociales offertes",
-     "Entraînement aux habiletés parentales, organisation, mesures à l'école. Lettre pour le plan d'intervention.", ["ld", "inesss"]),
+     "Entraînement aux habiletés parentales, organisation, mesures à l'école. Voir « Mesures concrètes et lettres » plus bas.", ["ld", "inesss"]),
     ("psya", "agir", ["eval", "ajust"], ["adulte"], "Offrir la TCC et des mesures d'adaptation", "TCC et adaptations discutées",
-     "TCC en appoint du médicament, stratégies d'organisation, adaptations au travail ou aux études.", ["ld", "pabpa"]),
+     "TCC en appoint du médicament, stratégies d'organisation, adaptations au travail ou aux études. Voir « Mesures concrètes et lettres » plus bas.", ["ld", "pabpa"]),
     ("hygiene", "agir", ["eval", "suivi"], A3, "Revoir sommeil, activité physique, alimentation et écrans", "habitudes de vie revues",
      "Utiles pour le fonctionnement et la tolérance, sans remplacer le traitement.", ["ld", "inesss"]),
     ("secur", "agir", T3, ["ado", "adulte"], "Parler de mésusage et rangement sûr", "mésusage discuté",
@@ -401,6 +408,8 @@ ITEMS = [
      "Moments utiles chez le jeune : 11 à 12 ans, 15 à 16 ans, 18 à 25 ans. Si un arrêt est essayé, réévaluer symptômes et fonctionnement. Guanfacine : réduire graduellement.", ["inesss", "ld"]),
     ("trans", "organiser", ["suivi"], ["ado"], "Préparer le passage aux soins adultes", "transition planifiée",
      "Commencer 12 à 24 mois avant le 18e anniversaire. Un médicament efficace avant 18 ans peut être poursuivi, sauf avis contraire.", ["inesss"]),
+    ("surv", "organiser", T3, A3, "Prévoir ce qui sera surveillé", "surveiller TA, FC, poids, appétit, sommeil et humeur",
+     "TA et FC à chaque changement de dose. Poids, appétit, sommeil et humeur à chaque visite ; taille aussi chez le jeune.", ["ld", "inesss"]),
     ("rv_e", "organiser", ["eval", "ajust"], A3, "Revoir dans 2 à 4 semaines pendant l'ajustement", "RV 2 à 4 sem",
      "Un contact téléphonique entre les visites aide à décider du palier suivant. Atomoxétine : juger l'effet complet après 6 à 8 semaines.", ["ld", "pabpe"]),
     ("rv_s", "organiser", ["suivi"], A3, "Fixer le prochain suivi", "prochain suivi fixé",
@@ -412,5 +421,6 @@ IMPRESSION["suivi"] = IMPRESSION["ajust"]
 RV = [("2 sem", "2 sem"), ("4 sem", "4 sem"), ("3 mois", "3 mois"), ("6 mois", "6 mois"), ("12 mois", "12 mois")]
 PETIT = [("Mesures psychosociales d'abord", "Entraînement aux habiletés parentales et soutien au milieu de garde. C'est le traitement de première intention avant 6 ans.", ["pabpe", "inesss"]),
          ("Référer si le fonctionnement reste atteint", "Un médicament ne s'envisage qu'en médecine spécialisée, quand les mesures psychosociales n'ont pas suffi.", ["inesss", "ld"]),
+         ("Stimulant déjà prescrit : surveiller le poids de près", "Aucun stimulant n'est autorisé au Canada avant 6 ans. Santé Canada (2026) y voit un risque possible de perte de poids plus élevé que chez l'enfant plus vieux, à la même dose.", ["sc26"]),
          ("Chercher une autre cause", "Audition, vision, langage, sommeil, développement, anxiété, milieu de vie.", ["ld"])]
 TROISIEME = ("3e intention : bupropion, clonidine, imipramine, modafinil et doses au-delà du maximum. À réserver à la médecine spécialisée.", ["ld", "inesss"])
