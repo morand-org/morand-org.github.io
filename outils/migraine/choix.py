@@ -109,7 +109,7 @@ def molecules(pages_fiches):
             "tab": col["tab"], "section": SECTION[col["bloc"]], "famille": FAMILLES[i], "ramq": cellule(ramq[i])[0] == "O",
             "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x],
             "page": pages_fiches.get(i), "plan": DOSE_PLAN.get(i, fiches.RECAP[i][0]),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
+            "fiche": {k: f[k] + data.FICHES_OUTIL.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
                                          "prise", "ci", "surveillance", "arret", "ramq", "association")},
         })
     return out

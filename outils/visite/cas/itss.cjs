@@ -13,7 +13,7 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["transfusion en 1988", { type: "dep", age: 50, sx: "f", san: S("t92") }, "Anti-VHC", "!VIH, test"],
   ["Afrique du Nord", { type: "dep", age: 40, sx: "f", reg: "afn", ihb: "imm" }, "Immunité connue", "!AgHBs et anti-HBs"],
   ["Roumanie", { type: "dep", age: 40, sx: "f", reg: "rou" }, "Anti-VHC", "!AgHBs"],
-  ["PPrE, couple hétérosexuel", { type: "dep", age: 40, sx: "f", vih: "non", pvi: S("det") }, "PPrE du VIH", "Bilan avant la PPrE", "!Doxycycline 200"],
+  ["PPrE, couple hétérosexuel", { type: "dep", age: 40, sx: "f", vih: "non", pvi: S("det") }, "PPrE du VIH", "cabotégravir 600 mg IM", "Bilan avant la PPrE", "!Doxycycline 200"],
   ["cervicite", { type: "sym", age: 24, sx: "f", gr: "non", synd: "cer" }, "Ceftriaxone 500 mg IM, une dose, et doxycycline 100 mg PO BID, 7 jours", "Céfixime 800 mg PO, une dose, et azithromycine 2 g PO, une dose", "Dépistage de 3 à 6 mois"],
   ["cervicite, enceinte", { type: "sym", age: 24, sx: "f", gr: "g", synd: "cer" }, "Ceftriaxone 500 mg IM, une dose, et azithromycine 2 g PO, une dose", "!doxycycline 100", "Avis d'un collègue expérimenté"],
   ["urétrite, allergie aux céphalosporines", { type: "sym", age: 30, sx: "h", synd: "ure", ali: S("cef") }, "Gentamicine 240 mg IM", "!Ceftriaxone 500"],
