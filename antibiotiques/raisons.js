@@ -482,13 +482,14 @@
       return { b: [att("Consultation en ophtalmologie.")], s: "zona", g: p.g ? [G("Grossesse, 1re intention", [acy], ORDRE), G("Autres antiviraux", [val, fam], mix(EGAL, SEC))] : [G("Antiviral", [val, fam, acy], EGAL)] };
     } });
   R({ id: "herpes", g: "Antiviraux", n: "Herpès génital", s: ["herpes"], mots: "herpes genital vhs",
-    vars: [["un", "Premier épisode"], ["rec", "Récurrence"], ["sup", "Traitement suppressif"]], c: [["neuf", "9 récurrences ou plus par année", ["sup"]], ["vih", "Personne vivant avec le VIH", ["sup"]]],
+    vars: [["un", "Premier épisode"], ["rec", "Récurrence"], ["sup", "Traitement suppressif"]], c: [["neuf", "9 récurrences ou plus par année", ["sup"]], ["vih", "Personne vivant avec le VIH", ["rec", "sup"]]],
     f(p) {
       const x = itss(p); if (x) return x;
-      const s = "herpes", b = p.g ? [info("Grossesse : traitement suppressif dès 36 semaines, selon le guide.")] : [];
-      if (p.v === "rec") return { b, s, g: [G("Récurrence", [O("valacy", A(500, "BID", 3)), O("acyclo", A(800, "TID", 2), { n: "Ou 400 mg TID 5 jours." }), O("famci", A(1000, "BID", 1))], EGAL)] };
-      if (p.v === "sup") return { b, s, g: [G("Suppressif", p.c.has("vih") ? [O("valacy", A(500, "BID"), { d: "en continu" }), O("acyclo", A(400, "TID"), { d: "en continu" }), O("famci", A(500, "BID"), { d: "en continu" })] : [O("valacy", A(p.c.has("neuf") ? 1000 : 500, "DIE"), { d: "en continu" }), O("acyclo", A(400, "BID"), { d: "en continu" }), O("famci", A(250, "BID"), { d: "en continu" })], EGAL)] };
-      return { b, s, g: [G("1er choix", [O("valacy", A(1000, "BID", 10))], ORDRE), G("2e choix", [O("acyclo", A(200, "5 fois par jour", 5), { d: "5 à 10 jours" }), O("famci", A(250, "TID", 5), { d: "5 à 10 jours" })], mix(EGAL, SEC))] };
+      const s = "herpes", gr = p.g || p.al, vih = p.c.has("vih"), cont = { d: p.g ? "dès 36 semaines, jusqu'à l'accouchement" : "en continu" }, b = p.g ? [info("Grossesse : traiter chaque épisode; traitement suppressif dès 36 semaines, jusqu'à l'accouchement.")] : [];
+      const opt = l => G("Autres options", l.filter(Boolean), mix(EGAL, SEC));
+      if (p.v === "rec") return { b, s, g: [G("1er choix", [O("valacy", A(500, "BID", 3))], ORDRE), opt([!gr && !vih && O("acyclo", A(800, "TID", 2), { n: "Ou 400 mg TID, 5 jours." }), (gr || vih) && O("acyclo", A(400, "TID", 5), vih ? { d: "5 à 10 jours" } : {}), !gr && (vih ? O("famci", A(500, "BID", 5), { d: "5 à 10 jours" }) : O("famci", A(1000, "BID", 1)))])] };
+      if (p.v === "sup") return { b, s, g: [G("1er choix", [O("valacy", gr || vih ? A(500, "BID") : A(p.c.has("neuf") ? 1000 : 500, "DIE"), cont)], ORDRE), opt([O("acyclo", A(400, gr ? "TID" : "BID"), cont), !gr && O("famci", A(vih ? 500 : 250, "BID"), cont)])], fin: ["Réévaluer la pertinence du traitement une ou deux fois par année."] };
+      return { b, s, g: [G("1er choix", [O("valacy", A(1000, "BID", 10))], ORDRE), opt([O("acyclo", A(200, "5 fois par jour", 5), { d: "5 à 10 jours" }), !gr && O("famci", A(250, "TID", 5), { d: "5 à 10 jours" })])] };
     } });
   R({ id: "influenza", g: "Antiviraux", n: "Influenza", s: ["influenza"], mots: "grippe influenza tamiflu",
     vars: [["tx", "Traitement"], ["pro", "Prophylaxie après contact"]],
