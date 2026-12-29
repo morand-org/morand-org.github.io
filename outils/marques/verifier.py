@@ -11,7 +11,7 @@ def api(q):
         try: x = json.loads(r); return x if isinstance(x, list) else [x]
         except Exception: pass
     return []
-norm = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
+norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if ord(c) < 128 or c == 'β').lower()
 L = [[y.strip() for y in x.split('|')] for x in (D / 'marques.txt').read_text(encoding='utf-8').splitlines() if x.strip() and not x.startswith('#')]
 P = json.loads((D / 'preuves.json').read_text()) if (D / 'preuves.json').exists() else {}
 def verifier(x):
