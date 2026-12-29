@@ -130,6 +130,10 @@ SOURCES = {
     "sogc432": ("SOGC no 432a (2023), induction du travail",
                 "Guideline No. 432a: Cervical Ripening and Induction of Labour – General Information. J Obstet Gynaecol Can 2023;45(1):35-44.",
                 "https://doi.org/10.1016/j.jogc.2022.11.005"),
+    "aspc_ch3": ("ASPC, Soins à la mère et au nouveau-né, ch. 3 (2019)",
+                 "Agence de la santé publique du Canada. Les soins à la mère et au nouveau-né dans une perspective familiale : lignes "
+                 "directrices nationales. Chapitre 3 : Les soins pendant la grossesse. 2019 (p. 3-60 et 3-65).",
+                 "https://publications.gc.ca/collections/collection_2020/aspc-phac/HP15-30-3-2019-fra.pdf"),
     "sogc384": ("SOGC no 384 (2019), présentation du siège",
                 "Kotaska A, Menticoglou S. Guideline No. 384: Management of Breech Presentation at Term. J Obstet Gynaecol Can "
                 "2019;41(8):1193-1205.",
@@ -463,6 +467,11 @@ ITEMS = [
       "Si son travail comporte des dangers pour elle ou le fœtus, la travailleuse consulte un médecin, qui peut remplir le "
       "certificat de retrait préventif et d'affectation (CNESST).",
       ["cnesst"]),
+    I("rx_cesser", "rx", ["init"], 0, FIN, "Revoir les médicaments : cesser IECA, ARA, statine et fibrate",
+      "médicaments revus",
+      "IECA et ARA : à cesser dès que la grossesse est connue (atteinte rénale et retard de croissance du fœtus). Statines et fibrates : non "
+      "recommandés en grossesse. Diabète de type 2 : metformine ou glyburide poursuivi jusqu'au début de l'insuline.",
+      ["dc2018"], si=C(un=["hta_chr", "db_pre", "nephro_ai"])),
     I("tabac_tx", "rx", TOUT, 0, FIN, "Tabac ou vapotage : counseling, TRN à courte action",
       "counseling tabac",
       "Conseiller l'arrêt à tout trimestre; accompagnement d'abord, gratuit (Québec sans tabac), 4 rencontres ou plus. S'il ne suffit "
@@ -583,15 +592,22 @@ ITEMS = [
       "Contractions régulières aux 5 min depuis 1 h (ou selon la distance), perte de liquide, saignement, mouvements diminués : "
       "unité des naissances.",
       ["pm107"]),
+    I("moment_acc", "ref", TOUT, 32, FIN, "Moment de l'accouchement : à fixer avec l'obstétrique",
+      "moment de l'accouchement discuté",
+      "La règle de 41 sem ne s'applique pas. Jumeaux : le moment dépend de la chorionicité; sans complication, l'induction est indiquée dès "
+      "38 sem. Diabète de type 1 ou 2 : moment individualisé, surveillance fœtale dès 30 à 32 sem, chaque semaine dès 34 à 36 sem.",
+      ["aspc_ch3", "dc2018"], si=C(un=["multiple", "db_pre"])),
     I("induction", "ref", TOUT, 39, S(40, 6), "Discuter de l'induction à 41 sem",
       "induction 41 sem discutée",
       "Offrir l'induction à partir de 41 sem et planifier la date; l'induction de routine à 39 sem n'est pas recommandée.",
-      ["sogc432"]),
+      ["sogc432"], sauf=C(un=["multiple", "db_pre"]),
+      variantes=[dict(si=C(un=["age40"]), titre="40 ans ou plus : induction possible dès 39 sem", note="induction discutée",
+                      texte="À 40 ans ou plus, l'induction peut être offerte à 39 sem. Sinon, l'offrir à partir de 41 sem et planifier la date.")]),
     I("post_terme", "ref", TOUT, 41, FIN, "41 sem ou plus : induction et surveillance fœtale",
       "induction planifiée",
       "Induction offerte (planifier avant 42 sem); surveillance fœtale (TNS ± liquide amniotique) en attendant, selon le "
       "protocole du centre.",
-      ["sogc432"]),
+      ["sogc432"], sauf=C(un=["multiple", "db_pre"])),
 
     # ---------------- post-partum (vers 6 semaines)
     I("pp_eval", "eval", ["pp"], 0, 0, "Récupération : saignements, périnée ou plaie, continence, douleur",

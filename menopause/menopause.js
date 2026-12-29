@@ -4,6 +4,7 @@
   "use strict";
   const I = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Hormonotherapie/", P = "https://pdf.hres.ca/dpd_pm/";
   const SRC = {
+    hc25: ["Hypertension Canada, soins primaires", "2025", "https://hypertension.ca/wp-content/uploads/2025/06/Ligne-Directrice-CMAJ.pdf"],
     ine: ["INESSS, outil de prise en charge", "révisé en févr. 2026", I + "INESSS_Hormono_Outil_prise_charge_FRANCAIS_VF.pdf"],
     risq: ["INESSS, bénéfices et risques", "nov. 2024", I + "INESSS_Hormonotherapie_Benefices_risques_VF.pdf"],
     scm: ["Société canadienne de ménopause, guide de poche", "2023", "https://www.canadianmenopausesociety.org/files/publications/French%20Pocket%20Guide%20final.pdf"],
@@ -172,6 +173,7 @@
     if (horsAge) ajoute("stop", "Ménopause avant 40 ans : l'insuffisance ovarienne prématurée demande une prise en charge différente, en médecine spécialisée.", "ine#7");
     const sysTx = tx.filter(m => [EO, ET, CO, AU].includes(m.def.c)), estTx = tx.filter(m => [EO, ET].includes(m.def.c)), progTx = tx.filter(m => m.def.c === PR), locTx = tx.filter(m => m.def.c === LO), nhTx = tx.filter(m => m.def.c === NH);
     if (tard && ev && syst) ajoute("att", "Amorce à 60 ans ou plus, ou plus de 10 ans après la ménopause : risque accru de cancer du sein et de l'ovaire, d'AVC et de maladie d'Alzheimer. Contre-indication relative.", ["ine#2", "scm#17"]);
+    if (s.tas != null && (s.tas >= 130 || (s.tad != null && s.tad >= 80)) && !aig.includes("hta")) ajoute("info", "TA de " + s.tas + (s.tad ? "/" + s.tad : "") + " : seuil d'hypertension (130/80) atteint. Si l'HTA n'est pas maîtrisée, cocher « HTA non maîtrisée » : la stabiliser avant d'amorcer l'hormonothérapie.", ["ine#3", "hc25"]);
     const os = tot && !poi;
 
     if (ev) {

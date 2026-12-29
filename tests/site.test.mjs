@@ -1825,6 +1825,11 @@ async function grossesse(nav) {
   await p.waitForTimeout(80);
   e = await etat();
   verifier("Grossesse : l'âge gestationnel se calcule à partir de la DPA", e.sur.startsWith("33 2/7 sem"), e.sur);
+  const tiers = {}; for (const [k, o] of [["jumeaux", { ids: ["multiple"] }], ["ans40", { age: 41 }], ["bas", {}]]) tiers[k] = (await visite(39, 0, { type: "suivi", ...o })).faire;
+  const hta1 = (await visite(9, 0, { type: "init", ids: ["hta_chr"] })).faire;
+  verifier("Grossesse : jumeaux, moment de l'accouchement avec l'obstétrique plutôt que l'induction à 41 sem; 40 ans ou plus, induction possible dès 39 sem; HTA chronique, IECA et ARA à cesser",
+    tiers.jumeaux.includes("Moment de l'accouchement : à fixer avec l'obstétrique") && !tiers.jumeaux.some(t => /41 sem/.test(t)) && tiers.ans40.includes("40 ans ou plus : induction possible dès 39 sem")
+    && tiers.bas.includes("Discuter de l'induction à 41 sem") && hta1.some(t => /cesser IECA, ARA/.test(t)), { tiers, hta1 });
   e = await visite(null, null, { type: "pp", ids: ["pp_dg", "pp_allait"] });
   verifier("Grossesse, post-partum après un diabète gestationnel : HGOP 75 g, contraception, acide folique pendant l'allaitement; questions du post-partum",
     e.sur === "Post-partum" && a(e, "HGOP 75 g entre 6 sem et 6 mois post-partum") && a(e, "Contraception") && a(e, "Acide folique 0,4 mg et multivitamine pendant l'allaitement")

@@ -64,4 +64,9 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["hépatite B, immun", { type: "exp", age: 30, sx: "h", expo: S("vhb"), hbp: "aig", ihb: "imm", del: "h72" }, "Protégé", "!Immunoglobulines"],
   ["13 ans", { type: "sym", age: 13, sx: "f", conf: S("ct") }, "Moins de 14 ans", "!Doxycycline"],
   ["gonocoque résistant aux céphalosporines", { type: "sym", age: 28, sx: "h", conf: S("ng"), sin: S("gen"), ctx: "oui", cip: "rce" }, "Avis d'un collègue expérimenté", "!Traitement accéléré du partenaire", "!Ceftriaxone 500 mg"],
+  ["agression sexuelle, femme", { type: "exp", age: 20, sx: "f", gr: "non", expo: S("inc"), agr: "oui", del: "h72", ihb: "non" }, "Stérilet au cuivre", "Ulipristal 30 mg PO", "Lévonorgestrel 1,5 mg PO", "centre désigné"],
+  ["agression sexuelle, homme", { type: "exp", age: 20, sx: "h", expo: S("inc"), agr: "oui", del: "h72" }, "!Ulipristal"],
+  ["agression sexuelle, enceinte", { type: "exp", age: 20, sx: "f", gr: "g", expo: S("inc"), agr: "oui", del: "h72" }, "!Ulipristal"],
+  ["contact de plus de 15 jours", { type: "exp", age: 20, sx: "f", gr: "non", expo: S("vih"), typ: "pen", cv: "haut", del: "j90" }, "!Ulipristal"],
+  ["syphilis et VIH connu", { type: "sym", age: 40, sx: "h", conf: S("syp"), vih: "oui" }, "Benzathine pénicilline G", "!Dépistage du VIH"],
 ]; };
