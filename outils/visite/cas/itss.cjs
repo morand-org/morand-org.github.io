@@ -69,4 +69,7 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["agression sexuelle, enceinte", { type: "exp", age: 20, sx: "f", gr: "g", expo: S("inc"), agr: "oui", del: "h72" }, "!Ulipristal"],
   ["contact de plus de 15 jours", { type: "exp", age: 20, sx: "f", gr: "non", expo: S("vih"), typ: "pen", cv: "haut", del: "j90" }, "!Ulipristal"],
   ["syphilis et VIH connu", { type: "sym", age: 40, sx: "h", conf: S("syp"), vih: "oui" }, "Benzathine pénicilline G", "!Dépistage du VIH"],
+  ["herpès récurrent en grossesse", { type: "sym", age: 31, sx: "f", gr: "g", conf: S("hs"), hsf: "rec" }, "Traitement suppresseur dès 36 semaines"],
+  ["herpès récurrent hors grossesse", { type: "sym", age: 31, sx: "f", gr: "non", conf: S("hs"), hsf: "rec" }, "!Traitement suppresseur dès 36 semaines"],
+  ["gonorrhée et chlamydia, allergie aux céphalosporines", { type: "sym", age: 29, sx: "h", ali: S("cef"), conf: S("ng", "ct"), sin: S("gen") }, "Gentamicine 240 mg", "Doxycycline 100 mg PO BID, 7 jours", "!Azithromycine 1 g PO, une dose"],
 ]; };
