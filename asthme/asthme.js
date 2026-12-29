@@ -14,6 +14,7 @@
     sc1: ["Société canadienne de pédiatrie, algorithme", "oct. 2021", "https://cps.ca/uploads/documents/Figure_1._Clinical_pathways_for_asthma_exacerbation_.pdf"],
     sc2: ["Société canadienne de pédiatrie, doses", "oct. 2021", "https://cps.ca/uploads/documents/Table_2._Medications_and_dosages_for_acute_asthma_treatments_by_health_care_providers_in_children_older_than_1_year_.docx_.pdf"],
     gin: ["GINA", "nov. 2025", "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf"],
+    rmo: ["INESSS, décision sur le montélukast", "nov. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription.html"],
     ate: ["Monographie d'Atectura", "nov. 2021", "https://pdf.hres.ca/dpd_pm/00063537.PDF"],
   };
   const DI = { p: "Poudre sèche", a: "Aérosol-doseur", b: "Bruine légère", c: "Comprimé" }, REG = "Régulière", EXC = "Médicament d'exception, code RE41";
@@ -35,7 +36,7 @@
   A("CSI + BALA", "flvi", "Fluticasone/vilantérol", { c: "csi bala", m: "ff", f: "p", min: 18, r: EXC, s: "med#6" }, { "100/25 mcg, 1 inhalation DIE": 100, "200/25 mcg, 1 inhalation DIE": 200 });
   A("CSI + BALA", "moin", "Mométasone/indacatérol", { c: "csi bala", m: "ate", f: "p", min: 12, r: EXC, s: "ate#5" }, { "80/150 mcg, 1 capsule DIE": 80, "160/150 mcg, 1 capsule DIE": 160, "320/150 mcg, 1 capsule DIE": 320 });
   A("CSI + BALA", "mofo", "Mométasone/formotérol", { c: "csi bala", m: "mom", f: "a", min: 12, r: EXC, s: "med#7" }, { "100/5 mcg, 2 inhalations BID": 400, "200/5 mcg, 2 inhalations BID": 800 });
-  A("Ajouts", "mont", "Montélukast", { c: "arlt", f: "c", min: 2, r: "À vérifier au répertoire", s: "med#9" }, { "4 mg DIE": 0, "5 mg DIE": 0, "10 mg DIE": 0 });
+  A("Ajouts", "mont", "Montélukast", { c: "arlt", f: "c", min: 2, r: "Inscrit, section régulière", s: ["med#9", "rmo"] }, { "4 mg DIE": 0, "5 mg DIE": 0, "10 mg DIE": 0 });
   A("Ajouts", "salm", "Salmétérol", { c: "bala", f: "p", min: 6, r: REG, s: "apq#58" }, { "50 mcg, 1 inhalation BID": 0 });
   A("Ajouts", "tior", "Tiotropium, bruine légère", { c: "amla", f: "b", min: 18, r: REG, s: "med#7" }, { "2,5 mcg, 2 inhalations DIE": 0 });
   const par = Object.fromEntries(M.map(m => [m.v, m])), a = (d, k) => d.c.split(" ").includes(k), grp = s => s.age == null ? null : s.age < 6 ? "p" : s.age < 12 ? "e" : "a";
@@ -119,11 +120,11 @@
       if (g === "e" && v === "budf") q.push({ n: "prec", t: "Approuvé par Santé Canada à partir de 12 ans.", s: "out#12" });
       if (/bala|baca|form/.test(d.c) && has("com", "car")) q.push({ n: "prec", t: "Maladie cardiovasculaire : prudence.", s: /baca/.test(d.c) ? "med#1" : "med#5" });
       if (v === "mont") { q.push({ n: "prec", t: "Troubles du sommeil ou de l'humeur, rarement idées suicidaires, surtout les 2 premières semaines.", s: "out#5" }); if (has("com", "psy")) q.push({ n: "prec", t: "Anxiété ou dépression : en tenir compte.", s: "out#5" }); }
-      const l = [["Forme", DI[d.f]], ["RAMQ", d.r]], cov = d.r.startsWith("Médic") || d.r.startsWith("À vér"), S0 = [d.s];
+      const l = [["Forme", DI[d.f]], ["RAMQ", d.r]], cov = d.r.startsWith("Médic") || d.r.startsWith("À vér"), S0 = [].concat(d.s);
       if (d.m && d.m !== "ate") S0.push("out#11"); S0.push({ csi: "apq#56", "csi bala": "apq#65", form: "apq#65", baca: "apq#60", bala: "apq#58", amla: "apq#59", arlt: "apq#62" }[d.c]); if (v === "budf") S0.push("rap#52");
       return Object.assign({ k: v + suf, t: d.l, sous: o.sous || (d.g === "Ajouts" ? "" : d.g), doses: dd, l, m: q, s: [...new Set(S0)], x, fin: cov ? "RAMQ : " + (d.r.split("code ")[1] || "couverture") + (d.r.startsWith("À") ? " à vérifier" : ", indication de paiement à vérifier") : undefined }, o.x || {}); };
     const csi = (c, suf, cl) => M.filter(d => d.c === (cl || "csi") && d.min <= s.age).map(d => { const dd = d.d.filter(y => cat(d.m, d.q[y], g) === c); return dd.length ? carte(d.v, dd, suf, "ent") : null; }).filter(Boolean);
-    const mont = suf => s.age < 2 ? [] : [carte("mont", [s.age < 6 ? "4 mg DIE" : s.age < 15 ? "5 mg DIE" : "10 mg DIE"], suf, "arlt")], salm = suf => [carte("salm", par.salm.d, suf, "bala", [{ n: "prec", t: "Jamais sans CSI.", s: "out#5" }])];
+    const mont = suf => s.age < 2 || cl("arlt") ? [] : [carte("mont", [s.age < 6 ? "4 mg DIE" : s.age < 15 ? "5 mg DIE" : "10 mg DIE"], suf, "arlt")], salm = suf => [carte("salm", par.salm.d, suf, "bala", [{ n: "prec", t: "Jamais sans CSI.", s: "out#5" }])];
     const F = par.budf.d, form = (i, suf) => [carte("budf", [F[i]], suf, "ent", i === 0 ? [{ n: "ok", t: "Aucun BACA en plus : ce médicament le remplace.", s: "out#12" }] : [{ n: "ok", t: "Même inhalateur pour l'entretien et le secours, maximum 8 inhalations par jour.", s: "out#12" }])];
     const SO = " Sans ordre de préférence.", vus = new Set();
     const bacas = () => { if (vus.has("sec")) return; vus.add("sec"); op.push({ t: "Secours : BACA au besoin", replie: true, d: g === "a" ? "Avec les options sans formotérol. Un CSI à chaque recours est possible." : "Sauf avec le budésonide/formotérol.", cartes: ["salb", "terb"].filter(v => par[v].min <= s.age).map(v => carte(v, par[v].d, "sec", "sec")) }); };

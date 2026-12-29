@@ -50,6 +50,7 @@ FIN = {
     "cholestase": tous(PROG, -1),
     "inducteur": {**tous(CHC + POP, -3), "implant": -1},
     "lamotrigine": tous(CHC, -3),
+    "tirzepatide": tous(QUOT, -1),
     "potassium": tous(DRSP, -1),
 }
 

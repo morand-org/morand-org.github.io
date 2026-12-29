@@ -6,6 +6,10 @@ import html, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
 import data, fiches, refs, comparateur
+
+for _titre, _avant, _ligne in data.OUTIL_SEULEMENT:
+    _l = next(g["lignes"] for g in data.GROUPES if g["titre"].upper() == _titre)
+    _l.insert([x["id"] for x in _l].index(_avant), _ligne)
 from comparateur_commun import enrichir
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -54,6 +58,8 @@ RAPPELS = [
            "partir de 4 semaines; contraceptifs combinés pas avant 21 jours (6 semaines si allaitement ou autre facteur de risque de TEV)."),
     ("inducteur", "Inducteur enzymatique : DIU ou injection à préférer; avec une pilule, le timbre, l'anneau ou l'implant, associer le "
                   "condom."),
+    ("tirzepatide", "Tirzépatide : avec une pilule, ajouter une méthode barrière pendant 4 semaines après le début et après chaque hausse "
+                    "de dose, ou choisir une méthode non orale (monographie de Mounjaro)."),
     ("tabac", "Tabac : proposer l'abandon; le risque cardiovasculaire des œstrogènes augmente avec l'âge et la consommation."),
 ]
 

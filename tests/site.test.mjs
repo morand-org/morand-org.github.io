@@ -2955,8 +2955,8 @@ function fichiers() {
     && /<ol>\s*<li>Teboul E\. Individualiser le traitement par antidépresseur \[tableau\]\. Mai 2017/.test(con.slice(con.indexOf('class="refs"'))) && (con.match(/<li>/g) || []).length >= 40);
   verifier("Contraception, outil : lié depuis son tableau et la page « Aide à la décision »",
     con.includes('href="/contraception/choix/"') && lire("guides/aide-decision/index.html").includes('href="/contraception/choix/"') && choixCon.includes('href="/contraception/"'));
-  verifier("Contraception, outil : une case par ligne du tableau (39), 16 méthodes avec efficacité, durée, début, oubli, statut RAMQ, place et page de leur fiche dans le guide",
-    CON.lignes.length === 39 && CON.lignes.every(l => choixCon.includes(`value="${l.id}"`)) && CON.molecules.length === 16
+  verifier("Contraception, outil : une case par ligne du tableau (39) et une pour le tirzépatide, 16 méthodes avec efficacité, durée, début, oubli, statut RAMQ, place et page de leur fiche dans le guide",
+    CON.lignes.length === 40 && CON.lignes.some(l => l.id === "tirzepatide") && !/tirz/i.test(con) && CON.lignes.every(l => choixCon.includes(`value="${l.id}"`)) && CON.molecules.length === 16
     && CON.molecules.every(m => ["efficacite", "duree", "debut", "oubli", "ramq", "place"].every(k => m.fiche[k].length > 3) && m.page >= 19 && typeof m.ramq === "boolean"
       && [1, 2, 3].includes(m.efficacite.rang) && m.efficacite.courant > 0)
     && CON.molecules.filter(m => m.bloc === "coc").length === 7 && CON.molecules.filter(m => m.tev === 1).map(m => m.id).join() === "lng20,lng30,ngm");

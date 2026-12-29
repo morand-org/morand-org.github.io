@@ -403,5 +403,14 @@ groupe("INTERACTIONS MÉDICAMENTEUSES", [
 # Renvoi affiché à la fin du libellé d'une ligne.
 RENVOI_LIBELLE = {"ramq": "h"}
 
+# Lignes de l'outil /contraception/choix/ seulement : absentes du tableau et du guide PDF, qui sont signés (à y ajouter avec l'accord du signataire).
+# Titre du groupe, ligne avant laquelle s'insérer, ligne. choix.py les insère.
+OUTIL_SEULEMENT = [("INTERACTIONS MÉDICAMENTEUSES", "potassium", L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou va le débuter",
+      tous(QUOT, "X"),
+      "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
+      "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
+      "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
+      ["mono_mounjaro"]))]
+
 LIGNES = [l for g in GROUPES for l in g["lignes"]]
 assert len({l["id"] for l in LIGNES}) == len(LIGNES)
