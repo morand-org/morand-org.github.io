@@ -247,6 +247,7 @@
       if (rv.length) et.push({ t: "Prochain rendez-vous", fin: 1, choix: rv });
       if ([...s.sec].some(x => x !== "0")) et.push({ t: "Référence", fin: 1, choix: [{ k: "ref2", l: "Référence en spécialité", d: "HTA secondaire à éliminer.", note: "Référence en spécialité : HTA secondaire à éliminer", s: "hc25#12" }] });
     }
+    if (!dg && !st && tx.length) ajoute("info", "Inscrivez la TA pour voir la prochaine étape.");
     return { alertes: al, resume: res, etapes: et, options: op, ecartes: [...new Map(ec.map(x => [x.t, x])).values()], suivi: su, etat, risque, hr, med, ok, st };
   }
   const bas = t => t.charAt(0).toLowerCase() + t.slice(1);

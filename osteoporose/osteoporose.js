@@ -24,7 +24,7 @@
   D("Bisphosphonate oral", "ris", "Risédronate", { c: "bpo", r: REG, rs: "rro#3" }, ["35 mg 1 fois par semaine", "150 mg 1 fois par mois", "5 mg DIE"]);
   D("Bisphosphonate oral", "rld", "Risédronate à libération retardée", { c: "bpo", r: AV }, ["35 mg 1 fois par semaine"]);
   D("Bisphosphonate IV", "zol", "Acide zolédronique", { c: "bpi", r: "Médicament d'exception : bisphosphonate oral impossible (intolérance grave ou contre-indication), femmes et hommes", rs: "rzo" }, ["5 mg IV 1 fois par an"]);
-  D("Inhibiteur du RANKL", "den", "Dénosumab", { c: "den", r: "Section régulière, critères retirés (décision du 25 juin 2026); entrée en vigueur à vérifier au répertoire", rs: "rde" }, ["60 mg SC aux 6 mois"]);
+  D("Inhibiteur du RANKL", "den", "Dénosumab", { c: "den", r: "Versions biosimilaires : section régulière, critères retirés (décision du 25 juin 2026)", rs: "rde" }, ["60 mg SC aux 6 mois"]);
   D("Hormonal", "ral", "Raloxifène", { c: "ral", r: "Inscrit, section régulière", rs: "rra" }, ["60 mg DIE"]);
   D("Hormonal", "hth", "Hormonothérapie de la ménopause", { c: "hth" }, []);
   D("Anabolisant", "ter", "Tériparatide", { c: "ter", r: "Médicament d'exception : femme ménopausée, réponse inadéquate à un antirésorptif, 18 mois au maximum (avis de 2020)", rs: "rte#1" }, ["20 mcg SC DIE"]);

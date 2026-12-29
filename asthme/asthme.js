@@ -15,6 +15,8 @@
     sc2: ["Société canadienne de pédiatrie, doses", "oct. 2021", "https://cps.ca/uploads/documents/Table_2._Medications_and_dosages_for_acute_asthma_treatments_by_health_care_providers_in_children_older_than_1_year_.docx_.pdf"],
     gin: ["GINA", "nov. 2025", "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf"],
     rmo: ["INESSS, décision sur le montélukast", "nov. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription.html"],
+    ene: ["INESSS, Enerzair", "décision du 2 juill. 2025", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/enerzair-breezhaler-asthme-7309.html"],
+    enm: ["Monographie d'Enerzair", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00063748.PDF"],
     ate: ["Monographie d'Atectura", "nov. 2021", "https://pdf.hres.ca/dpd_pm/00063537.PDF"],
   };
   const DI = { p: "Poudre sèche", a: "Aérosol-doseur", b: "Bruine légère", c: "Comprimé" }, REG = "Régulière", EXC = "Médicament d'exception, code RE41";
@@ -39,6 +41,7 @@
   A("Ajouts", "mont", "Montélukast", { c: "arlt", f: "c", min: 2, r: "Inscrit, section régulière", s: ["med#9", "rmo"] }, { "4 mg DIE": 0, "5 mg DIE": 0, "10 mg DIE": 0 });
   A("Ajouts", "salm", "Salmétérol", { c: "bala", f: "p", min: 6, r: REG, s: "apq#58" }, { "50 mcg, 1 inhalation BID": 0 });
   A("Ajouts", "tior", "Tiotropium, bruine légère", { c: "amla", f: "b", min: 18, r: REG, s: "med#7" }, { "2,5 mcg, 2 inhalations DIE": 0 });
+  A("CSI + BALA + AMLA", "mgi", "Mométasone/glycopyrronium/indacatérol", { c: "csi bala amla", f: "p", min: 18, r: "Médicament d'exception", s: ["enm#5", "enm#4", "ene"] }, { "150/50/160 mcg, 1 capsule à inhaler DIE": 0 });
   const par = Object.fromEntries(M.map(m => [m.v, m])), a = (d, k) => d.c.split(" ").includes(k), grp = s => s.age == null ? null : s.age < 6 ? "p" : s.age < 12 ? "e" : "a";
   const cat = (m, q, g) => { const t = T[m] && T[m][g]; return !t ? 3 : q <= t[0] ? 1 : q <= t[1] ? 2 : 3; }, CA = ["", "faible", "moyenne", "haute"];
 
@@ -120,8 +123,8 @@
       if (g === "e" && v === "budf") q.push({ n: "prec", t: "Approuvé par Santé Canada à partir de 12 ans.", s: "out#12" });
       if (/bala|baca|form/.test(d.c) && has("com", "car")) q.push({ n: "prec", t: "Maladie cardiovasculaire : prudence.", s: /baca/.test(d.c) ? "med#1" : "med#5" });
       if (v === "mont") { q.push({ n: "prec", t: "Troubles du sommeil ou de l'humeur, rarement idées suicidaires, surtout les 2 premières semaines.", s: "out#5" }); if (has("com", "psy")) q.push({ n: "prec", t: "Anxiété ou dépression : en tenir compte.", s: "out#5" }); }
-      const l = [["Forme", DI[d.f]], ["RAMQ", d.r]], cov = d.r.startsWith("Médic") || d.r.startsWith("À vér"), S0 = [].concat(d.s);
-      if (d.m && d.m !== "ate") S0.push("out#11"); S0.push({ csi: "apq#56", "csi bala": "apq#65", form: "apq#65", baca: "apq#60", bala: "apq#58", amla: "apq#59", arlt: "apq#62" }[d.c]); if (v === "budf") S0.push("rap#52");
+      const l = [["Forme", DI[d.f]], ["RAMQ", d.r]].concat(v === "mgi" ? [["Paiement", "Asthme mal maîtrisé malgré un BALA et un CSI à dose moyenne ou élevée, avec au moins 1 exacerbation dans l'année; ou trithérapie inhalée depuis plus d'un an"]] : []), cov = d.r.startsWith("Médic") || d.r.startsWith("À vér"), S0 = [].concat(d.s);
+      if (d.m && d.m !== "ate") S0.push("out#11"); S0.push({ csi: "apq#56", "csi bala": "apq#65", form: "apq#65", baca: "apq#60", bala: "apq#58", amla: "apq#59", arlt: "apq#62" }[d.c] || "enm#5"); if (v === "budf") S0.push("rap#52");
       return Object.assign({ k: v + suf, t: d.l, sous: o.sous || (d.g === "Ajouts" ? "" : d.g), doses: dd, l, m: q, s: [...new Set(S0)], x, fin: cov ? "RAMQ : " + (d.r.split("code ")[1] || "couverture") + (d.r.startsWith("À") ? " à vérifier" : ", indication de paiement à vérifier") : undefined }, o.x || {}); };
     const csi = (c, suf, cl) => M.filter(d => d.c === (cl || "csi") && d.min <= s.age).map(d => { const dd = d.d.filter(y => cat(d.m, d.q[y], g) === c); return dd.length ? carte(d.v, dd, suf, "ent") : null; }).filter(Boolean);
     const mont = suf => s.age < 2 || cl("arlt") ? [] : [carte("mont", [s.age < 6 ? "4 mg DIE" : s.age < 15 ? "5 mg DIE" : "10 mg DIE"], suf, "arlt")], salm = suf => [carte("salm", par.salm.d, suf, "bala", [{ n: "prec", t: "Jamais sans CSI.", s: "out#5" }])];
@@ -209,7 +212,7 @@
         const max = g === "p" ? 3 : 4, n = P0 + 1;
         if (s.dte === "non" && s.sev !== "oui" && P0 >= 2) { et.push({ t: "Traitement récent", choix: [{ k: "att3", l: "Poursuivre, puis réévaluer après 3 mois de prise", d: "Le manque de maîtrise se juge après au moins 3 mois d'entretien bien pris.", note: "Poursuivre le même traitement, réévaluer après 3 mois de prise", s: "out#8", x: "ent" }] }); }
         else { if (s.adh !== "oui" || s.tec !== "oui") ajoute("info", "Vérifier l'adhésion et la technique avant de changer de palier.", "out#8"); if (P0 >= 2 && s.dte !== "oui" && s.sev !== "oui") ajoute("info", "Le manque de maîtrise se juge après au moins 3 mois d'entretien.", "out#8");
-          if (n > max) { motifs.push(P0 >= 5 ? "asthme non maîtrisé malgré un traitement de palier 5" : "asthme non maîtrisé au palier " + P0); if (g === "a" && s.age >= 18 && !cl("amla")) op.push({ t: "Palier 5 : AMLA à ajouter", d: "En attendant l'évaluation spécialisée, avec le CSI et le BALA.", cartes: [carte("tior", par.tior.d, "p5", "amla")] }); }
+          if (n > max) { motifs.push(P0 >= 5 ? "asthme non maîtrisé malgré un traitement de palier 5" : "asthme non maîtrisé au palier " + P0); if (g === "a" && s.age >= 18 && !cl("amla")) op.push({ t: "Palier 5 : AMLA à ajouter", d: "En attendant l'évaluation spécialisée, avec le CSI et le BALA.", cartes: [carte("tior", par.tior.d, "p5", "amla"), carte("mgi", par.mgi.d, "p5", "ent", [{ n: "ok", t: "Un seul inhalateur : remplace le CSI et le BALA.", s: "enm#4" }, { n: "prec", t: "Adulte avec au moins 1 exacerbation dans l'année malgré un BALA et un CSI à dose moyenne ou élevée.", s: ["enm#4", "ene"] }])] }); }
           else { const c = Math.max(n, g === "a" ? 2 : 1); if (P0 > 0) et.push({ t: "Avant le palier suivant", replie: true, choix: [{ k: "mpal", l: "Essayer une autre option du même palier", d: "Autre inhalateur ou autre traitement du palier " + P0 + ".", s: "out#8", x: "ent" }] }); palier(c, "Palier " + c + " : "); } }
       } else if (hausse && !tx.length) { if (s.cj || s.cn || s.cs) { const n = ctl === false ? 2 : 1; palier(n, "Palier " + n + " : "); ajoute("info", "Aucun traitement inscrit : palier d'amorce proposé.", "out#6"); } }
       if (ctl && !hausse) {
@@ -280,6 +283,7 @@
       }
     }
     const kv = new Set(); et.forEach(x => { x.choix = x.choix.filter(c => !kv.has(c.k) && kv.add(c.k)); });
+    if (s.type === SU && tx.length && ctl == null && s.sev !== "oui" && !op.length) ajoute("info", "Répondez à tous les critères de maîtrise pour voir la prochaine étape.", "out#3");
     return { alertes: al, resume: res, etapes: et.filter(x => x.choix.length), options: op.filter(o => o.cartes.length), ecartes: ec, suivi: su, ctl, P0, gv, fr };
   }
 

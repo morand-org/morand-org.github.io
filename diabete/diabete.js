@@ -256,7 +256,8 @@
         if (cl.has(BA) && !prand) op.push({ t: "Insuline prandiale", d: glpOn ? "Si l'agoniste du GLP-1 est déjà à la dose optimale." : "Si un agoniste du GLP-1 ne peut pas être ajouté.", replie: !glpOn, cartes: insP() });
         if (!ins && !hyper) op.push({ t: "Insuline basale", d: "Si les autres classes ne suffisent pas ou ne conviennent pas. Garder l'incrétine et l'inhibiteur du SGLT2.", replie: true, cartes: insB() });
       }
-    } else if (!dg && !tx.length && hba == null) ajoute("info", "Inscrire le traitement actuel et l'HbA1c pour voir la prochaine étape.");
+    } else if (!dg && !tx.length && hba == null) ajoute("info", "Inscrivez le traitement actuel et l'HbA1c pour voir la prochaine étape.");
+    if (!dg && !gros && tx.length && hba == null) ajoute("info", "Inscrivez l'HbA1c pour voir la prochaine étape.");
 
     if (gros) et.push({ t: "Grossesse ou allaitement", choix: [{ k: "refg", l: "Référence à une équipe de diabète et grossesse", d: "Suivi par une équipe interdisciplinaire spécialisée.", note: "Référence sans délai à une équipe de diabète et grossesse", s: "gros" }] });
     if (fdv && (secr || ins)) et.push({ t: "Fin de vie", choix: [{ k: "alleg", l: "Alléger le traitement", d: "Réduire ou cesser ce qui cause des hypoglycémies.", note: "Alléger le traitement antidiabétique (fin de vie)", s: ["pmn#4", "pmn#5"] }] });

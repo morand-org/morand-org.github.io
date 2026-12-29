@@ -295,6 +295,7 @@
       et.push({ t: "Prochain rendez-vous", fin: 1, choix: rv.filter((x, i) => rv.findIndex(y => y.k === x.k) === i) }); }
     if (hormon) su.push({ t: "À retenir", l: [["Aucune analyse n'est requise avant ou pendant l'hormonothérapie, sauf besoin clinique.", ["ine#6", "ine#8"]], ["Effet sur les bouffées de chaleur : 1 à 4 semaines, jusqu'à 6 à 8 semaines à faible dose. Traitement local : 1 à 3 mois.", "ine#6"], ["Préparations magistrales et implants hormonaux : non recommandés, car non homologués.", "ine#2"], ["Dosages salivaires ou urinaires des hormones : non recommandés.", "ine#8"], ["Une pénurie touche certains timbres : vérifier la disponibilité avec la pharmacie.", "apc#1"]] });
     const vues = new Set(); et.forEach(x => { if (x.choix) x.choix = x.choix.filter(c => !vues.has(c.k) && vues.add(c.k)); });
+    if (ev && !s.sx.size && s.age != null && !op.length) ajoute("info", "Cochez les symptômes, ou « Aucun », pour voir les options de traitement.");
     return { alertes: al, resume: res, etapes: et.filter(x => x.choix ? x.choix.length : true), options: op.filter(g => g.cartes.length), ecartes: [...new Map(ec.map(x => [x.t, x])).values()], suivi: su.filter(x => x.l.length), syst, local, horsAge, tot, at, tard };
   }
 

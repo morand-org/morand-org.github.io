@@ -284,7 +284,7 @@ MEDS = [
          intention=par(2, 2, 3), depart=par(1, 1, 1), departTxt="1 mg, matin ou soir", palier=[1, 1], palierTxt="1 mg au plus, au moins 7 jours par palier",
          max=par(4, 7, 4), maxTxt=par("4 mg/j", "7 mg/j seule, 4 mg/j en appoint d'un stimulant", "hors indication après 17 ans : avis spécialisé"),
          doses=[1, 2, 3, 4, 5, 6, 7], prise="entier", priseTxt="Comprimé à avaler entier, sans repas riche en gras ni pamplemousse. Ne jamais cesser d'un coup : 1 mg de moins aux 3 à 7 jours.", couv="exc",
-         ramq=("Génériques : médicament d'exception, enfants et adolescents, avec un stimulant ou seule (depuis juin 2026) : après un mauvais contrôle avec le méthylphénidate et une amphétamine. Seule : aussi en cas d'intolérance grave ou de contre-indication. Après 18 ans : seulement si le traitement a été amorcé et remboursé avant cet âge.", ["gxrd", "gxr26"]), mono="m_gxr"),
+         ramq=("Génériques : médicament d'exception, enfants et adolescents, avec un stimulant ou seule (depuis juin 2026) : après un mauvais contrôle avec le méthylphénidate et une amphétamine, ou en cas d'intolérance grave ou de contre-indication. Après 18 ans : seulement si le traitement a été amorcé et remboursé avant cet âge.", ["gxrd", "gxr26"]), mono="m_gxr"),
 ]
 ATX_PALIERS = [[20, 30, [10, 18, 25]], [30, 45, [18, 25, 40]], [45, 65, [25, 40, 60]], [65, 70.01, [40, 60, 80]]]
 # Une dose par moment de la journée. PRISES : doses offertes à chaque prise (à défaut, les doses du jour). REPARTITION : comment se divise la dose du
