@@ -172,6 +172,7 @@
       if (bpn > 1) ajoute("att", "Deux bisphosphonates : à ne pas combiner.", "zol#4");
       /* effets indésirables */
       if (has("tol", "cui")) { ajoute("stop", "Douleur à la cuisse ou à l'aine : fracture fémorale atypique à exclure.", ["oc", "pab#10"]); et.push({ t: "Douleur à la cuisse ou à l'aine", choix: [{ k: "rxf", l: "Radiographies des deux fémurs entiers", d: "Cesser le bisphosphonate ou le dénosumab si une fracture atypique est confirmée; pour le dénosumab, demander un avis sur le relais.", s: ["pab#10", "oc"] }] }); }
+      if (has("tol", "mus") && [...cl].some(c => /^bp/.test(c))) ajoute("info", "Douleurs osseuses, articulaires ou musculaires : possibles avec un bisphosphonate, de 1 jour à plusieurs mois après le début; peuvent revenir avec un autre bisphosphonate.", "zol#8");
       if (has("tol", "mac")) { ajoute("att", "Lésion de la bouche : ostéonécrose de la mâchoire à exclure.", "oc"); et.push({ t: "Lésion de la bouche ou de la mâchoire", choix: [{ k: "dens", l: "Évaluation par un dentiste", s: "oc" }] }); }
       if (has("tol", "par")) { ajoute("att", "Paresthésies, spasmes ou crampes : hypocalcémie à exclure.", "den#8"); et.push({ t: "Hypocalcémie possible", choix: [{ k: "cas", l: "Calcium corrigé maintenant", s: ["den#10", "pab#12"] }] }); }
       const orala = cl.has("bpo") && !pause, gi = has("tol", "gi") && orala, adhN = s.adh === "non" && !pause; let change = false;

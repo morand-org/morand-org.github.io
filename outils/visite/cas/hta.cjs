@@ -35,4 +35,5 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["angiœdème sous IECA", { type: "ajust", tas: 142, tad: 80, eff: S("ang", "toux"), tx: [m("per", "4 mg DIE")] }, "Cesser l'IECA ou l'ARA", "!Remplacer l'IECA par un ARA", "!Doubler la dose"],
   ["32 ans, à traiter", { type: "ajust", age: 32, tas: 148, tad: 94, gros: "non", tx: [m("ram", "5 mg DIE")] }, "Risque pour le fœtus des IECA et des ARA"],
   ["72 ans, à traiter", { type: "ajust", age: 72, tas: 148, tad: 94, tx: [m("ram", "5 mg DIE")] }, "!Risque pour le fœtus"],
+  ["gynécomastie sous spironolactone", { type: "ajust", tx: [m("spi", "25 mg DIE")], eff: S("gyn") }, "Gynécomastie ou mastalgie : effet connu"],
 ]; };
