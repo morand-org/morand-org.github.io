@@ -66,4 +66,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["dénosumab en retard et calcium bas", su("den", { der: "c", ca: "b", ndo: 5 }), "Corriger l'hypocalcémie, puis donner le dénosumab", "dès que le calcium est corrigé", "!Donner la dose dès que possible"],
   ["ni bisphosphonate ni dénosumab accepté", ev({ age: 70, sexe: "F", ts: -3, clcr: 60, ci: S("ref") }), "60 mg DIE", "Non possible ou non accepté", "!70 mg 1 fois par semaine", "!60 mg SC aux 6 mois"],
   ["raloxifène et thromboembolie", { type: "suivi", sexe: "F", men: "anc", age: 62, fx: S("ver"), nfx: "1", ci: S("tev"), tx: [m("ral", "60 mg DIE")], etat: "cou", dur: 2 }, "Cesser le raloxifène", "Alendronate"],
+  ["douleurs sous bisphosphonate", { type: "suivi", age: 70, tx: [m("zol", "5 mg IV 1 fois par an")], tol: S("mus") }, "possibles avec un bisphosphonate"],
 ]; };

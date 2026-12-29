@@ -11,6 +11,7 @@
     alg: ["INESSS, partenaires asymptomatiques", "nov. 2026", I + "Outils/Guides_ITSS/INESSS-Algorithme-traitement-ITSS.pdf"], pmn: ["INESSS, protocole médical", "nov. 2026", I + "Ordonnances_collectives/Chlam-Gono/INESSS_Protocole_national_ITSS.pdf"],
     sy: ["INESSS, syphilis", "févr. 2025", I + "Outils/Guides_ITSS/ITSS_Syphilis_WEB_FR.pdf"], mg: ["INESSS, Mycoplasma genitalium", "janv. 2025", I + "Rapports/Usage_optimal/Guide_ITSS_Mycoplasma_genitalium.pdf"],
     tv: ["INESSS, Trichomonas vaginalis", "janv. 2025", I + "Rapports/Usage_optimal/Guide_ITSS_Trichomonas_vaginalis_INESSS.pdf"], he: ["INESSS, herpès génital", "nov. 2024", I + "Outils/Guides_ITSS/INESSS_GUIDE_ITSS_Herpes_genital_GUO.pdf"],
+    lev: ["Monographie de la lévofloxacine", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00081735.PDF"], mox: ["Monographie de la moxifloxacine", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00067523.PDF"],
     lgv: ["MSSS, LGV", "2019", P + "2017/17-328-01W.pdf"], ppe: ["MSSS, prophylaxie postexposition", "déc. 2023", P + "2024/24-338-01W.pdf"], ppre: ["MSSS, PPrE", "2019", P + "2018/18-334-02W.pdf"], dxy: ["MSSS, doxycycline postexposition", "mars 2025", P + "2024/24-334-01W.pdf"],
     vhb: ["PIQ, hépatite B", "", V + "hb-vaccin-contre-l-hepatite-b/"], vha: ["PIQ, hépatite A", "", V + "hepatite-a-ha/"], vph: ["PIQ, VPH", "", V + "vph-vaccin-contre-les-virus-du-papillome-humain/"], mpox: ["PIQ, mpox", "", V + "variole-vaccin-contre-variole-et-contre-mpox-variole-simienne/"],
   };
@@ -102,7 +103,7 @@
     const K = exp(s) ? " (code L)" : " (code K)", rx = (k, l, d, src, x) => ({ k, l, d, note: l + K, s: src, x: x || "rx" }), nc = (k, l, d, src, x) => ({ k, l, d, s: src, x });
     const bloc = (t, d, choix, src) => et.push({ t, d, choix: choix.filter(Boolean), s: src }), colleg = (k, d, src) => nc("col-" + k, "Avis d'un collègue expérimenté", d, src);
     const vomi = "Vomissement dans l'heure : antiémétique, puis nouvelle dose.", lido = "Diluant : lidocaïne 1 % sans épinéphrine, couverte si « diluant à la ceftriaxone » est écrit.";
-    if (A.has("mya")) alerte("info", "Myasthénie grave : doxycycline contre-indiquée.", "pmn"); if (A.has("adh") && !dep(s)) alerte("info", "Adhésion douteuse : dose unique à privilégier, puis test de contrôle.", ["ct#2", "ct#4"]);
+    if (A.has("mya")) alerte("info", "Myasthénie grave : doxycycline contre-indiquée, fluoroquinolones à éviter.", ["pmn", "lev#14", "mox#10"]); if (A.has("adh") && !dep(s)) alerte("info", "Adhésion douteuse : dose unique à privilégier, puis test de contrôle.", ["ct#2", "ct#4"]);
     const allerG = noBl && (G1 || AL);
     /* gonorrhée ou syndrome : céphalosporine, sinon gentamicine */
     const traiteNG = (k, src, syn, dj) => {
@@ -126,7 +127,7 @@
       if (sy === "epi") {
         if (s.epa.has("tor")) alerte("stop", "Douleur testiculaire aiguë : éliminer une torsion, urgence chirurgicale.", "syn#3"); if (s.epa.has("sev") || s.epa.has("fie")) alerte("att", "Douleur sévère ou forte fièvre : autre diagnostic ou infection compliquée; envisager l'hôpital.", "syn#3");
         const L = [], lv = "lévofloxacine 500 mg PO DIE, 10 jours"; if (s.epa.has("tor") || s.epa.has("sev") || s.epa.has("fie")) L.push(nc("epiurg", "Évaluation urgente", "Torsion, infarctus testiculaire, abcès ou fasciite nécrosante à éliminer.", "syn#3"));
-        if (s.epr) { const ci = s.epr !== "gram" && noBl; if (ci) L.push(colleg("epi", "Céphalosporine impossible.", "syn#3")); else if (s.epr === "itss") L.push(A.has("dox") || A.has("mya") ? colleg("epi", "Doxycycline impossible.", "syn#3") : rx("epi-1", CRO + ", et " + DX + "14 jours", lido, "syn#3")); else if (ped) L.push(colleg("epi", "Mise en garde sur les fluoroquinolones avant 18 ans.", "syn#3"));
+        if (s.epr) { const ci = s.epr !== "gram" && noBl; if (ci) L.push(colleg("epi", "Céphalosporine impossible.", "syn#3")); else if (s.epr === "itss") L.push(A.has("dox") || A.has("mya") ? colleg("epi", "Doxycycline impossible.", "syn#3") : rx("epi-1", CRO + ", et " + DX + "14 jours", lido, "syn#3")); else if (A.has("mya")) L.push(colleg("epi", "Myasthénie grave : lévofloxacine à éviter.", ["syn#3", "lev#14"])); else if (ped) L.push(colleg("epi", "Mise en garde sur les fluoroquinolones avant 18 ans.", "syn#3"));
           else L.push(s.epr === "gram" ? { k: "epi-2", l: maj(lv), d: "Réévaluer dès l'antibiogramme de la culture d'urine.", s: "syn#3", x: "rx" } : rx("epi-3", CRO + ", et " + lv, lido, "syn#3")); }
         bloc("Épididymite", s.epr ? null : "Précisez la cause probable pour afficher le traitement.", L, "syn#3"); su.push({ t: "Suivi de l'épididymite", l: [["Réévaluer si aucune amélioration après 48 à 72 heures.", "syn#3"], ["Réexaminer environ 1 mois après la fin du traitement.", "syn#3"]] });
         cs.push({ k: "epirv", l: "RV environ 1 mois après la fin du traitement", d: "Éliminer une anomalie testiculaire persistante.", s: "syn#3" });
@@ -147,7 +148,7 @@
       /* --- infections confirmées */
       if (C.has("ng")) {
         const src = "ct#3", L = [], ctOui = C.has("ct"), sup = ctOui || s.ctx === "non";
-        if (s.cip === "rce") L.push(colleg("ngr", "Résistance aux céphalosporines.", src)); else L.push(...traiteNG("ng", src)); if (s.cip === "sen" && !ped && !G1 && !AL) L.push(rx("ng-cip", "Ciprofloxacine 500 mg PO, une dose", "Seulement si l'antibiogramme montre une souche sensible.", src, "rx-ng"));
+        if (s.cip === "rce") L.push(colleg("ngr", "Résistance aux céphalosporines.", src)); else L.push(...traiteNG("ng", src)); if (s.cip === "sen" && !ped && !G1 && !AL && !A.has("mya")) L.push(rx("ng-cip", "Ciprofloxacine 500 mg PO, une dose", "Seulement si l'antibiogramme montre une souche sensible.", src, "rx-ng"));
         L.push(nc("ngcul", "Culture des sites infectés avant le traitement", "Si le diagnostic repose sur le TAAN seul; ne pas retarder le traitement.", "ct#1")); if (G1) L.push(colleg("ngg", "Grossesse avec symptômes : traiter, puis consulter.", src));
         bloc("Gonorrhée", ctOui ? "Avec la chlamydia : un traitement de chaque infection. Céfixime et azithromycine : ajouter la doxycycline." : s.ctx === "non" ? "Chlamydia non exclue : ajouter son traitement à la ceftriaxone." : null, L); if (sup && !ctOui) bloc("Chlamydia non exclue", "Avec la ceftriaxone seule.", traiteCT("ctx", "ct#3")); ctl.push({ k: "tcng", l: "Test de contrôle de la gonorrhée", d: "TAAN dès 3 semaines après la fin du traitement; plus tôt, culture. Dans tous les cas.", s: "ct#4" });
       }
@@ -169,7 +170,7 @@
       if (C.has("mg")) {
         const L = [], dj = s.mgd === "oui", pre = dj ? "" : DX + "7 jours, puis ", n = dj ? "Doxycycline terminée depuis moins de 14 jours : ne pas la répéter; donner la suite le plus vite possible." : "Traitement séquentiel.", mx = "moxifloxacine 400 mg PO DIE, ";
         if (G1 || AL) L.push(colleg("mg", "Grossesse ou allaitement.", "mg#2")); else if (s.mgr === "com") { L.push(colleg("mg", "Infection compliquée : la combinaison devrait inclure la " + mx + "14 jours.", "mg#2")); } else if (s.mgr === "deu") L.push(colleg("mg", "Résistance aux deux classes.", "mg#2")); else if (!dj && noDox) L.push(colleg("mg", "Doxycycline impossible.", "mg#2"));
-        else if (s.mgr === "sen") L.push(noAz ? colleg("mg", "Azithromycine impossible.", "mg#2") : rx("mg-1", maj(pre + "azithromycine 1 g PO une fois, puis 500 mg PO DIE, 3 jours"), n, "mg#2", "rx-mg")); else if (s.mgr === "res") L.push(ped ? colleg("mg", "Mise en garde sur les fluoroquinolones avant 18 ans.", "mg#2") : rx("mg-2", maj(pre + mx + "7 jours"), n, "mg#2", "rx-mg"));
+        else if (s.mgr === "sen") L.push(noAz ? colleg("mg", "Azithromycine impossible.", "mg#2") : rx("mg-1", maj(pre + "azithromycine 1 g PO une fois, puis 500 mg PO DIE, 3 jours"), n, "mg#2", "rx-mg")); else if (s.mgr === "res") L.push(A.has("mya") ? colleg("mg", "Myasthénie grave : moxifloxacine à éviter.", ["mg#2", "mox#10"]) : ped ? colleg("mg", "Mise en garde sur les fluoroquinolones avant 18 ans.", "mg#2") : rx("mg-2", maj(pre + mx + "7 jours"), n, "mg#2", "rx-mg"));
         bloc("Mycoplasma genitalium", s.mgr || G1 || AL ? null : "Précisez la sensibilité pour afficher le traitement.", L, "mg#2"); su.push({ t: "Mycoplasma genitalium", l: [["Pas de test de contrôle sans symptôme. Sinon, au moins 3 semaines après la fin du traitement.", "mg#2"], ["Partenaire le plus récent et partenaires réguliers : prélèvement, puis traitement si le résultat est positif.", "mg#1"]] });
       }
       if (C.has("tv")) {

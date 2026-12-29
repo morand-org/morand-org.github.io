@@ -72,4 +72,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["fièvre", ex({ dif: S("fie") }), "Fièvre : généralement absente", "Radiographie pulmonaire"],
   ["MPOC non confirmée", ex({ dxc: "non" }), "Spirométrie en période de stabilité"],
   ["4 exacerbations", ex({ exm: "4", ex6: "oui" }), "Plus de 3 exacerbations"],
+  ["P. aeruginosa et myasthénie", ex({ ele: S("pse"), med: S("myg") }), "Myasthénie grave : à éviter"],
 ]; };

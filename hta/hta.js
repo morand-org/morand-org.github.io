@@ -127,6 +127,9 @@
     /* IECA, ARA (et diurétiques en déshydratation) : aucune hausse de dose tant que le problème n'est pas réglé. */
     const crh = cr != null && cr > 30, figeRA = crh || s.ions === "kh" || s.eff.has("ang") || s.eff.has("deshy") || (cl.has(RA) && cl.has(IE)) || (co.has("sac") && (cl.has(IE) || cl.has(RA)));
     const fige = m => (figeRA && (m.def.c.includes(IE) || m.def.c.includes(RA))) || ((crh || s.eff.has("deshy")) && (m.def.c.includes(TH) || m.def.c.includes(SP)));
+    if (s.eff.has("gyn") && cl.has(SP)) ajoute("att", "Gynécomastie ou mastalgie : effet connu de la spironolactone.", ["hc25#9", "pmn#9"]);
+    if (s.eff.has("sex") && (cl.has(TH) || cl.has(SP))) ajoute("info", "Dysfonction sexuelle : effet connu " + [cl.has(TH) && "des diurétiques thiazidiques", cl.has(SP) && "de la spironolactone"].filter(Boolean).join(" et ") + ".", [cl.has(TH) && "pmn#7", cl.has(SP) && "pmn#9"].filter(Boolean));
+    if (s.eff.has("ceph") && [BC, IE, RA].some(c => cl.has(c))) ajoute("info", cl.has(BC) ? "Céphalées ou bouffées vasomotrices : effets connus des BCC." : "Céphalées : effet connu des IECA et des ARA.", cl.has(BC) ? "pmn#8" : "pmn#5");
     if (s.eff.has("deshy") && [RA, IE, TH, SP].some(c => cl.has(c))) ajoute("att", "Déshydratation : cesser temporairement IECA, ARA, diurétique et spironolactone.", ["pmn#5", "pmn#7", "pmn#9"]);
     if (s.ions === "kh") ajoute("att", "Potassium élevé : si combinaison avec l'amlodipine, augmenter seulement l'amlodipine. Hyperkaliémie persistante : envisager un avis spécialisé.", ["pmn#5", "pmn#9"]);
     if (co.has("lith") && (cl.has(IE) || cl.has(RA) || cl.has(TH))) ajoute("att", "Lithium : lithémie augmentée par l'IECA, l'ARA ou le thiazidique, risque de toxicité.", "pmn#14");

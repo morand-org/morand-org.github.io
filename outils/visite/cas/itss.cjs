@@ -72,4 +72,6 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["herpès récurrent en grossesse", { type: "sym", age: 31, sx: "f", gr: "g", conf: S("hs"), hsf: "rec" }, "Traitement suppresseur dès 36 semaines"],
   ["herpès récurrent hors grossesse", { type: "sym", age: 31, sx: "f", gr: "non", conf: S("hs"), hsf: "rec" }, "!Traitement suppresseur dès 36 semaines"],
   ["gonorrhée et chlamydia, allergie aux céphalosporines", { type: "sym", age: 29, sx: "h", ali: S("cef"), conf: S("ng", "ct"), sin: S("gen") }, "Gentamicine 240 mg", "Doxycycline 100 mg PO BID, 7 jours", "!Azithromycine 1 g PO, une dose"],
+  ["épididymite entérique et myasthénie", { type: "sym", age: 60, sx: "h", ali: S("mya"), synd: "epi", epr: "gram" }, "lévofloxacine à éviter", "!Lévofloxacine 500 mg PO DIE, 10 jours"],
+  ["M. genitalium résistant et myasthénie", { type: "sym", age: 30, sx: "h", ali: S("mya"), conf: S("mg"), mgr: "res", mgd: "oui" }, "moxifloxacine à éviter"],
 ]; };
