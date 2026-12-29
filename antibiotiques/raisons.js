@@ -326,11 +326,12 @@
       if (p.g || p.al) return { b: [rx], s: "itss-synd", g: [G("Grossesse ou allaitement", [C([cx, az2], u1), C([cfx, az2], u1)], EGAL), allgen] };
       return { b: [rx], s: "itss-synd", g: [G("1er choix", [C([cx, ["doxy", A(100, "BID", 7)]])], ORDRE), G("2e choix", [C([cx, az2], u1), C([cfx, az2], u1)], mix(EGAL, SEC)), allgen], fin: ["Traiter les partenaires selon le guide."] };
     } });
-  R({ id: "chlamydia", g: "ITSS et gynéco", n: "Chlamydia confirmée", s: ["itss-ctng", "itss-algo"], mots: "chlamydia trachomatis ct lgv",
+  R({ id: "chlamydia", g: "ITSS et gynéco", n: "Chlamydia confirmée", s: ["itss-ctng", "itss-algo", "lgv"], mots: "chlamydia trachomatis ct lgv",
     vars: [["ct", "Non compliquée"], ["lgv", "Lymphogranulomatose (LGV)"]],
     f(p) {
       const x = itss(p); if (x) return x;
-      if (p.v === "lgv") return { b: [rx], s: "itss-ctng", g: [G("1er choix", [O("doxy", A(100, "BID", 21))], ORDRE)] };
+      if (p.v === "lgv") return p.g ? { b: [rx, att("LGV pendant la grossesse : la doxycycline est contre-indiquée. Consulter un collègue expérimenté.")], s: "lgv", g: [] }
+        : { b: p.al ? [rx, att("Allaitement : doxycycline seulement si le traitement dure moins de 21 jours. Consulter un collègue expérimenté.")] : [rx], s: "lgv", g: [G("1er choix", [O("doxy", A(100, "BID", 21))], ORDRE), G("2e choix", [O("azithro", T("1 g PO une fois par semaine pendant 3 semaines"), { d: "3 semaines", n: "Adhésion douteuse ou doxycycline impossible. Probablement efficace, données cliniques limitées." })], mix(ORDRE, SEC))] };
       if (p.g || p.al) return { b: [rx], s: "itss-ctng", g: [G("Grossesse ou allaitement, 1er choix", [O("azithro", A(1000, "DIE", 1), u1)], ORDRE), G("2e choix", [O("amox", A(500, "TID", 7))], mix(ORDRE, SEC))], fin: ["Test de contrôle au moins 3 semaines après le traitement."] };
       return { b: [rx], s: "itss-ctng", g: [G("1er choix", [O("doxy", A(100, "BID", 7))], ORDRE), G("2e choix", [O("azithro", A(1000, "DIE", 1), u1)], mix(ORDRE, SEC))], fin: ["Test de contrôle (TAAN, 3 semaines) si grossesse, symptômes persistants ou adhésion douteuse."] };
     } });

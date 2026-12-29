@@ -345,7 +345,8 @@
     } else {
       if (partiel) sortie.append(el("p", "exaequo", "Aucun médicament n'est favorable à la fois pour " + nomsTypes + " : sont classés ceux qui sont favorables à au moins un de ces types d'insomnie."));
       else if (top.length < 5) sortie.append(el("p", "exaequo", "Seulement " + top.length + " médicament(s) favorable(s) pour " + nomsTypes + " reste(nt) après les exclusions."));
-      top.forEach(r => sortie.append(carte(r, eff, types, true)));
+      const neg = r => r.pts < 0 && top[0].pts >= 0 ? el("p", "exaequo", "Pointage négatif : plus d'inconvénients que d'avantages pour les caractéristiques cochées.") : null; let vu = false;
+      top.forEach(r => { const n = !vu && neg(r); if (n) { vu = true; sortie.append(n); } sortie.append(carte(r, eff, types, true)); });
       const memes = reste.filter(r => egal(r, top[top.length - 1]));
       if (memes.length) {
         const p = el("p", "exaequo");
@@ -381,7 +382,7 @@
       sortie.append(d);
     }
 
-    etat.textContent = top.length ? "Top 5 mis à jour : " + top.map(r => r.m.dci).join(", ") + "." : "Aucune molécule retenue.";
+    etat.textContent = top.length ? "Top 5 mis à jour : " + (top[0].pts < 0 ? top : top.filter(r => r.pts >= 0)).map(r => r.m.dci).join(", ") + "." : "Aucune molécule retenue.";
     afficherBouton();
   }
 

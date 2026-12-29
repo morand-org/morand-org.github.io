@@ -26,6 +26,7 @@
     "plaie-trauma": { t: "Soins de plaie traumatique", d: "oct. 2026", u: B + "INESSS/Rapports/Usage_optimal/Soins_de_plaie_traumatique_VF.pdf" },
     pied: { t: "Infection du pied diabétique chez l'adulte", d: "déc. 2025", u: B + "INESSS/Rapports/Usage_optimal/GUO_pied_diabetique_INESSS_VF.pdf" },
     "itss-algo": { t: "Algorithme de traitement des ITSS", d: "nov. 2026", u: B + "INESSS/Outils/Guides_ITSS/INESSS-Algorithme-traitement-ITSS.pdf" },
+    lgv: { t: "MSSS, lymphogranulomatose vénérienne", d: "2019", u: "https://publications.msss.gouv.qc.ca/msss/fichiers/2017/17-328-01W.pdf", hors: true },
     "itss-synd": { t: "ITSS, approche syndromique", d: "déc. 2024", u: B + "INESSS/Outils/Guides_ITSS/Guide_ITSS-Syndromes.pdf" },
     "itss-ctng": { t: "Chlamydia et gonorrhée", d: "nov. 2026", u: B + "INESSS/Outils/Guides_ITSS/Guide_ITSS-Chlamydia_gonorrhoeae.pdf" },
     "itss-syph": { t: "Syphilis", d: "févr. 2025", u: B + "INESSS/Outils/Guides_ITSS/ITSS_Syphilis_WEB_FR.pdf" },

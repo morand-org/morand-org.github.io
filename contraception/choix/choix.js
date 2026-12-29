@@ -358,6 +358,7 @@
       sortie.append(el("p", "vide", "Aucune méthode n'est retenue après les exclusions (voir plus bas)."));
     } else {
       if (top.length < 5) sortie.append(el("p", "exaequo", "Seulement " + top.length + " méthode(s) admissible(s) après les exclusions."));
+      let vu = false;
       top.forEach(r => {
         let note = null;
         if (r === cocTop) {
@@ -366,6 +367,7 @@
           lien.href = "#pilule";
           note.append("Représente les pilules combinées : les " + P.l.length + " pilules admissibles sont comparées plus bas (« ", lien, " »).");
         }
+        if (!vu && r.pts < 0 && top[0].pts >= 0) { vu = true; sortie.append(el("p", "exaequo", "Pointage négatif : plus d'inconvénients que d'avantages pour les caractéristiques cochées.")); }
         sortie.append(carte(r, effectives, C, ref, note));
       });
       const dernier = top[top.length - 1];
@@ -396,7 +398,7 @@
       sortie.append(d);
     }
 
-    etat.textContent = top.length ? "Top 5 mis à jour : " + top.map(r => r.m.dci).join(", ") + "." : "Aucune méthode retenue.";
+    etat.textContent = top.length ? "Top 5 mis à jour : " + (top[0].pts < 0 ? top : top.filter(r => r.pts >= 0)).map(r => r.m.dci).join(", ") + "." : "Aucune méthode retenue.";
     afficherBouton();
   }
 
