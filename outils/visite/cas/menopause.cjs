@@ -71,4 +71,6 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => ({ v, d, d
   ["paroxétine sous tamoxifène", { type: "suivi", age: 55, horm: "tam", rep: "non", tx: [m("par", "10 mg DIE")] }, "Paroxétine à remplacer", "Changer de traitement non hormonal", "!Augmenter la dose"],
   ["TA élevée, sans HTA cochée", ev({ tas: 168, tad: 98 }), "seuil d'hypertension", "cocher « HTA non maîtrisée »"],
   ["TA normale", ev({ tas: 124, tad: 76 }), "!seuil d'hypertension"],
+  ["gabapentinoïdes en périménopause", ev({ stat: "tard", cyc: "c" }), "Périménopause : contraception efficace pendant le traitement"],
+  ["gabapentinoïdes en postménopause", ev({ stat: "post" }), "!Périménopause : contraception efficace"],
 ]; };

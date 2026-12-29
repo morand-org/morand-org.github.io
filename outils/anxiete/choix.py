@@ -32,6 +32,11 @@ SECTIONS = {
                  note="En potentialisation d'un ISRS, pas en monothérapie : 1re intention dans le TOC (CANMAT/ICOCS 2025), au moins "
                       "8 semaines. Recommandation faible contre dans le TSPT (VA/DoD 2023)."),
 }
+# Mises en garde des monographies de 2026, propres à l'outil (absentes du tableau et du PDF).
+AJOUTS_FICHES = {"prega": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026)"}}
+for _l in (x for g in data.GROUPES for x in g["lignes"] if x["id"] == "enceinte"):
+    _l["just"] += (" Prégabaline, mise à jour : malformations majeures possibles au 1er trimestre; à éviter sauf si le bénéfice l'emporte "
+                   "clairement, contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026).")
 # Renvoi g de l'outil : l'INESSS (octobre 2026) privilégie la prise au besoin; le tableau imprimé garde la formulation de Katzman 2014.
 RENVOIS_OUTIL = {"g": "Benzodiazépines : court terme, le temps qu'un traitement de fond agisse ou lors de symptômes sévères. L'INESSS (Usage optimal "
                       "des benzodiazépines, 2 octobre 2026) privilégie la prise au besoin, à faible dose, 4 semaines au plus, en petites quantités et "
@@ -128,7 +133,7 @@ def molecules(pages_fiches):
             "section": s["section"] if s else "principal", "conditions": s["conditions"] if s else [],
             "ignorer": s["ignorer"] if s else [], "note": s["note"] if s else NOTES.get(i, ""),
             "famille": FAMILLES[i], "renvois": renvois, "page": pages_fiches.get(i),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
+            "fiche": {k: f[k] + AJOUTS_FICHES.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
                                          "prise", "ci", "surveillance", "arret", "ramq")},
         })
     return out

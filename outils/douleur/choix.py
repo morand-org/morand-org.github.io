@@ -12,8 +12,13 @@ from comparateur_commun import enrichir
 for _avant, _ligne in data.OUTIL_SEULEMENT:
     _l = next(g["lignes"] for g in data.GROUPES if any(x["id"] == _avant for x in g["lignes"]))
     _l.insert([x["id"] for x in _l].index(_avant), _ligne)
+# Mises en garde des monographies de 2026, propres à l'outil (absentes du tableau et du PDF).
+AJOUTS_FICHES = {"gaba": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Mar-Gabapentin, novembre 2026)"}, "prega": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026)"}}
 for _g in data.GROUPES:
     for _x in _g["lignes"]:
+        if _x["id"] == "enceinte":
+            _x["just"] += (" Mise à jour de 2026 : malformations majeures possibles au 1er trimestre avec la prégabaline et la gabapentine; à "
+                           "éviter sauf si le bénéfice l'emporte clairement, contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026; monographie de Mar-Gabapentin, novembre 2026).")
         if _x["id"] in data.OUTIL_MODIFS:
             _c, _t = data.OUTIL_MODIFS[_x["id"]]
             _x["c"] = {**_x["c"], **_c}
@@ -105,7 +110,7 @@ def molecules(pages_fiches):
             "section": SECTION[col["bloc"]], "famille": FAMILLES[i], "ramq": cellule(ramq[i])[0] == "O",
             "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x] + (["i"] if col["bloc"] == "opi" else []),
             "page": pages_fiches.get(i),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
+            "fiche": {k: f[k] + AJOUTS_FICHES.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
                                          "prise", "ci", "surveillance", "arret", "ramq", "coanalgesie")},
         })
     return out
