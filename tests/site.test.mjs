@@ -45,6 +45,7 @@ function nomsCourts(chemin) {
   if (!/^\/(antidepresseurs|anxiete|insomnie|migraine|douleur|contraception)\/choix\/$/.test(c)) return [];
   const d = donneesOutil(c + "donnees.js"), l = d.molecules.concat((d.essais || {}).autres || []), brut = l.map(m => m.dci); return MARQUES.molecules(l).map((m, i) => [m.dci, brut[i]]).filter(x => x[0] !== x[1]).flatMap(x => x[1].includes(", ") ? [x, x.map(t => t.split(", ").pop())] : [x]);   // listes séparées par des virgules
 }
+const sansNoms = t => Object.values(MARQUES.T).reduce((t, q) => t.split(" (" + q + ")").join(""), t);   // retire tous les noms commerciaux de la table
 const sansMarque = (t, l) => l.slice().sort((a, b) => b[0].length - a[0].length).reduce((t, [n, c]) => { const e = x => JSON.stringify(x).slice(1, -1), b = x => x.charAt(0).toLowerCase() + x.slice(1); return t.split(e(n)).join(e(c)).split(e(b(n))).join(e(b(c))); }, t);
 async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = false, stockage = null, userAgent, horloge = null, installer = false } = {}) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: hauteur }, serviceWorkers: "block", colorScheme: sombre ? "dark" : "light", ...(userAgent ? { userAgent, isMobile: true, hasTouch: true } : {}) });
@@ -1401,7 +1402,7 @@ async function douleur(nav) {
     verifier(`Douleur, outil (${ids.join(", ")}) : chaque molécule cotée XX est écartée`, xx.every(n => e.ecartees.includes(n)) && !e.top.some(x => xx.includes(x.dci)) && !e.opioides.some(n => xx.includes(n)), { xx, ecartees: e.ecartees });
     verifier(`Douleur, outil (${ids.join(", ")}) : chaque fiche a sa posologie, son statut RAMQ, son rang par type de douleur et le lien vers sa page du guide; co-analgésie rappelée`,
       e.top.every(x => x.poso === 4 && /guide-douleur-2026\.pdf#page=\d+$/.test(x.pdf) && /intention/.test(x.info) && /RAMQ : (non )?inscrit/.test(x.info))
-      && ids.filter(id => TYPES.includes(id)).every(t => e.co.includes(D.coanalgesie[t])) && !e.deborde, e.top);
+      && ids.filter(id => TYPES.includes(id)).every(t => sansNoms(e.co).includes(sansNoms(D.coanalgesie[t]))) && !e.deborde, e.top);
   }
   e = await cocher(["dentaire"]);
   verifier("Douleur, outil : douleur dentaire → ibuprofène et naproxène en tête, association avec l'acétaminophène rappelée, opioïdes à part (codéine non proposée en tête)",
@@ -2145,7 +2146,7 @@ async function migraine(nav) {
   }
   e = await cocher(["severe"]);
   verifier("Migraine, outil : crises sévères → triptan en tête (INESSS), naproxène ajouté au plan, gépants hors classement (option 3)",
-    e.plan[0].startsWith("Crise : Sumatriptan") && /\+ naproxène/.test(e.plan[0]) && !e.crise.some(x => GEPANTS.includes(x.dci)) && /Gépants \(ubrogépant, rimégépant\) : option 3/.test(e.texte), e.plan);
+    e.plan[0].startsWith("Crise : Sumatriptan") && /\+ naproxène/.test(e.plan[0]) && !e.crise.some(x => GEPANTS.includes(x.dci)) && /Gépants \(ubrogépant( \(Ubrelvy\))?, rimégépant( \(Nurtec\))?\) : option 3/.test(e.texte), e.plan);
   e = await cocher(["legere", "nausees"]);
   verifier("Migraine, outil : nausées → antiémétique en appoint (fiche à part et ajouté au plan)", e.antiem.length === 1 && /si nausées/.test(e.plan[0]), { plan: e.plan, antiem: e.antiem });
   e = await cocher(["severe", "proph_epi", "depression"]);
@@ -3391,6 +3392,9 @@ async function marques(nav) {
   const N = MARQUES.nommer, preuves = Object.keys(JSON.parse(fs.readFileSync(new URL("../outils/marques/preuves.json", import.meta.url), "utf8"))).map(k => k.split("|")[0]);
   verifier("Noms commerciaux : ajoutés une fois, après le générique, sans doublon", N("Débuter amoxicilline-clavulanate 875 mg") === "Débuter amoxicilline-clavulanate (Clavulin) 875 mg" && N("Metformine (Glucophage)") === "Metformine (Glucophage)" && N(N("ramipril/HCTZ")) === "ramipril/HCTZ (Altace HCT)" && N("aminopénicilline") === "aminopénicilline");
   verifier("Noms commerciaux : tous vérifiés dans la base de Santé Canada", Object.values(MARQUES.T).flatMap(x => x.split(" ou ")).every(m => preuves.includes(m)));
+  { const { ctx, p, erreurs } = await ouvrir(nav, "/antidepresseurs/choix/"), brut = () => p.locator("form").first().evaluate(b => [...b.innerText].join("\u200b")).then(t => t.replace(/\u200b/g, ""));
+    await p.locator('input[name="c"][value="saignement"]').evaluate(i => i.click()); const t = await brut();
+    verifier("Noms commerciaux : libellés des cases et précisions des anciens outils", /apixaban \(Eliquis\), rivaroxaban \(Xarelto\)/.test(t) && /CYP1A2 \(ciprofloxacine \(Cipro\)\)/.test(t) && !erreurs.length, erreurs); await ctx.close(); }
   for (const [u, attendu] of [["/antidepresseurs/choix/", "Sertraline (Zoloft)"], ["/anxiete/choix/", "Buspirone (BuSpar)"], ["/insomnie/choix/", "Zopiclone (Imovane)"], ["/migraine/choix/", "Frovatriptan (Frova)"], ["/douleur/choix/", "Naproxène (Naprosyn)"], ["/contraception/choix/", "Lévonorgestrel / EE 20 (Alesse)"], ["/tdah/", "Lisdexamfétamine (Vyvanse)"]]) {
     const { ctx, p, erreurs } = await ouvrir(nav, u); const v = await p.locator("body").evaluate(b => b.textContent + [...b.querySelectorAll("option")].map(o => o.textContent).join("|"));
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
