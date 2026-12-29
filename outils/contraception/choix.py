@@ -6,6 +6,10 @@ import html, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
 import data, fiches, refs, comparateur
+
+for _titre, _avant, _ligne in data.OUTIL_SEULEMENT:
+    _l = next(g["lignes"] for g in data.GROUPES if g["titre"].upper() == _titre)
+    _l.insert([x["id"] for x in _l].index(_avant), _ligne)
 from comparateur_commun import enrichir
 
 ICI = os.path.dirname(os.path.abspath(__file__))

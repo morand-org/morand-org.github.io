@@ -393,12 +393,6 @@ groupe("INTERACTIONS MÉDICAMENTEUSES", [
       "Contraceptifs combinés : catégorie 3; les œstrogènes abaissent les concentrations de lamotrigine (risque de crise convulsive) et "
       "la semaine sans hormone les fait remonter : X (−3). Méthodes à progestatif seul et DIU : catégorie 1 (U.S. MEC 2024).",
       ["usmec2024"]),
-    L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou va le débuter",
-      tous(QUOT, "X"),
-      "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
-      "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
-      "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
-      ["mono_mounjaro"]),
     L("potassium", "prend un médicament qui élève la kaliémie (IECA, ARA, spironolactone, AINS au long cours)",
       tous(DRSP, "X e"),
       "Drospirénone : effet antiminéralocorticoïde; mesurer la kaliémie pendant le 1er cycle chez la femme qui prend un médicament qui "
@@ -408,6 +402,15 @@ groupe("INTERACTIONS MÉDICAMENTEUSES", [
 
 # Renvoi affiché à la fin du libellé d'une ligne.
 RENVOI_LIBELLE = {"ramq": "h"}
+
+# Lignes de l'outil /contraception/choix/ seulement : absentes du tableau et du guide PDF, qui sont signés (à y ajouter avec l'accord du signataire).
+# Titre du groupe, ligne avant laquelle s'insérer, ligne. choix.py les insère.
+OUTIL_SEULEMENT = [("INTERACTIONS MÉDICAMENTEUSES", "potassium", L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou va le débuter",
+      tous(QUOT, "X"),
+      "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
+      "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
+      "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
+      ["mono_mounjaro"]))]
 
 LIGNES = [l for g in GROUPES for l in g["lignes"]]
 assert len({l["id"] for l in LIGNES}) == len(LIGNES)
