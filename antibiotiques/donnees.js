@@ -49,6 +49,7 @@
     influenza: { t: "Influenza, enfant et adulte", d: "févr. 2025", u: B + "INESSS/Rapports/Usage_optimal/Guide_Influenza_enfant_adulte_web_FR_01.pdf" },
     "cdc-vb": { hors: true, t: "CDC, vaginose bactérienne", d: "2021", u: "https://www.cdc.gov/std/treatment-guidelines/bv.htm" },
     "bd-clindav": { hors: true, t: "Santé Canada, base de données", d: "juin 2026", u: "https://health-products.canada.ca/dpd-bdpp/info?lang=fra&code=15942" },
+    "m-pylera": { hors: true, t: "Monographie, Pylera", d: "", u: PM + "00076786.PDF" },
     clm: { hors: true, t: "Guide d'antibiothérapie, Hôpital Charles-Le Moyne, 7e éd.", d: "mai 2023" },
     "m-amox": { hors: true, t: "Monographie, amoxicilline", d: "nov. 2025", u: PM + "00082396.PDF" },
     "m-cephalexine": { hors: true, t: "Monographie, céphalexine", d: "", u: PM + "00070030.PDF" },
