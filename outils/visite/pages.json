@@ -39,5 +39,46 @@
       ],
       "detail": "Trois visites. Diagnostic : mesure hors bureau, risque cardiovasculaire, bilan et premier médicament. Ajustement : prochaine étape selon la TA, le traitement en cours, les ions et la créatinine. Suivi : cible, effets indésirables et prochain bilan. Doses et paliers du protocole de l'INESSS d'août 2026; particularités selon les comorbidités."
     }
+  },
+  "diabete": {
+    "titre": "Le suivi du diabète de type 2",
+    "h1": "Le suivi du <em>diabète</em>",
+    "date": "Décembre 2026",
+    "description": "Diabète de type 2 de l'adulte : diagnostic, choix du traitement, ajustement des doses et de l'insuline, selon Diabète Canada 2024 et le protocole de l'INESSS, avec les critères de la RAMQ et une note à copier.",
+    "chapeau": "Le diagnostic, la prochaine étape et la note, selon Diabète Canada et l'INESSS.",
+    "info": "Trois visites : diagnostic, ajustement et suivi. L'HbA1c, le rein, le cœur et le traitement actuel donnent la prochaine étape, les doses et le suivi. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+    "methode": [
+      [
+        "Base",
+        "Choix des classes : mise à jour 2024 de Diabète Canada. Doses, paliers, analyses et ajustement de l'insuline : protocole médical national 628004 de l'INESSS (août 2024)."
+      ],
+      [
+        "Ordre des options",
+        "La protection cardiaque et rénale passe d'abord, quel que soit l'HbA1c. Ensuite, la priorité que vous cochez : poids, hypoglycémies ou coût. Sans priorité, aucune classe n'est mise de l'avant."
+      ],
+      [
+        "Fonction rénale",
+        "Dose maximale et introduction selon le DFGe : tableau 2 de Diabète Canada (2024) et INESSS. En cas d'écart, la limite la plus prudente est retenue."
+      ],
+      [
+        "RAMQ",
+        "Codes et critères : tableau de Diabète Québec (mars 2026); à défaut, l'INESSS (août 2024). À confirmer dans la Liste des médicaments en vigueur."
+      ],
+      [
+        "Hors du guide",
+        "Type 1, enfant, grossesse et allaitement : la page le signale et ne propose pas de traitement."
+      ]
+    ],
+    "carte": {
+      "domaine": "Métabolique",
+      "but": "Diagnostic, traitement et ajustement, avec les doses et la note.",
+      "chiffres": "3 visites · 39 produits",
+      "mots": "diabète type 2 DB DM2 HbA1c hémoglobine glyquée glycémie metformine insuline SGLT2 GLP-1 DPP-4 sulfonylurée titrage prédiabète RAMQ médicament d'exception néphropathie hypoglycémie",
+      "pdf": [
+        "https://www.diabete.qc.ca/wp-content/uploads/2024/05/DQ26-TableauMedicaments-FR-web_mars2026.pdf",
+        "Tableau de Diabète Québec 2026 (PDF)"
+      ],
+      "detail": "Trois visites. Diagnostic : seuils, confirmation, type 1 à ne pas manquer et premier traitement. Ajustement : dose suivante, classe à ajouter, limites selon le rein, insuline selon les glycémies. Suivi : cible, dépistage des complications, statine, IECA ou ARA et prochain rendez-vous. Critères de la RAMQ pour chaque produit."
+    }
   }
 }
