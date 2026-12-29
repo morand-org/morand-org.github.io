@@ -134,6 +134,7 @@
     const r = { m, pts: P.pts, nX: P.nX, nOO: P.nOO, pour: P.pour, contre: P.contre, ecart: P.ecart, notes: new Set([...m.renvois, ...P.renvois]),
       notesEssai: A.notes[m.id] || [] };
     if (A.exclu[m.id]) r.ecart.push(...A.exclu[m.id]);
+    if (m.section === "opi" && ids.includes("surdose_opi") && ids.some(i => D.chroniques.includes(i))) r.ecart.push("antécédent de surdose d'opioïde : recommandation forte contre l'essai en douleur chronique (2025)");
     if (A.bonus[m.id]) { r.pts += A.bonus[m.id]; r.pour.push({ cote: "essai", lib: "bonne réponse lors d'un essai antérieur", p: A.bonus[m.id] }); }
     r.pour.sort((a, b) => b.p - a.p);
     return r;
@@ -282,10 +283,10 @@
   function sectionOpioides(l, ids, types) {
     const s = el("section", "section-r");
     s.append(el("h3", null, "Opioïdes : seulement si les non-opioïdes ne suffisent pas"));
-    let intro = "Douleur aiguë : libération immédiate, plus faible dose efficace, 3 jours ou moins le plus souvent (au plus 7). Douleur chronique : essai encadré, moins de 50 mg d'équivalent morphine par jour de préférence et moins de 90 (Busse 2017). Remettre de la naloxone (renvoi i).";
+    let intro = "Douleur aiguë : libération immédiate, plus faible dose efficace, 3 jours ou moins le plus souvent (au plus 7). Douleur chronique : essai seulement après optimisation des non-opioïdes, à cesser sans amélioration importante après 2 mois; éviter plus de 80 mg d'équivalent morphine par jour (ligne directrice canadienne 2025). Remettre de la naloxone (renvoi i).";
     const nonRec = types.filter(t => D.molecules.filter(m => m.section === "opi").every(m => ["X", "XX"].includes(cote(t, m.id))));
     if (nonRec.length) intro = "Non recommandés pour " + liste(nonRec.map(t => NOM_TYPE[t])) + " selon les lignes directrices. " + intro;
-    if (ids.includes("co_opioide")) intro = "Patient déjà sous opioïde : ajouter un 2e opioïde n'est pas recommandé; optimiser plutôt les non-opioïdes (épargne d'opioïdes). " + intro;
+    if (ids.includes("co_opioide")) intro = "Patient déjà sous opioïde : ajouter un 2e opioïde n'est pas recommandé; optimiser plutôt les non-opioïdes (épargne d'opioïdes). Si la douleur persiste ou en présence d'effets indésirables : rotation vers un autre opioïde. À dose stable au long cours : proposer une réduction graduelle, sans l'imposer, et refaire l'offre tous les 6 à 12 mois (2025). " + intro;
     s.append(el("p", "intro-r", intro));
     const ref = Math.max(1, ...l.map(r => r.pts));
     classer(l);

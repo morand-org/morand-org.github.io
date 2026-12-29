@@ -38,6 +38,10 @@ NOUVELLES = {
                 "pain — United States, 2022. MMWR Recomm Rep 2022;71(3):1-95"),
     "busse2017": ("Busse", "Busse JW, Craigie S, Juurlink DN, et al. Guideline for opioid therapy and chronic noncancer pain. CMAJ "
                   "2017;189(18):E659-E666"),
+    "acr2026": ("American College", "American College of Rheumatology. 2026 update of the recommendations for the management of osteoarthritis "
+                "of the knee, hip, and hand (sommaire approuvé le 8 septembre 2026). Outil seulement."),
+    "opioides2025": ("Centre national", "Centre national de la douleur, Université McMaster. Lignes directrices canadiennes de 2025 visant "
+                     "l'ordonnance des opioïdes (sommaire bilingue des recommandations). npc.healthsci.mcmaster.ca. Outil seulement."),
     "ada2024": ("Carrasco-Labra", "Carrasco-Labra A, Polk DE, Urquhart O, et al. Evidence-based clinical practice guideline for the "
                 "pharmacologic management of acute dental pain in adolescents, adults, and older adults: a report from the American "
                 "Dental Association Science and Research Institute, the University of Pittsburgh, and the University of Pennsylvania. "

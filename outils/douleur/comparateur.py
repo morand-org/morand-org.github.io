@@ -34,7 +34,8 @@ QUESTIONS = {
         dict(id="remission", libelle="en rémission, ou traitement par agonistes opioïdes stable",
              c={m: -3 for m in OPIOIDES},
              note="Antécédent de trouble lié aux substances : opioïde seulement si aucune autre option, avec entente de traitement, "
-                  "petites quantités et coordination avec le prescripteur du traitement par agonistes (recommandation faible, Busse 2017)."),
+                  "petites quantités et coordination avec le prescripteur du traitement par agonistes. Douleur chronique : on suggère de ne pas "
+                  "proposer d'essai d'opioïde (recommandation conditionnelle, ligne directrice canadienne 2025)."),
     ]),
     "glaucome": dict(texte="Quelle situation ?", options=[
         dict(id="nonmaitrise", libelle="glaucome à angle fermé non maîtrisé", c={"dulox": "XX", "ami": -3, "nortri": -3, "cyclo": -3},

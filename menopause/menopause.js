@@ -16,6 +16,7 @@
     clm: ["Monographie de Jamp Clonidine (Santé Canada)", "janv. 2026", "https://pdf.hres.ca/dpd_pm/00083109.PDF"],
     oxm: ["Monographie de Teva-Oxybutynin (Santé Canada)", "sept. 2021", "https://pdf.hres.ca/dpd_pm/00063049.PDF"],
     veo: ["Monographie de Veozah", "déc. 2024", "https://www.astellas.com/ca/system/files/fezolinetant_pm_dated_dec_2_2024_english.pdf"],
+    acp: ["American College of Physicians, bouffées de chaleur", "oct. 2026", "https://www.acpjournals.org/doi/10.7326/ANNALS-26-01205"],
     lyn: ["Monographie de Lynkuet", "août 2026", P + "00085770.PDF"],
     osp: ["Monographie d'Osphena", "Santé Canada", P + "00062157.PDF"],
     intra: ["Monographie d'Intrarosa", "Santé Canada", P + "00072421.PDF"],
@@ -160,6 +161,9 @@
       if (z.length) ec.push({ t: "Fézolinétant", m: z }); else c("fez", ["45 mg DIE"], [["Bilan hépatique", "Avant de débuter, chaque mois pendant 3 mois, puis à 6 et 9 mois"], ["RAMQ", "À confirmer"]], at.includes("sein") || at.includes("ovend") ? [{ n: "prec", t: "Cancer estrogénodépendant : non étudié dans cette population. Décision individuelle.", s: "veo#6" }] : [], ["veo#4", "pad#11"]);
       const e = []; if (med.has("ct")) e.push({ n: "ci", t: "Inhibiteur fort du CYP3A4.", s: "lyn#4" }); if (f != null && f < 30) e.push({ n: "ci", t: "DFGe sous 30 : non recommandé.", s: "lyn#5" }); if (med.has("cir")) e.push({ n: "ci", t: "Non recommandé si l'atteinte hépatique est modérée ou sévère : préciser le stade.", s: "lyn#5" });
       if (e.length) ec.push({ t: "Élinzanétant", m: e }); else { const m = []; if (med.has("conv")) m.push({ n: "prec", t: "Antécédent de convulsions : prudence.", s: "lyn#6" }); if (s.horm === "tam" || s.horm === "ia") m.push({ n: "ok", t: "Indiqué pour les bouffées de chaleur causées par l'hormonothérapie du cancer du sein.", s: "lyn#4" }); if (s.age > 65) m.push({ n: "prec", t: "Peu de données après 65 ans : aucune dose recommandée.", s: "lyn#5" }); if (med.has("cm")) m.push({ n: "prec", t: "Inhibiteur modéré du CYP3A4 : 60 mg au lieu de 120 mg.", s: "lyn#4" }); c("eli", [med.has("cm") ? "60 mg HS" : "120 mg HS"], [["À éviter", "Pamplemousse"], ["RAMQ", "À confirmer"]], m, "lyn#4"); }
+      /* Rang de l'American College of Physicians (6 octobre 2026) : seule source à en donner un. */
+      const RG = { ven: 2, des: 2, esc: 3, par: 3, gab: 3, fez: 3, eli: 3 };
+      o.forEach(x => { if (RG[x.k]) { x.l = [["Rang (ACP, É.-U.)", RG[x.k] + "e intention, après l'hormonothérapie"]].concat(x.l); x.s = [].concat(x.s, "acp"); } });
       return o; };
 
     /* --- arrêts communs */
@@ -205,7 +209,7 @@
           if (!s.hyst) ajoute("att", "Préciser si l'utérus est en place : un progestagène est alors nécessaire avec l'estrogène.", "ine#3");
           if (uterus && s.diu === "vieux") ajoute("att", "DIU de 5 ans ou plus : il ne protège plus l'endomètre de façon démontrée. Le remplacer ou ajouter un progestagène.", "ine#4");
         }
-        op.push({ t: "Traitement non hormonal", d: "Pour les bouffées de chaleur. Présenté sans ordre de préférence : les sources n'en donnent pas.", replie: !(nhVoulu || at.length || differe) || legSeul, cartes: sx.has("svm") ? nonH() : [] });
+        op.push({ t: "Traitement non hormonal", d: "Pour les bouffées de chaleur. Les sources canadiennes ne donnent pas d'ordre; celui de l'American College of Physicians (octobre 2026) est indiqué sur chaque option.", replie: !(nhVoulu || at.length || differe) || legSeul, cartes: sx.has("svm") ? nonH() : [] });
         if (sx.has("gu")) op.push({ t: "Traitement local, au besoin", d: "Le traitement systémique suffit en général aux symptômes génito-urinaires. Un traitement local peut s'ajouter.", replie: !(at.length || nhVoulu), cartes: locaux({}) });
       }
       if (actif && local) {
@@ -278,7 +282,7 @@
       if (nhTx.length && s.rep === "non" && !freine) { const c = [], m0 = nhTx[0], nx = { ven: { "37,5 mg DIE": "75 mg DIE", "75 mg DIE": "150 mg DIE" }, des: s.dfg != null && s.dfg < 30 ? {} : { "50 mg DIE": "100 mg DIE" }, esc: (s.age != null && s.age >= 65) || med.has("cir") ? { "5 mg DIE": "10 mg DIE" } : { "5 mg DIE": "10 mg DIE", "10 mg DIE": "20 mg DIE" }, cit: { "10 mg DIE": "20 mg DIE" }, par: { "10 mg DIE": "20 mg DIE" }, gab: { "300 mg DIE": "300 mg TID" }, pre: { "150 mg par jour": "300 mg par jour" }, clo: { "0,05 mg BID": "0,05 mg TID" }, oxy: { "2,5 mg BID": "5 mg BID" } }, v = (nx[m0.def.v] || {})[m0.d];
         const rein = s.dfg != null && s.dfg < 60 && ["gab", "pre"].includes(m0.def.v); if (rein) ajoute("att", "DFGe sous 60 : ne pas augmenter sans ajuster la dose à la clairance.", m0.def.v === "gab" ? "neu#6" : "lyr#7");
         if (v && !rein) c.push({ k: "nhm", l: "Augmenter la dose", d: NOMV(m0) + " à " + v + ".", note: "Augmenter " + bas(NOMV(m0)) + " à " + v, s: m0.def.v === "par" ? "apc#4" : ["ven", "des", "esc", "cit"].includes(m0.def.v) ? "scm#54" : "scm#55", x: "nh" }); if (c.length) et.push({ t: "Traitement non hormonal insuffisant", choix: c });
-        op.push({ t: "Changer de traitement non hormonal", d: "Présenté sans ordre de préférence.", replie: c.length > 0, cartes: nonH().filter(x => !nhTx.some(m => m.def.v === x.k)) }); if (at.length) et.push({ t: "Si le non hormonal échoue", choix: [spec] }); }
+        op.push({ t: "Changer de traitement non hormonal", d: "Les sources canadiennes ne donnent pas d'ordre; celui de l'American College of Physicians (octobre 2026) est indiqué sur chaque option.", replie: c.length > 0, cartes: nonH().filter(x => !nhTx.some(m => m.def.v === x.k)) }); if (at.length) et.push({ t: "Si le non hormonal échoue", choix: [spec] }); }
       if (nhTx.some(m => m.def.v === "fez")) { et.push({ t: "Fézolinétant : bilan hépatique", choix: [{ k: "hepf", l: "ALT, AST, phosphatase alcaline et bilirubine", d: "Chaque mois pendant 3 mois, puis à 6 et 9 mois.", note: "Bilan hépatique (fézolinétant)", s: ["veo#7", "pad#11"] }] }); if (med.has("ats")) ajoute("att", "ALT ou AST élevées sous fézolinétant : cesser au-delà de 5 fois la normale, ou de 3 fois si la bilirubine dépasse 2 fois la normale.", "pad#11"); }
       if (tx.some(m => m.def.v === "par") && s.horm === "tam") ajoute("stop", "Paroxétine et tamoxifène : association contre-indiquée (CYP2D6). La remplacer.", "ons#6");
       if (choix.length) et.push({ t: "Prochaine étape", choix });

@@ -8,6 +8,18 @@ sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 import data, fiches, refs, comparateur
 from comparateur_commun import enrichir
 
+# Lignes et textes propres à l'outil (ligne directrice canadienne de 2025 sur les opioïdes).
+for _avant, _ligne in data.OUTIL_SEULEMENT:
+    _l = next(g["lignes"] for g in data.GROUPES if any(x["id"] == _avant for x in g["lignes"]))
+    _l.insert([x["id"] for x in _l].index(_avant), _ligne)
+for _g in data.GROUPES:
+    for _x in _g["lignes"]:
+        if _x["id"] in data.OUTIL_MODIFS:
+            _c, _t = data.OUTIL_MODIFS[_x["id"]]
+            _x["c"] = {**_x["c"], **_c}
+            _x["just"] += " " + _t
+            _x["refs"] = ["acr2026" if _x["id"] == "arthrose" else "opioides2025"] + _x["refs"]
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "douleur", "choix"))
 OUT = os.environ.get("DOU_TMP") or os.path.join(tempfile.gettempdir(), "douleur-guide")
@@ -87,7 +99,7 @@ def molecules(pages_fiches):
     ramq = next(l for g in data.GROUPES for l in g["lignes"] if l["id"] == "ramq")["c"]
     out = []
     for col in data.COLS:
-        i = col["id"]; f = fiches.FICHES[i]
+        i = col["id"]; f = {**fiches.FICHES[i], **data.FICHES_OUTIL.get(i, {})}
         out.append({
             "id": i, "dci": col["dci"], "marque": col["marque"], "bloc": col["bloc"], "blocNom": data.BLOCS[col["bloc"]],
             "section": SECTION[col["bloc"]], "famille": FAMILLES[i], "ramq": cellule(ramq[i])[0] == "O",
@@ -214,8 +226,7 @@ antérieure lui donne +2. Un essai trop court ou à dose insuffisante ne compte 
 partielle applique la ligne de co-analgésie correspondante (ajouter plutôt que remplacer : acétaminophène, AINS, opioïde, agent de la
 douleur neuropathique). Chaque effet indésirable rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex.
 saignement digestif → « antécédent d'ulcère peptique ou de saignement digestif »; somnolence → « doit rester vigilant »).</p>
-<p class="sources">Busse JW, Craigie S, Juurlink DN, et al. Guideline for opioid therapy and chronic noncancer pain. CMAJ
-2017;189(18):E659-E666 · Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain:
+<p class="sources">Centre national de la douleur, Université McMaster. <a href="https://npc.healthsci.mcmaster.ca/wp-content/uploads/2024/06/2025-Opioid-Prescribing-Guideline-Digital.pdf">Lignes directrices canadiennes de 2025 visant l'ordonnance des opioïdes</a> · Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain:
 a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428 · Qaseem A, McLean RM, O'Gurek D, et al. Nonpharmacologic and
 pharmacologic management of acute pain from non-low back, musculoskeletal injuries in adults. Ann Intern Med 2020;173(9):739-748 ·
 Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, subacute, and chronic low back pain. Ann Intern Med
@@ -239,8 +250,8 @@ if __name__ == "__main__":
     f = os.path.join(OUT, "pages.json")
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
     lg = lignes()
-    citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
-    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
+    citations = enrichir(lg, data, refs.TOUTES, comparateur.FIN, comparateur.QUESTIONS)
+    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": {**dict(data.RENVOIS), **data.RENVOIS_OUTIL}, "chroniques": data.TYPES_CHRONIQUES,
                "types": [{"id": t, "nom": NOMS_TYPES[t]} for t in data.TYPES],
                "coanalgesie": {t: txt for t, (txt, _) in data.CO_ANALGESIE.items()},
                "enCours": EN_COURS, "partielle": PARTIELLE,

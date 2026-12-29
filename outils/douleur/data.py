@@ -489,3 +489,35 @@ CO_ANALGESIE = {
     "fibro": ("Exercice d'abord; un seul agent à faible dose (amitriptyline au coucher, duloxétine ou prégabaline), puis ajustement selon la "
               "réponse; éviter les opioïdes forts.", ["eular2017", "fitzcharles2013"]),
 }
+
+# ---------------------------------------------------------------- ligne directrice canadienne de 2025 sur les opioïdes : outil seulement
+# Le tableau et le guide PDF (décembre 2026) citent encore Busse 2017; l'outil applique la version de 2025.
+OPI25 = "Ligne directrice canadienne 2025"
+RENVOIS_OUTIL = {"i": "Opioïdes : douleur aiguë — libération immédiate, plus faible dose efficace, quantité limitée à la durée prévue de la douleur "
+    "(souvent 3 jours ou moins; au plus 7 jours selon les monographies); douleur chronique — essai seulement après optimisation des "
+    "non-opioïdes, à cesser sans amélioration importante de la douleur ou de la fonction après 2 mois; éviter plus de 80 mg d'équivalent "
+    "morphine par jour (ligne directrice canadienne 2025). Remettre de la naloxone."}
+# Ajouté à la justification d'une ligne du tableau; cases modifiées dans l'outil.
+OUTIL_MODIFS = {
+    "arthrose": (dict(trama="X", venla="X", ami="X", nortri="X", gaba="X", prega="X"),
+                 "Mise à jour de l'ACR (septembre 2026) : AINS topique (genou, main) et AINS oral, recommandations fortes, l'AINS topique avant "
+                 "l'oral; acétaminophène, duloxétine et capsaïcine topique (genou), conditionnelles; recommandations conditionnelles contre "
+                 "les opioïdes (tramadol compris), les autres IRSN, les tricycliques, la prégabaline et la gabapentine : X. Genou avec obésité : "
+                 "agoniste du GLP-1 suggéré, avec l'alimentation et l'exercice. Glucosamine, chondroïtine et plasma riche en plaquettes : "
+                 "recommandations fortes contre."),
+    "tus": ({}, OPI25 + " : recommandation forte contre l'essai d'un opioïde en douleur chronique avec un trouble actif lié à l'usage d'alcool; "
+            "suggestion contre l'essai avec tout antécédent de trouble lié à l'usage de substances."),
+    "depression": (opi("X"), OPI25 + " : en douleur chronique, on suggère de ne pas proposer d'essai d'opioïde avec un trouble de santé mentale actif "
+                   "ou antérieur (recommandation conditionnelle) : X."),
+    "co_opioide": ({}, OPI25 + " : si la douleur persiste ou en présence d'effets indésirables, on suggère la rotation vers un autre opioïde; à dose "
+                   "stable au long cours, proposer une réduction graduelle et refaire l'offre tous les 6 à 12 mois; jamais de réduction forcée."),
+}
+OUTIL_SEULEMENT = [
+    ("vigilance", L("surdose_opi", "antécédent de surdose d'opioïde", opi("X"),
+      OPI25 + " : en douleur chronique, recommandation forte contre l'essai d'un opioïde : opioïdes écartés. Le CDC (2022) compte la surdose "
+      "antérieure parmi les facteurs qui augmentent le risque : X en douleur aiguë; remettre de la naloxone.", ["opioides2025", "cdc2022"])),
+]
+# Doses maximales des opioïdes forts dans l'outil : seuil de 2025 (équivalences des fiches : hydromorphone × 5, oxycodone × 1,5).
+FICHES_OUTIL = {i: {"max": "aucun plafond pharmacologique; douleur chronique : éviter plus de 80 mg d'équivalent morphine par jour" + eq +
+                           " (ligne directrice canadienne 2025); douleur aiguë : 3 jours ou moins, au plus 7"}
+                for i, eq in (("morph", ""), ("hydromo", " (16 mg d'hydromorphone)"), ("oxy", " (environ 53 mg d'oxycodone)"))}
