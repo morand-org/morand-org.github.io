@@ -359,6 +359,24 @@
    },
    "langue": "anglais",
    "portee": "International"
+  },
+  {
+   "id": "SRC-SOGC-469-2026",
+   "verification": {
+    "methode": "Passages comparés automatiquement au texte téléchargé",
+    "date": "2026-12-29"
+   },
+   "titre": "No. 469 Iron Deficiency and Iron Deficiency Anemia in Obstetrics and Gynaecology",
+   "organisme": "Société des obstétriciens et gynécologues du Canada (SOGC)",
+   "reference": "J Obstet Gynaecol Can 2026;48(8):103428",
+   "annee": 2026,
+   "rang": 2,
+   "type": "ligne directrice nationale",
+   "liens": {
+    "texte_integral": "https://gemoq.ca/wp-content/uploads/2026/07/Anemie-chez-la-femme-SOGC-2026.pdf"
+   },
+   "langue": "anglais",
+   "portee": "Canada"
   }
  ],
  "extraits": [
@@ -1313,14 +1331,6 @@
    ]
   },
   {
-   "id": "b-ferritine",
-   "source": "SRC-FMPE-PRENATAL-2022",
-   "lieu": "Tableau 1",
-   "citation": [
-    "celles dont le taux d’hémoglobine est faible ou le taux de ferritine sérique < 30 μg/L à n’importe quel stade de la grossesse"
-   ]
-  },
-  {
    "id": "b-activite",
    "source": "SRC-FMPE-PRENATAL-2022",
    "lieu": "Renseignements généraux, point 7",
@@ -1821,6 +1831,51 @@
     "TPO antibody status is not required to guide the decision to treat",
     "Levothyroxine therapy may be considered for persistent subclinical hypothyroidism prior to pregnancy or during the first trimester of pregnancy",
     "It is also suggested to repeat testing for confirmation of subclinical hypothyroidism"
+   ]
+  },
+  {
+   "id": "so-fer-dep",
+   "source": "SRC-SOGC-469-2026",
+   "lieu": "Recommandation 15",
+   "citation": [
+    "All pregnant women should be screened for iron deficiency and iron deficiency anemia in the first trimester, with repeat screening at 24—28 weeks’ gestation and again prior to delivery"
+   ]
+  },
+  {
+   "id": "so-fer-def",
+   "source": "SRC-SOGC-469-2026",
+   "lieu": "Section Obstétrique",
+   "citation": [
+    "Anemia is defined as a hemoglobin (Hb) level of less than 110 g/L in all trimesters of pregnancy and in the postpartum period"
+   ]
+  },
+  {
+   "id": "so-fer-tx",
+   "source": "SRC-SOGC-469-2026",
+   "lieu": "Figure 3",
+   "citation": [
+    "Increase oral iron to 100 mg of elemental iron daily",
+    "Increase oral iron to 60 mg of elemental iron daily",
+    "Repeat CBC & Ferritin after 4 weeks of increased oral iron supplementation",
+    "Ferritin < 50 µg/L"
+   ]
+  },
+  {
+   "id": "so-fer-iv",
+   "source": "SRC-SOGC-469-2026",
+   "lieu": "Figure 3",
+   "citation": [
+    "IV iron is recommended after the first trimester if",
+    "Hb < 100 g/L",
+    "Inability to tolerate oral iron"
+   ]
+  },
+  {
+   "id": "so-fer-prev",
+   "source": "SRC-SOGC-469-2026",
+   "lieu": "Section Prévention",
+   "citation": [
+    "Daily supplementation with 30-60 mg of elemental iron is recommended during pregnancy"
    ]
   }
  ]

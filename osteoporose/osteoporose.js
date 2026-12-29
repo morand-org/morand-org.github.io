@@ -4,6 +4,7 @@
   "use strict";
   const O = "https://osteoporosis.ca/wp-content/uploads/2025/01/Algorithm-", F = "-HIGH-RES-Spacing-scaled-1.pdf", I = "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/", A = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/";
   const SRC = {
+    tab: ["INESSS, cessation tabagique", "oct. 2026", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Medicaments/Outil_Cessation_tabagique_INESSS.pdf"],
     oc: ["Ostéoporose Canada, JAMC", "oct. 2023", "https://www.cmaj.ca/content/195/39/E1333"],
     al1: ["Ostéoporose Canada, algorithme d'évaluation", "2023", O + "1-221647-guide-f1_March-22-2024_V1-B" + F],
     al2: ["Ostéoporose Canada, algorithme de traitement", "2023", O + "2-221647-guide-f2_March-22-2024_V1-B" + F],
@@ -123,7 +124,7 @@
       }
     };
     const mesures = () => {
-      const c = [], ca = !F1 && s.age <= 70 ? "1000 mg" : "1200 mg"; if (has("ris", "tab")) c.push({ k: "tab", l: "Soutien à l'arrêt du tabac", s: "pab#9" }); if (has("ris", "alc")) c.push({ k: "alc", l: "Réduire l'alcool", d: "3 consommations ou plus par jour : facteur de risque de fracture.", s: "al1" });
+      const c = [], ca = !F1 && s.age <= 70 ? "1000 mg" : "1200 mg"; if (has("ris", "tab")) c.push({ k: "tab", l: "Soutien à l'arrêt du tabac", d: "Accompagnement et pharmacothérapie ensemble. Les plus efficaces : varénicline, ou timbre et nicotine à courte action.", s: ["pab#9", "tab#5"] }); if (has("ris", "alc")) c.push({ k: "alc", l: "Réduire l'alcool", d: "3 consommations ou plus par jour : facteur de risque de fracture.", s: "al1" });
       if (has("ris", "chu")) c.push({ k: "chu", l: "Évaluer la démarche et l'équilibre", d: "Chutes répétées : domicile, vision, exercices d'équilibre.", s: "pab#9" });
       c.push({ k: "exe", l: "Équilibre et renforcement, 2 fois par semaine ou plus", d: "Dont les abdominaux et les muscles du dos.", note: "Exercices d'équilibre et de renforcement 2 fois par semaine ou plus", s: "oc" });
       if (haut || (r != null && r >= 20) || s.car === "e") c.push({ k: "pro", l: "Exercices enseignés par un professionnel", d: "Risque élevé : modifier les flexions et torsions de la colonne rapides, répétées, chargées ou extrêmes.", s: "oc" });
