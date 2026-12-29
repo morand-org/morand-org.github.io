@@ -56,4 +56,6 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, i) => { const de
   ["exacerbation pendant la grossesse", { type: "exac", age: 30, gro: "gro", par: "ph", mus: "non", sat: 94 }, "hypoxie fœtale", "Prednisone"],
   ["exacerbation hors grossesse", { type: "exac", age: 30, gro: "non", par: "ph", mus: "non", sat: 94 }, "!hypoxie fœtale"],
   ["mométasone : vente cessée", { type: "suivi", age: 40, tx: [m("mom", "200 mcg DIE")] }, "vente cessée au Canada"],
+  ["grossesse : RV rapprochés", { type: "suivi", age: 28, gro: "gro", tx: [m("bud", "200 mcg BID")] }, "RV dans 4 à 6 semaines", "!RV dans 3 à 12 mois"],
+  ["non maîtrisé : pas de RV d'asthme stable", { type: "suivi", age: 4, cj: "1", cn: "1", tx: [m("fph", "100 mcg BID")] }, "RV dans 1 à 3 mois", "!RV dans 3 à 12 mois"],
 ]; };
