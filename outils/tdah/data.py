@@ -36,6 +36,8 @@ SOURCES = {
             "https://guidelines.hypertension.ca/wp-content/uploads/2022/09/Hypertension-Canada-2020-Comprehensive-Guidelines-for-Prevention-Diagnosis-Risk-Assessment-and-Treatment-of-Hypertension-in-Adults-and-Children.pdf"),
     "m_add": ("Monographie, Adderall XR", "Santé Canada. Monographie d'Adderall XR, 12 septembre 2025.", HC % "00081719"),
     "m_dya": ("Monographie, Dyanavel XR", "Santé Canada. Monographie de Dyanavel XR, 20 octobre 2026.", HC % "00086449"),
+    "m_con26": ("Monographie, Concerta (juin 2026)", "Santé Canada. Monographie de Concerta, juin 2026.", HC % "00085021"),
+    "m_vyv26": ("Monographie, Vyvanse (nov. 2026)", "Santé Canada. Monographie de Vyvanse, 30 novembre 2026.", HC % "00086836"),
     "m_vyv": ("Monographie, lisdexamfétamine", "Santé Canada. Monographie d'Apo-Lisdexamfetamine.", HC % "00084950"),
     "m_dex": ("Monographie, Dexedrine", "Santé Canada. Monographie de Dexedrine et Dexedrine Spansule.", HC % "00083629"),
     "m_bip": ("Monographie, Biphentin", "Santé Canada. Monographie de Biphentin, 15 juillet 2026.", HC % "00085367"),
@@ -432,6 +434,6 @@ IMPRESSION["suivi"] = IMPRESSION["ajust"]
 RV = [("2 sem", "2 sem"), ("4 sem", "4 sem"), ("3 mois", "3 mois"), ("6 mois", "6 mois"), ("12 mois", "12 mois")]
 PETIT = [("Mesures psychosociales d'abord", "Entraînement aux habiletés parentales et soutien au milieu de garde. C'est le traitement de première intention avant 6 ans.", ["pabpe", "inesss"]),
          ("Référer si le fonctionnement reste atteint", "Un médicament ne s'envisage qu'en médecine spécialisée, quand les mesures psychosociales n'ont pas suffi.", ["inesss", "ld"]),
-         ("Stimulant déjà prescrit : surveiller le poids de près", "Aucun stimulant n'est autorisé au Canada avant 6 ans. Santé Canada (2026) y voit un risque possible de perte de poids plus élevé que chez l'enfant plus vieux, à la même dose.", ["sc26"]),
+         ("Stimulant déjà prescrit : surveiller le poids de près", "Aucun stimulant n'est autorisé au Canada avant 6 ans. Santé Canada (2026) y voit un risque possible de perte de poids plus élevé que chez l'enfant plus vieux, à la même dose. Les monographies de 2026 (Vyvanse, Concerta, Biphentin) demandent de ne pas les utiliser avant 6 ans.", ["sc26", "m_vyv26", "m_con26", "m_bip"]),
          ("Chercher une autre cause", "Audition, vision, langage, sommeil, développement, anxiété, milieu de vie.", ["ld"])]
 TROISIEME = ("3e intention : bupropion (Wellbutrin), clonidine (Catapres), imipramine (Tofranil), modafinil (Alertec) et doses au-delà du maximum. À réserver à la médecine spécialisée.", ["ld", "inesss"])
