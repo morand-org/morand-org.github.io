@@ -50,4 +50,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, i) => { const de
   ["persistance 3 jours", ex({ par: "ph", cso: S("per") }), "Indiqué"],
   ["réponse insuffisante", ex({ age: 5, kg: 18, pram: 5, rep: "ins" }), "Réponse insuffisante", "Transfert vers l'urgence"],
   ["somnolence", ex({ vit: S("som") }), "Menace vitale", "Transfert immédiat"],
+  ["salmétérol seul", { type: "suivi", age: 40, cj: "1", cn: "1", ca: "0", ce: "0", cw: "0", cs: "1", adh: "oui", tec: "oui", tx: [m("salm")] }, "BALA sans CSI", "Ne pas laisser le salmétérol seul", "!Essayer une autre option du même palier"],
 ]; };

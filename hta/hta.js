@@ -9,6 +9,7 @@
     an2: ["Hypertension Canada, annexe 2", "2025", H + "2025/07/FR-Annexe-2.pdf"],
     pmn: ["INESSS, protocole 628002", "août 2026", I + "INESSS-Protocole_medical_national.pdf"],
     aide: ["INESSS, aide-mémoire", "août 2026", I + "Outil_Hypertension_arterielle_INESSS_vf.pdf"],
+    ent: ["Monographie d'Entresto", "févr. 2026", "https://pdf.hres.ca/dpd_pm/00084080.PDF"],
     hc20: ["Hypertension Canada, points saillants", "2020", H + "2023/05/2020-Guidelines-Highlights.pdf"],
   };
   /* c : classes; d : paliers; mx : dose maximale du protocole. Combinaisons : x = [composantes de départ, maximum]. */
@@ -60,6 +61,9 @@
   /* Double chaque composante sans dépasser le maximum (protocole, 3.2.1 à 3.2.4). */
   const dec = x => x.split(" ")[0].split("/").map(y => parseFloat(y.replace(",", "."))), fr = l => l.map(x => String(x).replace(".", ",")).join("/");
   function double(m) { const def = par[m.v]; if (!m.d || !def.d.length) return null; const mx = def.d[def.d.length - 1]; if (m.d === mx) return null; if (m.v === "cap") return def.d[def.d.indexOf(m.d) + 1]; const M2 = dec(mx); return fr(dec(m.d).map((x, i) => Math.min(x * 2, M2[i]))) + " mg DIE"; }
+  /* Page du protocole de l'INESSS où figurent la dose et l'ajustement de chaque produit. */
+  const pg = d => d.c.length > 1 ? (d.c.includes(BC) ? ["pmn#5", "pmn#8"] : ["pmn#5"]) : d.c[0] === TH ? ["pmn#7"] : d.c[0] === BC ? ["pmn#8"] : d.c[0] === SP ? ["pmn#9"] : d.c[0] === RA || ["Lisinopril", "Périndopril", "Quinapril", "Ramipril", "Trandolapril"].includes(d.l) ? ["pmn#6"] : ["pmn#5"];
+  const pgs = l => [...new Set(l.flatMap(m => pg(m.def)))];
   const auMax = m => { const d = par[m.v].d; return d.length > 0 && m.d === d[d.length - 1]; };
 
   const G = [
@@ -88,7 +92,7 @@
       { k: "six", t: "q", l: "Ajustement depuis plus de 6 mois", types: "ajust", o: [["non", "Non"], ["oui", "Oui"]] },
       { k: "c2", t: "q", l: "Cible atteinte aussi à la visite précédente", types: "suivi", o: [["oui", "Oui"], ["non", "Non"]] },
       { k: "eff", t: "multi", l: "Effets indésirables", types: "ajust suivi", seul: ["0"], o: [["0", "Aucun"], ["toux", "Toux"], ["ang", "Angiœdème"], ["oed", "Œdème des membres inférieurs"], ["etour", "Étourdissements ou hypotension"], ["hto", "Hypotension orthostatique symptomatique"], ["deshy", "Vomissements ou diarrhées importantes"], ["gyn", "Gynécomastie ou mastalgie"], ["sex", "Dysfonction sexuelle"], ["ceph", "Céphalées ou bouffées vasomotrices"]] },
-      { k: "co", t: "multi", l: "Autres médicaments et substances", seul: ["0"], o: [["0", "Aucun de ceux-ci", ""], ["ains", "AINS ou coxib"], ["deco", "Décongestionnant"], ["coc", "Contraceptif combiné"], ["ad", "IMAO, tricyclique ou IRSN"], ["ap", "Antipsychotique"], ["stim", "Stimulant du TDAH"], ["cyclo", "Cyclosporine ou tacrolimus"], ["cort", "Corticostéroïde"], ["lith", "Lithium"], ["digo", "Digoxine"], ["k", "Potassium, substitut de sel, triméthoprime ou épargneur de potassium"], ["sac", "Sacubitril"], ["sglt", "Inhibiteur du SGLT2"], ["cyp", "Inhibiteur du CYP3A4, pamplemousse"], ["herb", "Réglisse, ginseng, éphédra ou autre produit naturel"], ["drog", "Cocaïne, amphétamines, MDMA ou kétamine"], ["alc", "Alcool, 3 consommations ou plus par jour"]] },
+      { k: "co", t: "multi", l: "Autres médicaments et substances", seul: ["0"], o: [["0", "Aucun de ceux-ci", ""], ["ains", "AINS ou coxib"], ["deco", "Décongestionnant"], ["coc", "Contraceptif combiné"], ["ad", "IMAO, tricyclique ou IRSN"], ["ap", "Antipsychotique"], ["stim", "Stimulant du TDAH"], ["cyclo", "Cyclosporine ou tacrolimus"], ["cort", "Corticostéroïde"], ["lith", "Lithium"], ["digo", "Digoxine"], ["k", "Potassium, substitut de sel, triméthoprime ou épargneur de potassium"], ["sac", "Sacubitril/valsartan"], ["sglt", "Inhibiteur du SGLT2"], ["cyp", "Inhibiteur du CYP3A4, pamplemousse"], ["herb", "Réglisse, ginseng, éphédra ou autre produit naturel"], ["drog", "Cocaïne, amphétamines, MDMA ou kétamine"], ["alc", "Alcool, 3 consommations ou plus par jour"]] },
     ] },
     { id: "labo", t: "Analyses", ch: [
       { k: "dfg", t: "nb", l: "DFGe", u: "ml/min/1,73 m²" },
@@ -114,6 +118,7 @@
     if (s.eff.has("ang")) ajoute("stop", "Angiœdème : cesser l'IECA ou l'ARA. La classe est ensuite contre-indiquée.", "pmn#5");
     if (cl.has(RA) && cl.has(IE)) ajoute("stop", "IECA et ARA ensemble : association contre-indiquée.", ["pmn#5", "hc25#9"]);
     if (co.has("sac") && cl.has(IE)) ajoute("stop", "Sacubitril et IECA : risque d'angiœdème. Laisser au moins 36 heures entre les deux.", "pmn#14");
+    if (co.has("sac") && cl.has(RA)) ajoute("stop", "Sacubitril/valsartan contient déjà un ARA : ne pas l'associer à un autre ARA.", "ent#6");
     const cr = s.cr0 && s.cr1 ? Math.round((s.cr1 / s.cr0 - 1) * 100) : null;
     if (cr != null && cr > 30) ajoute("att", "Créatinine en hausse de " + cr + " % (plus de 30 %) : revoir la dose ou interrompre l'IECA ou l'ARA, selon le cas.", ["pmn#5", "pmn#11"]);
     if (s.eff.has("deshy") && [RA, IE, TH, SP].some(c => cl.has(c))) ajoute("att", "Déshydratation : cesser temporairement IECA, ARA, diurétique et spironolactone.", ["pmn#5", "pmn#7", "pmn#9"]);
@@ -142,7 +147,7 @@
     /* --- risque et cible */
     if (hta && (st != null || !dg)) {
       if (risque) res.push({ t: "Risque cardiovasculaire", v: risque === "eleve" ? "Élevé" : "Non élevé", d: hr.length ? hr.join(", ").replace(/^./, c => c.toUpperCase()) + "." : "Framingham sous 20 % et aucune condition à risque élevé.", s: ["hc25#6"].concat(a.has("fa") || a.has("aaa") ? ["aide#1"] : []) });
-      else res.push({ t: "Risque cardiovasculaire", v: "À préciser", d: "Aucune condition à risque élevé cochée : calculer le score de Framingham.", s: "hc25#6" });
+      else if (dg) res.push({ t: "Risque cardiovasculaire", v: "À préciser", d: "Aucune condition à risque élevé cochée : calculer le score de Framingham.", s: "hc25#6" });
       const ex = ["frag", "hto"].some(k => u.has(k)) || s.eff.has("hto"); res.push({ t: "Cible", v: "TA systolique sous 130", d: ex ? "Fragilité, chute ou hypotension orthostatique : viser la systolique la plus basse raisonnablement possible, cas par cas." : "Aucune cible diastolique. Plus haute au besoin selon la tolérance, la fragilité et les objectifs de soins.", s: "hc25#7" });
     }
     if (hta && ["coro", "ang", "im"].some(k => a.has(k)) && dt != null && dt <= 60) ajoute("att", "Maladie coronarienne et diastolique de 60 ou moins : prudence en abaissant la systolique, surtout avec une HVG.", "hc20#12");
@@ -155,7 +160,8 @@
     const mot = (d) => { const m = [];
       if (d.c.includes(IE) || d.c.includes(RA)) {
         if (u.has("angio") || s.eff.has("ang")) m.push({ n: "ci", t: "Antécédent d'angiœdème.", s: "pmn#5" });
-        if (d.c.includes(IE) && co.has("sac")) m.push({ n: "ci", t: "Sacubitril en cours.", s: "pmn#14" });
+        if (d.c.includes(IE) && co.has("sac")) m.push({ n: "ci", t: "Sacubitril/valsartan en cours.", s: "pmn#14" });
+        if (d.c.includes(RA) && co.has("sac")) m.push({ n: "ci", t: "Sacubitril/valsartan en cours : contient déjà un ARA.", s: "ent#6" });
         if (d.c.includes(IE) && (u.has("toux") || s.eff.has("toux"))) m.push({ n: "prec", t: "Toux sous IECA : ARA si l'IECA n'est pas toléré.", s: "hc20#12" });
         if (u.has("ste")) m.push({ n: "prec", t: "Prudence si sténose bilatérale, ou unilatérale sur un rein unique.", s: "pmn#5" });
         if (co.has("k") || irc || a.has("ic") || a.has("db")) m.push({ n: "prec", t: "Surveiller le potassium.", s: "pmn#5" });
@@ -171,20 +177,22 @@
       if (a.has("db") && d.c.length === 2 && d.c.includes(BC)) m.push({ n: "ok", t: "Diabète : BCC préféré au thiazidique avec un IECA ou un ARA.", s: "hc20#12" });
       if (d.nr) m.push({ n: "prec", t: "Non remboursé par le régime public.", s: "pmn#6" }); return m; };
     const carte = (v, o) => { const d = par[v], m = mot(d); if (m.some(x => x.n === "ci")) { ec.push({ t: d.l, m: m.filter(x => x.n === "ci") }); return null; } const mx = d.d[d.d.length - 1];
-      return Object.assign({ k: v, t: d.l, sous: d.c.map(c => NOMC[c]).join(" et ").replace(/^./, c => c.toUpperCase()), doses: d.dep.map(x => /mg/.test(x) ? x : x + " mg DIE"), l: [["Maximum", mx]].concat(d.n ? [["Comprimé", d.n]] : []), m, x: "med" }, o); };
+      return Object.assign({ k: v, t: d.l, sous: d.c.map(c => NOMC[c]).join(" et ").replace(/^./, c => c.toUpperCase()), doses: d.dep.map(x => /mg/.test(x) ? x : x + " mg DIE"), l: [["Maximum", mx]].concat(d.n ? [["Comprimé", d.n]] : []), m, x: "med" }, o, o && o.s ? { s: [].concat(o.s).filter(x => x !== "pmn#5").concat(pg(d)) } : null); };
     const cartes = (l, o) => l.map(v => carte(v, o)).filter(Boolean), li = f => M.filter(f).map(m => m.v);
     if (hta && !exclu && med && !tx.length) {
       op.push({ t: "1. Combinaison proposée par Hypertension Canada", d: "Deux classes d'emblée, à faible dose, en un seul comprimé.", cartes: cartes(["irb-h"], { s: "hc25#12" }) });
       op.push({ t: "Autres combinaisons acceptables", d: "Liste d'Hypertension Canada, sans ordre de préférence.", cartes: cartes(li(m => m.hc === 2), { s: ["hc25#13", "pmn#5"] }) });
       op.push({ t: "Combinaisons offertes au Québec, hors de cette liste", d: "Doses de départ de l'INESSS.", replie: true, cartes: cartes(li(m => m.c.length === 2 && !m.hc), { s: "pmn#5" }) });
-      op.push({ t: "Un seul médicament", d: (u.has("hypo") || u.has("frag") || u.has("hto") ? "Raisonnable ici" : "Raisonnable seulement") + " si le risque d'hypotension symptomatique est élevé.", replie: !(u.has("hypo") || u.has("frag") || u.has("hto")), cartes: cartes(li(m => m.c.length === 1 && [IE, RA, TH, BC].includes(m.c[0])), { s: ["hc25#12", "pmn#5"] }) });
+      const seul = u.has("hypo") || u.has("frag") || u.has("hto"); [IE, RA, TH, BC].forEach(c => op.push({ t: "Un seul médicament : " + NOMC[c], d: (seul ? "Raisonnable ici" : "Raisonnable seulement") + " si le risque d'hypotension symptomatique est élevé.", replie: !seul, cartes: cartes(li(m => m.c.length === 1 && m.c[0] === c), { s: ["hc25#12", "pmn#5"] }) }));
     } else if (dg && hta && st != null && !med && !exclu) et.push({ t: "Traitement", d: st < 130 ? "Systolique sous 130 et diastolique de 80 à 89 : saines habitudes de vie. Les données sont limitées pour un médicament; décision partagée." : risque === "bas" ? "Systolique de 130 à 139 sans risque élevé : saines habitudes de vie seulement." : "Systolique de 130 à 139 : médicament seulement si le risque est élevé. Préciser le risque.", s: st < 130 ? "an2" : ["hc25#7", "hc25#12"] });
 
     /* --- ajustement */
     if (!dg && !tx.length && st != null) ajoute("info", "Inscrire les antihypertenseurs actuels pour voir la prochaine étape.");
     if (!dg && tx.length && st != null && !exclu) {
-      const base = [IE, RA].some(c => cl.has(c)) ? 1 : 0, manque = [!base && "ra", !cl.has(TH) && TH, !cl.has(BC) && BC].filter(Boolean), trois = !manque.length;
+      const base = [IE, RA].some(c => cl.has(c)) || co.has("sac") ? 1 : 0, manque = [!base && "ra", !cl.has(TH) && TH, !cl.has(BC) && BC].filter(Boolean), trois = !manque.length;
       const n = new Set(tx.filter(m => m.def.d.length).flatMap(m => m.def.c)).size, monte = tx.filter((m, i) => tx.findIndex(o => o.v === m.v) === i && double(m)), sansDose = tx.filter(m => m.def.d.length && !m.d), choix = [];
+      /* Une liste par classe, dans l'ordre de l'algorithme d'Hypertension Canada 2025; avec un diabète, le BCC passe avant le diurétique (2020). */
+      const ajoutGroupes = (t, d, replie) => ["ra"].concat(a.has("db") ? [BC, TH] : [TH, BC]).filter(c => manque.includes(c)).forEach(c => (c === "ra" ? [IE, RA] : [c]).forEach(k => op.push({ t: t + " : " + NOMC[k], d, replie, cartes: ajoutCartes([k]) })));
       const phrase = m => m.def.l + " " + m.d + " à " + double(m);
       if (!ok) {
         res.unshift({ t: "TA", v: "Cible non atteinte", d: "Systolique de " + st + (s.tbs ? " hors bureau." : " au bureau.") + " Décider sur une moyenne de plusieurs mesures.", s: "pmn#4" });
@@ -192,16 +200,16 @@
         if (bl.length) et.push({ t: "Avant d'ajuster", d: bl.join(" "), s: "pmn#3", choix: [].concat(s.ions === "non" ? [{ k: "ions", l: "Ions et créatinine", note: "Ions et créatinine maintenant", s: "pmn#3" }] : [], s.obs === "non" ? [{ k: "obs", l: "Moyens d'observance", d: "Pilulier, alarmes, changement du moment de la prise.", note: "Observance : pilulier, alarme ou moment de prise à revoir", s: "pmn#10" }] : []) });
         const pasBcc = s.ions === "kh" || s.eff.has("oed"), et1 = [];
         if (n <= 1 && monte.length <= 1 && !cl.has(SP)) {
-          op.push({ t: "Ajouter une 2e classe", d: "En monothérapie, ajouter une classe avant de doubler la dose.", cartes: ajoutCartes(manque) });
-          if (monte.length) et1.push({ k: "dbl", l: "Doubler la dose", d: phrase(monte[0]) + ". Après l'ajout d'une 2e classe, selon l'INESSS.", note: "Augmenter " + bas(phrase(monte[0])), s: "pmn#5" });
+          ajoutGroupes("Ajouter une 2e classe", "En monothérapie, ajouter une classe avant de doubler la dose.", false);
+          if (monte.length) et1.push({ k: "dbl", l: "Doubler la dose", d: phrase(monte[0]) + ". Après l'ajout d'une 2e classe, selon l'INESSS.", note: "Augmenter " + bas(phrase(monte[0])), s: pgs([monte[0]]) });
         } else if (monte.length) {
           const l = monte.filter(m => m.def.v !== "spi");
-          if (l.length && !pasBcc) et1.push({ k: "dbl", l: l.length > 1 || l[0].def.c.length > 1 ? "Doubler simultanément chaque composante" : "Doubler la dose", d: l.map(phrase).join(" ; ") + ".", note: "Augmenter " + l.map(m => bas(phrase(m))).join(" et "), s: "pmn#5" });
-          if (pasBcc) { const seul = s.ions === "kh" ? l.filter(m => m.def.v === "aml") : l.filter(m => !m.def.c.includes(BC)); seul.forEach(m => et1.push({ k: "dbl-" + m.v, l: "Augmenter seulement " + bas(m.def.l), d: phrase(m) + ".", note: "Augmenter " + bas(phrase(m)), s: "pmn#5" }));
+          if (l.length && !pasBcc) et1.push({ k: "dbl", l: l.length > 1 || l[0].def.c.length > 1 ? "Doubler simultanément chaque composante" : "Doubler la dose", d: l.map(phrase).join(" ; ") + ".", note: "Augmenter " + l.map(m => bas(phrase(m))).join(" et "), s: pgs(l) });
+          if (pasBcc) { const seul = s.ions === "kh" ? l.filter(m => m.def.v === "aml") : l.filter(m => !m.def.c.includes(BC)); seul.forEach(m => et1.push({ k: "dbl-" + m.v, l: "Augmenter seulement " + bas(m.def.l), d: phrase(m) + ".", note: "Augmenter " + bas(phrase(m)), s: pgs([m]) }));
             tx.filter(m => m.v === "tel-a" || m.v === "per-a").forEach(m => { const p = dec(m.d || "0/0"), mx = dec(par[m.v].d[par[m.v].d.length - 1]), q = s.ions === "kh" ? [p[0], Math.min(p[1] * 2, mx[1])] : [Math.min(p[0] * 2, mx[0]), p[1]]; if (m.d && q.join() !== p.join()) { const e = par[m.v].d.includes(fr(q) + " mg DIE"); et1.push({ k: "part-" + m.v, l: s.ions === "kh" ? "Augmenter seulement l'amlodipine" : "Augmenter seulement " + (m.v === "tel-a" ? "le telmisartan" : "le périndopril"), d: m.d + " à " + fr(q) + " mg DIE" + (e ? "." : " : pas de comprimé combiné à cette teneur, prescrire séparément."), note: m.def.l + " : augmenter à " + fr(q) + " mg DIE", s: "pmn#5" }); } }); }
           tx.filter(m => m.v === "spi" && double(m)).forEach(m => { if (s.ions !== "kh") et1.push({ k: "dbl-spi", l: "Doubler la spironolactone", d: phrase(m) + ".", note: "Augmenter " + bas(phrase(m)), s: "pmn#9" }); });
         }
-        if (n >= 2 && manque.length) op.push({ t: "Ajouter une 3e classe", d: monte.length ? "Quand les 2 premières sont à la dose maximale tolérée." : "Les 2 premières classes sont à leur maximum : c'est l'étape suivante.", replie: monte.length > 0, cartes: ajoutCartes(manque) });
+        if (n >= 2 && manque.length) ajoutGroupes("Ajouter une 3e classe", monte.length ? "Quand les 2 premières sont à la dose maximale tolérée." : "Les 2 premières classes sont à leur maximum : c'est l'étape suivante.", monte.length > 0);
         if (trois && !cl.has(SP)) {
           const m = [], kh = s.kk != null && s.kk >= 4.6; if (kh || s.ions === "kh") m.push({ n: "ci", t: "Potassium de 4,6 mmol/L ou plus : ne pas débuter.", s: "pmn#9" }); if (u.has("addi")) m.push({ n: "ci", t: "Maladie d'Addison.", s: "pmn#9" });
           if (m.length) ec.push({ t: "Spironolactone", m }); else { const w = []; if (irc) w.push({ n: "prec", t: "IRC : hyperkaliémie plus fréquente.", s: "hc25#9" }); if (co.has("k")) w.push({ n: "prec", t: "Autre source de potassium.", s: "pmn#14" }); if (s.kk == null) w.push({ n: "prec", t: "Vérifier d'abord le potassium : sous 4,6 mmol/L pour débuter.", s: "pmn#9" }); w.push({ n: "ok", t: "Gynécomastie possible chez l'homme.", s: "hc25#9" });
@@ -214,7 +222,7 @@
       const ef = []; if (s.eff.has("etour") || s.eff.has("hto")) ef.push({ k: "recul", l: "Revenir au palier précédent", d: "Hypotension ou intolérance après une augmentation.", s: "pmn#4" }); if ((s.eff.has("toux")) && cl.has(IE)) ef.push({ k: "ara", l: "Remplacer l'IECA par un ARA", d: "Toux sous IECA.", s: "hc20#12" }); if (s.eff.has("deshy")) ef.push({ k: "pause", l: "Cesser temporairement IECA, ARA, diurétique ou spironolactone", d: "Jusqu'à la fin de la déshydratation.", note: "Pause temporaire des antihypertenseurs à risque rénal (déshydratation)", s: "pmn#5" });
       if (ef.length) et.push({ t: "Effets indésirables", choix: ef });
     }
-    function ajoutCartes(mq) { let l = []; if (mq.includes(BC)) l = l.concat(["aml", "fel", "nif"].map(v => carte(v, v === "aml" ? { s: ["hc25#12", "pmn#8"], sous: "BCC dihydropyridinique, proposé par Hypertension Canada", doses: ["5 mg DIE", "2,5 mg DIE"] } : { s: "pmn#8" }))); if (mq.includes(TH)) l = l.concat(["chl", "ind", "hct"].map(v => carte(v, v === "hct" ? { s: "pmn#7" } : { s: ["hc25#12", "pmn#7"], sous: "Diurétique de type thiazidique, à privilégier en comprimé distinct" }))); if (mq.includes("ra")) l = l.concat(li(m => m.c.length === 1 && (m.c[0] === RA || m.c[0] === IE)).map(v => carte(v, { s: "pmn#6" }))); return l.filter(Boolean).map(c => Object.assign(c, { verbe: "Ajouter " })); }
+    function ajoutCartes(mq) { let l = []; if (mq.includes(BC)) l = l.concat(["aml", "fel", "nif"].map(v => carte(v, v === "aml" ? { s: ["hc25#12", "pmn#8"], sous: "BCC dihydropyridinique, proposé par Hypertension Canada", doses: ["5 mg DIE", "2,5 mg DIE"] } : { s: "pmn#8" }))); if (mq.includes(TH)) l = l.concat(["chl", "ind", "hct"].map(v => carte(v, v === "hct" ? { s: "pmn#7" } : { s: ["hc25#12", "pmn#7"], sous: "Diurétique de type thiazidique, à privilégier en comprimé distinct" }))); [IE, RA].filter(c => mq.includes(c)).forEach(c => { l = l.concat(li(m => m.c.length === 1 && m.c[0] === c).map(v => carte(v, { s: "pmn#5" }))); }); return l.filter(Boolean).map(c => Object.assign(c, { verbe: "Ajouter " })); }
 
     /* --- comorbidités : bêta-bloquant et particularités */
     if (hta && !exclu) {
@@ -245,7 +253,8 @@
   function note(s, r) {
     const l = [], D = { hta: "HTA confirmée", masquee: "HTA masquée", blouse: "HTA de la blouse blanche", non: "TA normale", confirmer: "TA élevée au bureau, à confirmer hors bureau", repeter: "TA élevée au bureau, à confirmer à une 2e visite", doute: "HTA non confirmée" };
     if (s.type === "diag") { if (D[r.etat]) l.push(D[r.etat]); } else if (r.st != null) l.push(r.ok ? "HTA, cible atteinte" : "HTA, cible non atteinte");
-    if (r.resume.some(x => x.t === "Risque cardiovasculaire")) { if (r.risque === "eleve") l.push("Risque cardiovasculaire élevé : " + r.hr.join(", ")); else if (r.risque) l.push("Risque cardiovasculaire non élevé"); l.push("Cible : " + (r.resume.find(x => x.t === "Cible").d.startsWith("Fragilité") ? "TA systolique la plus basse raisonnablement possible" : "TA systolique sous 130")); }
+    if (r.resume.some(x => x.t === "Risque cardiovasculaire")) { if (r.risque === "eleve") l.push("Risque cardiovasculaire élevé : " + r.hr.join(", ")); else if (r.risque) l.push("Risque cardiovasculaire non élevé"); }
+    if (r.resume.some(x => x.t === "Cible")) { l.push("Cible : " + (r.resume.find(x => x.t === "Cible").d.startsWith("Fragilité") ? "TA systolique la plus basse raisonnablement possible" : "TA systolique sous 130")); }
     r.alertes.filter(a => a.n === "stop").forEach(a => l.push(a.t)); return { impression: l };
   }
   const C = { nom: "HTA", src: SRC, types: [["diag", "Diagnostic"], ["ajust", "Ajustement"], ["suivi", "Suivi"]], groupes: G, calc, note, attente: "Inscrivez d'abord la TA." };
