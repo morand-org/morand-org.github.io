@@ -27,7 +27,7 @@
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Traiter la <em>douleur</em></h1>
-<div class="chapeau"><span>Adulte, douleur non cancéreuse. Cochez le type de douleur, puis ce qui décrit le patient.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Douleur aiguë ou chronique. Seules les molécules favorables à chaque type coché (sections I et II) entrent dans le top 5; la section III, le traitement déjà en cours, propose les associations utiles (co-analgésie). Le classement se refait à chaque case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Statut RAMQ indiqué pour chaque molécule. 41 caractéristiques en 7 sections, et les essais antérieurs au besoin.</p></div></details></div>
+<div class="chapeau"><span>Adulte, douleur non cancéreuse. Cochez le type de douleur, puis ce qui décrit le patient.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Douleur aiguë ou chronique. Seules les molécules favorables à chaque type coché (sections I et II) entrent dans le top 5; la section III, le traitement déjà en cours, propose les associations utiles (co-analgésie). Le classement se refait à chaque case, selon les cotes du tableau 2026, qui reprend la méthode du tableau d'Eric Teboul M.D. Statut RAMQ indiqué pour chaque molécule. 42 caractéristiques en 7 sections, et les essais antérieurs au besoin.</p></div></details></div>
 <p class="signature">Philippe Teboul M.D. · décembre 2026 · rien n'est transmis ni conservé</p>
 <p class="liens-haut"><a href="/douleur/">Tableau 2026</a><a href="/douleur/guide-douleur-2026.pdf" type="application/pdf">Guide détaillé (PDF)</a></p>
 </div>
@@ -61,6 +61,7 @@
 <label class="crit"><span class="lib">Coût couvert par le régime public d&#x27;assurance médicaments (RAMQ) <button type="button" class="info-i" aria-expanded="false" aria-label="Information : favorise les molécules couvertes">i</button><span class="prec" hidden>favorise les molécules couvertes</span></span><input type="checkbox" name="c" value="ramq" role="switch"></label>
 <label class="crit"><span class="lib">Âge ≥ 65 ans (chutes, troubles cognitifs, fonction rénale)</span><input type="checkbox" name="c" value="plus65" role="switch"></label>
 <label class="crit"><span class="lib">Trouble lié à l&#x27;usage d&#x27;opioïdes ou d&#x27;une autre substance (actif)</span><input type="checkbox" name="c" value="tus" role="switch"></label>
+<label class="crit"><span class="lib">Antécédent de surdose d&#x27;opioïde</span><input type="checkbox" name="c" value="surdose_opi" role="switch"></label>
 <label class="crit"><span class="lib">Doit rester vigilant (conduite automobile, machines, travail en hauteur)</span><input type="checkbox" name="c" value="vigilance" role="switch"></label>
 <label class="crit"><span class="lib">Insomnie associée (agent sédatif au coucher souhaité)</span><input type="checkbox" name="c" value="insomnie" role="switch"></label>
 <label class="crit"><span class="lib">Dépression ou trouble anxieux associé</span><input type="checkbox" name="c" value="depression" role="switch"></label>
@@ -137,8 +138,7 @@ antérieure lui donne +2. Un essai trop court ou à dose insuffisante ne compte 
 partielle applique la ligne de co-analgésie correspondante (ajouter plutôt que remplacer : acétaminophène, AINS, opioïde, agent de la
 douleur neuropathique). Chaque effet indésirable rapporté applique la ligne correspondante du tableau, comme si elle était cochée (ex.
 saignement digestif → « antécédent d'ulcère peptique ou de saignement digestif »; somnolence → « doit rester vigilant »).</p>
-<p class="sources">Busse JW, Craigie S, Juurlink DN, et al. Guideline for opioid therapy and chronic noncancer pain. CMAJ
-2017;189(18):E659-E666 · Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain:
+<p class="sources">Centre national de la douleur, Université McMaster. <a href="https://npc.healthsci.mcmaster.ca/wp-content/uploads/2024/06/2025-Opioid-Prescribing-Guideline-Digital.pdf">Lignes directrices canadiennes de 2025 visant l'ordonnance des opioïdes</a> · Soliman N, Moisset X, Ferraro MC, et al. Pharmacotherapy and non-invasive neuromodulation for neuropathic pain:
 a systematic review and meta-analysis. Lancet Neurol 2025;24(5):413-428 · Qaseem A, McLean RM, O'Gurek D, et al. Nonpharmacologic and
 pharmacologic management of acute pain from non-low back, musculoskeletal injuries in adults. Ann Intern Med 2020;173(9):739-748 ·
 Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, subacute, and chronic low back pain. Ann Intern Med

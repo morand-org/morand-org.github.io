@@ -2890,7 +2890,7 @@ function fichiers() {
   verifier("Douleur, outil : lié depuis son tableau et la page « Aide à la décision »",
     dou.includes('href="/douleur/choix/"') && lire("guides/aide-decision/index.html").includes('href="/douleur/choix/"') && choixDou.includes('href="/douleur/"'));
   verifier("Douleur, outil : une case par ligne du tableau (41), 20 molécules avec posologie, statut RAMQ, co-analgésie et page de leur fiche dans le guide",
-    DOU.lignes.length === 41 && DOU.lignes.every(l => choixDou.includes(`value="${l.id}"`)) && DOU.molecules.length === 20
+    DOU.lignes.length === 42 && DOU.lignes.find(l => l.id === "surdose_opi").refs.includes("opioides2025") && /80 mg/.test(DOU.renvois.i) && DOU.lignes.every(l => choixDou.includes(`value="${l.id}"`)) && DOU.molecules.length === 20
     && DOU.molecules.every(m => ["depart", "titration", "habituelle", "max", "ramq", "coanalgesie"].every(k => m.fiche[k].length > 3) && m.page >= 15 && typeof m.ramq === "boolean")
     && DOU.types.length === 10 && DOU.types.every(t => DOU.coanalgesie[t.id]));
   verifier("Douleur : non inscrits à la RAMQ (selon l'INESSS) — diclofénac topique, tramadol, tapentadol, buprénorphine transdermique; les autres le sont",
