@@ -8,6 +8,13 @@ sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 import data, fiches, refs, comparateur
 from comparateur_commun import enrichir
 
+# Mises en garde des monographies de 2026, propres à l'outil (absentes du tableau et du PDF).
+AJOUTS_FICHES = {"gaba": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Mar-Gabapentin, novembre 2026)"}}
+for _l in (x for g in data.GROUPES for x in g["lignes"] if x["id"] == "grossesse"):
+    _l["c"] = {**_l["c"], "gaba": "X"}
+    _l["just"] += (" Gabapentine : malformations majeures possibles au 1er trimestre; à éviter sauf si le bénéfice l'emporte clairement "
+                   "(monographie de Mar-Gabapentin, novembre 2026) : X.")
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "insomnie", "choix"))
 OUT = os.environ.get("INS_TMP") or os.path.join(tempfile.gettempdir(), "insomnie-guide")
@@ -98,7 +105,7 @@ def molecules(pages_fiches):
             "section": SECTION[col["bloc"]], "famille": FAMILLES[i], "ramq": i not in data.NON_INSCRITS,
             "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x],
             "page": pages_fiches.get(i),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
+            "fiche": {k: f[k] + AJOUTS_FICHES.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
                                          "prise", "ci", "surveillance", "arret", "ramq", "place")},
         })
     return out
