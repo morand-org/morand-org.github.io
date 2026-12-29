@@ -544,3 +544,11 @@ RENVOI_LIBELLE = {"ramq": "p", "echec2": "n"}
 # Molécules d'une ligne : celles de chaque tableau.
 LIGNES = [l for g in GROUPES for l in g["lignes"]]
 assert len({l["id"] for l in LIGNES}) == len(LIGNES)
+
+# Précisions des monographies canadiennes de 2026, propres à l'outil /migraine/choix/ (absentes du tableau et du PDF).
+FICHES_OUTIL = {
+    "rime": {"surveillance": " mais parfois graves (anaphylaxie), jusqu'à plusieurs jours après la prise : cesser (monographie, avril 2026)"},
+    "ato": {"surveillance": "; réactions d'hypersensibilité, parfois plusieurs jours après la prise : cesser (monographie, avril 2026)"},
+    "epti": {"surveillance": "; constipation à complications graves signalée, surtout avec un antécédent de constipation (monographie, octobre 2026)"},
+    "frema": {"indications": "; aussi migraine épisodique de 6 à 17 ans, à partir de 45 kg (monographie, janvier 2026)"},
+}
