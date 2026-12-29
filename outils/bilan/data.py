@@ -29,6 +29,14 @@ SOURCES = {
     "gbppc_dyslip": ("MSSS, GBPPC : dyslipidémie et statines (2024)",
                      "MSSS. Guide des bonnes pratiques en prévention clinique — Dyslipidémie et statines chez les adultes "
                      "(d'après l'algorithme de l'INESSS). Mise à jour du 3 octobre 2024.", GBPPC_URL),
+    "cfp_ordonnances": ("Médecin de famille canadien, prescriptions inappropriées (2026)",
+                        "McDonald EG, Gagnon ME, Jorgenson DJ, et al. Screening for potentially inappropriate prescribing in primary "
+                        "care: Canadian guideline. Can Fam Physician 2026;72(3):173-178.",
+                        "https://doi.org/10.46747/cfp.7203173"),
+    "cfp_statines": ("Médecin de famille canadien, statines après 65 ans (2026)",
+                     "Thompson W, Barry AR, McCarthy LM, et al. Deprescribing statins for adults 65 years of age and older: "
+                     "evidence-based clinical practice guideline. Can Fam Physician 2026;72(9):534-545.",
+                     "https://doi.org/10.46747/cfp.7209534"),
     "gbppc_db": ("MSSS, GBPPC : diabète de type 2 (2024)",
                  "MSSS. Guide des bonnes pratiques en prévention clinique — Diabète de type 2 chez les adultes : dépistage et "
                  "prévention. Mise à jour du 13 décembre 2024.", GBPPC_URL),
@@ -87,6 +95,10 @@ SOURCES = {
     "inspq_col": ("INSPQ (2011) : lignes directrices, col utérin",
                   "Institut national de santé publique du Québec (INSPQ). Lignes directrices sur le dépistage du cancer du col "
                   "utérin au Québec. 2011.", "https://www.inspq.qc.ca"),
+    "ccn_itss": ("Comité consultatif national sur les ITSS (2026)",
+                 "National Advisory Committee on Sexually Transmitted and Blood-Borne Infections (NAC-STBBI). Statement: Chlamydia and "
+                 "gonorrhea screening recommendations for non-pregnant adults and adolescents. Can Commun Dis Rep 2026;52(4).",
+                 "https://doi.org/10.14745/ccdr.v52i04a07"),
     "guide_itss": ("MSSS : Guide québécois de dépistage des ITSS",
                    "MSSS. Guide québécois de dépistage des infections transmissibles sexuellement et par le sang (mise à jour "
                    "2019; section 8.4 et tableau 3).", "https://publications.msss.gouv.qc.ca/msss/document-000090/"),
@@ -476,12 +488,19 @@ REGLES = [
       "qui vise les hommes sans risque élevé : la décision est individualisée et peut commencer plus tôt (voir l'avis de "
       "l'INESSS).", ["gbppc_prostate", "inesss_aps"], {"sexe": "H", "age": [40, 74], "tous": ["fam_prostate"], "aucun": ["esperance"]},
       "Hommes à risque élevé", dp=True),
+    # médication
+    R("ordonnances", "depistage", "Médication", "Révision structurée des ordonnances", "selon la situation clinique",
+      "Dès 65 ans, revoir les médicaments avec une méthode structurée ou des critères explicites, par le prescripteur ou le "
+      "pharmacien, pour repérer ceux qui ne conviennent plus (recommandation forte, ligne directrice canadienne, 2026).",
+      ["cfp_ordonnances"], {"age": [65, None]}, "65 ans et plus, si la personne prend des médicaments", dp=True),
     # ITSS
     R("itss", "depistage", "ITSS", "Facteurs de risque d'ITSS", "au moins 1 fois par année",
       "Évaluer les facteurs de risque (nouveau partenaire ou plus d'un, ITSS antérieure, HARSAH, travail du sexe, drogues par "
       "injection ou inhalation, partenaire à risque) et dépister selon le Guide québécois de dépistage des ITSS (tableau 3). "
-      "Counseling préventif, avis aux partenaires, vaccins indiqués (VPH, hépatites A et B).", ["gbppc_itss", "guide_itss"],
-      {"aucun": ["jamais_actif"]}, "Tout adulte ayant déjà eu une activité sexuelle"),
+      "Counseling préventif, avis aux partenaires, vaccins indiqués (VPH, hépatites A et B).", ["gbppc_itss", "guide_itss", "ccn_itss"],
+      {"aucun": ["jamais_actif"]}, "Tout adulte ayant déjà eu une activité sexuelle",
+      ajouts=[({"age": [26, 29]}, "De 26 à 29 ans, sexuellement actif : le Comité consultatif national sur les ITSS (2026) suggère de dépister "
+                "aussi la chlamydia et la gonorrhée une fois par année, même sans autre facteur de risque.")]),
     R("itss_25", "depistage", "ITSS", "Chlamydia et gonorrhée (TAAN)", "au moins 1 fois par année",
       "Personne de 25 ans et moins sexuellement active : dépister la chlamydia et la gonorrhée (test d'amplification des acides "
       "nucléiques) au moins une fois par année, et répéter 3 à 6 mois après le traitement d'une infection.",
@@ -622,13 +641,17 @@ REGLES = [
       "à chaque renouvellement",
       "Approche du MSSS et de l'INESSS (statine à dose fixe modérée en prévention primaire) : ne pas répéter le bilan lipidique "
       "une fois la statine prescrite. ALT et CK seulement en présence de symptômes. La SCC (2021) propose plutôt un bilan après "
-      "le début du traitement lorsqu'on vise une réponse.", ["gbppc_dyslip", "ccs2021"], {"tous": ["statine_prim"]},
-      "Statine en prévention primaire", maladie="dyslip"),
+      "le début du traitement lorsqu'on vise une réponse.", ["gbppc_dyslip", "ccs2021", "cfp_statines"], {"tous": ["statine_prim"]},
+      "Statine en prévention primaire", maladie="dyslip",
+      ajouts=[({"age": [65, None]}, "Dès 65 ans : poursuivre la statine, sauf en fin de vie, où l'arrêt est suggéré. En discuter selon l'autonomie, "
+                "la cognition, la fragilité, l'espérance de vie et les préférences (ligne directrice canadienne, 2026).")]),
     R("lip_sec", "suivi", "Dyslipidémie", "Bilan lipidique après le début ou un ajustement", "après chaque ajustement",
       "Maladie cardiovasculaire athérosclérotique : statine à forte intensité; si le LDL reste ≥ 1,8 mmol/L (ou non-HDL "
       "≥ 2,4 mmol/L, apoB ≥ 0,7 g/L) à la dose maximale tolérée, ajouter l'ézétimibe ou un inhibiteur de PCSK9. ALT et CK "
-      "seulement en présence de symptômes.", ["ccs2021"], {"tous": ["statine_sec"]}, "Statine en prévention secondaire",
-      maladie="dyslip"),
+      "seulement en présence de symptômes.", ["ccs2021", "cfp_statines"], {"tous": ["statine_sec"]}, "Statine en prévention secondaire",
+      maladie="dyslip",
+      ajouts=[({"age": [65, None]}, "Dès 65 ans : poursuivre la statine, sauf en fin de vie, où l'arrêt est suggéré. En discuter selon l'autonomie, "
+                "la cognition, la fragilité, l'espérance de vie et les préférences (ligne directrice canadienne, 2026).")]),
     R("thy_ajust", "suivi", "Hypothyroïdie", "TSH 6 à 8 semaines après le changement", "6 à 8 semaines après chaque changement",
       "Après le début, un changement de dose ou de marque de lévothyroxine : TSH 6 à 8 semaines plus tard, jusqu'à une valeur "
       "stable dans la cible; ensuite aux 6 mois, puis aux 12 mois.", ["ata2014"], {"tous": ["thyro_ajust"]},
