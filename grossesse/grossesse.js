@@ -16,7 +16,7 @@
   function el(tag, cls, txt) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (txt != null) n.textContent = txt;
+    if (txt != null) n.textContent = window.MARQUES.nommer(String(txt));
     return n;
   }
 
@@ -430,7 +430,7 @@
 
     const nb = el("section", "bloc note-bloc"), h = el("h3", null, "Note au dossier");
     const ta = el("textarea", "note-texte");
-    ta.id = "note-texte"; ta.readOnly = true; ta.value = note(dernier);
+    ta.id = "note-texte"; ta.readOnly = true; ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n");
     ta.rows = Math.min(9, ta.value.split("\n").length + 1);
     ta.setAttribute("aria-label", "Note au dossier");
     const c2 = el("button", "copier", "Copier la note");
@@ -481,7 +481,7 @@
 
   function copierNote(bouton) {
     if (!dernier) return;
-    const texte = note(dernier), lib = bouton.textContent;
+    const texte = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n"), lib = bouton.textContent;
     const ok = () => { bouton.textContent = "Note copiée ✓"; etat.textContent = "Note copiée dans le presse-papiers."; setTimeout(() => { bouton.textContent = lib; }, 2200); };
     const repli = () => {
       const ta = $("note-texte");
@@ -499,7 +499,7 @@
 
   function majNote() {
     const ta = $("note-texte");
-    if (ta && dernier) { ta.value = note(dernier); ta.rows = Math.min(9, ta.value.split("\n").length + 1); }
+    if (ta && dernier) { ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n"); ta.rows = Math.min(9, ta.value.split("\n").length + 1); }
   }
 
   sortie.addEventListener("click", e => {

@@ -226,6 +226,7 @@ Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, suba
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/douleur/choix/donnees.js"></script>
 <script src="/antidepresseurs/choix/moteur.js"></script>
 <script src="/douleur/choix/choix.js"></script>

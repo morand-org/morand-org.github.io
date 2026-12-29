@@ -15,7 +15,7 @@
   function el(tag, cls, txt) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (txt != null) n.textContent = txt;
+    if (txt != null) n.textContent = window.MARQUES.nommer(String(txt));
     return n;
   }
   const fr = n => String(n).replace(".", ",");
@@ -537,7 +537,7 @@
 
   function carteOption(o, p) {
     const m = o.m, li = el("li", "item med" + (plan.some(l => l.id === m.id) ? " choisi" : "") + (o.groupe === "ecarte" ? " ecarte" : "")), d = deplie(el("details"), "m:" + m.id), s = el("summary");
-    s.append(el("span", "ti", m.nom), el("span", "meta", maj1(m.dci) + " · " + m.h));
+    s.append(el("span", "ti", m.nom), el("span", "meta", (/génériques/.test(m.dci) ? "Générique offert · " : "") + m.h));
     const premier = o.exclu[0] || o.pour[0];
     if (o.exclu.length) s.append(el("span", "motif non", o.exclu[0].t));
     else if (premier) s.append(el("span", "motif", "+ " + premier.t));

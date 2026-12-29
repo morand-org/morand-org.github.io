@@ -72,6 +72,11 @@ def contenu(u):
     return " ".join(f"{c['dci']} {c['marque']}" for c in cols)
 
 
+def marques(t):
+    """Ajoute les noms commerciaux (assets/marques.js) des molécules nommées."""
+    return subprocess.run(["node", "-e", 'process.stdout.write(require("./assets/marques.js").nommer(require("fs").readFileSync(0,"utf8")))'], cwd=R, input=t, capture_output=True, text=True, check=True).stdout
+
+
 page = open(PAGE, encoding="utf-8").read()
 fiches = []
 for carte in re.findall(r'<li class="carte">(.*?)</li>', page, re.S):
@@ -79,7 +84,7 @@ for carte in re.findall(r'<li class="carte">(.*?)</li>', page, re.S):
     lien = re.search(r'<h3><a href="([^"]+)">(.*?)</a></h3>', carte, re.S)
     u, titre = lien.group(1), texte(lien.group(2))
     vus, w = set(), []
-    for m in mots(f"{titre} {domaine} {SUJETS[u]} {contenu(u)} aide decision"):
+    for m in mots(f"{titre} {domaine} {SUJETS[u]} {marques(contenu(u)) if u in VISITE or u == "/antibiotiques/" else contenu(u)} aide decision"):
         if m not in vus and m not in VIDES and not m.isdigit() and m not in "ldsntm":   # élisions (l', d', s'…) et nombres seuls
             vus.add(m)
             w.append(m)
