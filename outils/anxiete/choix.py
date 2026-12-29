@@ -33,7 +33,11 @@ SECTIONS = {
                       "8 semaines. Recommandation faible contre dans le TSPT (VA/DoD 2023)."),
 }
 # Mises en garde des monographies de 2026, propres à l'outil (absentes du tableau et du PDF).
+ARRET_PREGA = "ne pas cesser brusquement : diminuer sur plusieurs semaines, voire des mois, selon les symptômes de sevrage (insomnie, nausées, céphalées, anxiété, sudation, diarrhée, idées suicidaires; convulsions possibles), à expliquer dès le début (monographie de Lyrica, 21 décembre 2026)"
 AJOUTS_FICHES = {"prega": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026)"}}
+for _l in (x for g in data.GROUPES for x in g["lignes"]):
+    _l["just"] = _l["just"].replace("arrêt graduel sur au moins une semaine (monographie)",
+                                    "arrêt graduel sur plusieurs semaines, voire des mois (monographie, 21 décembre 2026)")
 for _l in (x for g in data.GROUPES for x in g["lignes"] if x["id"] == "enceinte"):
     _l["just"] += (" Prégabaline, mise à jour : malformations majeures possibles au 1er trimestre; à éviter sauf si le bénéfice l'emporte "
                    "clairement, contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026).")
@@ -126,7 +130,7 @@ def lignes():
 def molecules(pages_fiches):
     out = []
     for col in data.COLS:
-        i = col["id"]; f = fiches.FICHES[i]; s = SECTIONS.get(i)
+        i = col["id"]; f = {**fiches.FICHES[i], **({"arret": ARRET_PREGA} if i == "prega" else {})}; s = SECTIONS.get(i)
         renvois = [x for x in (col["fn_dci"], col["fn_marque"]) if x] + (["g"] if col["bloc"] == "bzd" else [])
         out.append({
             "id": i, "dci": col["dci"], "marque": col["marque"], "bloc": col["bloc"], "blocNom": data.BLOCS[col["bloc"]],

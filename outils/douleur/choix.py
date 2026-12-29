@@ -13,6 +13,7 @@ for _avant, _ligne in data.OUTIL_SEULEMENT:
     _l = next(g["lignes"] for g in data.GROUPES if any(x["id"] == _avant for x in g["lignes"]))
     _l.insert([x["id"] for x in _l].index(_avant), _ligne)
 # Mises en garde des monographies de 2026, propres à l'outil (absentes du tableau et du PDF).
+ARRET_PREGA = "ne pas cesser brusquement : diminuer sur plusieurs semaines, voire des mois, selon les symptômes de sevrage (insomnie, nausées, céphalées, anxiété, sudation, diarrhée, idées suicidaires; convulsions possibles), à expliquer dès le début (monographie de Lyrica, 21 décembre 2026)"
 AJOUTS_FICHES = {"gaba": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Mar-Gabapentin, novembre 2026)"}, "prega": {"ci": "; peut devenir enceinte : contraception efficace pendant le traitement (monographie de Lyrica, 21 décembre 2026)"}}
 for _g in data.GROUPES:
     for _x in _g["lignes"]:
@@ -104,7 +105,7 @@ def molecules(pages_fiches):
     ramq = next(l for g in data.GROUPES for l in g["lignes"] if l["id"] == "ramq")["c"]
     out = []
     for col in data.COLS:
-        i = col["id"]; f = {**fiches.FICHES[i], **data.FICHES_OUTIL.get(i, {})}
+        i = col["id"]; f = {**fiches.FICHES[i], **data.FICHES_OUTIL.get(i, {}), **({"arret": ARRET_PREGA} if i == "prega" else {})}
         out.append({
             "id": i, "dci": col["dci"], "marque": col["marque"], "bloc": col["bloc"], "blocNom": data.BLOCS[col["bloc"]],
             "section": SECTION[col["bloc"]], "famille": FAMILLES[i], "ramq": cellule(ramq[i])[0] == "O",
