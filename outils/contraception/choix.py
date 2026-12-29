@@ -54,6 +54,8 @@ RAPPELS = [
            "partir de 4 semaines; contraceptifs combinés pas avant 21 jours (6 semaines si allaitement ou autre facteur de risque de TEV)."),
     ("inducteur", "Inducteur enzymatique : DIU ou injection à préférer; avec une pilule, le timbre, l'anneau ou l'implant, associer le "
                   "condom."),
+    ("tirzepatide", "Tirzépatide : avec une pilule, ajouter une méthode barrière pendant 4 semaines après le début et après chaque hausse "
+                    "de dose, ou choisir une méthode non orale (monographie de Mounjaro)."),
     ("tabac", "Tabac : proposer l'abandon; le risque cardiovasculaire des œstrogènes augmente avec l'âge et la consommation."),
 ]
 

@@ -393,6 +393,12 @@ groupe("INTERACTIONS MÉDICAMENTEUSES", [
       "Contraceptifs combinés : catégorie 3; les œstrogènes abaissent les concentrations de lamotrigine (risque de crise convulsive) et "
       "la semaine sans hormone les fait remonter : X (−3). Méthodes à progestatif seul et DIU : catégorie 1 (U.S. MEC 2024).",
       ["usmec2024"]),
+    L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou va le débuter",
+      tous(QUOT, "X"),
+      "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
+      "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
+      "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
+      ["mono_mounjaro"]),
     L("potassium", "prend un médicament qui élève la kaliémie (IECA, ARA, spironolactone, AINS au long cours)",
       tous(DRSP, "X e"),
       "Drospirénone : effet antiminéralocorticoïde; mesurer la kaliémie pendant le 1er cycle chez la femme qui prend un médicament qui "

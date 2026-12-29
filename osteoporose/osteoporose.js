@@ -13,6 +13,7 @@
     pab: ["PABP, ostéoporose", "févr. 2024", "https://trouvetaclinique.ca/guides/fmpe/pabp-osteoporose.pdf"],
     den: ["Monographie de Jubbonti", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00074781.PDF"],
     zol: ["Monographie d'Aclasta", "déc. 2022", "https://pdf.hres.ca/dpd_pm/00068732.PDF"],
+    rra: ["INESSS, décision sur le raloxifène", "sept. 2024", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription.html"],
     rde: ["INESSS, dénosumab", "décision du 25 juin 2026", I + "denosumab-versions-biosimilaires-indications-diverses-7702.html"],
     rzo: ["INESSS, acide zolédronique", "décision du 30 juill. 2026", I + "aclasta-et-version-generique-osteoporose-8185.html"],
     rro: ["INESSS, romosozumab", "mai 2021", A + "Juin_2021/Evenity_2021_05.pdf"],
@@ -24,7 +25,7 @@
   D("Bisphosphonate oral", "rld", "Risédronate à libération retardée", { c: "bpo", r: AV }, ["35 mg 1 fois par semaine"]);
   D("Bisphosphonate IV", "zol", "Acide zolédronique", { c: "bpi", r: "Médicament d'exception : bisphosphonate oral impossible (intolérance grave ou contre-indication), femmes et hommes", rs: "rzo" }, ["5 mg IV 1 fois par an"]);
   D("Inhibiteur du RANKL", "den", "Dénosumab", { c: "den", r: "Section régulière, critères retirés (décision du 25 juin 2026); entrée en vigueur à vérifier au répertoire", rs: "rde" }, ["60 mg SC aux 6 mois"]);
-  D("Hormonal", "ral", "Raloxifène", { c: "ral", r: AV }, ["60 mg DIE"]);
+  D("Hormonal", "ral", "Raloxifène", { c: "ral", r: "Inscrit, section régulière", rs: "rra" }, ["60 mg DIE"]);
   D("Hormonal", "hth", "Hormonothérapie de la ménopause", { c: "hth" }, []);
   D("Anabolisant", "ter", "Tériparatide", { c: "ter", r: "Médicament d'exception : femme ménopausée, réponse inadéquate à un antirésorptif, 18 mois au maximum (avis de 2020)", rs: "rte#1" }, ["20 mcg SC DIE"]);
   D("Anabolisant", "rom", "Romosozumab", { c: "rom", r: "Médicament d'exception : femme ménopausée, fracture de fragilisation de la hanche ou de la colonne, 12 mois au maximum (avis de 2021)", rs: "rro#1" }, ["210 mg SC 1 fois par mois"]);

@@ -14,6 +14,10 @@
     osp: ["Monographie d'Osphena", "Santé Canada", P + "00062157.PDF"],
     intra: ["Monographie d'Intrarosa", "Santé Canada", P + "00072421.PDF"],
     neu: ["Monographie de Neurontin", "Santé Canada", P + "00070569.PDF"],
+    bij: ["INESSS, avis sur Bijuva", "inscrit le 4 juill. 2024", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Juin_2024/Bijuva_2024_05.pdf"],
+    bim: ["Monographie de Bijuva", "mars 2022", P + "00065264.PDF"],
+    ang: ["Monographie d'Angeliq", "févr. 2016", P + "00034127.PDF"],
+    imv: ["INESSS, avis sur Imvexxy", "inscrit le 8 nov. 2023", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Mai_2022/Imvexxy_2022_04.pdf"],
     lyr: ["Monographie de Lyrica", "Santé Canada", P + "00074814.PDF"],
     ons: ["Oncology Nursing Society, bouffées de chaleur", "2020", "https://www.ons.org/sites/default/files/2020-07/July2020_ONF_Hot_Flashes_Guideline_Kaplan.pdf"],
   };
@@ -26,19 +30,20 @@
   A("Estrogène transdermique", "gels", "17β-estradiol, gel 0,1 % en sachet", ET, [["0,25 g DIE", 0], ["0,5 g DIE", 1], ["1 g DIE", 2]], { r: "Non remboursé", gel: 1 });
   A("Estrogène oral", "e2", "17β-estradiol, comprimé", EO, [["0,5 mg DIE", 1], ["1 mg DIE", 2], ["2 mg DIE", 3]], { r: "Aucune restriction indiquée par l'INESSS" });
   A("Estrogène oral", "ec", "Estrogènes conjugués, comprimé", EO, [["0,3 mg DIE", 1], ["0,625 mg DIE", 2], ["1,25 mg DIE", 3]], { r: "Non remboursé" });
-  A("Progestagène", "pmc", "Progestérone micronisée en continu", PR, ["100 mg HS", "200 mg HS"], { cont: 1 });
-  A("Progestagène", "pmy", "Progestérone micronisée cyclique", PR, ["200 mg HS, 14 jours sur 28", "300 mg HS, 14 jours sur 28"], { cyc: 1 });
-  A("Progestagène", "ampc", "Acétate de médroxyprogestérone en continu", PR, ["2,5 mg DIE", "5 mg DIE"], { cont: 1, amp: 1 });
-  A("Progestagène", "ampy", "Acétate de médroxyprogestérone cyclique", PR, ["5 mg DIE, 14 jours sur 28", "10 mg DIE, 14 jours sur 28"], { cyc: 1, amp: 1 });
+  A("Progestagène", "pmc", "Progestérone micronisée en continu", PR, ["100 mg HS", "200 mg HS"], { cont: 1, r: "Section régulière" });
+  A("Progestagène", "pmy", "Progestérone micronisée cyclique", PR, ["200 mg HS, 14 jours sur 28", "300 mg HS, 14 jours sur 28"], { cyc: 1, r: "Section régulière" });
+  A("Progestagène", "ampc", "Acétate de médroxyprogestérone en continu", PR, ["2,5 mg DIE", "5 mg DIE"], { cont: 1, amp: 1, r: "Section régulière" });
+  A("Progestagène", "ampy", "Acétate de médroxyprogestérone cyclique", PR, ["5 mg DIE, 14 jours sur 28", "10 mg DIE, 14 jours sur 28"], { cyc: 1, amp: 1, r: "Section régulière" });
   A("Progestagène", "net", "Acétate de noréthindrone", PR, ["5 mg DIE"], { cont: 1 });
-  A("Produit combiné", "tc", "17β-estradiol/noréthindrone, timbre combiné", CO, [["50/140 mcg, 2 fois par semaine", 2], ["50/250 mcg, 2 fois par semaine", 2]], { td: 1, r: "À confirmer; code GY35 si la voie orale ne convient pas" });
+  A("Produit combiné", "tc", "17β-estradiol/noréthindrone, timbre combiné", CO, [["50/140 mcg, 2 fois par semaine", 2], ["50/250 mcg, 2 fois par semaine", 2]], { td: 1, r: "Médicament d'exception, code GY35 si la voie orale ne convient pas" });
+  A("Produit combiné", "cp", "17β-estradiol/progestérone micronisée, capsule", CO, [["1/100 mg DIE", 2]], { r: "Inscrit (juillet 2024)" });
   A("Produit combiné", "cn", "17β-estradiol/noréthindrone, comprimé", CO, [["0,5/0,1 mg DIE", 1], ["1/0,5 mg DIE", 2]], { r: "À confirmer" });
   A("Produit combiné", "cd", "17β-estradiol/drospirénone", CO, [["1/1 mg DIE", 2]], { r: "À confirmer" });
   A("Autre agent hormonal", "cba", "Bazédoxifène/estrogènes conjugués", AU, ["20/0,45 mg DIE"], { r: "Non remboursé" });
   A("Autre agent hormonal", "tib", "Tibolone", AU, ["2,5 mg DIE"], { r: "Non remboursé" });
-  A("Traitement local", "vc", "17β-estradiol, comprimé vaginal", LO, ["4 mcg 2 fois par semaine", "10 mcg 2 fois par semaine"], { el: 1 });
-  A("Traitement local", "va", "17β-estradiol, anneau vaginal", LO, ["2 mg aux 90 jours"], { el: 1 });
-  A("Traitement local", "vs", "Estrone, crème vaginale", LO, ["0,5 g HS 2 fois par semaine"], { el: 1 });
+  A("Traitement local", "vc", "17β-estradiol, comprimé vaginal", LO, ["4 mcg 2 fois par semaine", "10 mcg 2 fois par semaine"], { el: 1, r: "Section régulière" });
+  A("Traitement local", "va", "17β-estradiol, anneau vaginal", LO, ["2 mg aux 90 jours"], { el: 1, r: "Section régulière" });
+  A("Traitement local", "vs", "Estrone, crème vaginale", LO, ["0,5 g HS 2 fois par semaine"], { el: 1, r: "Section régulière" });
   A("Traitement local", "vec", "Estrogènes conjugués, crème vaginale", LO, ["0,5 g HS 2 fois par semaine"], { el: 1 });
   A("Traitement local", "pra", "Prastérone, ovule vaginal", LO, ["6,5 mg HS"], { r: "Non remboursé" });
   A("Traitement local", "osp", "Ospémifène", LO, ["60 mg DIE"], { r: "Non remboursé" });
@@ -115,15 +120,21 @@
     const estM = d => { const m = []; if (co.size && (d.c === EO || (d.c === CO && !d.td))) m.push({ n: "prec", t: (systPat.length ? "Comorbidité présente : l'INESSS suggère la voie transdermique." : "Maladie de la vésicule biliaire : voie transdermique préférable."), s: systPat.length ? "ine#3" : "scm#21" }); if (co.size && (d.c === ET || d.td)) m.push({ n: "ok", t: "Voie à privilégier avec les comorbidités cochées.", s: systPat.length ? "ine#3" : "scm#21" }); if (co.has("mav")) m.push({ n: "prec", t: "Migraine avec aura : faible dose transdermique et prudence; surveiller les migraines et les signes neurologiques.", s: "pad#7" }); return m; };
     const RQ = d => d.r ? [["RAMQ", d.r]] : [], fq = { tim2: "Changer le timbre 2 fois par semaine", tim1: "Changer le timbre 1 fois par semaine", gelp: "1 pression : 0,75 mg de 17β-estradiol", gels: "1 g de gel : 1 mg de 17β-estradiol" };
     const est = (v, pmin) => { const d = par[v], x = d.p.filter(q => q[1] === pmin).map(q => q[0]).slice(0, 1); return { k: v, t: d.l, sous: d.c === ET ? "Voie transdermique" : "Voie orale", doses: x, l: (fq[v] ? [["Emploi", fq[v]]] : []).concat(RQ(d)), m: estM(d), s: "ine#4", x: "est", fin: d.gel ? "Technique : peau propre et sèche, laisser sécher, jamais sur les seins." : "" }; };
-    const progs = (sch, haut) => { const o = []; const c = (v, i, m) => { const d = par[v]; o.push({ k: v, t: d.l, sous: d.cyc ? "Estrogène chaque jour, progestagène 14 jours sur 28" : "Chaque jour", doses: [d.d[haut ? 1 : 0]], l: [], m: m || [], s: "ine#4", x: "prog" }); };
+    const progs = (sch, haut) => { const o = []; const c = (v, i, m) => { const d = par[v]; o.push({ k: v, t: d.l, sous: d.cyc ? "Estrogène chaque jour, progestagène 14 jours sur 28" : "Chaque jour", doses: [d.d[haut ? 1 : 0]], l: RQ(d), m: m || [], s: ["ine#4", "bij#2"], x: "prog" }); };
       const pm = med.has("ara") ? [{ n: "prec", t: "Allergie aux arachides : certaines préparations contiennent de l'huile d'arachide. Vérifier le produit avec la pharmacie.", s: ["scm#17", "scm#49"] }] : [], am = [{ n: "prec", t: "Pourrait augmenter certains risques, dont le cancer du sein. À considérer si la progestérone micronisée cause des effets ou des saignements imprévus.", s: "ine#4" }];
       if (sch !== "cont") { c("pmy", 0, pm); } if (sch !== "cyc") c("pmc", 0, pm); if (sch !== "cont") c("ampy", 0, am); if (sch !== "cyc") c("ampc", 0, am);
       o.push({ k: "diu", t: "DIU au lévonorgestrel 52 mg", sous: "Si le progestagène systémique n'est pas toléré ou pas souhaité", doses: ["1 dispositif aux 5 ans"], l: [["Statut", "Non homologué pour cet usage"]], m: [], s: ["ine#2", "ine#4"], x: "prog" }); return o; };
     const autres = () => ["cba", "tib"].map(v => ({ k: v, t: par[v].l, sous: "Aucun progestagène à ajouter", doses: par[v].d, l: RQ(par[v]), m: (v === "cba" ? [{ n: "prec", t: "Peu de données à long terme.", s: "ine#4" }] : []).concat(systPat.length ? [{ n: "prec", t: "Voie orale : l'INESSS suggère le 17β-estradiol transdermique avec ces comorbidités.", s: "ine#3" }] : []), s: ["ine#2", "ine#4"], x: "est" }));
+    const combis = () => { const dfg = s.dfg, o = []; const c = (v, l, m, src) => { const d = par[v]; o.push({ k: v, t: d.l, sous: d.td ? "Voie transdermique, en continu" : "Voie orale, en continu", doses: d.d, l: [["Estrogène", v === "cn" ? "0,5 mg : dose faible; 1 mg : dose standard" : "Dose standard"]].concat(l, RQ(d)), m: estM(d).concat(m), s: src, x: "est" }); };
+      c("tc", [["Emploi", "Changer le timbre 2 fois par semaine"]], [], ["scm#50", "ine#4", "bij#2"]);
+      if (co.has("mav")) ec.push({ t: par.cp.l, m: [{ n: "ci", t: "Migraine avec aura.", s: "bim#4" }] }); else c("cp", [["Prise", "Le soir, avec de la nourriture"]], s.age > 65 ? [{ n: "prec", t: "Non recommandé après 65 ans.", s: "bim#4" }] : [], ["bim#5", "ine#4", "bij#1"]);
+      c("cn", [], [], ["scm#50", "ine#4"]);
+      if (dfg != null && dfg < 30) ec.push({ t: par.cd.l, m: [{ n: "ci", t: "Néphropathie grave.", s: "ang#3" }] }); else c("cd", [], [{ n: "prec", t: "La drospirénone peut élever le potassium : prudence avec un médicament qui l'élève aussi.", s: "ang#18" }], ["scm#50", "ine#4", "ang#22"]);
+      return o; };
     const locaux = o => { const sang = ev && s.sai === "oui" || !ev && s.sg === "abo", ia = s.horm === "ia"; const m = []; if (at.includes("sein")) m.push({ n: "prec", t: ia ? "Inhibiteur de l'aromatase : seulement après échec du non hormonal, avec l'oncologie." : "Antécédent de cancer du sein : après échec du non hormonal, avec l'avis de l'oncologie.", s: ["scm#15", "pad#9"] });
-      const c = (v, dose, l, mm) => ({ k: v, t: par[v].l, sous: "Traitement local", doses: dose, l: l, m: m.concat(mm || []), s: "ine#5", x: "loc" });
+      const c = (v, dose, l, mm) => ({ k: v, t: par[v].l, sous: "Traitement local", doses: dose, l: l.concat(RQ(par[v])), m: m.concat(mm || []), s: ["ine#5", "imv#1"], x: "loc" });
       if (sang) { ec.push({ t: "Estrogène vaginal", m: [{ n: "ci", t: "Saignement vaginal inexpliqué : investiguer d'abord.", s: "pad#5" }] }); return []; }
-      return [c("vc", ["10 mcg HS 14 jours, puis 2 fois par semaine", "4 mcg HS 14 jours, puis 2 fois par semaine"], [["Emploi", "Dans le premier tiers du vagin, doses d'entretien espacées de 3 ou 4 jours"]]), c("va", ["2 mg, à remplacer aux 90 jours"], [["Emploi", "Dans le tiers supérieur du vagin"]]), c("vs", ["0,5 g HS 2 fois par semaine"], [["Emploi", "Dans le premier tiers du vagin"]], [{ n: "prec", t: "Posologie de l'INESSS, différente de la monographie, qui prévoit un usage cyclique avec un progestagène.", s: ["ine#5", "scm#52"] }])].map(x => Object.assign(x, o)); };
+      return [c("vc", ["10 mcg HS 14 jours, puis 2 fois par semaine", "4 mcg HS 14 jours, puis 2 fois par semaine"], [["Emploi", "Dans le premier tiers du vagin, doses d'entretien espacées de 3 ou 4 jours"], ["Produit", "4 mcg : Imvexxy seulement; 10 mcg : Vagifem ou Imvexxy"]]), c("va", ["2 mg, à remplacer aux 90 jours"], [["Emploi", "Dans le tiers supérieur du vagin"]]), c("vs", ["0,5 g HS 2 fois par semaine"], [["Emploi", "Dans le premier tiers du vagin"]], [{ n: "prec", t: "Posologie de l'INESSS, différente de la monographie, qui prévoit un usage cyclique avec un progestagène.", s: ["ine#5", "scm#52"] }])].map(x => Object.assign(x, o)); };
     const locaux2 = () => { const o = [], sang = s.sg === "abo", p = [], q = []; if (sang) { p.push({ n: "ci", t: "Saignement vaginal inexpliqué.", s: "intra#4" }); q.push({ n: "ci", t: "Saignement vaginal inexpliqué.", s: "osp#4" }); }
       if (at.includes("sein") || at.includes("ovend")) q.push({ n: "ci", t: "Cancer estrogénodépendant connu ou soupçonné.", s: "osp#4" }); if (at.includes("tev") || at.includes("art")) q.push({ n: "ci", t: "Antécédent de thromboembolie veineuse ou artérielle.", s: "osp#4" });
       const w = at.includes("sein") ? [{ n: "prec", t: "Non étudiée après un cancer du sein : avis de l'oncologie.", s: "intra#5" }] : [];
@@ -177,6 +188,7 @@
           if (co.size) { op.push({ t: "1. Estrogène transdermique", d: dt + " Voie suggérée avec les comorbidités cochées.", replie: plie, cartes: td }); op.push({ t: "Estrogène oral", d: "Voie moins indiquée avec les comorbidités cochées.", replie: true, cartes: po }); }
           else op.push({ t: "1. Estrogène", d: dt + " Voie orale ou transdermique.", replie: plie, cartes: po.concat(td) });
           if (uterus && !diuOk) op.push({ t: "2. Progestagène, à combiner à l'estrogène", d: sch === "cyc" ? "Cycles aux moins de 3 mois : schéma cyclique, pour éviter les saignements imprévus." : sch === "cont" ? "Cycles aux 3 mois ou plus, ou absents : schéma continu." : "Préciser l'intervalle entre les cycles : cyclique sous 3 mois, continu à 3 mois ou plus.", replie: plie, cartes: progs(sch, false) });
+          if (uterus && !diuOk && sch !== "cyc") op.push({ t: "Estrogène et progestagène en un seul produit", d: "À la place des étapes 1 et 2, en schéma continu seulement. Présenté sans ordre de préférence.", replie: true, cartes: combis() });
           if (uterus && !diuOk) op.push({ t: "Si le progestagène n'est pas toléré ou pas souhaité", d: "Un seul comprimé, à la place de l'estrogène et du progestagène.", replie: true, cartes: autres() });
           if (diuOk) ajoute("ok", "DIU au lévonorgestrel de moins de 5 ans : aucun progestagène à ajouter.", "ine#3");
           if (s.hyst === "oui") ajoute("info", "Hystérectomie : estrogène seul. Un progestagène se discute au cas par cas, par exemple si endométriose.", "ine#3");
