@@ -18,7 +18,7 @@
     bre: ["INESSS, Breztri", "décision du 6 nov. 2025", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/breztri-aerosphere-mpoc-7453.html"],
     tri: ["INESSS, Trimbow", "décision du 17 déc. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/trimbow-mpoc-7865.html"],
     dup: ["INESSS, dupilumab", "décision du 22 oct. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/dupixent-mpoc-8220.html"],
-    bgf: ["Monographie de Breztri", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00074119.PDF"],
+    bgf: ["Monographie de Breztri", "nov. 2026", "https://pdf.hres.ca/dpd_pm/00086835.PDF"],
     bgl: ["Monographie de Trimbow", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00080544.PDF"],
     oxe: ["Monographie d'Oxeze", "avril 2018", "https://pdf.hres.ca/dpd_pm/00044980.PDF"],
   };
@@ -47,7 +47,7 @@
   A("BALA + CSI", "flsa", "Fluticasone/salmétérol, poudre sèche", "bala csi", "p", ["250/50 mcg, 1 inhalation BID", "500/50 mcg, 1 inhalation BID"], X("RE172"), "bc#20");
   A("BALA + CSI", "flsm", "Fluticasone/salmétérol, aérosol-doseur", "bala csi", "a", ["dose à préciser"], X("RE172"), "ram#1");
   A("AMLA + BALA + CSI", "fuv", "Fluticasone/uméclidinium/vilantérol", "amla bala csi", "p", ["100/62,5/25 mcg, 1 inhalation DIE"], X("RE384"), "bc#21");
-  A("AMLA + BALA + CSI", "bgf", "Budésonide/glycopyrronium/formotérol", "amla bala csi", "a", ["160/7,2/5 mcg, 2 inhalations BID"], X("RE384"), "bgf#5");
+  A("AMLA + BALA + CSI", "bgf", "Budésonide/glycopyrronium/formotérol", "amla bala csi", "a", ["160/7,2/5 mcg, 2 inhalations BID"], X("RE384"), "bgf#6");
   A("AMLA + BALA + CSI", "bec", "Béclométhasone/glycopyrronium/formotérol", "amla bala csi", "a", ["100/10/6 mcg, 2 inhalations BID"], "Médicament d'exception (décision du 17 déc. 2026), code à confirmer", "bgl#5");
   const par = Object.fromEntries(M.map(m => [m.v, m])), a = (d, k) => d.c.split(" ").includes(k), bas = t => t.charAt(0).toLowerCase() + t.slice(1);
 
