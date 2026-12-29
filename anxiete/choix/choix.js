@@ -366,7 +366,7 @@
     const bzd = tous.filter(r => r.m.section === "bzd" && !r.ecart.length && admissible(r.m));
     if (bzd.length) {
       sortie.append(sectionRestreinte("Benzodiazépines : court terme seulement",
-        "En appoint de courte durée (premières semaines d'un traitement de fond, crise), en doses régulières plutôt qu'au besoin. À éviter dans le TSPT et le TOC, avec les opioïdes ou l'alcool, et chez la personne âgée. Arrêt : diminuer d'environ 25 % toutes les 2 semaines (Pottie 2018).", bzd, eff, troubles));
+        "En appoint de courte durée (premières semaines d'un traitement de fond, symptômes sévères) : au besoin de préférence, à faible dose, 4 semaines au plus, en petites quantités et sans renouvellement systématique; suivi après 2 à 4 semaines (INESSS, octobre 2026). À éviter dans le TSPT et le TOC, avec les opioïdes ou l'alcool, chez la personne âgée ou à risque de chute, et si un suivi étroit n'est pas possible. Arrêt après un usage régulier : diminuer d'environ 25 % toutes les 2 semaines (Pottie 2018).", bzd, eff, troubles));
     }
 
     if (ecartees.length) sortie.append(sectionEcartees(ecartees));

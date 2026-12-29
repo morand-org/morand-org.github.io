@@ -410,7 +410,15 @@ OUTIL_SEULEMENT = [("INTERACTIONS MÉDICAMENTEUSES", "potassium", L("tirzepatide
       "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
       "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
       "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
-      ["mono_mounjaro"]))]
+      ["mono_mounjaro"])),
+    ("AUTRES ANTÉCÉDENTS", "foie", L("meningiome", "antécédent de méningiome",
+      tous(("implant", "dsg", "anneau", "dmpa"), "X"),
+      "Implant à l'étonogestrel, anneau à l'étonogestrel et pilules au désogestrel : l'Agence européenne des médicaments les "
+      "contre-indique depuis juillet 2026 en cas de méningiome actuel ou antérieur (rapport de cotes de 1,3 après un an d'usage du "
+      "désogestrel seul, soit environ 1 cas de plus pour 67 300 femmes; 2,1 après 7 ans). La monographie canadienne de Nexplanon "
+      "(juillet 2026) n'en parle pas encore : X (−1). Injection : prudence en cas d'antécédent (monographie canadienne) : X (−1). "
+      "Si un méningiome est diagnostiqué, cesser ces méthodes.",
+      ["ema_meningiome2026", "mono_nexplanon", "mono_depo"]))]
 
 LIGNES = [l for g in GROUPES for l in g["lignes"]]
 assert len({l["id"] for l in LIGNES}) == len(LIGNES)

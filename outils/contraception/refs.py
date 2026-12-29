@@ -98,6 +98,8 @@ NOUVELLES = {
                                     "juillet 2025"),
     "mono_nextstellis": ("Monographie Nextstellis", f"{M} — Nextstellis (drospirénone 3 mg et estétrol 14,2 mg). Searchlight Pharma "
                                                     "Inc.; autorisation du 14 septembre 2026"),
+    "ema_meningiome2026": ("European Medicines Agency", "European Medicines Agency, PRAC. New product information wording: desogestrel; "
+                           "etonogestrel, meningioma (EPITT 20167). Recommandations adoptées du 6 au 9 juillet 2026"),
     "mono_mounjaro": ("Monographie Mounjaro", f"{M} — Mounjaro (tirzépatide). Eli Lilly Canada Inc.; révision du 23 juin 2026"),
 }
 

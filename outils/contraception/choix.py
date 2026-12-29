@@ -257,7 +257,7 @@ if __name__ == "__main__":
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
     lg = lignes()
     assert all(c in {l["id"] for l in lg} for c in CONTINU)
-    citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
+    citations = enrichir(lg, data, {**refs.REFS, **{k: refs.TOUTES[k] for _, _, l in data.OUTIL_SEULEMENT for k in l["refs"]}}, comparateur.FIN, comparateur.QUESTIONS)
     donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
                "blocs": [[k, v] for k, v in data.BLOCS.items()], "continu": CONTINU,
                "rappels": [{"ligne": l, "texte": t} for l, t in RAPPELS],

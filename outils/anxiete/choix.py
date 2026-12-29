@@ -32,10 +32,16 @@ SECTIONS = {
                  note="En potentialisation d'un ISRS, pas en monothérapie : 1re intention dans le TOC (CANMAT/ICOCS 2025), au moins "
                       "8 semaines. Recommandation faible contre dans le TSPT (VA/DoD 2023)."),
 }
+# Renvoi g de l'outil : l'INESSS (octobre 2026) privilégie la prise au besoin; le tableau imprimé garde la formulation de Katzman 2014.
+RENVOIS_OUTIL = {"g": "Benzodiazépines : court terme, le temps qu'un traitement de fond agisse ou lors de symptômes sévères. L'INESSS (Usage optimal "
+                      "des benzodiazépines, 2 octobre 2026) privilégie la prise au besoin, à faible dose, 4 semaines au plus, en petites quantités et "
+                      "sans renouvellement systématique, avec un suivi après 2 à 4 semaines. Katzman 2014 préférait des doses régulières. Première "
+                      "ordonnance d'au plus une semaine (monographies). Mises en garde encadrées : abus, mésusage, dépendance, sevrage "
+                      "potentiellement grave, association aux opioïdes. Toujours diminuer graduellement après un usage régulier."}
 for b in ("alpra", "broma", "clona", "diaz", "lora", "oxaz"):
     SECTIONS[b] = dict(section="bzd", conditions=data.TROUBLES + ["rapide"], ignorer=[],
-                       note="Court terme seulement, en doses régulières plutôt qu'au besoin, le temps qu'un traitement de fond agisse "
-                            "ou lors d'une crise; première ordonnance d'au plus une semaine; prévoir l'arrêt dès le départ (renvoi g).")
+                       note="Court terme seulement, au besoin de préférence, le temps qu'un traitement de fond agisse ou lors de symptômes "
+                            "sévères (INESSS, octobre 2026); première ordonnance d'au plus une semaine; prévoir l'arrêt dès le départ (renvoi g).")
 NOTES = {
     "prega": "1re intention dans le TAG et l'anxiété sociale (efficace à 600 mg/j dans l'anxiété sociale); ajuster selon la fonction "
              "rénale; potentiel de mésusage, surtout avec un trouble lié aux opioïdes.",
@@ -273,7 +279,7 @@ if __name__ == "__main__":
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
     lg = lignes()
     citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
-    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": dict(data.RENVOIS),
+    donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": {**dict(data.RENVOIS), **RENVOIS_OUTIL},
                "troubles": [{"id": t, "nom": NOMS_TROUBLES[t]} for t in data.TROUBLES],
                "essais": {"effets": [{"id": i, "libelle": l, "ligne": r} for i, l, r in EFFETS], "lignes": [HYPONATREMIE],
                           "autres": [{"id": i, "dci": d, "famille": f} for i, d, f in AUTRES_ESSAIS], "nonFond": NON_FOND}}
