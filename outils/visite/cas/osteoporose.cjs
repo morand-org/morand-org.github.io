@@ -62,4 +62,7 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["raloxifène et TVP", su("ral", { ci: S("tev") }), "Raloxifène contre-indiqué", "70 mg 1 fois par semaine"],
   ["2 bisphosphonates", su("ale", { tx: [m("ale"), m("zol")], dur: 2 }), "à ne pas combiner"],
   ["douleur à la cuisse sous alendronate", su("ale", { dur: 4, tol: S("cui") }), "Radiographies des deux fémurs", "!Poursuivre jusqu'à 6 ans", "!Poursuivre le bisphosphonate"],
+  ["calcium bas : le corriger d'abord, sans raloxifène", ev({ age: 72, sexe: "F", ts: -3, clcr: 25, ca: "b" }), "Corriger l'hypocalcémie avant le traitement", "!60 mg DIE"],
+  ["dénosumab en retard et calcium bas", su("den", { der: "c", ca: "b", ndo: 5 }), "Corriger l'hypocalcémie, puis donner le dénosumab", "dès que le calcium est corrigé", "!Donner la dose dès que possible"],
+  ["ni bisphosphonate ni dénosumab accepté", ev({ age: 70, sexe: "F", ts: -3, clcr: 60, ci: S("ref") }), "60 mg DIE", "Non possible ou non accepté", "!70 mg 1 fois par semaine", "!60 mg SC aux 6 mois"],
 ]; };

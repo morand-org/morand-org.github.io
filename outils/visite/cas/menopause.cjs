@@ -69,4 +69,6 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => ({ v, d, d
   ["estrogène sans progestagène", { type: "ajust", age: 53, hyst: "non", diu: "non", rep: "ok", tx: [m("tim2", "50 mcg")] }, "protéger l'endomètre", "Ajouter un progestagène", "!Poursuivre le même traitement"],
   ["amorce à 62 ans", { type: "eval", age: 62, agem: 50, hyst: "non", stat: "post", sx: new Set(["svm"]), int: "sev", qv: "oui", pref: "thm" }, "Contre-indication relative", "Hormonothérapie à discuter", "!Hormonothérapie en premier choix"],
   ["paroxétine sous tamoxifène", { type: "suivi", age: 55, horm: "tam", rep: "non", tx: [m("par", "10 mg DIE")] }, "Paroxétine à remplacer", "Changer de traitement non hormonal", "!Augmenter la dose"],
+  ["TA élevée, sans HTA cochée", ev({ tas: 168, tad: 98 }), "seuil d'hypertension", "cocher « HTA non maîtrisée »"],
+  ["TA normale", ev({ tas: 124, tad: 76 }), "!seuil d'hypertension"],
 ]; };
