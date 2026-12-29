@@ -250,7 +250,7 @@ if __name__ == "__main__":
     f = os.path.join(OUT, "pages.json")
     pages_fiches = (json.load(open(f)).get("fiches", {}) if os.path.exists(f) else {})
     lg = lignes()
-    citations = enrichir(lg, data, refs.REFS, comparateur.FIN, comparateur.QUESTIONS)
+    citations = enrichir(lg, data, refs.TOUTES, comparateur.FIN, comparateur.QUESTIONS)
     donnees = {"pdf": PDF, "lignes": lg, "refs": citations, "molecules": molecules(pages_fiches), "renvois": {**dict(data.RENVOIS), **data.RENVOIS_OUTIL}, "chroniques": data.TYPES_CHRONIQUES,
                "types": [{"id": t, "nom": NOMS_TYPES[t]} for t in data.TYPES],
                "coanalgesie": {t: txt for t, (txt, _) in data.CO_ANALGESIE.items()},
