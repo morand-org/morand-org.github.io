@@ -1788,7 +1788,7 @@ async function grossesse(nav) {
   verifier("Grossesse, 12 sem, multipare de 30 ans sans facteur : ni AAS ni HbA1c", !a(e, "AAS 162 mg au coucher, de 12-16 sem à 36 sem") && !a(e, "HbA1c (dépistage précoce du diabète)"), e.faire);
   e = await visite(27, 4, { ids: ["rh_neg"] });
   verifier("Grossesse, 27 4/7 sem, Rh négatif : suivi choisi d'office; HGO 50 g, FSC et anticorps, dcaT, WinRho; SGB pas encore",
-    e.sur === "27 4/7 sem · Suivi" && a(e, "HGO 50 g (1 h, non à jeun)") && a(e, "FSC, groupe Rh et recherche d'anticorps") && a(e, "Vaccin dcaT (coqueluche)")
+    e.sur === "27 4/7 sem · Suivi" && a(e, "HGO 50 g (1 h, non à jeun)") && a(e, "FSC, ferritine, groupe Rh et recherche d'anticorps") && a(e, "Vaccin dcaT (coqueluche)")
     && a(e, "WinRho 300 µg IM à 28 sem") && !a(e, "Culture du streptocoque du groupe B (35 à 37 sem)") && e.questions.includes("mf") && e.questions.includes("cu"), e);
   e = await visite(27, 4, { ids: ["db_pre"] });
   verifier("Grossesse : pas d'HGO 50 g en cas de diabète préexistant", !a(e, "HGO 50 g (1 h, non à jeun)"), e.faire);

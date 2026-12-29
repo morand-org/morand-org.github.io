@@ -55,6 +55,10 @@ SOURCES = {
     "gbppc_ob": ("MSSS, GBPPC : obésité en périnatalité",
                  "Ministère de la Santé et des Services sociaux. Guide des bonnes pratiques en prévention clinique, "
                  "Périnatalité : Obésité en périnatalité.", GBPPC_PERI),
+    "inesss_tab": ("INESSS, cessation tabagique (oct. 2026)",
+                   "INESSS. Interventions de cessation tabagique (y compris le vapotage), outil clinique. 2 décembre 2025, révisé le "
+                   "28 octobre 2026.",
+                   "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Medicaments/Outil_Cessation_tabagique_INESSS.pdf"),
     "gbppc_tab": ("MSSS, GBPPC : tabagisme et vapotage",
                   "Ministère de la Santé et des Services sociaux. Guide des bonnes pratiques en prévention clinique, "
                   "Périnatalité : Tabagisme et vapotage en périnatalité.", GBPPC_PERI),
@@ -100,6 +104,14 @@ SOURCES = {
                "Collège des médecins de famille du Canada. Outils pour la pratique no 349 : Un comprimé d'AAS par jour quand la "
                "grossesse est en cours? 2 octobre 2023.",
                "https://cfpclearn.ca/wp-content/uploads/2023/09/TFP-349-ASA-Pregnancy_FRE-FV_modified-PDF-for-CFPCLearn.pdf"),
+    "sogc469": ("SOGC no 469 (2026), carence en fer et anémie",
+                "Chen I et al. No. 469 Iron Deficiency and Iron Deficiency Anemia in Obstetrics and Gynaecology. "
+                "J Obstet Gynaecol Can 2026;48(8):103428.",
+                "https://gemoq.ca/wp-content/uploads/2026/07/Anemie-chez-la-femme-SOGC-2026.pdf"),
+    "sogc467": ("SOGC no 467 (2026), progestérone et prématurité",
+                "Jain V et al. Technical Update No. 467: Progesterone for Previous Spontaneous Preterm Birth. "
+                "J Obstet Gynaecol Can 2026;48(5):103272.",
+                "https://doi.org/10.1016/j.jogc.2026.103272"),
     "sogc448": ("SOGC no 448 (2024), allo-immunisation Rh D",
                 "Guideline No. 448: Prevention of Rh D Alloimmunization. J Obstet Gynaecol Can, avril 2024 (remplace le no 133).",
                 "https://delphi.sogc.org/wp-content/uploads/2025/02/gui448CPG2404E.pdf"),
@@ -317,8 +329,9 @@ ITEMS = [
     I("bilan_sang", "labo", ["init"], 0, FIN, "Bilan prénatal sanguin (entre 10 et 14 sem)",
       "req. bilan prénatal",
       "FSC, ferritine, groupe sanguin et Rh, recherche d'anticorps, glucose aléatoire, créatinine, TSH, AgHBs et anti-HBs, "
-      "syphilis, VIH (counseling prétest). Groupe et anticorps : pas avant 8 sem (SOGC 2024).",
-      ["oc155", "gbppc_itss", "sogc448"]),
+      "syphilis, VIH (counseling prétest). Groupe et anticorps : pas avant 8 sem (SOGC 2024). Ferritine pour toutes, dès le "
+      "1er trimestre (SOGC 2026).",
+      ["oc155", "gbppc_itss", "sogc448", "sogc469"]),
     I("hep_c", "labo", ["init"], 0, FIN, "Anti-VHC",
       "anti-VHC",
       "Le MSSS (GBPPC) demande d'offrir systématiquement le dépistage de l'hépatite C à la 1re visite, avec chlamydia, "
@@ -372,6 +385,12 @@ ITEMS = [
       "jusqu'à environ 20 sem, puis à 24-28 sem; viser une TSH dans l'intervalle de référence (moins de 2,5 mUI/L possible, pour "
       "garder une marge). Liothyronine ou thyroïde desséchée : passer à la lévothyroxine seule.",
       ["ata2026", "pabp_thy", "oc154"], si=C(un=["hypothyroidie"])),
+    I("fer", "rx", ["init"], 0, FIN, "Fer : 30 à 60 mg élémentaire par jour au total",
+      "fer 30-60 mg élém./j",
+      "Avec celui de la multivitamine (16 à 35 mg), viser 30 à 60 mg de fer élémentaire par jour pour toutes (recommandation "
+      "conditionnelle). Ferritine < 50 µg/L avec Hb ≥ 110 : 60 mg/j. Hb < 110 : 100 mg/j, contrôle après 4 sem. Prendre le fer à "
+      "4 heures de la multivitamine, à jeun de préférence; un jour sur deux si mal toléré.",
+      ["sogc469"], bientot=False),
     I("acide_folique", "rx", ["init"], 0, FIN, "Acide folique : multivitamine 0,4 à 1 mg/j",
       "AF 0,4-1 mg + multivit.",
       "Multivitamine avec 0,4 à 1 mg d'acide folique, 2,6 µg de B12 et 16 à 20 mg de fer, toute la grossesse et l'allaitement. "
@@ -446,9 +465,9 @@ ITEMS = [
       ["cnesst"]),
     I("tabac_tx", "rx", TOUT, 0, FIN, "Tabac ou vapotage : counseling, TRN à courte action",
       "counseling tabac",
-      "Conseiller l'arrêt à tout trimestre; accompagnement gratuit (Québec sans tabac). TRN à courte action (gomme, pastille) "
-      "possible, remboursée; varénicline, bupropion et cytisine déconseillés en grossesse et en allaitement.",
-      ["gbppc_tab"], si=C(un=["tabac"]), bientot=False),
+      "Conseiller l'arrêt à tout trimestre; accompagnement d'abord, gratuit (Québec sans tabac), 4 rencontres ou plus. S'il ne suffit "
+      "pas : TRN à courte action (gomme, pastille), remboursée; varénicline, bupropion et cytisine déconseillés en grossesse et en allaitement.",
+      ["gbppc_tab", "inesss_tab"], si=C(un=["tabac"]), bientot=False),
     I("a_risque", "ref", ["init"], 0, FIN, "Grossesse à risque : discuter du suivi (obstétrique, GARE, diabète)",
       "suivi à risque discuté",
       "Selon l'OC, la patiente doit être vue par le médecin avant 16 sem. Diabète, IMC ≥ 40 ou ATCD de diabète gestationnel : "
@@ -477,17 +496,28 @@ ITEMS = [
       ["oc154", "pm107"]),
     I("req_t2", "labo", TOUT, 20, S(23, 6), "Remettre les requêtes du bilan de 24-28 sem",
       "req. bilan 24-28 sem",
-      "HGO 50 g, FSC, groupe Rh et recherche d'anticorps (± TSH, ITSS selon le profil), à faire entre 24 et 28 sem.",
+      "HGO 50 g, FSC, ferritine, groupe Rh et recherche d'anticorps (± TSH, ITSS selon le profil), à faire entre 24 et 28 sem.",
       ["oc154", "pm107"]),
     I("hgo", "labo", TOUT, 24, S(28, 6), "HGO 50 g (1 h, non à jeun)",
       "HGO 50 g",
       "Dépistage du diabète gestationnel. < 7,8 mmol/L : normal. 7,8 à 11,0 : HGOP 75 g (diabète gestationnel si une valeur "
       "≥ seuil : à jeun 5,3, 1 h 10,6, 2 h 9,0 mmol/L). ≥ 11,1 : diabète gestationnel, clinique du diabète.",
       ["oc154", "dc2018"], sauf=C(un=["db_pre"])),
-    I("fsc_t2", "labo", TOUT, 24, S(28, 6), "FSC, groupe Rh et recherche d'anticorps",
-      "FSC + RAI",
-      "Anémie du 2e trimestre; recherche d'anticorps (avant le WinRho si Rh négatif).",
-      ["oc154", "sogc448"]),
+    I("fsc_t2", "labo", TOUT, 24, S(28, 6), "FSC, ferritine, groupe Rh et recherche d'anticorps",
+      "FSC, ferritine, RAI",
+      "Hb < 110 ou ferritine < 50 µg/L : voir « Carence en fer ou anémie » dans les plaintes. Recherche d'anticorps avant le WinRho si "
+      "Rh négatif.",
+      ["oc154", "sogc448", "sogc469"]),
+    I("fsc_t3", "labo", TOUT, 32, S(36, 6), "FSC et ferritine avant l'accouchement",
+      "FSC, ferritine T3",
+      "À refaire avant l'accouchement; surtout, entre 32 et 36 sem, si une césarienne est prévue, si on craint un saignement ou si une "
+      "carence a été traitée.",
+      ["sogc469"], bientot=False),
+    I("col_tv", "echo", TOUT, 16, 24, "ATCD d'accouchement prématuré spontané : longueur du col",
+      "écho TV du col",
+      "Mesure par voie vaginale entre 16 et 24 sem. Col de 25 mm ou moins : progestérone, en obstétrique. Col de longueur normale : "
+      "l'antécédent seul ne justifie plus la progestérone (SOGC 2026).",
+      ["sogc467"], si=C(un=["atcd_obst"])),
     I("tsh_t2", "labo", TOUT, 24, S(28, 6), "TSH (lévothyroxine)",
       "TSH",
       "Patiente sous lévothyroxine ou TSH anormale au 1er trimestre.",
@@ -601,6 +631,11 @@ ITEMS = [
       "Confirmer la disparition du prurit à 6 sem; s'il persiste, refaire acides biliaires et transaminases. Récidive de 70 à "
       "90 % aux grossesses suivantes; contraception progestative seule à privilégier.",
       ["sogc452"], si=C(un=["pp_chol"])),
+    I("pp_fer", "labo", ["pp"], 0, 0, "FSC et ferritine vers 6 sem si carence en fer ou anémie",
+      "FSC, ferritine",
+      "Si une anémie ferriprive a été trouvée pendant la grossesse ou après l'accouchement : confirmer la correction. Hb < 100 g/L en "
+      "post-partum : envisager le fer IV. La ferritine n'est pas fiable juste après l'accouchement.",
+      ["sogc469"], bientot=False),
     I("pp_levo", "rx", ["pp"], 0, 0, "Lévothyroxine : reprendre la dose d'avant la grossesse, TSH 6 sem après",
       "↓ lévothyroxine, TSH 6 sem",
       "Après l'accouchement, revenir à la dose d'avant la grossesse; vérifier la fonction thyroïdienne après 6 semaines.",
@@ -772,6 +807,10 @@ QUESTIONS = [
 # ------------------------------------------------------------------ inconforts et expositions (cases à cocher)
 # (id, libellé, mot de la note, texte, sources)
 INCONFORTS = [
+    ("fer", "Carence en fer ou anémie (Hb < 110 ou ferritine < 50)", "carence en fer",
+     "Ferritine < 50 µg/L avec Hb ≥ 110 : 60 mg de fer élémentaire par jour (sulfate ferreux : 64 mg par comprimé). Hb < 110 et ferritine "
+     "< 50 : 100 mg/j; FSC et ferritine après 4 sem. Fer IV après le 1er trimestre si Hb < 100, réponse insuffisante ou "
+     "intolérance. Ferritine ≥ 50 avec Hb < 110 : chercher une autre cause (avis en médecine interne ou en hématologie).", ["sogc469"]),
     ("reflux", "Reflux, brûlures d'estomac", "reflux",
      "Petits repas, éviter de se coucher après le repas, surélever la tête du lit. Antiacide (carbonate de calcium) ou "
      "alginate; famotidine ou IPP si insuffisant.", ["mieux_vivre"]),
