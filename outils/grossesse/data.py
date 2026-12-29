@@ -143,10 +143,14 @@ SOURCES = {
                    "Groupe d'étude canadien sur les soins de santé préventifs. Dépistage de la dépression pendant la grossesse et "
                    "la période postnatale. CMAJ 2022;194(28):E981-E989. Résumé à l'intention des cliniciens.",
                    "https://canadiantaskforce.ca/wp-content/uploads/2022/07/PPP-Dep_Clinician-Summary_FR_v2_FINAL-1.pdf"),
-    "ata2017": ("ATA 2017, thyroïde et grossesse",
-                "Alexander EK et al. 2017 Guidelines of the American Thyroid Association for the Diagnosis and Management of "
-                "Thyroid Disease During Pregnancy and the Postpartum. Thyroid 2017;27(3):315-389.",
-                "https://doi.org/10.1089/thy.2016.0457"),
+    "ata2026": ("ATA 2026, thyroïde et grossesse",
+                "Korevaar TIM et al. American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and "
+                "Postpartum. Thyroid 2026;36(5):481-544. Résumé de l'ATA, novembre 2026.",
+                "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/november-2026/vol-19-issue-11-p-3-4/"),
+    "pabp_thy": ("PABP 2021, thyroïde et grossesse",
+                 "Fondation pour l'éducation médicale continue. Dysfonctionnement thyroïdien pendant la grossesse et chez l'adulte en "
+                 "général. Module PABP, vol. 29 (12), novembre 2021.",
+                 "https://trouvetaclinique.ca/guides/fmpe/pabp-thyroide.pdf"),
     "hc_poids": ("Santé Canada, gain de poids pendant la grossesse",
                  "Santé Canada. Lignes directrices sur le gain de poids pendant la grossesse à l'intention des professionnels "
                  "(recommandations de l'Institute of Medicine, 2009).",
@@ -230,6 +234,7 @@ PROFIL_PP = ("II", "Pendant cette grossesse et l'accouchement", "pp", [
     ("pp_cesar", "Césarienne", "", {}),
     ("pp_rub", "Non immune à la rubéole", "", {}),
     ("pp_var", "Non immune à la varicelle", "", {}),
+    ("pp_thyro", "Hypothyroïdie traitée (lévothyroxine)", "", {}),
     ("pp_allait", "Allaitement", "", {}),
 ])
 
@@ -241,7 +246,7 @@ COURT = {
     "dg_autres": "FR diabète", "maladie": "maladie chronique", "humeur_atcd": "ATCD dépression/anxiété", "tabac": "tabac",
     "substances": "alcool/drogues", "itss": "FR ITSS", "hemoglob": "origine à risque d'hémoglobinopathie", "atn": "risque ATN",
     "enfants": "contact jeunes enfants",
-    "pp_dg": "DG", "pp_hta": "HTA gest./PE", "pp_chol": "cholestase", "pp_cesar": "césarienne", "pp_rub": "non immune rubéole",
+    "pp_thyro": "hypothyroïdie", "pp_dg": "DG", "pp_hta": "HTA gest./PE", "pp_chol": "cholestase", "pp_cesar": "césarienne", "pp_rub": "non immune rubéole",
     "pp_var": "non immune varicelle", "pp_allait": "allaite",
 }
 COURT_OPT = {"atn_niv": {"moyen": "moyen", "eleve": "élevé"}}
@@ -363,10 +368,10 @@ ITEMS = [
       ["oc155", "pm107"], si=C(un=["enfants"])),
     I("levothyroxine", "rx", TOUT, 0, S(19, 6), "Lévothyroxine : augmenter la dose, TSH aux 4 sem",
       "↑ lévothyroxine, TSH 4 sem",
-      "Dès la grossesse confirmée : augmenter la dose d'environ 25 à 30 % (p. ex. 2 doses de plus par semaine). TSH aux 4 sem "
-      "jusqu'à environ 20 sem, puis à 24-28 sem; viser la moitié inférieure de l'intervalle de référence du trimestre "
-      "(à défaut, TSH < 2,5 mUI/L).",
-      ["ata2017", "oc154"], si=C(un=["hypothyroidie"])),
+      "Dès la grossesse confirmée : 2 doses de plus par semaine (25 à 30 %); le besoin monte souvent d'environ 50 % à 20 sem. TSH aux 4 sem "
+      "jusqu'à environ 20 sem, puis à 24-28 sem; viser une TSH dans l'intervalle de référence (moins de 2,5 mUI/L possible, pour "
+      "garder une marge). Liothyronine ou thyroïde desséchée : passer à la lévothyroxine seule.",
+      ["ata2026", "pabp_thy", "oc154"], si=C(un=["hypothyroidie"])),
     I("acide_folique", "rx", ["init"], 0, FIN, "Acide folique : multivitamine 0,4 à 1 mg/j",
       "AF 0,4-1 mg + multivit.",
       "Multivitamine avec 0,4 à 1 mg d'acide folique, 2,6 µg de B12 et 16 à 20 mg de fer, toute la grossesse et l'allaitement. "
@@ -486,7 +491,7 @@ ITEMS = [
     I("tsh_t2", "labo", TOUT, 24, S(28, 6), "TSH (lévothyroxine)",
       "TSH",
       "Patiente sous lévothyroxine ou TSH anormale au 1er trimestre.",
-      ["oc154", "ata2017"], si=C(un=["hypothyroidie"])),
+      ["oc154", "ata2026"], si=C(un=["hypothyroidie"])),
     I("itss_28", "labo", TOUT, 24, S(28, 6), "Réévaluer les facteurs de risque d'ITSS",
       "FR ITSS réévalués",
       "Au moins une fois vers 28 sem. Facteurs présents : syphilis, VIH, chlamydia et gonorrhée (± hépatites) vers 28 sem "
@@ -596,6 +601,10 @@ ITEMS = [
       "Confirmer la disparition du prurit à 6 sem; s'il persiste, refaire acides biliaires et transaminases. Récidive de 70 à "
       "90 % aux grossesses suivantes; contraception progestative seule à privilégier.",
       ["sogc452"], si=C(un=["pp_chol"])),
+    I("pp_levo", "rx", ["pp"], 0, 0, "Lévothyroxine : reprendre la dose d'avant la grossesse, TSH 6 sem après",
+      "↓ lévothyroxine, TSH 6 sem",
+      "Après l'accouchement, revenir à la dose d'avant la grossesse; vérifier la fonction thyroïdienne après 6 semaines.",
+      ["ata2026"], si=C(un=["pp_thyro"])),
     I("pp_rro", "vacc", ["pp"], 0, 0, "Vaccin RRO (non immune à la rubéole)",
       "RRO",
       "Avant le congé ou au post-partum; compatible avec l'allaitement.",

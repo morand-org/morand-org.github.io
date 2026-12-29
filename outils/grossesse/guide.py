@@ -139,7 +139,7 @@ la grossesse, VRS), l'INSPQ (syphilis) et la CNESST (programme Pour une maternit
 <p>Puis les lignes directrices canadiennes : la <b>SOGC</b> (troubles hypertensifs, allo-immunisation Rh D, cholestase gravidique,
 streptocoque du groupe B, restriction de croissance, induction, présentation du siège, essai de travail après césarienne, nausées et
 vomissements, vulvovaginite), <b>Diabète Canada</b> (2018), le <b>GÉCSSP</b> (dépression périnatale, 2022) et <b>Santé Canada</b> (AINS,
-gain de poids). Pour la lévothyroxine, faute de document canadien, l'<b>American Thyroid Association</b> (2017). Quand deux sources
+gain de poids). Pour la lévothyroxine, faute de document canadien, l'<b>American Thyroid Association</b> (2026). Quand deux sources
 divergent (hépatite C, WinRho entre 8 et 12 sem), la ligne le précise. Le Mémo périnat n'a pas servi de source. Les protocoles
 régionaux peuvent différer : suivre celui de votre milieu.</p>
 <h2>1.3 Règles de lecture</h2>

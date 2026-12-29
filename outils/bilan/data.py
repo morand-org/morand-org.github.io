@@ -141,9 +141,12 @@ SOURCES = {
               "Diabetes Canada. 2018 Clinical Practice Guidelines — Cardiovascular Protection (chap. 23), Screening for the "
               "Presence of Cardiovascular Disease (chap. 24) et Dyslipidemia (chap. 25).",
               "https://guidelines.diabetes.ca/cpg/chapter23"),
-    "dc_metf": ("Diabète Canada : pharmacothérapie du type 2",
-                "Diabetes Canada. Clinical Practice Guidelines — Pharmacologic Glycemic Management of Type 2 Diabetes in Adults "
+    "dc_metf": ("Diabète Canada (2018) : effets de la metformine",
+                "Diabetes Canada. 2018 Clinical Practice Guidelines — Pharmacologic Glycemic Management of Type 2 Diabetes in Adults "
                 "(chap. 13; carence en vitamine B12 sous metformine).", "https://guidelines.diabetes.ca/cpg/chapter13"),
+    "dc_foie": ("Diabète Canada (2025) : foie",
+                "Diabetes Canada. Clinical Practice Guidelines — stéatose hépatique associée à une dysfonction métabolique chez la "
+                "personne diabétique (chap. 42, 2025).", "https://guidelines.diabetes.ca/cpg/chapter42"),
     "htc2025": ("Hypertension Canada (2025)",
                 "Goupil R, Tsuyuki RT, Santesso N, et al. Hypertension Canada guideline for the diagnosis and treatment of "
                 "hypertension in adults in primary care. CMAJ 2025;197(20):E549-64.",
@@ -582,7 +585,7 @@ REGLES = [
     R("db_rein", "suivi", "Diabète de type 2", "DFGe et RAC (rapport albumine/créatinine urinaire)", "chaque année",
       "Dès le diagnostic, puis chaque année. Reporter le test en présence d'une cause transitoire d'albuminurie ou de baisse "
       "du DFGe (infection, fièvre, exercice intense, insuffisance cardiaque décompensée); confirmer une albuminurie sur 2 des "
-      "3 échantillons en 3 mois.", ["dc_rein"], {"tous": ["db2"]}, "Diabète de type 2", maladie="db2"),
+      "3 échantillons en 3 mois, sauf si le RAC est ≥ 20 mg/mmol. Référence en néphrologie : RAC ≥ 20 mg/mmol ou DFGe < 30.", ["dc_rein"], {"tous": ["db2"]}, "Diabète de type 2", maladie="db2"),
     R("db_oeil", "suivi", "Diabète de type 2", "Examen de la rétine", "aux 1 à 2 ans",
       "Dès le diagnostic, puis aux 1 à 2 ans en l'absence de rétinopathie, par un optométriste ou un ophtalmologiste (photographie "
       "du fond d'œil ou examen avec dilatation).", ["dc_oeil"], {"tous": ["db2"]}, "Diabète de type 2", maladie="db2"),
@@ -597,6 +600,10 @@ REGLES = [
       "ECG de base, puis aux 3 à 5 ans si âge > 40 ans, diabète depuis plus de 15 ans (et âge > 30 ans), atteinte d'organe cible "
       "ou au moins un facteur de risque cardiovasculaire (tabac, hypertension, antécédent familial précoce, IRC, obésité, "
       "dysfonction érectile).", ["dc_cv"], {"tous": ["db2"]}, "Diabète de type 2", maladie="db2"),
+    R("db_foie", "suivi", "Diabète de type 2", "AST, ALT et plaquettes (FIB-4)", "aux 1 à 2 ans si le risque est faible",
+      "À considérer aussi en cas de prédiabète, même si les enzymes sont normales : dépiste la fibrose avancée du foie. FIB-4 < 1,3 : "
+      "risque faible; de 1,3 à 2,67 : élastographie; ≥ 2,67 : hépatologie. Le guide du diabète calcule le FIB-4.",
+      ["dc_foie"], {"tous": ["db2"]}, "Diabète de type 2", maladie="db2"),
     R("db_b12", "suivi", "Diabète de type 2", "Vitamine B12", "périodiquement",
       "La metformine double environ le risque de carence : doser la B12 périodiquement, et en présence de neuropathie.",
       ["dc_metf"], {"tous": ["db2", "metformine"]}, "Diabète traité par la metformine", maladie="db2"),
