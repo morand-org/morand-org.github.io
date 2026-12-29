@@ -1847,7 +1847,7 @@ async function grossesse(nav) {
 /* Guides de visite (outils/visite/pages.json) : sources, cas cliniques et profils au hasard sans navigateur, puis chaque page dans le navigateur. */
 async function visite(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
-  verifier("Guides de visite : sources, cas cliniques et 6000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 6000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
+  verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
   for (const k of Object.keys(VISITES)) {
     const { ctx, p, erreurs } = await ouvrir(nav, `/${k}/`, { largeur: 390 }), n = VISITES[k].titre, casse = [];
     const types = await p.locator("#type .pil").count();

@@ -61,4 +61,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["romosozumab, 1 an", su("rom", { dur: 1 }), "Antirésorptif dès la fin", "Relais : bisphosphonate"],
   ["raloxifène et TVP", su("ral", { ci: S("tev") }), "Raloxifène contre-indiqué", "70 mg 1 fois par semaine"],
   ["2 bisphosphonates", su("ale", { tx: [m("ale"), m("zol")], dur: 2 }), "à ne pas combiner"],
+  ["douleur à la cuisse sous alendronate", su("ale", { dur: 4, tol: S("cui") }), "Radiographies des deux fémurs", "!Poursuivre jusqu'à 6 ans", "!Poursuivre le bisphosphonate"],
 ]; };

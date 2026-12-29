@@ -12,7 +12,7 @@ for (const g of P) {
   const okT = (t, ou) => { if (t == null || t === "") return; if (/undefined|NaN|\[object|null|—|  /.test(t)) err(g, "texte « " + t + " » : " + ou); };
   const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
   let conduites = 0; const sansSource = new Set(), contra = new Set();
-  for (let i = 0; i < 6000; i++) {
+  for (let i = 0; i < 12000; i++) {
     const s = vide(C, C.types ? de(C.types)[0] : ""), dens = h();
     const m = (x, s) => (!x.types || x.types.split(" ").includes(s.type)) && (!x.si || !!x.si(s));
     C.groupes.forEach(gr => { if (!m(gr, s)) return; gr.ch.forEach(c => { if (!m(c, s) || h() > dens) return; const os = c.o && c.o.filter(o => !o[3] || o[3](s));
@@ -43,6 +43,6 @@ for (const g of P) {
     att.forEach(a => { n++; const non = a[0] === "!", v = non ? a.slice(1) : a; if (t.includes(v) === non) err(g, "cas « " + nom + " » : " + (non ? "ne devrait pas contenir" : "devrait contenir") + " « " + v + " »"); });
   }
   const inutile = [...src].filter(k => !utile.has(k)); if (inutile.length) console.log(g, "sources jamais citées :", inutile.join(", "));
-  console.log(g + " : 6000 profils, " + vu.size + " conduites distinctes, " + n + " attentes cliniques");
+  console.log(g + " : 12000 profils, " + vu.size + " conduites distinctes, " + n + " attentes cliniques");
 }
 if (require.main === module) { console.log(echecs ? echecs + " échec(s)" : "Aucune erreur"); process.exit(echecs ? 1 : 0); }
