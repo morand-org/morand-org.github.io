@@ -68,4 +68,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => ({ v, d, d
   ["suivi, ménopause à 42 ans", { type: "suivi", age: 46, agem: 42, hyst: "non", diu: "non", rep: "ok", ans: 3, tx: [m("tim2", "50 mcg"), m("pmc", "100 mg HS")] }, "jusqu'à l'âge naturel", "!Essai d'arrêt"],
   ["estrogène sans progestagène", { type: "ajust", age: 53, hyst: "non", diu: "non", rep: "ok", tx: [m("tim2", "50 mcg")] }, "protéger l'endomètre", "Ajouter un progestagène", "!Poursuivre le même traitement"],
   ["amorce à 62 ans", { type: "eval", age: 62, agem: 50, hyst: "non", stat: "post", sx: new Set(["svm"]), int: "sev", qv: "oui", pref: "thm" }, "Contre-indication relative", "Hormonothérapie à discuter", "!Hormonothérapie en premier choix"],
+  ["paroxétine sous tamoxifène", { type: "suivi", age: 55, horm: "tam", rep: "non", tx: [m("par", "10 mg DIE")] }, "Paroxétine à remplacer", "Changer de traitement non hormonal", "!Augmenter la dose"],
 ]; };

@@ -26,4 +26,11 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["suivi à la cible", { type: "suivi", tas: 122, tad: 72, c2: "oui", tx: [m("irb-h", "300/25 mg DIE")] }, "HTA, cible atteinte", "RV dans 6 à 12 mois", "!RV dans 3 à 4 semaines", "!10 à 14 jours"],
   ["six mois", { type: "ajust", tas: 142, tad: 80, six: "oui", tx: [m("ram", "5 mg DIE")] }, "Référence en HTA"],
   ["fragile", { type: "ajust", tas: 142, tad: 80, autr: S("frag"), tx: [m("ram", "5 mg DIE")] }, "la plus basse raisonnablement possible"],
+  ["créatinine en hausse : IECA jamais augmenté", { type: "ajust", tas: 142, tad: 80, cr0: 90, cr1: 131, tx: [m("per", "4 mg DIE")] }, "Revoir la dose de l'IECA ou de l'ARA", "!Doubler la dose", "!8 mg DIE"],
+  ["déshydratation : IECA et diurétique jamais augmentés", { type: "ajust", tas: 142, tad: 80, eff: S("deshy"), tx: [m("per", "4 mg DIE"), m("ind", "1,25 mg DIE")] }, "Cesser temporairement", "!Doubler"],
+  ["potassium élevé, IECA seul", { type: "ajust", tas: 142, tad: 80, ions: "kh", tx: [m("per", "4 mg DIE")] }, "Potassium élevé", "!Doubler la dose"],
+  ["urgence hypertensive", { type: "diag", tas: 200, tad: 126, urg: S("conf") }, "Transfert à l'urgence", "!MAPA", "!Automesures"],
+  ["projet de grossesse sous ramipril", { type: "ajust", tas: 142, tad: 92, gros: "oui", tx: [m("ram", "5 mg DIE")] }, "Cesser l'IECA, l'ARA ou la spironolactone", "!RV dans 1 à 3 mois", "!TA systolique sous 130"],
+  ["IECA et ARA : en cesser un", { type: "ajust", tas: 142, tad: 80, eff: S("toux"), tx: [m("per", "4 mg DIE"), m("can", "8 mg DIE")] }, "Garder l'ARA seul", "Ajouter une 2e classe", "!Remplacer l'IECA par un ARA"],
+  ["angiœdème sous IECA", { type: "ajust", tas: 142, tad: 80, eff: S("ang", "toux"), tx: [m("per", "4 mg DIE")] }, "Cesser l'IECA ou l'ARA", "!Remplacer l'IECA par un ARA", "!Doubler la dose"],
 ]; };

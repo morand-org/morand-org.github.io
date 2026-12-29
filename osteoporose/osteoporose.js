@@ -221,7 +221,9 @@
       su.push({ t: "À éviter", l: [["Suivre la réponse avec FRAX ou CAROC.", "oc"], ["Doser les marqueurs du remodelage osseux.", "oc"]] });
     }
     return fini();
-    function fini() { const vus = new Set(); et.forEach(x => { x.choix = x.choix.filter(c => !vus.has(c.k) && vus.add(c.k)); }); return Object.assign(vide, { etapes: et.filter(x => x.choix.length), ind, os, haut }); }
+    function fini() { const vus = new Set(), aff = s.type === SU && has("tol", "cui") && /^b|^den/.test(((s.tx || []).map(m => m.def.c).find(c => /^bp|^den/.test(c))) || "");
+      if (aff) { et.forEach(x => { x.choix = x.choix.filter(c => !["pou", "dos"].includes(c.k)); }); op.forEach(g => { g.d = "Seulement une fois la fracture atypique exclue. " + (g.d || ""); }); }
+      et.forEach(x => { x.choix = x.choix.filter(c => !vus.has(c.k) && vus.add(c.k)); }); return Object.assign(vide, { etapes: et.filter(x => x.choix.length), ind, os, haut }); }
   }
 
   function note(s, r) {

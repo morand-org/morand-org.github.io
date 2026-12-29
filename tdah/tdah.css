@@ -89,8 +89,10 @@
 .note-r.stop { color: var(--alerte); font-weight: 600; }
 
 /* Un médicament par ligne : dose de chaque prise, essais antérieurs */
-.lignes { display: grid; gap: 12px; padding-top: 10px; }
+.lignes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 10px; }
 .ligne + .ligne { padding-top: 14px; border-top: 1px solid var(--filet); }
+.ligne-h > .champ { min-width: 0; max-width: 100%; }
+.ligne-h select { max-width: 100%; }
 .ligne-h { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
 .ligne .sous-t { margin-top: 12px; }
 .prises { display: grid; grid-template-columns: repeat(4, minmax(0, 84px)) auto; align-items: end; gap: 8px; margin-top: 10px; }

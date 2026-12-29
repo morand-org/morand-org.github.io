@@ -30,4 +30,9 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["insuline basale, HbA1c 8,6 %", { type: "ajust", hba: 8.6, ub: 60, tx: [m("g100", ""), m("met", "1000 mg BID")] }, "Insuline prandiale > Insuline asparte", "Incrétines"],
   ["répaglinide et clopidogrel", { type: "ajust", hba: 8, co: S("clop"), tx: [m("repa", "1 mg TID")] }, "Répaglinide et clopidogrel"],
   ["protection à 52 ans", { type: "suivi", hba: 6.9, age: 52, tas: 138, tad: 82, tx: [m("met", "1000 mg BID")] }, "Statine", "TA à traiter", "!AAS"],
+  ["acidocétose possible : aucun traitement au bureau", { type: "diag", ale: 28, sym: S("poly", "vom") }, "Diabète confirmé", "Transfert à l'urgence", "!Metformine >", "!Insuline dégludec", "!RV dans 3 mois"],
+  ["pancréatite sous sémaglutide", { type: "ajust", hba: 8.1, autr: S("panc"), tx: [m("met", "1000 mg BID"), m("sema", "1 mg SC par semaine")] }, "cesser si symptômes de pancréatite"],
+  ["acidocétose antérieure sous empagliflozine", { type: "ajust", hba: 7.8, autr: S("acd"), tx: [m("empa", "10 mg DIE")] }, "facteur de risque d'acidocétose"],
+  ["potassium 6,1", { type: "suivi", hba: 7.9, kk: 6.1, tx: [m("met", "1000 mg BID")] }, "Transfert à l'urgence", "!Augmenter une dose", "!Insuline dégludec"],
+  ["œdème sous pioglitazone", { type: "ajust", hba: 8, eff: S("oed"), tx: [m("pio", "30 mg DIE")] }, "Cesser la pioglitazone", "!45 mg DIE"],
 ]; };
