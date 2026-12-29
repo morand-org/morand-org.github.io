@@ -66,4 +66,6 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => ({ v, d, d
   ["dépression persistante", aj({ rep: "ok", dep: "oui", tx: [m("tim2", "50 mcg"), m("pmc", "100 mg HS")] }), "Psychothérapie", "Antidépresseur à envisager"],
   ["suivi, 66 ans", { type: "suivi", age: 66, hyst: "non", diu: "non", rep: "ok", ans: 12, tx: [m("tim2", "50 mcg"), m("pmc", "100 mg HS")] }, "Essai d'arrêt de 2 à 3 mois", "Viser la dose minimale efficace : 37,5 mcg", "RV dans 1 an"],
   ["suivi, ménopause à 42 ans", { type: "suivi", age: 46, agem: 42, hyst: "non", diu: "non", rep: "ok", ans: 3, tx: [m("tim2", "50 mcg"), m("pmc", "100 mg HS")] }, "jusqu'à l'âge naturel", "!Essai d'arrêt"],
+  ["estrogène sans progestagène", { type: "ajust", age: 53, hyst: "non", diu: "non", rep: "ok", tx: [m("tim2", "50 mcg")] }, "protéger l'endomètre", "Ajouter un progestagène", "!Poursuivre le même traitement"],
+  ["amorce à 62 ans", { type: "eval", age: 62, agem: 50, hyst: "non", stat: "post", sx: new Set(["svm"]), int: "sev", qv: "oui", pref: "thm" }, "Contre-indication relative", "Hormonothérapie à discuter", "!Hormonothérapie en premier choix"],
 ]; };

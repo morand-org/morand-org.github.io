@@ -63,4 +63,5 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["hépatite B, partenaire régulier", { type: "exp", age: 30, sx: "h", expo: S("vhb"), hbp: "reg", ihb: "non", del: "j14" }, "Vaccin contre l'hépatite B", "!Immunoglobulines"],
   ["hépatite B, immun", { type: "exp", age: 30, sx: "h", expo: S("vhb"), hbp: "aig", ihb: "imm", del: "h72" }, "Protégé", "!Immunoglobulines"],
   ["13 ans", { type: "sym", age: 13, sx: "f", conf: S("ct") }, "Moins de 14 ans", "!Doxycycline"],
+  ["gonocoque résistant aux céphalosporines", { type: "sym", age: 28, sx: "h", conf: S("ng"), sin: S("gen"), ctx: "oui", cip: "rce" }, "Avis d'un collègue expérimenté", "!Traitement accéléré du partenaire", "!Ceftriaxone 500 mg"],
 ]; };

@@ -11,7 +11,7 @@ for (const g of P) {
   const okS = (s, ou) => (Array.isArray(s) ? s : [s]).filter(Boolean).forEach(x => { const [k, n] = String(x).split("#"); if (!src.has(k)) err(g, "source inconnue « " + x + " » : " + ou); utile.add(k); if (n && !/^\d+$/.test(n)) err(g, "page " + x); });
   const okT = (t, ou) => { if (t == null || t === "") return; if (/undefined|NaN|\[object|null|—|  /.test(t)) err(g, "texte « " + t + " » : " + ou); };
   const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
-  let conduites = 0, sansSource = new Set();
+  let conduites = 0; const sansSource = new Set(), contra = new Set();
   for (let i = 0; i < 6000; i++) {
     const s = vide(C, C.types ? de(C.types)[0] : ""), dens = h();
     const m = (x, s) => (!x.types || x.types.split(" ").includes(s.type)) && (!x.si || !!x.si(s));
@@ -27,8 +27,15 @@ for (const g of P) {
     (r.options || []).forEach(o => { okT(o.d, o.t); o.cartes.forEach(c => { conduites++; okT(c.t, "carte"); if (!Array.isArray(c.doses)) err(g, "doses de " + c.t); c.doses.forEach(d => { okT(d, c.t); cle(c.k + "|" + d); }); (c.l || []).forEach(x => okT(x[0] + x[1], c.t)); (c.m || []).forEach(x => { okT(x.t, c.t); okS(x.s, x.t); }); okS(c.s, c.t); if (!c.s) sansSource.add(c.t); vu.add(c.t); }); });
     (r.ecartes || []).forEach(e => { okT(e.t, "écarté"); e.m.forEach(x => { okT(x.t, e.t); okS(x.s, x.t); }); });
     (r.suivi || []).forEach(x => x.l.forEach(i => { okT(Array.isArray(i) ? i[0] : i, x.t); if (Array.isArray(i)) okS(i[1], i[0]); else sansSource.add(i); }));
+    /* contradictions : un médicament écarté ou contre-indiqué ne doit être ni proposé, ni augmenté, ni poursuivi */
+    const bas = t => String(t || "").toLowerCase(), hausse = (r.etapes || []).flatMap(e => (e.choix || []).filter(c => /^(augmenter|doubler|ajouter|débuter|poursuivre|reprendre|intensifier|passer à|remplacer .* par)/.test(bas(c.note || c.l)) || /^Augmenter/.test(e.t)).map(c => bas(c.note || c.l).replace(/^(remplacer|passer) .*?(?=par|à)/, "")));
+    const mot = (n, t) => new RegExp("(^|[^a-zà-ÿ/])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-zà-ÿ/])").test(t), offert = new Set((r.options || []).flatMap(o => o.cartes.map(c => bas(c.t))));
+    (r.ecartes || []).forEach(e => { if (offert.has(bas(e.t))) contra.add(e.t + " à la fois écarté et offert"); hausse.forEach(x => { if (mot(bas(e.t), x)) contra.add(e.t + " écarté (" + e.m[0].t + ") et « " + x + " »"); }); });
+    C.groupes.flatMap(x => x.ch).filter(c => c.t === "meds").forEach(c => s[c.k].forEach(m => (r.alertes || []).forEach(a => { const n = bas(m.def.l); if ((/contre-indiqu/i.test(a.t) && mot(n, bas(a.t)) || mot(n, bas(a.t).split("cesser ")[1] || "")) && hausse.some(x => mot(n, x))) contra.add(m.def.l + " : alerte « " + a.t + " » et hausse"); })));
+    const arret = (r.alertes || []).find(a => a.n === "stop"); if (arret) (r.etapes || []).forEach(e => (e.choix || []).forEach(c => { if (/^(poursuivre|maintenir) le (même )?traitement$/i.test(c.l)) contra.add("« " + arret.t + " » et « " + c.l + " »"); }));
     try { const n = C.note ? C.note(s, r, {}) : {}; (n.impression || []).concat(n.plan || []).forEach(t => okT(t, "note")); } catch (e) { err(g, "note : " + e.stack.split("\n").slice(0, 3).join(" ")); }
   }
+  [...contra].slice(0, 25).forEach(x => err(g, "contradiction : " + x));
   if (sansSource.size) err(g, "sans source : " + [...sansSource].slice(0, 12).join(" | "));
   const f = path.join(__dirname, "cas", g + ".cjs"); let n = 0;
   if (fs.existsSync(f)) for (const [nom, x, ...att] of require(f)(C)) {

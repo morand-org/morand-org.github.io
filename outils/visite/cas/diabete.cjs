@@ -25,7 +25,9 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["fragile, 6,6 % sous glyburide", { type: "suivi", hba: 6.6, age: 82, cprof: S("frag"), tx: [m("glyb", "5 mg DIE")] }, "Sous la cible, avec risque d'hypoglycémie", "Cesser le glyburide"],
   ["fin de vie", { type: "suivi", hba: 9, cprof: S("fdv"), tx: [m("met", "500 mg BID")] }, "Aucune cible d'HbA1c", "!Augmenter une dose", "!Statine"],
   ["grossesse", { type: "ajust", hba: 8, gros: "oui", tx: [m("met", "500 mg BID")] }, "hors de ce guide", "!Priorité", "!Statine"],
-  ["pioglitazone et IC", { type: "ajust", hba: 8, atcd: S("ic"), tx: [m("pio", "30 mg DIE")] }, "Pioglitazone contre-indiquée"],
+  ["pioglitazone et IC", { type: "ajust", hba: 8, atcd: S("ic"), tx: [m("pio", "30 mg DIE")] }, "Pioglitazone contre-indiquée", "Cesser la pioglitazone", "!45 mg DIE :"],
+  ["projet de grossesse sous sémaglutide", { type: "ajust", hba: 7.4, gros: "proj", tx: [m("sema", "1 mg SC par semaine"), m("met", "1000 mg BID")] }, "Cesser le sémaglutide SC", "!Augmenter une dose", "Écarté Empagliflozine"],
+  ["insuline basale, HbA1c 8,6 %", { type: "ajust", hba: 8.6, ub: 60, tx: [m("g100", ""), m("met", "1000 mg BID")] }, "Insuline prandiale > Insuline asparte", "Incrétines"],
   ["répaglinide et clopidogrel", { type: "ajust", hba: 8, co: S("clop"), tx: [m("repa", "1 mg TID")] }, "Répaglinide et clopidogrel"],
   ["protection à 52 ans", { type: "suivi", hba: 6.9, age: 52, tas: 138, tad: 82, tx: [m("met", "1000 mg BID")] }, "Statine", "TA à traiter", "!AAS"],
 ]; };
