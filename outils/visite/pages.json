@@ -207,5 +207,46 @@
       ],
       "detail": "Trois visites. Diagnostic : critères, spirométrie, gravité et traitement initial. Suivi : adhésion, technique, étape suivante, retrait du corticostéroïde inhalé. Exacerbation : gravité, prednisone et antibiotique, avec la dose selon la fonction rénale."
     }
+  },
+  "asthme": {
+    "titre": "Asthme",
+    "h1": "Suivi <em>de l'asthme</em>",
+    "date": "Décembre 2026",
+    "description": "Asthme dès 1 an : confirmer le diagnostic, évaluer la maîtrise, choisir le palier et l'inhalateur selon l'INESSS, traiter une exacerbation (PRAM, doses au poids), codes de la RAMQ et une note à copier.",
+    "chapeau": "Confirmer, évaluer la maîtrise, choisir le palier et traiter l'exacerbation, selon l'INESSS.",
+    "info": "Trois visites : évaluation, suivi, exacerbation. L'âge change tout : 5 ans et moins, 6 à 11 ans, 12 ans et plus. La maîtrise, le palier actuel et le palier suivant sont calculés; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+    "methode": [
+      [
+        "Diagnostic, maîtrise et paliers",
+        "Outil de l'INESSS (septembre 2023, révisé en décembre 2023) : critères, amorce, paliers 1 à 5 selon l'âge, ajustement, zone jaune du plan d'action, suivi. Les options d'un même palier sans préférence écrite sont sans ordre."
+      ],
+      [
+        "Doses des inhalateurs",
+        "Dose faible, moyenne ou haute : annexe 1 de l'INESSS. Posologies : BC Guidelines (juillet 2023) et monographies. Un usage non approuvé par Santé Canada est signalé."
+      ],
+      [
+        "Exacerbation",
+        "Enfant : Société canadienne de pédiatrie (2021), avec le PRAM et les doses au poids. Adulte et critères de transfert : GINA (novembre 2025). Zone jaune et corticostéroïde oral : INESSS."
+      ],
+      [
+        "RAMQ",
+        "Boîte à outils de l'Association professionnelle des pharmaciens salariés du Québec (février 2025). L'indication de paiement de chaque code est à vérifier au répertoire de la RAMQ."
+      ],
+      [
+        "Hors du guide",
+        "Moins de 1 an, asthme grave, CSI à dose élevée, médicaments biologiques : médecine spécialisée."
+      ]
+    ],
+    "carte": {
+      "domaine": "Poumon",
+      "but": "Évaluer la maîtrise, choisir le palier et traiter l'exacerbation.",
+      "chiffres": "3 visites · 17 inhalateurs",
+      "mots": "asthme bronchospasme sifflement wheezing asthme enfant CSI BALA BACA CSI-formotérol SMART MART montélukast Symbicort Flovent Pulmicort Alvesco Qvar Asmanex Arnuity Advair Breo Atectura Zenhale Ventolin Singulair RE41 RE479 PRAM exacerbation prednisone dexaméthasone plan d'action DEP VEMS spirométrie",
+      "pdf": [
+        "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Asthme_Outil_prise_en_charge_VF.pdf",
+        "Outil de l'INESSS, décembre 2023 (PDF)"
+      ],
+      "detail": "Trois visites, dès 1 an. Évaluation : critères, spirométrie et palier d'amorce. Suivi : maîtrise, risque, adhésion, palier suivant ou réduction. Exacerbation : gravité, PRAM, salbutamol, corticostéroïde au poids, zone jaune et critères de départ."
+    }
   }
 }
