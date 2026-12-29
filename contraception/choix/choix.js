@@ -38,7 +38,7 @@
   const minuscule = t => (t.length > 1 && t[1] === t[1].toLowerCase() ? t[0].toLowerCase() + t.slice(1) : t);
   const pousser = (o, k, v) => { (o[k] = o[k] || []).push(v); };
   const pourcent = v => String(v).replace(".", ",") + " %";
-  const combine = id => (MOL[id] && (MOL[id].bloc === "coc" || MOL[id].bloc === "nono")) || id === "autrecoc";
+  const combine = id => (MOL[id] && (MOL[id].bloc === "coc" || MOL[id].bloc === "nono")) || id === "autrecoc" || id === "autreanneau";
   const estCoc = r => r.m.bloc === "coc";
 
   /* ---------------------------------------------------------------- méthodes déjà essayées : saisie */

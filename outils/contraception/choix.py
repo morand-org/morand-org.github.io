@@ -28,6 +28,7 @@ CONTINU = ["regles", "dysmenorrhee", "menorragie", "spm", "migraine"]
 
 # Méthodes hors tableau qu'on peut inscrire comme essai antérieur.
 AUTRES_ESSAIS = [("autrecoc", "Autre pilule combinée (Minestrin®, Lolo®, Diane-35®…)", "pilule combinée"),
+                 ("autreanneau", "Anneau annuel (Ringza®)", "anneau"),
                  ("autre", "Autre méthode", "autre")]
 # Effet indésirable d'une méthode déjà essayée -> ligne du tableau appliquée comme si elle était cochée (None : méthode seulement);
 # conseil affiché si la méthode essayée est dans « si » (« combine » : pilule combinée, timbre ou anneau).
@@ -58,8 +59,8 @@ RAPPELS = [
            "partir de 4 semaines; contraceptifs combinés pas avant 21 jours (6 semaines si allaitement ou autre facteur de risque de TEV)."),
     ("inducteur", "Inducteur enzymatique : DIU ou injection à préférer; avec une pilule, le timbre, l'anneau ou l'implant, associer le "
                   "condom."),
-    ("tirzepatide", "Tirzépatide : avec une pilule, ajouter une méthode barrière pendant 4 semaines après le début et après chaque hausse "
-                    "de dose, ou choisir une méthode non orale (monographie de Mounjaro)."),
+    ("tirzepatide", "Avec une pilule : ajouter une méthode barrière après le début et après chaque hausse de dose, pendant 4 semaines "
+                    "(tirzépatide) ou 30 jours (orforglipron), ou choisir une méthode non orale (monographies de Mounjaro et de Foundayo)."),
     ("tabac", "Tabac : proposer l'abandon; le risque cardiovasculaire des œstrogènes augmente avec l'âge et la consommation."),
 ]
 
@@ -106,7 +107,7 @@ def molecules(pages_fiches):
             "ramq": i not in data.NON_INSCRITS, "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x],
             "efficacite": {"courant": courant, "parfait": parfait, "rang": rang}, "tev": TEV[i], "continu": MONOPHASIQUE[i],
             "page": pages_fiches.get(i),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "efficacite", "duree", "debut", "oubli", "saignements",
+            "fiche": {k: f[k] + data.FICHES_OUTIL.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "efficacite", "duree", "debut", "oubli", "saignements",
                                          "retour", "ci", "surveillance", "arret", "ramq", "place")},
         })
     return out

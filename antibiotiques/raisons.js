@@ -422,12 +422,12 @@
       if (p.v === "rec2") return { b, s: "cdiff", g: [G("Options", [O("vanco", T("125 mg PO QID 7 jours, puis BID 7 jours, puis DIE 7 jours, puis tous les 2 jours pendant 7 jours, puis tous les 3 jours pendant 14 jours")), fid], EGAL)], fin: ["Plus de 2 récidives : spécialiste."] };
       return { b, s: "cdiff", g: [G("1re intention", [van, fid], mix(EGAL, { pourquoi: "Selon le contexte clinique et les préférences de la personne." }))], fin: ["Ne pas prolonger au-delà de 10 jours."] };
     } });
-  R({ id: "hpylori", g: "Digestif", n: "Infection à H. pylori", s: ["hpylori"], mots: "helicobacter pylori ulcere dyspepsie",
+  R({ id: "hpylori", g: "Digestif", n: "Infection à H. pylori", s: ["hpylori", "m-pylera"], mots: "helicobacter pylori ulcere dyspepsie",
     vars: [["un", "1re intention"], ["deux", "2e intention, après échec"]], c: [["clar", "Clarithromycine déjà prise"], ["metp", "Métronidazole déjà pris"], ["bis", "Quadrithérapie avec bismuth déjà faite"]],
     f(p) {
       if (p.enf) return { b: [stop(a18)], g: [] };
       const j = 14, ip = ["ipp", T("BID", 14)], met = f => ["metro", A(500, f, j)];
-      const qb = C([ip, ["bismuth", A(524, "QID", j)], met("QID"), ["tetra", A(500, "QID", j)]], { d: "14 jours", nom: "Quadrithérapie avec bismuth", n: "Métronidazole TID possible si mal toléré ou si l'adhésion est à risque. Bismuth : langue et selles noires. Tétracycline : photosensibilité." });
+      const qb = C([ip, ["bismuth", A(524, "QID", j)], met("QID"), ["tetra", A(500, "QID", j)]], { d: "14 jours", nom: "Quadrithérapie avec bismuth", n: "Métronidazole TID possible si mal toléré ou si l'adhésion est à risque. Bismuth : langue et selles noires. Tétracycline : photosensibilité. Pylera réunit les trois en une capsule : 3 capsules QID après les repas et HS, 10 jours, avec oméprazole 20 mg BID (monographie, hors INESSS)." });
       const qs = C([ip, ["amox", A(1000, "BID", j)], met("BID"), ["clarithro", A(500, "BID", j)]], { d: "14 jours", nom: "Quadrithérapie sans bismuth", n: p.c.has("clar") ? "Clarithromycine déjà prise : risque de résistance." : "" });
       const tl = C([ip, ["amox", A(1000, "BID", j)], ["levo", A(250, "BID", j)]], { d: "14 jours", nom: "Trithérapie avec lévofloxacine", n: "À privilégier après une exposition au métronidazole." });
       if (p.v === "deux") return { s: "hpylori", b: [], g: [G("2e intention", p.c.has("bis") ? [tl] : p.c.has("metp") ? [tl, qb] : [qb, tl], p.c.has("metp") ? ORDRE : EGAL)], fin: ["Confirmer l'éradication au moins 4 semaines après la fin.", "Nouvel échec : gastroentérologue."] };

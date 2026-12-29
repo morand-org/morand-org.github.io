@@ -405,12 +405,22 @@ RENVOI_LIBELLE = {"ramq": "h"}
 
 # Lignes de l'outil /contraception/choix/ seulement : absentes du tableau et du guide PDF, qui sont signés (à y ajouter avec l'accord du signataire).
 # Titre du groupe, ligne avant laquelle s'insérer, ligne. choix.py les insère.
-OUTIL_SEULEMENT = [("INTERACTIONS MÉDICAMENTEUSES", "potassium", L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou va le débuter",
+# Fiches de l'outil seulement (le tableau et le guide imprimés ne changent pas) : texte ajouté à la fin du champ.
+FICHES_OUTIL = {"anneau": {
+    "formes": ". Aussi offert depuis mars 2026 : anneau à la ségestérone et à l'éthinylestradiol (Ringza®), le même anneau pendant 13 cycles, "
+              "soit 1 an (monographie de Ringza)",
+    "duree": ". Ringza® : 3 semaines en place, 1 semaine de retrait; le laver à l'eau tiède et au savon doux non parfumé",
+    "oubli": ". Ringza® : méthode d'appoint pendant 7 jours s'il est retiré plus de 2 heures au total durant les 3 semaines",
+    "ci": ". Ringza® : contre-indications des contraceptifs combinés; peu étudié si l'IMC dépasse 29, et non approuvé avant 18 ans. Éviter les "
+          "lubrifiants à base d'huile ou de silicone",
+    "ramq": ". Ringza® : l'INESSS a recommandé le refus en avril 2026, décision suspendue"}}
+OUTIL_SEULEMENT = [("INTERACTIONS MÉDICAMENTEUSES", "potassium", L("tirzepatide", "prend du tirzépatide (Mounjaro, Zepbound) ou de l'orforglipron (Foundayo), ou va en débuter un",
       tous(QUOT, "X"),
       "Contraceptifs oraux : une dose de tirzépatide a réduit la concentration maximale du contraceptif de 55 à 66 %. La monographie "
       "canadienne demande de passer à une méthode non orale, ou d'ajouter une méthode barrière pendant 4 semaines après le début et "
-      "après chaque hausse de dose : X (−1). Méthodes non orales : non visées (cases vides).",
-      ["mono_mounjaro"])),
+      "après chaque hausse de dose : X (−1). Orforglipron : même consigne, pendant 30 jours (monographie de Foundayo). Méthodes non "
+      "orales : non visées (cases vides).",
+      ["mono_mounjaro", "mono_foundayo"])),
     ("AUTRES ANTÉCÉDENTS", "foie", L("meningiome", "antécédent de méningiome",
       tous(("implant", "dsg", "anneau", "dmpa"), "X"),
       "Implant à l'étonogestrel, anneau à l'étonogestrel et pilules au désogestrel : l'Agence européenne des médicaments les "
