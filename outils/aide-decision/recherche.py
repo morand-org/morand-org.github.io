@@ -11,6 +11,7 @@ import json
 import os
 import re
 import runpy
+import subprocess
 import unicodedata
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -28,6 +29,10 @@ SUJETS = {
     "/tdah/": "TDAH TDA ADHD trouble déficit attention hyperactivité impulsivité stimulant psychostimulant non-stimulant CADDRA DSM ritalin strattera intuniv",
     "/antibiotiques/": "antibiotique antibiotiques antibio antibiothérapie infection infections INESSS allergie pénicilline OMA PAC IU ITSS clairance suspension ordonnance",
 }
+# Guides de visite (outils/visite/pages.json) : mots de la carte.
+_v = os.path.join(R, "outils/visite/pages.json")
+VISITE = {"/%s/" % k: p["carte"]["mots"] for k, p in json.load(open(_v, encoding="utf-8")).items()}
+SUJETS.update(VISITE)
 VIDES = {"de", "du", "des", "la", "le", "les", "et", "ou", "si", "au", "aux", "en", "un", "une", "par", "pas", "pour", "sur", "chez", "dans", "avec", "sans",
          "dose", "doses", "faible", "generique", "generiques", "produit", "naturel", "inj", "mg", "ee", "xr", "er", "sr", "xl", "ir", "cr", "iv", "ans", "an", "ne",
          "qui", "que", "est", "son", "avant", "apres", "selon", "entre", "seulement", "plutot", "chaque", "toute", "seule", "fois", "cette", "recu", "sem"}
@@ -60,6 +65,9 @@ def contenu(u):
         m = lire("donnees.js")
         r = lire("raisons.js")
         return " ".join(re.findall(r'^    \w+: \{ n: "([^"]+)", cl:', m, re.M) + re.findall(r'R\(\{ id: "\w+", g: "[^"]+", n: "([^"]+)"', r) + re.findall(r'mots: "([^"]+)"', r))
+    if u in VISITE:   # noms des médicaments du guide
+        k = u.strip("/")
+        return " ".join(json.loads(subprocess.run(["node", "-p", 'JSON.stringify(require("./%s/%s.js").NOMS || [])' % (k, k)], cwd=R, capture_output=True, text=True, check=True).stdout))
     cols = runpy.run_path(os.path.join(R, "outils", u.strip("/").split("/")[0], "data.py"))["COLS"]
     return " ".join(f"{c['dci']} {c['marque']}" for c in cols)
 

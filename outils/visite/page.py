@@ -1,0 +1,87 @@
+# -*- coding: utf-8 -*-
+"""Écrit <guide>/index.html pour chaque guide de visite, à partir de l'en-tête commun. La logique et le contenu de chaque guide sont dans
+<guide>/<guide>.js, le moteur dans /visite/visite.js.   python3 -I outils/visite/page.py"""
+import html
+import json
+import os
+import re
+
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+P = json.load(open(os.path.join(R, "outils/visite/pages.json"), encoding="utf-8"))
+M = open(os.path.join(R, "antibiotiques/index.html"), encoding="utf-8").read()
+e = html.escape
+for k, p in P.items():
+    t = M[:M.index('<a class="saut"')]
+    t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)
+    t = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(p["description"], quote=True), t)
+    t = t.replace('<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">', '<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">\n<link rel="stylesheet" href="/visite/visite.css">')
+    tete = re.search(r'<header class="tete">.*?</header>', M, re.S)[0]
+    t += f'''<a class="saut" href="#profil">Aller à la visite</a>
+{tete}
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>{p["h1"]}</h1>
+<div class="chapeau"><span>{e(p["chapeau"])}</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>{e(p["info"])}</p></div></details></div>
+<p class="signature">{e(p["date"])} · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+''' + "\n".join("<p><b>%s.</b> %s</p>" % (e(a), e(b)) for a, b in p["methode"]) + f'''
+<ul id="sources"></ul>
+</details>
+<p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/visite/visite.js"></script>
+<script src="/{k}/{k}.js"></script>
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(R, k), exist_ok=True)
+    open(os.path.join(R, k, "index.html"), "w", encoding="utf-8").write(t)
+    print(k)
+
+# Cartes de la page « Aide à la décision », après les dix outils plus anciens.
+ROM = ["XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
+A = os.path.join(R, "guides/aide-decision/index.html")
+s = open(A, encoding="utf-8").read()
+s = re.sub(r'<li class="carte">(?:(?!</li>).)*?<h3><a href="/(?:%s)/">.*?</li>\n' % "|".join(P), "", s, flags=re.S) if any('href="/%s/"' % k in s for k in P) else s
+li = ""
+for n, (k, p) in zip(ROM, P.items()):
+    c = p["carte"]
+    t = re.sub("<.*?>", "", p["h1"])
+    li += f'''<li class="carte">
+<div class="haut"><span class="no" aria-hidden="true">{n}.</span><span class="domaine">{e(c["domaine"])}</span>
+<details class="info"><summary aria-label="En savoir plus : {e(t)}">i</summary><div>
+<p>{e(c["detail"], quote=False)}</p>
+<p class="liens"><a href="{c["pdf"][0]}" type="application/pdf">{e(c["pdf"][1])}</a></p>
+</div></details></div>
+<h3><a href="/{k}/">{p["h1"]}</a></h3>
+<p class="but">{e(c["but"], quote=False)}</p>
+<p class="chiffres">{e(c["chiffres"])}</p>
+<div class="bas"><span class="revision">Révision : {p["date"].lower()}</span><a class="ouvrir" href="/{k}/">Ouvrir l'outil <span aria-hidden="true">→</span></a></div>
+</li>
+'''
+i = s.rindex("</ol>", 0, s.index("</main>"))
+open(A, "w", encoding="utf-8").write(s[:i] + li + s[i:])

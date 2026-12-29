@@ -34,7 +34,8 @@ const lire = f => fs.readFileSync(path.join(RACINE, f), "utf8");
 const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
-const PAGES = ["/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/antibiotiques/", "/lumisigouin/"];
+const VISITES = JSON.parse(fs.readFileSync(path.join(RACINE, "outils/visite/pages.json"), "utf8"));
+const PAGES = [...Object.keys(VISITES).map(k => `/${k}/`), "/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/antibiotiques/", "/lumisigouin/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
@@ -1834,6 +1835,29 @@ async function grossesse(nav) {
   await ctx.close();
 }
 
+/* Guides de visite (outils/visite/pages.json) : sources, cas cliniques et profils au hasard sans navigateur, puis chaque page dans le navigateur. */
+async function visite(nav) {
+  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
+  verifier("Guides de visite : sources, cas cliniques et 6000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 6000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
+  for (const k of Object.keys(VISITES)) {
+    const { ctx, p, erreurs } = await ouvrir(nav, `/${k}/`, { largeur: 390 }), n = VISITES[k].titre, casse = [];
+    const types = await p.locator("#type .pil").count();
+    for (let t = 0; t < Math.max(1, types); t++) {
+      if (types) await p.locator("#type .pil").nth(t).click();
+      for (const q of await p.locator("#groupes [data-normal]:visible").all()) await q.click();
+      const champs = await p.locator("#groupes .v-ch:visible").count();
+      for (let i = 0; i < champs; i++) { const c = p.locator("#groupes .v-ch:visible").nth(i); if (!await c.count()) break; if (await c.locator(".pil").count()) await c.locator(".pil").last().click(); else if (await c.locator("input").count()) { const x = await c.locator("input").all(); await x[0].fill(x.length > 1 ? "146" : "62"); if (x.length > 1) await x[1].fill("84"); } }
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) casse.push("déborde " + t); if (/undefined|NaN|\[object|null/.test(await p.textContent("#sortie") + await p.inputValue("#note"))) casse.push("texte " + t);
+    }
+    const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
+    const note = await p.inputValue("#note");
+    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + lib) && !erreurs.length, [casse, lib, erreurs]);
+    await p.fill("#note", "retouché"); await p.locator("#groupes .pil:visible").first().click(); const garde = await p.inputValue("#note"); await p.click("#note-refaire");
+    verifier(`${n} : une note retouchée à la main n'est pas écrasée, puis se refait sur demande; « Effacer » vide tout`, garde === "retouché" && (await p.inputValue("#note")).length > 10 && await (async () => { await p.click("#profil .effacer"); await p.waitForTimeout(60); return !(await p.locator("#groupes .pil.on").count()) && !(await p.inputValue("#note")).includes("Plan"); })());
+    verifier(`${n} : page non indexée, sources ouvertes dans un nouvel onglet`, lire(`${k}/index.html`).includes('content="noindex, nofollow"') && await p.evaluate(() => [...document.querySelectorAll("#sources a")].length > 1 && [...document.querySelectorAll("#sources a")].every(a => a.target === "_blank" && a.rel === "noopener" && a.href.startsWith("https://"))));
+    await ctx.close();
+  }
+}
 /* Antibiotiques : structure des données (outils/antibiotiques/verifier.cjs), moteur sur des patients types, puis la page. */
 async function antibiotiques(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/antibiotiques/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
@@ -2932,8 +2956,8 @@ function fichiers() {
   verifier("Comparateurs : la section « Méthode et limites » est repliable et repliée d'emblée (avis clinique et liens toujours visibles)",
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode et limites</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
-  verifier("Aide à la décision : dix outils offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH, antibiotiques), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 10 && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
+  verifier("Aide à la décision : dix outils et les guides de visite offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH, antibiotiques), aucun en préparation",
+    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 10 + Object.keys(VISITES).length && Object.keys(VISITES).every(k => lire("guides/aide-decision/index.html").includes(`href="/${k}/"`)) && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
     && lire("guides/aide-decision/index.html").includes('href="/grossesse/"') && lire("guides/aide-decision/index.html").includes('href="/tdah/"') && lire("guides/aide-decision/index.html").includes('href="/antibiotiques/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
   {
@@ -2948,9 +2972,10 @@ function fichiers() {
       info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c)
         // Le TDAH n'a pas de guide maison : son « i » mène aux lignes directrices.
         || (c.includes('href="/tdah/"') && /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+\.pdf" type="application\/pdf">Lignes directrices CADDRA \(PDF\)<\/a><\/p>/.test(c))
-        || (c.includes('href="/antibiotiques/"') && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/www\.inesss\.qc\.ca\/[^"]+\.pdf" type="application\/pdf">/.test(c)) }));
-    verifier("Aide à la décision : cartes courtes (chiffre romain I à X sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 10 && lues.map(l => l.no).join() === "I,II,III,IV,V,VI,VII,VIII,IX,X"
+        || (c.includes('href="/antibiotiques/"') && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/www\.inesss\.qc\.ca\/[^"]+\.pdf" type="application\/pdf">/.test(c))
+        || (Object.keys(VISITES).some(k => c.includes(`href="/${k}/"`)) && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+" type="application\/pdf">/.test(c)) }));
+    verifier("Aide à la décision : cartes courtes (chiffre romain sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
+      lues.length === 10 + Object.keys(VISITES).length && lues.map(l => l.no).join() === ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"].slice(0, lues.length).join()
       && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
       && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }
@@ -3352,7 +3377,7 @@ async function lumisigouin(nav) {
   verifier("Lumisigouin : aucune erreur", !erreurs.length, erreurs); await ctx.close();
 }
 
-const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, sombre };
+const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

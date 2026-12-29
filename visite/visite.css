@@ -1,0 +1,37 @@
+/* Guides de visite : complète /antidepresseurs/choix/choix.css et /antibiotiques/antibiotiques.css. */
+.grp[hidden], .v-ch[hidden] { display: none; }
+.grp legend + *, .v-ch + .v-ch, .champs + .v-ch, .v-ch + .champs { margin-top: 12px; }
+#type { margin: 14px 0 4px; }
+.v-q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--filet); }
+.v-q + .v-q { margin-top: 0 !important; }
+.v-ql { margin: 0; font: 400 .95rem/1.4 var(--sans); }
+.v-q .choix { justify-content: flex-end; }
+.v-q .mini { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 560px) { .v-q { grid-template-columns: minmax(0, 1fr); } .v-q .choix { justify-content: flex-start; } }
+.v-normal { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin: 6px 0 0; }
+.v-normal .mini { margin: 0; }
+.champs .v-ch { margin: 0 !important; }
+.champ .barre { align-self: center; color: var(--discret); font: 400 1.1rem/1 var(--serif); }
+.champ .duo input { width: 74px; }
+.large-l input { width: 100%; }
+.v-txt { width: 100%; }
+.v-ligne { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin: 0 0 8px; }
+.v-ligne select { min-height: 44px; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte); color: var(--encre); font: 400 1rem/1.2 var(--serif); }
+.v-x { padding: 8px 2px; grid-column: -2 / -1; }
+@media (max-width: 480px) { .v-ligne { grid-template-columns: minmax(0, 1fr) auto; } .v-ligne select { grid-column: 1; } .v-ligne select:first-child { grid-column: 1 / -1; } }
+.v-grand { margin: 4px 0 2px; font: 400 1.5rem/1.25 var(--serif); }
+.v-liste { margin: 8px 0 0; padding-left: 18px; font-size: .94rem; line-height: 1.5; }
+.v-liste li { margin: 5px 0; }
+.v-etape { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: start; margin: 0 0 10px; padding: 14px; border: 1px solid var(--filet); border-radius: 14px; background: var(--carte); }
+.v-etape.choisie { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+.v-etape b { font: 400 1.12rem/1.3 var(--serif); }
+.v-etape p { margin: 4px 0; font-size: .9rem; line-height: 1.45; color: var(--encre-2); }
+.v-sous { margin: 2px 0 8px; font-size: .88rem; color: var(--encre-2); }
+.source-l { margin: 8px 0 0; }
+.b-info { font-weight: 400; }
+.b-ok { border-left-color: var(--or); font-weight: 500; }
+.ordo textarea#note { min-height: 180px; }
+#sources { margin: 6px 0 0; padding-left: 18px; }
+#sources li { margin: 6px 0; }
+.v-liens { display: flex; gap: 14px; align-items: baseline; }
+.v-note { font: 500 10px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--or-texte); text-underline-offset: 4px; padding: 8px 0; }
