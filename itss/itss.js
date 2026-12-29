@@ -4,6 +4,7 @@
   "use strict";
   const I = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/", P = "https://publications.msss.gouv.qc.ca/msss/fichiers/", V = "https://www.msss.gouv.qc.ca/professionnels/vaccination/piq-vaccins/";
   const SRC = {
+    ccn: ["Comité consultatif national sur les ITSS", "avr. 2026", "https://doi.org/10.14745/ccdr.v52i04a07"],
     dep: ["MSSS, ITSS à rechercher", "2019", P + "2019/19-308-03W.pdf"], gq: ["MSSS, guide de dépistage", "2019", P + "2019/19-308-13W.pdf"],
     ct: ["INESSS, chlamydia et gonorrhée", "nov. 2026", I + "Outils/Guides_ITSS/Guide_ITSS-Chlamydia_gonorrhoeae.pdf"], syn: ["INESSS, approche syndromique", "déc. 2024", I + "Outils/Guides_ITSS/Guide_ITSS-Syndromes.pdf"],
     alg: ["INESSS, partenaires asymptomatiques", "nov. 2026", I + "Outils/Guides_ITSS/INESSS-Algorithme-traitement-ITSS.pdf"], pmn: ["INESSS, protocole médical", "nov. 2026", I + "Ordonnances_collectives/Chlam-Gono/INESSS_Protocole_national_ITSS.pdf"],
@@ -82,7 +83,7 @@
   const DX = "doxycycline 100 mg PO BID, ", CRO = "Ceftriaxone 500 mg IM, une dose", CFX = "Céfixime 800 mg PO, une dose", AZ2 = "azithromycine 2 g PO, une dose", AZ1 = "Azithromycine 1 g PO, une dose", GEN = "Gentamicine 240 mg IM, une dose (2 injections de 3 ml), et " + AZ2, maj = t => t.charAt(0).toUpperCase() + t.slice(1);
   function analyses(s) {
     const R = {}, add = (l, m) => l.forEach(x => (R[x] = R[x] || []).push(m)), c = s.com, p = s.par, b = s.san, a = s.ant, r = REG[s.reg], hgen = h(s) ? [CT] : [CT, NG], doute = [];
-    if (s.age != null && s.age <= 25) add(h(s) && c.has("nor") ? [CT, NG] : hgen, "25 ans et moins, si sexuellement actif"); if (c.has("nv")) add(hgen, "nouveau partenaire, ou plus d'un à la fois"); if (c.has("an")) add(CINQ, "partenaire anonyme, ou plus de 3 par année"); if (r) add(r, "région d'origine");
+    if (s.age != null && s.age <= 25) add(h(s) && c.has("nor") ? [CT, NG] : hgen, "25 ans et moins, si sexuellement actif"); else if (s.age >= 26 && s.age <= 29) doute.push(["De 26 à 29 ans, sexuellement actif : le comité canadien suggère aussi la chlamydia et la gonorrhée une fois par an.", "ccn"]); if (c.has("nv")) add(hgen, "nouveau partenaire, ou plus d'un à la fois"); if (c.has("an")) add(CINQ, "partenaire anonyme, ou plus de 3 par année"); if (r) add(r, "région d'origine");
     if (c.has("har")) { add(CINQ, "HARSAH"); if (s.vih === "oui") add([HC], "HARSAH vivant avec le VIH"); } if (c.has("tds")) add(CINQ, "travail du sexe, ou client"); if (c.has("inc")) add(SG, "incarcération"); if (c.has("tra")) { add([VI], "personne trans"); doute.push("Personne trans : chlamydia, gonorrhée, syphilis et hépatite B selon les autres facteurs."); }
     if (c.has("ivg")) add([CT, NG], "demande d'IVG"); if (g(s)) { add(CINQ, "grossesse"); doute.push("Grossesse : hépatite C en présence de facteurs de risque. Exposition ou comportements à risque : répéter vers 28 semaines et à l'accouchement."); } if (c.has("inj")) add(SG, "drogue injectée ou inhalée"); if (c.has("cen")) add(SG, "centre de dépendance");
     if (b.has("tat")) add(SG, "exposition à du sang"); if (b.has("pro")) add(SG, "procédure à risque"); if (b.has("t70")) add(SG, "transfusion ou greffe avant 1970"); if (b.has("t85")) add([VI, HC], "transfusion ou greffe avant octobre 1985"); if (b.has("t92")) add([HC], "transfusion ou greffe avant avril 1992"); if (b.has("dia")) add([HB, HC], "hémodialyse");
@@ -237,7 +238,7 @@
     if (dep(s) || exp(s)) {
       const an = analyses(s), R = an.R, L = [], rep = dep(s) ? s.fen === "j14" || s.fen === "s12" : !!s.del && s.del !== "plus", tot = dep(s) ? s.fen === "j14" : s.del === "h72" || s.del === "j14";
       if (an.l.length) res.push({ t: "À rechercher", v: an.l.map(x => NOMA[x]).join(", "), l: an.l.map(x => NOMA[x] + " : " + [...new Set(R[x])].join("; ") + "."), s: "dep" });
-      if (an.doute.length) su.push({ t: "Selon le cas", l: an.doute.map(t => [t, "dep"]) }); if (s.dem === "oui" && !an.l.length) L.push({ k: "dem", l: "Dépistage des infections demandées", d: "Recommandé même sans facteur dévoilé.", s: "dep#2" });
+      if (an.doute.length) su.push({ t: "Selon le cas", l: an.doute.map(t => Array.isArray(t) ? t : [t, "dep"]) }); if (s.dem === "oui" && !an.l.length) L.push({ k: "dem", l: "Dépistage des infections demandées", d: "Recommandé même sans facteur dévoilé.", s: "dep#2" });
       if (R.ct || R.ng) {
         const both = R.ct && R.ng, lib = both ? "chlamydia et gonorrhée" : R.ct ? "chlamydia" : "gonorrhée", part = exp(s) && (s.expo.has("ct") || s.expo.has("ng") || s.expo.has("lgv") || s.expo.has("syd")), S0 = !s.sit.size, har = s.com.has("har");
         if (S0 || s.sit.has("gen")) L.push({ k: "agen", l: "TAAN " + (f(s) ? "vaginal" : h(s) ? "urinaire" : "génital") + " : " + lib, d: f(s) ? "Vaginal d'abord; sinon endocervical, puis urinaire." : null, s: "gq#81" });
