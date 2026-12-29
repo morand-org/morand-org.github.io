@@ -29,7 +29,7 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, i) => { const de
   ["non maîtrisé, CSI faible", su({ cj: "1", tx: [m("bud", 0), m("salb")] }), "Palier 2", "Palier 3 : ", "Essayer une autre option du même palier"],
   ["non maîtrisé, traitement récent", su({ cj: "1", dte: "non", tx: [m("bud", 0)] }), "Poursuivre, puis réévaluer après 3 mois", "!Palier 3 :"],
   ["non maîtrisé, CSI faible + BALA", su({ cn: "1", tx: [m("flsd", 0)] }), "Palier 4 : ", "250/50 mcg, 1 inhalation BID", "125/25 mcg, 2 inhalations BID", "2 inhalations BID et 1 inhalation au besoin"],
-  ["non maîtrisé au palier 4", su({ ca: "1", tx: [m("budf", 2)] }), "palier 4", "AMLA à ajouter", "médecine spécialisée", "!Palier 5 : option"],
+  ["non maîtrisé au palier 4", su({ ca: "1", tx: [m("budf", 2)] }), "palier 4", "AMLA à ajouter", "le format 160/14,4/5 mcg est autorisé", "médecine spécialisée", "!Palier 5 : option"],
   ["CSI haute dose maîtrisé", su({ dur: "l", tx: [m("flsd", 2)] }), "Palier 5", "asthme traité au palier 5", "!malgré un traitement"],
   ["BALA seul", su({ tx: [m("salm")] }), "BALA sans CSI"],
   ["BACA seul, adulte", su({ cj: "1", tx: [m("salb")] }), "BACA sans CSI : à éviter dès 12 ans", "Palier 2 : "],

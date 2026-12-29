@@ -42,4 +42,8 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["HbA1c trop basse sous gliclazide", { type: "suivi", hba: 6.2, age: 82, cprof: S("frag"), tx: [m("glic", "80 mg BID")] }, "HbA1c et RV dans 3 mois", "!Cible atteinte et traitement stable"],
   ["détémir : plus vendue", { type: "suivi", age: 60, tx: [m("det", null)] }, "plus vendue au Canada"],
   ["orforglipron et contraceptif oral", { type: "suivi", age: 32, hba: 7.9, co: S("cor"), tx: [m("orfo", "3 mg DIE")] }, "méthode barrière 30 jours", "6 mg DIE"],
+  ["MCV : tirzépatide indiqué depuis novembre 2026, après les autres", { type: "ajust", hba: 8, atcd: S("mcv"), tx: [m("met", "1000 mg BID")] }, "Protection cardiaque et rénale à ajouter > Tirzépatide 2,5 mg SC par semaine", "indiqué au Canada depuis novembre 2026", "viser 15 mg par semaine"],
+  ["sans MCV : pas d'indication cardiovasculaire du tirzépatide", { type: "ajust", hba: 8, tx: [m("met", "1000 mg BID")] }, "!indiqué au Canada depuis novembre 2026"],
+  ["rétinopathie : tirzépatide et orforglipron", { type: "ajust", hba: 8, atcd: S("ret"), tx: [m("met", "1000 mg BID")] }, "Rétinopathie ou œdème maculaire : surveiller de près la progression.", "Rétinopathie : surveiller la progression; non étudié"],
+  ["tirzépatide à ajouter au gliclazide et à l'insuline", { type: "ajust", hba: 7.8, prio: S("pds"), tx: [m("glic", "80 mg BID"), m("g100", null)] }, "la sulfonylurée était réduite d'au moins 50 %", "la basale réduite d'au moins 20 %"],
 ]; };
