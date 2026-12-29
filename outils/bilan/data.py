@@ -318,6 +318,10 @@ MALADIES = {"db2": "Diabète de type 2", "hta": "Hypertension artérielle", "dys
             "hypothyro": "Hypothyroïdie", "irc": "Insuffisance rénale chronique"}
 
 
+FRACTURE_TX = ("Fracture de fragilisation antérieure : Ostéoporose Canada (2023) recommande un traitement après une fracture de la hanche "
+               "ou d'une vertèbre, ou après 2 fractures ou plus, chez les 50 ans et plus.")
+
+
 def R(id, groupe, theme, titre, freq, texte, src, si, pop, statut="faire", **kw):
     r = {"id": id, "groupe": groupe, "theme": theme, "titre": titre, "freq": freq, "texte": texte, "src": src, "si": si,
          "pop": pop, "statut": statut}
@@ -452,15 +456,17 @@ REGLES = [
       "moyen, ≥ 20 % élevé. Si le risque le justifie (p. ex. ≥ 10 %) et que la personne envisage un médicament : "
       "ostéodensitométrie du col fémoral (pas si la dernière date de moins de 3 ans), puis FRAX avec DMO. Sans médicament : "
       "refaire le FRAX dans 3 ans (risque ≥ 10 %) ou 5 ans (< 10 %). Calcium et vitamine D surtout par l'alimentation : les "
-      "suppléments seuls ne préviennent pas les fractures.", ["gbppc_fract"],
+      "suppléments seuls ne préviennent pas les fractures.", ["gbppc_fract", "ostcan2023"],
       {"sexe": "F", "age": [65, 90], "aucun": ["osteo"]}, "Femmes de 65 à 90 ans sans ostéoporose connue ni traitement",
       dp=True, prevoir="Risque de fracture (FRAX)",
-      ajouts=[({"tous": ["fam_hanche"]}, "Fracture de la hanche chez un parent : facteur inclus dans le FRAX.")]),
+      ajouts=[({"tous": ["fam_hanche"]}, "Fracture de la hanche chez un parent : facteur inclus dans le FRAX."),
+              ({"tous": ["fracture"]}, FRACTURE_TX)]),
     R("frax_h", "depistage", "Fractures de fragilisation", "Risque de fracture : selon le jugement clinique", "à discuter",
       "Preuves très faibles chez l'homme de 70 ans et plus : le GÉCSSP recommande de ne pas dépister, le protocole médical "
-      "national de l'INESSS de dépister. Si l'on dépiste : FRAX sans DMO d'abord, comme chez la femme.", ["gbppc_fract"],
+      "national de l'INESSS de dépister. Si l'on dépiste : FRAX sans DMO d'abord, comme chez la femme.", ["gbppc_fract", "ostcan2023"],
       {"sexe": "H", "age": [70, None], "aucun": ["osteo"]}, "Hommes de 70 ans et plus",
-      ajouts=[({"tous": ["fam_hanche"]}, "Fracture de la hanche chez un parent : facteur inclus dans le FRAX.")]),
+      ajouts=[({"tous": ["fam_hanche"]}, "Fracture de la hanche chez un parent : facteur inclus dans le FRAX."),
+              ({"tous": ["fracture"]}, FRACTURE_TX)]),
     R("frax_fracture", "depistage", "Fractures de fragilisation", "Fracture de fragilisation : évaluer le risque maintenant",
       "maintenant",
       "Une fracture récente (moins de 2 ans) n'est pas captée par les âges cibles : évaluer le risque (FRAX, ostéodensitométrie) "

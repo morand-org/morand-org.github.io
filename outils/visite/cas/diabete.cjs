@@ -35,4 +35,9 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["acidocétose antérieure sous empagliflozine", { type: "ajust", hba: 7.8, autr: S("acd"), tx: [m("empa", "10 mg DIE")] }, "facteur de risque d'acidocétose"],
   ["potassium 6,1", { type: "suivi", hba: 7.9, kk: 6.1, tx: [m("met", "1000 mg BID")] }, "Transfert à l'urgence", "!Augmenter une dose", "!Insuline dégludec"],
   ["œdème sous pioglitazone", { type: "ajust", hba: 8, eff: S("oed"), tx: [m("pio", "30 mg DIE")] }, "Cesser la pioglitazone", "!45 mg DIE"],
+  ["grossesse planifiée sous sitagliptine", { type: "ajust", hba: 7.8, age: 33, gros: "proj", tx: [m("met", "1000 mg BID"), m("sita", "100 mg DIE")] }, "Multivitamine avec 1 mg d'acide folique", "Passer à l'insuline avant la conception", "Cesser la statine; IECA et ARA à revoir"],
+  ["grossesse planifiée sous metformine seule", { type: "suivi", hba: 6.6, age: 33, gros: "proj", tx: [m("met", "1000 mg BID")] }, "Metformine et glyburide : possibles jusqu'à la conception", "!Passer à l'insuline avant"],
+  ["sans projet de grossesse", { type: "suivi", hba: 6.6, age: 33, gros: "non", tx: [m("met", "1000 mg BID")] }, "!acide folique"],
+  ["prédiabète", { type: "diag", age: 48, gaj: 6.5, hbd: 6.3 }, "Prédiabète", "Metformine à envisager", "Glycémie à jeun ou HbA1c dans 6 à 12 mois"],
+  ["HbA1c trop basse sous gliclazide", { type: "suivi", hba: 6.2, age: 82, cprof: S("frag"), tx: [m("glic", "80 mg BID")] }, "HbA1c et RV dans 3 mois", "!Cible atteinte et traitement stable"],
 ]; };

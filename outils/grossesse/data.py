@@ -595,7 +595,8 @@ ITEMS = [
     I("moment_acc", "ref", TOUT, 32, FIN, "Moment de l'accouchement : à fixer avec l'obstétrique",
       "moment de l'accouchement discuté",
       "La règle de 41 sem ne s'applique pas. Jumeaux : le moment dépend de la chorionicité; sans complication, l'induction est indiquée dès "
-      "38 sem. Diabète de type 1 ou 2 : moment individualisé, surveillance fœtale dès 30 à 32 sem, chaque semaine dès 34 à 36 sem.",
+      "38 sem. Diabète de type 1 ou 2 sans complication : induction à envisager entre 38 et 39 sem; surveillance fœtale dès 30 à 32 sem, "
+      "chaque semaine dès 34 à 36 sem.",
       ["aspc_ch3", "dc2018"], si=C(un=["multiple", "db_pre"])),
     I("induction", "ref", TOUT, 39, S(40, 6), "Discuter de l'induction à 41 sem",
       "induction 41 sem discutée",
