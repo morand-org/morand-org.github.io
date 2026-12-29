@@ -2,8 +2,8 @@
    Rien n'est envoyé : la caméra ne sert qu'à commander la lampe, et les choix restent dans ce navigateur (clés « lumisigouin. »). */
 (() => {
   "use strict";
-  const PISTES = window.LUMISIGOUIN, NUIT = 3;
-  const RUBRIQUES = [["Explorer", "Grands voyages, lumière intense"], ["Se détendre", "Rythme lent, lumière douce"], ["Prendre de l'élan", "Rythmes organiques qui portent"], ["Dormir", "Binaural posé, sans aucune lumière"]];
+  const PISTES = window.LUMISIGOUIN, NUIT = 4;
+  const RUBRIQUES = [["Explorer", "Grands voyages, lumière intense"], ["Se détendre", "Rythme lent, lumière douce"], ["Prendre de l'élan", "Rythmes organiques qui portent"], ["Beats", "Grosse basse, groove et binaural"], ["Dormir", "Binaural posé, sans aucune lumière"]];
   const AIDE = {
     lampe: "Lampe vers tes paupières fermées, à 30 cm ou plus. Casque conseillé.",
     ecran: "Luminosité au maximum, pièce sombre, écran face à tes paupières fermées. Casque conseillé.",

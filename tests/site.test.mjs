@@ -3357,7 +3357,7 @@ async function lumisigouin(nav) {
   const { ctx, p, erreurs } = await ouvrir(nav, "/lumisigouin/", { largeur: 390, hauteur: 700 });
   const g = await p.evaluate(() => ({ cartes: document.querySelectorAll("[data-piste]").length, rangees: document.querySelectorAll(".rangee").length, apk: document.querySelector(".telecharger").getAttribute("href"),
     hz: LUMISIGOUIN.filter(t => t.flashs).flatMap(t => t.flashs.filter(Boolean).map(n => n * t.bpm / 60)) }));
-  verifier("Lumisigouin : 16 pistes, 4 rubriques", g.cartes === 16 && g.rangees === 4, g);
+  verifier("Lumisigouin : 21 pistes, 5 rubriques", g.cartes === 21 && g.rangees === 5, g);
   verifier("Lumisigouin : de 8 à 14 flashs par seconde, jamais plus", Math.min(...g.hz) >= 7.8 && Math.max(...g.hz) <= 14, [Math.min(...g.hz), Math.max(...g.hz)]);
   verifier("Lumisigouin : l'app se télécharge depuis l'historique du dépôt ; aucun APK dans le site (publication trop longue)", /^https:\/\/github\.com\/morand-org\/morand-org\.github\.io\/raw\/[0-9a-f]{40}\/lumisigouin\/Lumisigouin-[\d.]+\.apk$/.test(g.apk)
     && !fs.readdirSync(path.join(RACINE, "lumisigouin"), { recursive: true }).some(f => f.endsWith(".apk")), g.apk);
