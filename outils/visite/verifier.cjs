@@ -1,0 +1,41 @@
+/* Vérifie chaque guide de visite sans navigateur : sources connues, clés uniques, aucun texte vide ou « undefined », et des milliers de profils tirés
+   au hasard (toujours les mêmes) sans erreur.   node outils/visite/verifier.cjs [guide]  — cas cliniques attendus : outils/visite/cas/<guide>.cjs */
+const fs = require("fs"), path = require("path"), R = path.join(__dirname, "../..");
+const P = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "pages.json"), "utf8"))).filter(k => !process.argv[2] || k === process.argv[2]);
+let echecs = 0; const err = (g, m) => { if (echecs++ < 40) console.log("ÉCHEC", g, m); };
+const vide = (C, type) => { const s = { type: type || (C.types ? C.types[0][0] : "") }; C.groupes.forEach(g => g.ch.forEach(c => { s[c.k] = c.t === "multi" ? new Set() : c.t === "meds" ? [] : c.t === "nb" ? null : ""; if (c.t === "ta") { s[c.k + "s"] = null; s[c.k + "d"] = null; } })); return s; };
+exports.vide = vide;
+for (const g of P) {
+  const C = require(path.join(R, g, g + ".js")), src = new Set(Object.keys(C.src)); let g0 = 7; const h = () => (g0 = (g0 * 16807) % 2147483647) / 2147483647, de = l => l[Math.floor(h() * l.length)];
+  const vu = new Set(), utile = new Set();
+  const okS = (s, ou) => (Array.isArray(s) ? s : [s]).filter(Boolean).forEach(x => { const [k, n] = String(x).split("#"); if (!src.has(k)) err(g, "source inconnue « " + x + " » : " + ou); utile.add(k); if (n && !/^\d+$/.test(n)) err(g, "page " + x); });
+  const okT = (t, ou) => { if (t == null || t === "") return; if (/undefined|NaN|\[object|null|—|  /.test(t)) err(g, "texte « " + t + " » : " + ou); };
+  const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
+  let conduites = 0, sansSource = new Set();
+  for (let i = 0; i < 6000; i++) {
+    const s = vide(C, C.types ? de(C.types)[0] : ""), dens = h();
+    const m = (x, s) => (!x.types || x.types.split(" ").includes(s.type)) && (!x.si || !!x.si(s));
+    C.groupes.forEach(gr => { if (!m(gr, s)) return; gr.ch.forEach(c => { if (!m(c, s) || h() > dens) return; const os = c.o && c.o.filter(o => !o[3] || o[3](s));
+      if (c.t === "nb") { const [a, b] = c.b || (/(age)/.test(c.k) ? [18, 95] : [1, 150]); s[c.k] = Math.round((a + h() * (b - a)) * 10) / 10; } else if (c.t === "ta") { s[c.k + "s"] = 90 + Math.floor(h() * 120); s[c.k + "d"] = 50 + Math.floor(h() * 70); }
+      else if (c.t === "multi") os.forEach(o => { if (!(c.seul || []).includes(o[0]) && h() < .18) s[c.k].add(o[0]); }); else if (c.t === "meds") for (let j = 0; j < 1 + Math.floor(h() * 3); j++) { const d = de(c.liste); s[c.k].push({ v: d.v, d: d.d && d.d.length && h() < .9 ? de(d.d) : "", r: c.motifs ? de(c.motifs)[0] : "", def: d }); }
+      else if (c.t !== "txt" && os.length) s[c.k] = de(os)[0]; }); });
+    let r; try { r = C.calc(s, { nb: x => String(Math.round(x * 100) / 100).replace(".", ",") }) || {}; } catch (e) { err(g, e.stack.split("\n").slice(0, 3).join(" ")); continue; }
+    (r.alertes || []).forEach(a => { okT(a.t, "alerte"); okS(a.s, a.t); if (!a.t) err(g, "alerte vide"); if (!a.s && a.n !== "info") sansSource.add(a.t); });
+    (r.resume || []).forEach(x => { okT(x.v, x.t); okT(x.d, x.t); okS(x.s, x.t); });
+    const cles = new Set(); const cle = k => { if (cles.has(k)) err(g, "clé en double « " + k + " »"); cles.add(k); };
+    (r.etapes || []).forEach(e => { okT(e.d, e.t); okS(e.s, e.t); (e.choix || []).forEach(c => { conduites++; cle(c.k); okT(c.l, c.k); okT(c.d, c.l); okT(c.note, c.l); okS(c.s, c.l); vu.add(c.l); if (!c.s && !e.s) sansSource.add(c.l); }); });
+    (r.options || []).forEach(o => { okT(o.d, o.t); o.cartes.forEach(c => { conduites++; okT(c.t, "carte"); if (!Array.isArray(c.doses)) err(g, "doses de " + c.t); c.doses.forEach(d => { okT(d, c.t); cle(c.k + "|" + d); }); (c.l || []).forEach(x => okT(x[0] + x[1], c.t)); (c.m || []).forEach(x => { okT(x.t, c.t); okS(x.s, x.t); }); okS(c.s, c.t); if (!c.s) sansSource.add(c.t); vu.add(c.t); }); });
+    (r.ecartes || []).forEach(e => { okT(e.t, "écarté"); e.m.forEach(x => { okT(x.t, e.t); okS(x.s, x.t); }); });
+    (r.suivi || []).forEach(x => x.l.forEach(i => { okT(Array.isArray(i) ? i[0] : i, x.t); if (Array.isArray(i)) okS(i[1], i[0]); else sansSource.add(i); }));
+    try { const n = C.note ? C.note(s, r, {}) : {}; (n.impression || []).concat(n.plan || []).forEach(t => okT(t, "note")); } catch (e) { err(g, "note : " + e.stack.split("\n").slice(0, 3).join(" ")); }
+  }
+  if (sansSource.size) err(g, "sans source : " + [...sansSource].slice(0, 12).join(" | "));
+  const f = path.join(__dirname, "cas", g + ".cjs"); let n = 0;
+  if (fs.existsSync(f)) for (const [nom, x, ...att] of require(f)(C)) {
+    const s = Object.assign(vide(C, x.type), x), r = C.calc(s, { nb: x => String(Math.round(x * 100) / 100).replace(".", ",") }), t = [...(r.alertes || []).map(a => a.t), ...(r.resume || []).map(a => a.t + " : " + (a.v || "") + " " + (a.d || "")), ...(r.etapes || []).flatMap(e => [e.t + " : " + (e.d || "")].concat((e.choix || []).map(c => c.l + " : " + (c.d || "")))), ...(r.options || []).flatMap(o => [o.t].concat(o.cartes.map(c => o.t + " > " + c.t + " " + c.doses.join("|") + " " + (c.m || []).map(m => m.t).join(" ")))), ...(r.ecartes || []).map(e => "Écarté " + e.t + " : " + e.m.map(m => m.t).join(" ")), ...(r.suivi || []).flatMap(x => x.l.map(i => x.t + " : " + (Array.isArray(i) ? i[0] : i))), ...(C.note(s, r, {}).impression || [])].join("\n");
+    att.forEach(a => { n++; const non = a[0] === "!", v = non ? a.slice(1) : a; if (t.includes(v) === non) err(g, "cas « " + nom + " » : " + (non ? "ne devrait pas contenir" : "devrait contenir") + " « " + v + " »"); });
+  }
+  const inutile = [...src].filter(k => !utile.has(k)); if (inutile.length) console.log(g, "sources jamais citées :", inutile.join(", "));
+  console.log(g + " : 6000 profils, " + vu.size + " conduites distinctes, " + n + " attentes cliniques");
+}
+if (require.main === module) { console.log(echecs ? echecs + " échec(s)" : "Aucune erreur"); process.exit(echecs ? 1 : 0); }
