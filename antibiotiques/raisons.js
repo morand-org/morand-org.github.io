@@ -390,13 +390,14 @@
       if (p.g || p.al) return { s: "itss-tv", g: [G("Grossesse ou allaitement", [m7], ORDRE)] };
       return { s: "itss-tv", g: p.v === "ure" ? [G("Traitement", [m7, m2], EGAL)] : [G("1er choix", [m7], ORDRE), G("2e choix", [m2], mix(ORDRE, SEC))], fin: ["Traiter le partenaire le plus récent et les partenaires réguliers.", "Le gel vaginal n'est pas recommandé.", "Allergie : désensibilisation ou avis d'un collègue expérimenté."] };
     } });
-  R({ id: "vb", g: "ITSS et gynéco", n: "Vaginose bactérienne", s: ["pmn-vag"], mots: "vaginose vb gardnerella pertes vaginales",
+  R({ id: "vb", g: "ITSS et gynéco", n: "Vaginose bactérienne", s: ["pmn-vag", "cdc-vb"], mots: "vaginose vb gardnerella pertes vaginales",
     f(p) {
       const x = itss(p); if (x) return x;
       const cl = O("clindav", T("1 applicateur (5 g) intravaginal HS"), { d: "7 jours", n: "Médicament d'exception (RPAM)." }), mg = O("metrov", T("1 applicateur (5 g) intravaginal HS"), { d: "5 jours", n: "Médicament d'exception (RPAM)." }), po = O("metro", A(500, "BID", 7), { n: "2 g en dose unique possible si l'adhésion est à risque." });
       const b = [p.g ? att("Grossesse : traiter même sans symptômes. Éviter le métronidazole au 1er trimestre.") : info("Traiter si la personne a des symptômes.")];
       if (p.al) b.push(att("Allaitement : privilégier la voie intravaginale."));
-      return { b, s: "pmn-vag", g: [G("Options", p.g === "t1" ? [cl] : [cl, mg, po], EGAL)] };
+      const t1 = p.g === "t1"; if (t1) b.push(info("Selon le CDC, le métronidazole pose un faible risque pendant la grossesse."));
+      return { b, s: "pmn-vag", g: [G("Options", t1 ? [cl] : [cl, mg, po], EGAL), t1 && G("Si la crème est introuvable (hors INESSS)", [O("clinda", A(300, "BID", 7), { n: "Schéma du CDC, 2021." })], SEC)].filter(Boolean) };
     } });
 
   /* ================================================================= Digestif */

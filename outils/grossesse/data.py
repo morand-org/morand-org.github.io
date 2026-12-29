@@ -100,6 +100,11 @@ SOURCES = {
                 "Magee LA et al. Guideline No. 426: Hypertensive Disorders of Pregnancy: Diagnosis, Prediction, Prevention, and "
                 "Management. J Obstet Gynaecol Can 2022;44(5):547-571.",
                 "https://doi.org/10.1016/j.jogc.2022.03.002"),
+    "hc2020": ("Hypertension Canada (2020)",
+               "Rabi DM, McBrien KA, Sapir-Pichhadze R, et al. Hypertension Canada's 2020 Comprehensive Guidelines for the Prevention, "
+               "Diagnosis, Risk Assessment, and Treatment of Hypertension in Adults and Children. Can J Cardiol 2020;36(5):596-624 "
+               "(grossesse : p. 619-621).",
+               "https://doi.org/10.1016/j.cjca.2020.02.086"),
     "tfp349": ("CMFC, Outils pour la pratique no 349 (2023)",
                "Collège des médecins de famille du Canada. Outils pour la pratique no 349 : Un comprimé d'AAS par jour quand la "
                "grossesse est en cours? 2 octobre 2023.",
@@ -472,6 +477,12 @@ ITEMS = [
       "IECA et ARA : à cesser dès que la grossesse est connue (atteinte rénale et retard de croissance du fœtus). Statines et fibrates : non "
       "recommandés en grossesse. Diabète de type 2 : metformine ou glyburide poursuivi jusqu'au début de l'insuline.",
       ["dc2018"], si=C(un=["hta_chr", "db_pre", "nephro_ai"])),
+    I("hta_tx", "rx", TOUT, 0, FIN, "HTA chronique : traiter si TA ≥ 140/90, viser une diastolique de 85",
+      "traitement de l'HTA revu",
+      "Une seule molécule d'abord : labétalol, méthyldopa, nifédipine à longue action, ou un autre bêta-bloquant, soit acébutolol, "
+      "métoprolol, pindolol ou propranolol. Cible non atteinte : ajouter une autre classe; en 2e ligne, clonidine, hydralazine ou "
+      "diurétique thiazidique. IECA et ARA contre-indiqués.",
+      ["hc2020"], si=C(un=["hta_chr"])),
     I("tabac_tx", "rx", TOUT, 0, FIN, "Tabac ou vapotage : counseling, TRN à courte action",
       "counseling tabac",
       "Conseiller l'arrêt à tout trimestre; accompagnement d'abord, gratuit (Québec sans tabac), 4 rencontres ou plus. S'il ne suffit "
@@ -869,7 +880,8 @@ EXAMEN = {
                                            "les 48 h (bilan de base, AAS si 12 à 16 sem).", src=["pm107", "sogc426"]),
     "ta_pp": dict(niveau="jour", texte="TA ≥ 140/90 en post-partum : recontrôler. La prééclampsie peut survenir jusqu'à 6 sem "
                                         "après l'accouchement : céphalée, troubles visuels ou douleur épigastrique → évaluation le "
-                                        "jour même; sinon traiter l'HTA et la suivre.", src=["sogc426", "pm107"]),
+                                        "jour même; sinon traiter l'HTA et la suivre. Allaitement : labétalol, méthyldopa, nifédipine à longue "
+                                        "action, énalapril ou captopril.", src=["sogc426", "pm107", "hc2020"]),
     "bcf": dict(niveau="urgence", texte="Cœur fœtal hors de 110 à 160/min, ou absent après 12 sem : évaluation immédiate "
                                         "(échographie, unité des naissances selon l'âge gestationnel). Avant 12 sem, un Doppler "
                                         "négatif est fréquent : échographie.", src=["pm107"]),

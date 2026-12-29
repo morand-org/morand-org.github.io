@@ -187,7 +187,8 @@
       }
 
       /* durée */
-      const persiste = haut || nf > 0;
+      const persiste = haut || nf > 0, stopClr = !pause && (reins && (cl.has("bpo") || cl.has("bpi")) || lim && cl.has("bpi"));
+      const arreter = (nom, d, src) => et.unshift({ t: "Médicament à cesser", choix: [{ k: "ces", l: "Cesser " + nom, d, note: "Cesser " + nom, s: src }] });
       if (pause) {
         if (neuf || (s.dar != null && s.dar >= 3)) { et.push({ t: "Fenêtre thérapeutique à réévaluer", choix: [{ k: "dmo", l: "DMO et risque de fracture", d: neuf ? "Nouvelle fracture : réévaluer sans attendre." : "3 ans après l'arrêt.", s: ["al2", "oc"] }] }); }
         else if (s.dar != null) et.push({ t: "Fenêtre thérapeutique en cours", choix: [{ k: "dmp", l: "DMO et risque de fracture 3 ans après l'arrêt", d: "Plus tôt si fracture de la hanche antérieure, risque élevé, cause secondaire ou nouveau facteur de risque.", s: ["al2", "oc"] }] });
@@ -198,11 +199,12 @@
           if (dur < 3) c.push({ k: "pou", l: "Poursuivre le bisphosphonate", d: persiste ? "Viser 6 ans : fracture ou facteur de risque présent." : "Durée initiale de 3 à 6 ans.", s: ["al2", "oc"], x: "dur" });
           else if (dur < 6 && persiste) c.push({ k: "pou", l: "Poursuivre jusqu'à 6 ans", d: "Fracture de la hanche, vertébrale ou multiple, ou facteur de risque présent.", note: "Poursuivre le bisphosphonate jusqu'à 6 ans", s: ["al2", "oc"], x: "dur" });
           else { c.push({ k: "fen", l: "Fenêtre thérapeutique", d: "Cesser le bisphosphonate. DMO et risque de fracture 3 ans après l'arrêt.", note: "Fenêtre thérapeutique du bisphosphonate; DMO et réévaluation du risque dans 3 ans", s: ["al2", "oc"], x: "dur" }); if (dur < 6) c.push({ k: "pou", l: "Poursuivre jusqu'à 6 ans", d: "La durée initiale va de 3 à 6 ans.", note: "Poursuivre le bisphosphonate jusqu'à 6 ans", s: "oc", x: "dur" }); else if (persiste) c.push({ k: "avd", l: "Prolonger ou changer, avec un avis au besoin", d: "Si le risque de fracture demeure préoccupant après 6 ans.", note: "Avis en ostéoporose : prolonger ou changer le traitement", s: ["al2", "oc"], x: "dur" }); }
+          if (stopClr) c.forEach(x => { if (x.k === "pou") { x.l = "Continuer à traiter, avec un autre médicament"; x.d += " Le médicament actuel est contre-indiqué."; x.note = "Poursuivre le traitement de l'ostéoporose avec un autre médicament"; } });
           et.push({ t: "Durée du traitement", choix: c });
           if (dur >= 3 && s.vdm == null && ts == null) et.push({ t: "DMO de contrôle", choix: [{ k: "dmo", l: "DMO", d: "3 ans après le début du traitement.", s: ["al1", "oc"] }] });
         }
-        if (cl.has("bpi")) et.push({ t: "Avant la prochaine perfusion", choix: [{ k: "clz", l: "Clairance de la créatinine et calcium", d: "Avant chaque dose. Contre-indiqué sous 35 ml/min.", s: ["zol#6", "zol#5", "pab#10"] }] });
-        if (reins || (lim && cl.has("bpi"))) { ajoute("stop", "Clairance sous " + (reins ? "30" : "35") + " ml/min : bisphosphonate contre-indiqué.", "oc"); change = true; }
+        if (cl.has("bpi") && !stopClr) et.push({ t: "Avant la prochaine perfusion", choix: [{ k: "clz", l: "Clairance de la créatinine et calcium", d: "Avant chaque dose. Contre-indiqué sous 35 ml/min.", s: ["zol#6", "zol#5", "pab#10"] }] });
+        if (stopClr) { const quoi = reins ? "le bisphosphonate" : "l'acide zolédronique"; ajoute("stop", "Clairance sous " + (reins ? "30" : "35") + " ml/min : " + quoi.replace(/^le /, "").replace(/^l'/, "") + " contre-indiqué.", "oc"); arreter(quoi, "Clairance sous " + (reins ? "30" : "35") + " ml/min. Choisir une option ci-dessous si le traitement reste indiqué.", "oc"); change = true; }
         if (gi) change = true;
         if (change) { const saut = tx.find(m => /^bp/.test(m.def.c)).v; if (gi && !has("ci", "int")) s = Object.assign({}, s, { ci: new Set([...(s.ci || []), "int"]) }); options(saut, "Autre bisphosphonate"); }
       }
@@ -216,7 +218,7 @@
           et.push({ t: "Dénosumab", choix: c }); if (reins) ajoute("att", "Clairance sous 30 ml/min : hypocalcémie grave possible. Suivi avec un néphrologue ou un spécialiste des os.", ["pab#12", "den#9"]); if (change) options("den", "Bisphosphonate"); }
       }
       [["ter", 2, "Tériparatide : 24 mois au maximum"], ["rom", 1, "Romosozumab : 12 mois au maximum"]].forEach(([k, d, t]) => { if (!cl.has(k)) return; const f = dur != null && dur >= d; et.push({ t, choix: [{ k: "ant", l: "Antirésorptif dès la fin du traitement", d: "Pour conserver les gains de densité osseuse.", note: "Antirésorptif dès la fin du traitement anabolisant", s: ["al2", "oc"] }] }); if (f) options(k, "Relais : bisphosphonate"); });
-      if (cl.has("ral")) { const q = ["tev", "avc", "inf", "mcv"].filter(k => has("ci", k)); if (q.length) ajoute("stop", "Raloxifène contre-indiqué : thromboembolie, AVC ou maladie cardiovasculaire.", "oc"); if (q.length || change) options("ral", "Bisphosphonate"); }
+      if (cl.has("ral")) { const q = ["tev", "avc", "inf", "mcv"].filter(k => has("ci", k)); if (q.length) ajoute("stop", "Raloxifène contre-indiqué : thromboembolie, AVC ou maladie cardiovasculaire.", "oc"), arreter("le raloxifène", "Choisir une option ci-dessous si le traitement reste indiqué.", "oc"); if (q.length || change) options("ral", "Bisphosphonate"); }
       if (cl.has("hth")) { const q = ["tev", "avc", "inf", "mcv", "sei", "hep", "sai"].filter(k => has("ci", k)); if (q.length) { ajoute("stop", "Contre-indication cochée à l'hormonothérapie.", "oc"); options("hth", "Bisphosphonate"); } else et.push({ t: "Hormonothérapie", choix: [{ k: "hsu", l: "Suivi annuel de l'hormonothérapie", d: "Dose, durée et arrêt : guide Ménopause.", s: "oc" }] }); }
       mesures(); expliquer();
       const f = []; if (!pause && s.arr !== "oui" && (cl.has("den") ? s.ndo == null || s.ndo <= 6 : dur == null || dur < 3) && !cl.has("ter") && !cl.has("rom")) f.push({ k: "dm3", l: "DMO 3 ans après le début du traitement", d: "Plus tôt si cause secondaire, nouvelle fracture ou nouveau facteur de risque.", s: ["al1", "oc"] }); if (f.length) et.push({ t: "Prochaine DMO", fin: 1, choix: f });

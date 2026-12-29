@@ -5,6 +5,7 @@
   const D = "https://www.diabetes.ca/for-professionals/full-guidelines/chapter-", dc = (n, t, a) => ["Diabète Canada, " + t, a || "2018", D + n];
   const SRC = {
     dc24: dc("13-2024-update", "traitement du type 2", "2024"),
+    bdd: ["Santé Canada, base de données", "juill. 2026", "https://health-products.canada.ca/dpd-bdpp/info?lang=fra&code=75736"],
     pmn: ["INESSS, protocole 628004", "août 2024", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Ordonnances_collectives/Diabete/INESSS_Protocole-ajustement-antidiabetiques.pdf"],
     mou: ["Monographie de Mounjaro", "juin 2026", "https://pdf.hres.ca/dpd_pm/00085122.PDF"],
     noian: ["Santé Canada, sémaglutide et vision", "novembre 2026", "https://pmps.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR1795630406073"],
@@ -147,6 +148,7 @@
     if (irc && !a.has("irc") && ((f != null && f < 60) || (s.rac != null && s.rac >= 2)) && !(s.rac != null && s.rac >= 20)) ajoute("info", "Maladie rénale à confirmer : anomalie à au moins 2 mesures sur 3 en 3 mois.", "rein");
     if (s.faux === "oui") ajoute("info", "HbA1c peu fiable ici : se fier aux glycémies.", ["pmn#24", "dx"]);
     if (co.has("cort")) ajoute("info", "Corticostéroïde : hausse de la glycémie.", "pmn#24"); if (co.has("bb") && (ins || secr)) ajoute("info", "Bêta-bloquant : les signes d'hypoglycémie peuvent être masqués.", "pmn#17");
+    if (tx.some(m => m.v === "det")) ajoute("att", "Insuline détémir : plus vendue au Canada. Prévoir une autre insuline basale.", "bdd");
     if (tx.some(m => m.v === "semapo") && co.has("lev")) ajoute("info", "Sémaglutide PO et lévothyroxine : surveiller la TSH.", ["pmn#3", "pmn#11"]);
 
     /* --- diagnostic */
@@ -198,7 +200,7 @@
       const l = []; if (d.dt.length > 1) l.push(["Maximum", r.txt || (d.v === "met" ? "2550 mg par jour; cible habituelle de 2000 mg" : d.dt[d.dt.length - 1][0])]); if (d.pal && d.dt.length > 1 && !(r.mx != null && d.dt.find(y => y[0] === doses[0])[1] >= r.mx)) l.push(["Palier", d.nx ? "dose suivante " + d.pal : "hausse " + d.pal]); if (d.pr) l.push(["Prise", d.pr]); const q = rq(d); if (q) l.push(["RAMQ", q]);
       return Object.assign({ k: v, t: d.l, sous: maj(NOMC[d.c[0]]), doses, l, m, s: [].concat(d.s || [], "dq26").filter((x, i, y) => y.indexOf(x) === i), x: "c-" + d.c[0] }, o); };
     const cartes = (l, o) => l.map(v => carte(v, typeof o === "function" ? o(v) : o)).filter(Boolean);
-    const insB = o => ["deg", "g300", "g100", "det", "nph", "ico"].map(v => { const d = par[v], m = mot(d), l = [["Titrage", d.hebdo ? "20 unités à la fois, selon la glycémie à jeun" : "aux 3 à 7 jours : 10 %, ou 1 à 2 unités, jusqu'à la cible à jeun" + (d.tit ? "; Diabète Québec : " + d.tit : "")]]; if (d.r.x) l.push(["RAMQ", d.r.x]);
+    const insB = o => ["deg", "g300", "g100", "nph", "ico"].map(v => { const d = par[v], m = mot(d), l = [["Titrage", d.hebdo ? "20 unités à la fois, selon la glycémie à jeun" : "aux 3 à 7 jours : 10 %, ou 1 à 2 unités, jusqu'à la cible à jeun" + (d.tit ? "; Diabète Québec : " + d.tit : "")]]; if (d.r.x) l.push(["RAMQ", d.r.x]);
       return Object.assign({ k: v, t: d.l, sous: d.hebdo ? "Insuline basale, une fois par semaine" : v === "nph" ? "Insuline basale, durée intermédiaire" : "Insuline basale, longue action", doses: d.hebdo ? ["70 unités SC par semaine"] : ["4 unités SC DIE", "10 unités SC DIE"], l, m, s: d.hebdo ? "dq26" : ["pmn#17", "pmn#19", "dq26"], x: "c-bas" }, o); });
     const insP = () => { const q = s.ub ? Math.max(1, Math.round(s.ub * 0.1)) : null, ds = ["2 unités SC au repas principal", "4 unités SC au repas principal"]; if (q && q !== 2 && q !== 4) ds.push(q + (q > 1 ? " unités" : " unité") + " SC au repas principal"); return ["asp", "lis", "glu"].map(v => ({ k: v, t: par[v].l, sous: "Insuline prandiale, action rapide", doses: ds, l: [["Départ", "2 à 4 unités, ou 10 % de la dose basale, au repas principal ou au déjeuner"], ["Ensuite", "ajouter les autres repas au besoin"], ["RAMQ", par[v].r.x]], m: mot(par[v]), s: ["pmn#17", "dc24", "dq26"], x: "c-bol" })); };
 
@@ -270,7 +272,7 @@
         if (!cl.has(ME)) { const l = cartes(["met", "metlp"]); if (l.length) op.push({ t: "Metformine", d: "Pas dans le traitement actuel.", cartes: l }); }
         autresClasses(vus, "À ajouter au traitement.");
         if (cl.has(BA) && !prand) op.push({ t: "Insuline prandiale", d: glpOn ? "Si l'agoniste du GLP-1 est déjà à la dose optimale." : "Si un agoniste du GLP-1 ne peut pas être ajouté.", replie: !glpOn, cartes: insP() });
-        if (!ins && !hyper) op.push({ t: "Insuline basale", d: s.gros === "proj" ? "À préférer si une grossesse est planifiée : glargine, détémir ou NPH." : "Si les autres classes ne suffisent pas ou ne conviennent pas. Garder l'incrétine et l'inhibiteur du SGLT2.", replie: true, cartes: insB() });
+        if (!ins && !hyper) op.push({ t: "Insuline basale", d: s.gros === "proj" ? "À préférer si une grossesse est planifiée : glargine ou NPH." : "Si les autres classes ne suffisent pas ou ne conviennent pas. Garder l'incrétine et l'inhibiteur du SGLT2.", replie: true, cartes: insB() });
       }
     } else if (!dg && !tx.length && hba == null) ajoute("info", "Inscrivez le traitement actuel et l'HbA1c pour voir la prochaine étape.");
     if (!dg && !gros && tx.length && hba == null) ajoute("info", "Inscrivez l'HbA1c pour voir la prochaine étape.");

@@ -50,7 +50,7 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["douleur à la cuisse", su("ale", { dur: 5, tol: S("cui") }), "fracture fémorale atypique à exclure", "Radiographies des deux fémurs entiers"],
   ["fenêtre de 1 an", su("ale", { etat: "pau", dar: 1, dur: 5, adh: "" }), "Fenêtre thérapeutique en cours", "3 ans après l'arrêt", "!Poursuivre"],
   ["fenêtre de 3 ans, T -2,7", su("ale", { etat: "pau", dar: 3, dur: 5, adh: "", ts: -2.7 }), "à réévaluer", "Recommandée", "70 mg 1 fois par semaine"],
-  ["zolédronique, clairance de 33", su("zol", { dur: 2, clcr: 33 }), "Clairance sous 35", "contre-indiqué", "Clairance de la créatinine et calcium"],
+  ["zolédronique, clairance de 33", su("zol", { dur: 2, clcr: 33 }), "Clairance sous 35", "contre-indiqué", "Cesser l'acide zolédronique", "!Clairance de la créatinine et calcium"],
   ["dénosumab à jour", su("den", { ndo: 5, der: "a" }), "sans pause", "Calcium et DFGe avant chaque dose", "!Fenêtre"],
   ["dénosumab, 8 mois", su("den", { ndo: 5, der: "c" }), "Plus de 1 mois de retard", "dès que possible", "Prochaine dose 6 mois après"],
   ["dénosumab, arrêt après 3 doses", su("den", { ndo: 3, der: "a", arr: "oui" }), "Pendant 1 an, puis réévaluer", "70 mg 1 fois par semaine", "!60 mg SC aux 6 mois"],
@@ -65,4 +65,5 @@ module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => { const de
   ["calcium bas : le corriger d'abord, sans raloxifène", ev({ age: 72, sexe: "F", ts: -3, clcr: 25, ca: "b" }), "Corriger l'hypocalcémie avant le traitement", "!60 mg DIE"],
   ["dénosumab en retard et calcium bas", su("den", { der: "c", ca: "b", ndo: 5 }), "Corriger l'hypocalcémie, puis donner le dénosumab", "dès que le calcium est corrigé", "!Donner la dose dès que possible"],
   ["ni bisphosphonate ni dénosumab accepté", ev({ age: 70, sexe: "F", ts: -3, clcr: 60, ci: S("ref") }), "60 mg DIE", "Non possible ou non accepté", "!70 mg 1 fois par semaine", "!60 mg SC aux 6 mois"],
+  ["raloxifène et thromboembolie", { type: "suivi", sexe: "F", men: "anc", age: 62, fx: S("ver"), nfx: "1", ci: S("tev"), tx: [m("ral", "60 mg DIE")], etat: "cou", dur: 2 }, "Cesser le raloxifène", "Alendronate"],
 ]; };
