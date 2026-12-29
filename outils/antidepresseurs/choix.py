@@ -8,6 +8,10 @@ sys.path.insert(1, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 import data, fiches, refs, comparateur
 from comparateur_commun import enrichir
 
+for _apres, _ligne in data.OUTIL_SEULEMENT:
+    _l = next(g["lignes"] for g in data.GROUPES if any(x["id"] == _apres for x in g["lignes"]))
+    _l.insert([x["id"] for x in _l].index(_apres) + 1, _ligne)
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(ICI, "..", "..", "antidepresseurs", "choix"))
 OUT = os.environ.get("AD_TMP") or os.path.join(tempfile.gettempdir(), "antidepresseurs-guide")
@@ -109,7 +113,7 @@ def molecules(pages_fiches):
             "renvois": [x for x in (col["fn_dci"], col["fn_marque"]) if x],
             "ramq": cellule(ramq.get(i, ""))[0],
             "page": pages_fiches.get(i),
-            "fiche": {k: f[k] for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
+            "fiche": {k: f[k] + data.FICHES_OUTIL.get(i, {}).get(k, "") for k in ("classe", "formes", "indications", "depart", "titration", "habituelle", "max", "ages", "ih", "ir",
                                          "prise", "ci", "surveillance", "arret")},
         })
     return out

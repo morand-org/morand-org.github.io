@@ -511,3 +511,17 @@ groupe("SITUATIONS SPÉCIALES", [
 
 # Le renvoi j s'affiche à la fin du libellé de la ligne RAMQ.
 RENVOI_LIBELLE = {"ramq": "j"}
+
+# ---------------------------------------------------------------- lignes propres à l'outil /antidepresseurs/choix/ (absentes du tableau et du PDF)
+OUTIL_SEULEMENT = [
+    ("epilepsie", L("glaucome", "glaucome à angle fermé", dict(dulox="XX", parox="X"), None,
+      "Duloxétine : à éviter en cas de glaucome à angle fermé non maîtrisé (contre-indication de la monographie canadienne) : XX. Paroxétine : effet "
+      "anticholinergique marqué (Beers 2023) : X. Tout antidépresseur peut dilater la pupille et déclencher une crise quand l'angle est étroit et non traité "
+      "(monographies) : examen ophtalmologique en cas de doute. Le glaucome à angle ouvert n'est pas un facteur de risque.",
+      ["mono_duloxetine", "mono_paxil", "beers2023"])),
+    ("glaucome", L("prostate", "hypertrophie de la prostate ou rétention urinaire", dict(levo="X", dulox="X", parox="X"), None,
+      "Lévomilnacipran : prudence avec une hypertrophie de la prostate ou un trouble urinaire obstructif (monographie). Duloxétine : cas de retard à la "
+      "miction et de rétention urinaire, parfois avec hospitalisation (monographie). Paroxétine : effet anticholinergique marqué (Beers 2023). D'où X.",
+      ["mono_fetzima", "mono_duloxetine", "beers2023"])),
+]
+FICHES_OUTIL = {"dulox": {"ci": "; glaucome à angle fermé non maîtrisé"}}

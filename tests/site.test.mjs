@@ -3010,8 +3010,8 @@ function fichiers() {
       && /@media print \{\s*\.fil \{ display: none; \}/.test(lire(`${t}/${t}.css`))), TABLEAUX.filter(t => !lire(`${t}/index.html`).includes('class="fil"')));
   verifier("Aide à la décision : la feuille de style porte l'empreinte de son contenu (cache des guides)",
     aide.includes(`/guides/aide-decision/aide-decision.css?v=${crypto.createHash("sha256").update(fs.readFileSync(path.join(RACINE, "guides/aide-decision/aide-decision.css"))).digest("hex").slice(0, 10)}"`));
-  verifier("Antidépresseurs, outil : une case par ligne du tableau (46), 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
-    AD.lignes.length === 46 && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
+  verifier("Antidépresseurs, outil : une case par ligne du tableau (46), plus le glaucome et la prostate, 19 molécules avec dose de départ, augmentation, dose habituelle et maximale, et page de leur fiche dans le guide",
+    AD.lignes.length === 48 && ["glaucome", "prostate"].every(i => AD.lignes.some(l => l.id === i)) && AD.lignes.every(l => choix.includes(`value="${l.id}"`)) && AD.molecules.length === 19
     && AD.molecules.every(m => ["depart", "titration", "habituelle", "max"].every(k => m.fiche[k].length > 3) && m.page >= 20 && ["O", "X"].includes(m.ramq)));
   verifier("Capitales : Verchères toujours parmi les choix pour la capitale du Canada (quiz et duel), jamais une capitale acceptée",
     (pays.find(x => x.pays === "Canada").toujours || []).includes("Verchères") && !pays.some(x => x.capitales.includes("Verchères"))

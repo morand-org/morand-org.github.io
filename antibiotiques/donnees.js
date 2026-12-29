@@ -247,6 +247,8 @@
     { m: [FQ], k: "ane", niv: "prec", t: "Prudence : risque d'anévrisme ou de dissection aortique.", s: "urinaire-pmn" },
     { m: [FQ], k: "qt", niv: "prec", t: "Prudence : allongement du QT.", s: "urinaire-pmn" },
     { m: [FQ], k: "qtm", niv: "prec", t: "Interaction avec un médicament qui allonge le QT.", s: "urinaire-pmn" },
+    { m: ["levo"], k: "qt", niv: "prec", t: "À éviter en présence d'un QT long congénital ou d'une hypokaliémie, selon la monographie.", s: "m-levo" },
+    { m: ["moxi"], k: "qt", niv: "prec", t: "À éviter en présence d'un QT long ou d'une hypokaliémie, selon la monographie.", s: "m-moxi" },
     { m: [FQ], k: "tendon", niv: "prec", t: "Prudence : risque de tendinopathie.", s: "urinaire-pmn" },
     { m: [FQ], k: "csot", niv: "prec", t: "Risque de tendinopathie accru avec un corticostéroïde.", s: "urinaire-pmn" },
     { m: [FQ], q: p => p.age > 60, niv: "info", t: "Après 60 ans, le risque de tendinopathie augmente.", s: "urinaire-pmn" },

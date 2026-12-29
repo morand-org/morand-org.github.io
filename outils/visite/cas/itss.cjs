@@ -73,5 +73,7 @@ module.exports = () => { const S = (...l) => new Set(l); return [
   ["herpès récurrent hors grossesse", { type: "sym", age: 31, sx: "f", gr: "non", conf: S("hs"), hsf: "rec" }, "!Traitement suppresseur dès 36 semaines"],
   ["gonorrhée et chlamydia, allergie aux céphalosporines", { type: "sym", age: 29, sx: "h", ali: S("cef"), conf: S("ng", "ct"), sin: S("gen") }, "Gentamicine 240 mg", "Doxycycline 100 mg PO BID, 7 jours", "!Azithromycine 1 g PO, une dose"],
   ["épididymite entérique et myasthénie", { type: "sym", age: 60, sx: "h", ali: S("mya"), synd: "epi", epr: "gram" }, "lévofloxacine à éviter", "!Lévofloxacine 500 mg PO DIE, 10 jours"],
+  ["épididymite entérique et QT long", { type: "sym", age: 60, sx: "h", ali: S("qt"), synd: "epi", epr: "gram" }, "Allongement du QT : lévofloxacine à éviter", "!Lévofloxacine 500 mg PO DIE, 10 jours"],
+  ["M. genitalium résistant et QT long", { type: "sym", age: 30, sx: "h", ali: S("qt"), conf: S("mg"), mgr: "res", mgd: "oui" }, "Allongement du QT : moxifloxacine à éviter", "!Moxifloxacine 400 mg PO DIE, 7 jours"],
   ["M. genitalium résistant et myasthénie", { type: "sym", age: 30, sx: "h", ali: S("mya"), conf: S("mg"), mgr: "res", mgd: "oui" }, "moxifloxacine à éviter"],
 ]; };
