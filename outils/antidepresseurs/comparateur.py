@@ -68,4 +68,9 @@ QUESTIONS = {
         dict(id="rx", libelle="prend un médicament qui allonge le QT (QT de base normal)", c={"cit": -3, "escit": -3},
              note="Médicament qui allonge le QT : ECG de départ et de suivi, corriger K et Mg, respecter les doses maximales (renvoi b)."),
     ]),
+    "glaucome": dict(texte="Le glaucome est-il maîtrisé ?", options=[
+        dict(id="non", libelle="non maîtrisé, ou angle étroit non traité"),
+        dict(id="oui", libelle="maîtrisé, traité par iridotomie, ou à angle ouvert", c={"dulox": -1, "parox": -1},
+             note="Glaucome maîtrisé : examen ophtalmologique en cas de doute sur l'angle."),
+    ]),
 }
