@@ -547,6 +547,7 @@ assert len({l["id"] for l in LIGNES}) == len(LIGNES)
 
 # Précisions des monographies canadiennes de 2026, propres à l'outil /migraine/choix/ (absentes du tableau et du PDF).
 FICHES_OUTIL = {
+    "valpro": {"ci": "; homme en âge de procréer : informer du risque possible de troubles neurodéveloppementaux chez l'enfant à naître, contraception efficace du couple et aucun don de sperme pendant le traitement et 3 mois après l'arrêt (monographie d'Epival, mise en garde de juin 2024)"},
     "rime": {"surveillance": " mais parfois graves (anaphylaxie), jusqu'à plusieurs jours après la prise : cesser (monographie, avril 2026)"},
     "ato": {"surveillance": "; réactions d'hypersensibilité, parfois plusieurs jours après la prise : cesser (monographie, avril 2026)"},
     "epti": {"surveillance": "; constipation à complications graves signalée, surtout avec un antécédent de constipation (monographie, octobre 2026)"},

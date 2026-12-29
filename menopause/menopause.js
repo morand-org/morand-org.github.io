@@ -23,7 +23,7 @@
     intra: ["Monographie d'Intrarosa", "Santé Canada", P + "00072421.PDF"],
     neu: ["Monographie de Neurontin", "Santé Canada", P + "00070569.PDF"],
     bij: ["INESSS, avis sur Bijuva", "inscrit le 4 juill. 2024", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Juin_2024/Bijuva_2024_05.pdf"],
-    bim: ["Monographie de Bijuva", "mars 2022", P + "00065264.PDF"],
+    bim: ["Monographie de Bijuva", "nov. 2024", P + "00077597.PDF"],
     ang: ["Monographie d'Angeliq", "févr. 2016", P + "00034127.PDF"],
     imv: ["INESSS, avis sur Imvexxy", "inscrit le 8 nov. 2023", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Mai_2022/Imvexxy_2022_04.pdf"],
     lyr: ["Monographie de Lyrica", "Santé Canada", P + "00074814.PDF"],
