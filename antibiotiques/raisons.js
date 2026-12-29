@@ -425,7 +425,7 @@
     f(p) {
       if (p.enf) return { b: [stop(a18)], g: [] };
       const j = 14, ip = ["ipp", T("BID", 14)], met = f => ["metro", A(500, f, j)];
-      const qb = C([ip, ["bismuth", A(524, "QID", j)], met("QID"), ["tetra", A(500, "QID", j)]], { d: "14 jours", nom: "Quadrithérapie avec bismuth", n: "Métronidazole TID possible si mal toléré ou si l'adhésion est à risque." });
+      const qb = C([ip, ["bismuth", A(524, "QID", j)], met("QID"), ["tetra", A(500, "QID", j)]], { d: "14 jours", nom: "Quadrithérapie avec bismuth", n: "Métronidazole TID possible si mal toléré ou si l'adhésion est à risque. Bismuth : langue et selles noires. Tétracycline : photosensibilité." });
       const qs = C([ip, ["amox", A(1000, "BID", j)], met("BID"), ["clarithro", A(500, "BID", j)]], { d: "14 jours", nom: "Quadrithérapie sans bismuth", n: p.c.has("clar") ? "Clarithromycine déjà prise : risque de résistance." : "" });
       const tl = C([ip, ["amox", A(1000, "BID", j)], ["levo", A(250, "BID", j)]], { d: "14 jours", nom: "Trithérapie avec lévofloxacine", n: "À privilégier après une exposition au métronidazole." });
       if (p.v === "deux") return { s: "hpylori", b: [], g: [G("2e intention", p.c.has("bis") ? [tl] : p.c.has("metp") ? [tl, qb] : [qb, tl], p.c.has("metp") ? ORDRE : EGAL)], fin: ["Confirmer l'éradication au moins 4 semaines après la fin.", "Nouvel échec : gastroentérologue."] };

@@ -711,7 +711,7 @@ QUESTIONS = [
                                  texte="Analyse et culture d'urine avant l'antibiotique; traiter la cystite selon "
                                        "l'antibiogramme et le trimestre (avec le pharmacien); culture de contrôle après le "
                                        "traitement. Fièvre, frissons ou douleur au flanc : pyélonéphrite, à l'hôpital.",
-                                 src=["pm107", "iu_slsj"])]}),
+                                 src=["pm107", "iu_slsj"], lien=["/antibiotiques/", "Outil Antibiotiques"])]}),
     dict(id="prurit", lib="Démangeaisons (paumes, plantes)", debut=20, fin=FIN, types=["init", "suivi"],
          opts=[("non", "Non", "pas de prurit", False), ("oui", "Oui", "prurit", True)],
          conduites={"oui": [dict(debut=20, fin=FIN, niveau="48h",

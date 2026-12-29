@@ -58,6 +58,8 @@
     "m-flagyl": { hors: true, t: "Monographie, métronidazole", d: "", u: PM + "00080486.PDF" },
     "m-valacy": { hors: true, t: "Monographie, valacyclovir", d: "", u: PM + "00086522.PDF" },
     "m-famci": { hors: true, t: "Monographie, famciclovir", d: "", u: PM + "00055187.PDF" },
+    "m-ertap": { hors: true, t: "Monographie, ertapénem", d: "juin 2022", u: PM + "00066189.PDF" },
+    "m-linez": { hors: true, t: "Monographie, linézolide", d: "févr. 2018", u: PM + "00044395.PDF" },
     "m-acyclo": { hors: true, t: "Monographie, acyclovir", d: "", u: PM + "00086026.PDF" },
   };
 
@@ -147,6 +149,7 @@
     statine: "Simvastatine ou lovastatine", colch: "Colchicine", digox: "Digoxine", qtm: "Médicament qui allonge le QT", cyp: "Substrat du CYP3A4 (midazolam, alprazolam, quétiapine, sildénafil, vérapamil…)", ergot: "Dérivé de l'ergot", cni: "Cyclosporine ou tacrolimus",
     phenyt: "Phénytoïne, carbamazépine ou barbiturique", valpro: "Valproate", tizan: "Tizanidine", psy: "Clozapine, olanzapine, clomipramine ou duloxétine", park: "Rasagiline ou ropinirole", csot: "Corticostéroïde PO", cations: "Fer, calcium, magnésium, zinc ou antiacide",
     lith: "Lithium", disulf: "Disulfirame", alcool: "Alcool régulier", retin: "Rétinoïde PO", allop: "Allopurinol", proben: "Probénécide", prok: "Métoclopramide ou dompéridone", meman: "Mémantine",
+    sero: "ISRS, tricyclique, triptan, mépéridine ou buspirone", imao: "IMAO (moins de 2 semaines)",
   };
   const ALLERGIES = [
     ["", "Aucune"],
@@ -269,6 +272,10 @@
     { m: ["metro"], k: "qtm", niv: "prec", t: "Allongement du QT rapporté avec un médicament qui allonge le QT.", s: "m-flagyl" },
     { m: ["clinda"], k: "mii", niv: "prec", t: "Prudence : colite, MII ou colite antérieure sous antibiotique.", s: "m-clinda" },
     { m: ["clindav"], k: "mii", niv: "ci", t: "Contre-indiquée : MII ou colite antérieure sous antibiotique.", s: "pmn-vag" },
+    { m: ["ertapenem"], k: "valpro", niv: "prec", t: "Fait chuter le valproate : association généralement déconseillée, risque de convulsions.", s: "m-ertap" },
+    { m: ["ertapenem"], k: "epi", niv: "prec", t: "Prudence : convulsions rapportées, surtout avec un trouble du SNC ou une insuffisance rénale.", s: "m-ertap" },
+    { m: ["linez"], k: "imao", niv: "ci", t: "Ne pas associer à un IMAO, ni dans les 2 semaines qui suivent son arrêt.", s: "m-linez" },
+    { m: ["linez"], k: "sero", niv: "prec", t: "Risque de syndrome sérotoninergique : seulement sous surveillance étroite.", s: "m-linez" },
     { m: ["genta"], q: p => p.g, niv: "prec", t: "Prudence pendant la grossesse.", s: "pmn-itss" },
     { m: ["cefprozil", "cefurox"], q: p => p.g, niv: "info", t: "Prudence pendant la grossesse.", s: "pmn-mpoc" },
   ];

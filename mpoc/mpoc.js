@@ -13,6 +13,10 @@
     iu: ["INESSS, protocole médical national, infection urinaire", "avril 2026", I + "INESSS/Ordonnances_collectives/Infection_urinaire/INESSS_Infection_urinaire_PMN.pdf"],
     lev: ["Monographie de la lévofloxacine", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00081735.PDF"],
     bc: ["BC Guidelines, MPOC", "révisé en janv. 2025", "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/copd_guideline_complete.pdf"],
+    tre: ["INESSS, Trelegy", "décision du 22 oct. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/trelegy-ellipta-mpoc-7996.html"],
+    bre: ["INESSS, Breztri", "décision du 6 nov. 2025", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/breztri-aerosphere-mpoc-7453.html"],
+    dup: ["INESSS, dupilumab", "décision du 22 oct. 2026", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/dupixent-mpoc-8220.html"],
+    bgf: ["Monographie de Breztri", "Santé Canada", "https://pdf.hres.ca/dpd_pm/00074119.PDF"],
     oxe: ["Monographie d'Oxeze", "avril 2018", "https://pdf.hres.ca/dpd_pm/00044980.PDF"],
   };
   /* c : classes ; f : dispositif (p poudre multidose, u poudre en capsule, b bruine légère, a aérosol-doseur) ; r : RAMQ. */
@@ -40,7 +44,7 @@
   A("BALA + CSI", "flsa", "Fluticasone/salmétérol, poudre sèche", "bala csi", "p", ["250/50 mcg, 1 inhalation BID", "500/50 mcg, 1 inhalation BID"], X("RE172"), "bc#20");
   A("BALA + CSI", "flsm", "Fluticasone/salmétérol, aérosol-doseur", "bala csi", "a", ["dose à préciser"], X("RE172"), "ram#1");
   A("AMLA + BALA + CSI", "fuv", "Fluticasone/uméclidinium/vilantérol", "amla bala csi", "p", ["100/62,5/25 mcg, 1 inhalation DIE"], X("RE384"), "bc#21");
-  A("AMLA + BALA + CSI", "bgf", "Budésonide/glycopyrronium/formotérol", "amla bala csi", "a", ["182/8,2/5,8 mcg, 2 inhalations BID"], X("RE384"), "bc#21");
+  A("AMLA + BALA + CSI", "bgf", "Budésonide/glycopyrronium/formotérol", "amla bala csi", "a", ["160/7,2/5 mcg, 2 inhalations BID"], X("RE384"), "bgf#5");
   const par = Object.fromEntries(M.map(m => [m.v, m])), a = (d, k) => d.c.split(" ").includes(k), bas = t => t.charAt(0).toLowerCase() + t.slice(1);
 
   const DG = "diag", SU = "suivi", EX = "exac", DS = "diag suivi", confirmee = s => { const r = ratio(s); return s.type !== DG || (r != null && r < 0.7); };
@@ -123,8 +127,8 @@
       if (/amla|amca/.test(c)) { if (has("com", "gla")) q.push({ n: "prec", t: "Glaucome à angle fermé : prudence.", s: "bc#18" }); if (has("com", "ret")) q.push({ n: "prec", t: "Rétention urinaire ou prostate : surveiller.", s: "bc#18" }); }
       if (/bala|baca/.test(c)) { if (has("com", "car")) q.push({ n: "prec", t: "Maladie cardiovasculaire : prudence.", s: /bala/.test(c) ? "bc#19" : "bc#17" }); if (/bala/.test(c) && has("com", "db")) q.push({ n: "prec", t: "Diabète : surveiller la glycémie au début.", s: "bc#19" }); }
       if (/csi/.test(c) && has("com", "pne")) q.push({ n: "prec", t: "Pneumonies sévères ou fréquentes : le CSI augmente le risque.", s: ["guo#5", "bc#20"] }); if (/csi/.test(c)) q.push({ n: "ok", t: "Rincer la bouche après l'inhalation : moins de candidose.", s: "bc#20" });
-      const l = [["Dispositif", DI[d.f]], ["RAMQ", d.r]]; if (k === "form") l.unshift(["Dose", "La monographie consultée ne donne pas de dose pour la MPOC"]); if (k === "flsm") l.unshift(["Dose", "Non précisée dans les sources consultées"]);
-      return { k, t: d.l, sous: d.g, doses: d.d, l, m: q, s: [d.s, k === "form" ? "oxe" : "ram#1", "ram#1"].filter((y, i, z) => z.indexOf(y) === i), x, fin: d.r.startsWith("Médicament d'exc") ? "RAMQ : " + d.r.split("code ")[1] + ", indication de paiement à vérifier" : undefined }; };
+      const l = [["Dispositif", DI[d.f]], ["RAMQ", d.r]]; if (k === "form") l.unshift(["Dose", "La monographie consultée ne donne pas de dose pour la MPOC"]); if (k === "flsm") l.unshift(["Dose", "Non précisée dans les sources consultées"]); if (d.g === "AMLA + BALA + CSI") l.push(["Paiement", "MPOC modérée ou grave, avec un de ces critères malgré AMLA + BALA : 2 exacerbations ou plus dans l'année, 1 exacerbation avec hospitalisation, ou symptômes mal maîtrisés après 6 mois (nouveau). Aussi : composante asthmatique mal maîtrisée avec BALA + CSI, ou trithérapie déjà en cours"]);
+      return { k, t: d.l, sous: d.g, doses: d.d, l, m: q, s: [d.s, k === "form" ? "oxe" : "ram#1", "ram#1", ...({ fuv: ["tre"], bgf: ["bre", "bc#21"] }[k] || [])].filter((y, i, z) => z.indexOf(y) === i), x, fin: d.r.startsWith("Médicament d'exc") ? "RAMQ : " + d.r.split("code ")[1] + ", indication de paiement à vérifier" : undefined }; };
     const trie = L => L.map((c, i) => [c, i]).sort((p, q) => (p[0].m.some(m => /moins adapté/.test(m.t)) - q[0].m.some(m => /moins adapté/.test(m.t))) || p[1] - q[1]).map(p => p[0]);
     const lot = (g, m) => trie(M.filter(d => d.g === g && d.v !== "flsm" && !tx.some(y => y.v === d.v)).map(d => carte(d.v, "ent", m))), SO = " Présentés sans ordre de préférence dans la classe.";
     const secours = () => { if (cl.has("baca") || cl.has("amca")) return; op.push({ t: "Au besoin : bronchodilatateur à courte action", replie: true, d: "Pour soulager une dyspnée aiguë.", cartes: trie(["salb", "terb", "sald", "ipra", "comb"].map(k => carte(k, "sec"))) }); };
@@ -189,7 +193,7 @@
         if (pb) { const c = []; if (s.adh === "non") c.push({ k: "adhe", l: "Revoir l'adhésion au traitement", d: "Et aux mesures non pharmacologiques.", s: "guo#6" }); if (s.tec === "non") c.push({ k: "tech", l: "Enseigner la technique d'inhalation", d: "Consignes verbales, puis démonstration par la personne.", s: "dis#2" }, { k: "chdi", l: "Changer de dispositif d'inhalation", d: dv ? dv.t + "." : "Selon les capacités de la personne.", s: "guo#6" }); et.push({ t: "Avant d'intensifier", choix: c }); }
         else {
           if (s.adh !== "oui" || s.tec !== "oui") ajoute("info", "Vérifier l'adhésion et la technique avant d'intensifier.", "guo#6");
-          if (eleve && tri) et.push({ t: "Exacerbations malgré la trithérapie", choix: [pneu("Autres options : azithromycine, roflumilast (non couvert par la RAMQ), médicament biologique.", "Discussion avec un spécialiste en pneumologie", ["guo#6", "guo#9"])] });
+          if (eleve && tri) et.push({ t: "Exacerbations malgré la trithérapie", choix: [pneu("Autres options : azithromycine, roflumilast (non couvert par la RAMQ), médicament biologique. Dupilumab : médicament d'exception depuis octobre 2026 (éosinophiles de 0,3 × 10⁹/L ou plus, et 2 exacerbations modérées ou 1 grave dans l'année malgré la trithérapie).", "Discussion avec un spécialiste en pneumologie", ["guo#6", "guo#9", "dup"])] });
           else if (eleve) { debute = true; groupe.tri("Risque élevé d'exacerbation : l'étape suivante, même à partir d'une monothérapie."); }
           else {
             if (mono && !ast) { debute = true; groupe.duo("Dyspnée ou limitation à l'effort malgré un seul bronchodilatateur."); }

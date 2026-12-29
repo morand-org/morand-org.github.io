@@ -19,6 +19,15 @@ SOURCES = {
     "pabpe": ("PABP, enfant (2020)", "Fondation pour l'apprentissage médical. Module PABP « Le TDAH chez les enfants », vol. 28 (14), novembre 2020.", "https://fmpe.org/"),
     "gxr26": ("INESSS, guanfacine (mai 2026)", "INESSS. Avis au ministre : guanfacine en monothérapie pour le TDAH, mai 2026.",
               "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Juin_2026/Avis_20260504/Guanfacine_EA_2026_05.pdf"),
+    "gxrd": ("INESSS, guanfacine (décision du 25 juin 2026)", "INESSS. Guanfacine, versions génériques (TDAH) : avis de mai 2026 et décision de la ministre du 25 juin 2026.",
+             "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/guanfacine-versions-generiques-7813.html"),
+    "atxd": ("INESSS, atomoxétine (décision du 25 juin 2026)", "INESSS. Atomoxétine, versions génériques (TDAH) : avis de mai 2026 et décision de la ministre du 25 juin 2026.",
+             "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/atomoxetine-versions-generiques-tdah-8150.html"),
+    "quid": ("INESSS, Quillivant ER (décision du 25 juin 2026)", "INESSS. Quillivant ER (TDAH) : décision de la ministre du 25 juin 2026.", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/quillivant-er-tdah-8149.html"),
+    "ine26": ("INESSS, avis de juin 2026", "INESSS. Avis à la ministre, médicaments innovateurs, 3 juin 2026 (inscription des psychostimulants à longue action, p. 146).",
+              "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/Juin_2026/Avis_20260504/Avis_%C3%A0_la_ministre_-__M%C3%A9dicaments_innovateurs_-_3_juin_2026.pdf"),
+    "ined26": ("INESSS, avis de décembre 2026", "INESSS. Avis à la ministre, transmission du 2 novembre 2026 (dextroamphétamine en comprimés de 5 mg, p. 80).",
+               "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Inscription_medicaments/Avis_au_ministre/D%C3%A9cembre_2026/Avis_20261102/Avis_%C3%A0_la_ministre_-_M%C3%A9dicaments_innovateurs_et_multisources_-_Transmission_du_2_novembre_2026.pdf"),
     "ramq19": ("CADDRA Québec 2019 (couverture)", "CADDRA et Université Laval. Tableau des médicaments du TDAH au Québec, septembre 2019 (codes et couverture).",
                "https://www.cliniquefocus.com/wp-content/uploads/2020/12/caddra_fr_quebec_september2019.pdf"),
     "ramq24": ("Trousse québécoise 2024 (couverture)", "Association des pharmaciens en santé mentale du Québec. TDAH : boîte à outils, 2024.",
@@ -209,7 +218,7 @@ def par(e, a, d):
     return dict(zip(G, (e, a, d)))
 
 
-EXC = ("Médicament d'exception pour le TDAH. Code SN280 selon des documents de 2019 et 2024 : à confirmer dans la liste en vigueur.", ["gxr26", "ramq19", "ramq24"])
+EXC = ("Médicament d'exception pour le TDAH. Code SN280 selon des documents de 2019 et 2024 : à confirmer dans la liste en vigueur.", ["ine26", "ramq19", "ramq24"])
 MEDS = [
     dict(id="adderall", nom="Sels mixtes d'amphétamine (Adderall XR)", court="Adderall XR", dci="sels mixtes d'amphétamine", classe="amp", action="long", h="12 h", h0=12, h1=12, moment="le matin",
          intention=par(1, 1, 1), depart=par(5, 5, 5), departTxt="5 à 10 mg le matin", palier=[5, 10], palierTxt="5 à 10 mg aux 7 jours",
@@ -224,7 +233,7 @@ MEDS = [
          intention=par(1, 1, 1), depart=par(20, 20, 20), departTxt="20 à 30 mg le matin", palier=[10, 20], palierTxt="10 à 20 mg aux 7 jours",
          max=par(60, 60, 60), maxTxt=par("60 mg/j", "60 mg/j", "60 mg/j"), doses=[10, 20, 30, 40, 50, 60], prise="ouvre",
          priseTxt="Gélule à avaler, ou contenu dissous dans l'eau, le jus d'orange ou le yogourt. Existe en comprimé à croquer.", couv="exc",
-         ramq=("Gélules : médicament d'exception pour le TDAH, code SN280 selon des documents de 2019 et 2024, à confirmer. Comprimés à croquer : décision en suspens en mai 2026.", ["gxr26", "ramq19", "ramq24"]), mono="m_vyv"),
+         ramq=("Gélules et génériques : médicament d'exception pour le TDAH, code SN280 selon des documents de 2019 et 2024, à confirmer. Comprimés à croquer : non inscrits, décision en suspens (juin 2026).", ["ine26", "ramq19", "ramq24"]), mono="m_vyv"),
     dict(id="spansule", nom="Dextroamphétamine (Dexedrine Spansule)", court="Dexedrine Spansule", dci="dextroamphétamine", classe="amp", action="moyen", h="6 à 8 h", h0=6, h1=8, moment="le matin",
          intention=par(2, 2, 2), depart=par(10, 10, 10), departTxt="10 mg le matin", palier=[5, 5], palierTxt="5 mg aux 7 jours",
          max=par(30, 30, 50), maxTxt=par("20 à 30 mg/j", "20 à 30 mg/j", "50 mg/j (monographie : rarement plus de 40 mg/j)"),
@@ -235,7 +244,7 @@ MEDS = [
          max=par(30, 30, 50), maxTxt=par("20 à 30 mg/j", "20 à 30 mg/j", "50 mg/j (monographie : rarement plus de 40 mg/j)"),
          doses=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
          prise="ouvre", priseTxt="Comprimé sécable de 5 mg.", couv="oui",
-         ramq=("Couvert selon une trousse québécoise de 2024 : à confirmer dans la liste en vigueur.", ["ramq24"]), mono="m_dex"),
+         ramq=("Couvert : comprimé générique de 5 mg inscrit, section régulière (décembre 2026).", ["ined26"]), mono="m_dex"),
     dict(id="biphentin", nom="Méthylphénidate (Biphentin)", court="Biphentin", dci="méthylphénidate", classe="mph", action="long", h="10 à 12 h", h0=10, h1=12, moment="le matin",
          intention=par(1, 1, 1), depart=par(10, 10, 10), departTxt="10 à 20 mg le matin", palier=[10, 10], palierTxt="10 mg aux 7 jours",
          max=par(60, 60, 80), maxTxt=par("60 mg/j", "60 mg/j", "80 mg/j"), doses=[10, 15, 20, 30, 40, 50, 60, 70, 80], prise="ouvre",
@@ -248,7 +257,7 @@ MEDS = [
          intention=par(1, 1, 1), depart=par(25, 25, 25), departTxt="25 mg le matin", palier=[10, 15], palierTxt="10 à 15 mg, au moins 5 jours par palier",
          max=par(70, 70, 100), maxTxt=par("70 mg/j", "70 mg/j", "100 mg/j"), doses=[25, 35, 45, 55, 70, 85, 100], prise="ouvre",
          priseTxt="Capsule à avaler, ou à ouvrir et saupoudrer.", couv="exc",
-         ramq=("Médicament d'exception pour le TDAH selon l'INESSS (mai 2026). Code à confirmer dans la liste en vigueur.", ["gxr26"]), mono="m_foq"),
+         ramq=("Médicament d'exception pour le TDAH. Code à confirmer dans la liste en vigueur.", ["ine26"]), mono="m_foq"),
     dict(id="jornay", nom="Méthylphénidate (Jornay PM)", court="Jornay PM", dci="méthylphénidate", classe="mph", action="long", h="12 h, début 8 à 10 h après la prise", h0=12, h1=12, moment="le soir",
          intention=par(1, 2, 2), depart=par(20, 20, 20), departTxt="20 mg le soir (vers 20 h, entre 18 h 30 et 21 h 30)", palier=[20, 20], palierTxt="20 mg aux 7 jours",
          max=par(100, 100, 100), maxTxt=par("100 mg/j, sans dépasser 3,7 mg/kg/j", "non établi (100 mg/j de 6 à 12 ans)", "non établi (100 mg/j de 6 à 12 ans)"),
@@ -258,7 +267,7 @@ MEDS = [
          intention=par(1, 2, 2), depart=par(20, 20, 20), departTxt="20 mg le matin", palier=[10, 20], palierTxt="10, 15 ou 20 mg aux 7 jours",
          max=par(60, 60, 60), maxTxt=par("60 mg/j", "non établi (60 mg/j de 6 à 12 ans)", "non établi (60 mg/j de 6 à 12 ans)"),
          doses=[20, 30, 40, 50, 60], prise="croque", priseTxt="Comprimé à croquer (8 à 12 h) ou suspension (12 h), non interchangeables.", couv="non",
-         ramq=("Non inscrit : décision en suspens en mai 2026. Disponibilité au Québec à confirmer.", ["gxr26"]), mono="m_qui"),
+         ramq=("Non inscrit : décision en suspens (25 juin 2026). Disponibilité au Québec à confirmer.", ["quid"]), mono="m_qui"),
     dict(id="ritalin", nom="Méthylphénidate à courte action (Ritalin)", court="Méthylphénidate à courte action", dci="Ritalin et génériques", classe="mph", action="court", h="3 à 4 h", h0=3, h1=4, moment="",
          intention=par(2, 2, 2), depart=par(10, 10, 10), departTxt="5 mg, 2 à 3 fois par jour", palier=[5, 10], palierTxt="5 à 10 mg/j aux 7 jours",
          max=par(60, 60, 60), maxTxt=par("60 mg/j", "60 mg/j", "60 mg/j"),
@@ -270,12 +279,12 @@ MEDS = [
          palierTxt="après 7 à 14 jours : 0,8 puis 1,2 mg/kg/j (plus de 70 kg ou adulte : 60 puis 80 mg/j)",
          max=par(100, 100, 100), maxTxt=par("1,4 mg/kg/j ou 100 mg/j, le moindre des deux", "1,4 mg/kg/j ou 100 mg/j, le moindre des deux", "1,4 mg/kg/j ou 100 mg/j, le moindre des deux"),
          doses=[10, 18, 25, 40, 60, 80, 100], prise="entier", priseTxt="Capsule à avaler entière, une fois par jour ou en 2 prises. Effet complet en 6 à 8 semaines. Pas de prise au besoin.", couv="exc",
-         ramq=("Médicament d'exception, après échec ou contre-indication des stimulants. Capsules de 80 et 100 mg non inscrites.", ["gxr26"]), mono="m_atx"),
+         ramq=("Médicament d'exception, enfants et adolescents : après un mauvais contrôle avec le méthylphénidate et une amphétamine, ou en cas d'intolérance grave ou de contre-indication. Après 18 ans : seulement si le traitement a été amorcé et remboursé avant cet âge. Capsules de 80 et 100 mg non inscrites.", ["atxd", "gxr26"]), mono="m_atx"),
     dict(id="gxr", nom="Guanfacine XR (Intuniv XR)", court="Guanfacine XR", dci="Intuniv XR et génériques", classe="gxr", action="24", h="jusqu'à 24 h", h0=24, h1=24, moment="",
          intention=par(2, 2, 3), depart=par(1, 1, 1), departTxt="1 mg, matin ou soir", palier=[1, 1], palierTxt="1 mg au plus, au moins 7 jours par palier",
          max=par(4, 7, 4), maxTxt=par("4 mg/j", "7 mg/j seule, 4 mg/j en appoint d'un stimulant", "hors indication après 17 ans : avis spécialisé"),
          doses=[1, 2, 3, 4, 5, 6, 7], prise="entier", priseTxt="Comprimé à avaler entier, sans repas riche en gras ni pamplemousse. Ne jamais cesser d'un coup : 1 mg de moins aux 3 à 7 jours.", couv="exc",
-         ramq=("Médicament d'exception en association avec un stimulant. Seule : mesure du patient d'exception ; inscription recommandée en mai 2026, décision à confirmer.", ["gxr26"]), mono="m_gxr"),
+         ramq=("Génériques : médicament d'exception, enfants et adolescents, avec un stimulant ou seule (depuis juin 2026) : après un mauvais contrôle avec le méthylphénidate et une amphétamine. Seule : aussi en cas d'intolérance grave ou de contre-indication. Après 18 ans : seulement si le traitement a été amorcé et remboursé avant cet âge.", ["gxrd", "gxr26"]), mono="m_gxr"),
 ]
 ATX_PALIERS = [[20, 30, [10, 18, 25]], [30, 45, [18, 25, 40]], [45, 65, [25, 40, 60]], [65, 70.01, [40, 60, 80]]]
 # Une dose par moment de la journée. PRISES : doses offertes à chaque prise (à défaut, les doses du jour). REPARTITION : comment se divise la dose du

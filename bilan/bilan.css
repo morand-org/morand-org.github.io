@@ -61,6 +61,7 @@
 .src-t { margin-right: 8px; font: 500 9.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); }
 .det .src a { color: var(--discret); }
 .det .src a:hover { color: var(--or-texte); }
+.det .src a.outil-lien { color: var(--or-texte); font-weight: 600; text-decoration: none; }
 
 .note-dossier { margin: 26px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); }
 .note-dossier > summary { font: 400 1.15rem/1.3 var(--serif); }

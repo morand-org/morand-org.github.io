@@ -166,6 +166,11 @@
       a.href = url; a.rel = "noopener";
       s.append(a);
     });
+    if (r.lien) {
+      const a = el("a", "outil-lien", r.lien[1] + " →");
+      a.href = r.lien[0];
+      s.append(document.createTextNode(" "), a);
+    }
     d.append(s);
     return d;
   }
