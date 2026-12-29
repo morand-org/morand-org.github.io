@@ -1,6 +1,6 @@
 /* [nom, réponses, attendu…]; « ! » : ne doit pas apparaître. Sources : INESSS (révisé en février 2026), Société canadienne de ménopause (2023), monographies. */
 module.exports = C => { const S = (...l) => new Set(l), m = (v, d) => ({ v, d, def: C.M.find(x => x.v === v) }), ev = o => Object.assign({ type: "eval", age: 52, hyst: "non", diu: "non", stat: "post", sx: S("svm"), int: "mod" }, o), aj = o => Object.assign({ type: "ajust", age: 53, hyst: "non", diu: "non", dur: "m", rep: "non" }, o); return [
-  ["postménopause simple", ev({}), "1. Estrogène", "0,5 mg DIE", "25 mcg", "1 pression DIE", "Progestérone micronisée en continu", "100 mg HS", "schéma continu", "Aucune requise", "!200 mg HS, 14 jours", "!spécialiste", "RV dans 6 à 8 semaines"],
+  ["postménopause simple", ev({}), "1. Estrogène", "0,5 mg DIE", "25 mcg", "1 pression DIE", "Progestérone micronisée en continu", "100 mg HS", "schéma continu", "pas de contact avec la peau d'un enfant", "Aucune requise", "!200 mg HS, 14 jours", "!spécialiste", "RV dans 6 à 8 semaines"],
   ["périménopause tardive, cycles sous 3 mois", ev({ stat: "tard", cyc: "c" }), "200 mg HS, 14 jours sur 28", "schéma cyclique", "Besoins en contraception", "!Progestérone micronisée en continu"],
   ["cycles aux 3 mois ou plus", ev({ stat: "tard", cyc: "l" }), "Progestérone micronisée en continu", "!Progestérone micronisée cyclique"],
   ["périménopause précoce", ev({ stat: "pre", cyc: "c" }), "Contraceptif hormonal", "Progestérone micronisée seule", "!1. Estrogène", "!2. Progestagène"],
