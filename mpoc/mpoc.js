@@ -191,6 +191,7 @@
       const pb = s.adh === "non" || s.tec === "non";
       if (tx.length && !longue && (sym || eleve)) { ajoute("att", "Aucun bronchodilatateur à longue action : traitement d'entretien à amorcer.", "guo#5"); initial(); }
       else if (!tx.length && (sym || eleve)) initial();
+      else if (longue && !s.obj) ajoute("info", "Cochez si les objectifs du traitement sont atteints pour voir la prochaine étape.", "guo#6");
       else if (longue && s.obj === "oui") et.push({ t: "Objectifs atteints", choix: [{ k: "mainten", l: "Maintenir le traitement", note: "Poursuivre le même traitement", s: "guo#6", x: "ent" }] });
       else if (longue && s.obj === "non") {
         if (pb) { const c = []; if (s.adh === "non") c.push({ k: "adhe", l: "Revoir l'adhésion au traitement", d: "Et aux mesures non pharmacologiques.", s: "guo#6" }); if (s.tec === "non") c.push({ k: "tech", l: "Enseigner la technique d'inhalation", d: "Consignes verbales, puis démonstration par la personne.", s: "dis#2" }, { k: "chdi", l: "Changer de dispositif d'inhalation", d: dv ? dv.t + "." : "Selon les capacités de la personne.", s: "guo#6" }); et.push({ t: "Avant d'intensifier", choix: c }); }
