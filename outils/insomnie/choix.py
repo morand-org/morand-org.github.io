@@ -48,9 +48,12 @@ EFFETS = [
 ]
 # Rappels affichés au-dessus du classement (le premier toujours, les autres si la ligne est cochée).
 RAPPELS = [("", "La thérapie cognitivo-comportementale de l'insomnie (TCC-I) est le traitement de 1re intention de l'insomnie chronique; "
-                "un médicament s'y ajoute au besoin, à la plus faible dose efficace, avec une réévaluation après 2 à 4 semaines."),
+                "seule plutôt qu'avec un médicament d'emblée, mais avec un médicament plutôt qu'un médicament seul (AASM 2026, recommandations "
+                "conditionnelles). Si un médicament est ajouté : plus faible dose efficace, réévaluation après 2 à 4 semaines."),
            ("long", "Au-delà de 4 semaines : seuls les antagonistes des récepteurs de l'orexine (lemborexant, daridorexant) ont des données "
                     "d'efficacité et d'innocuité jusqu'à 12 mois."),
+           ("", "Benzodiazépine en 1re ordonnance : au besoin de préférence, à faible dose, 4 semaines au plus, en petites quantités et sans "
+                "renouvellement systématique; suivi après 2 à 4 semaines (INESSS, octobre 2026)."),
            ("sevrage", "Sevrage d'un hypnotique Z ou d'une benzodiazépine : diminuer de 25 % toutes les 2 semaines, puis de 12,5 % vers la "
                        "fin, idéalement avec la TCC-I (Pottie 2018)."),
            ("plus65", "Après 65 ans : éviter les hypnotiques Z, les benzodiazépines et les antihistaminiques sédatifs (critères de Beers "
