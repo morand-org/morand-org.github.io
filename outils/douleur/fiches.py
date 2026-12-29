@@ -4,7 +4,7 @@ Sources : monographies canadiennes (lues en décembre 2026), NeuPSIG 2025, Busse
 Chaque fiche précise le statut RAMQ et la place de la molécule en co-analgésie."""
 
 IMAO = "IMAO (y compris linézolide et bleu de méthylène IV) : contre-indiqué en association; attendre 14 jours après l'arrêt d'un IMAO"
-SNC = ("benzodiazépines, gabapentinoïdes, alcool et autres dépresseurs du SNC : sédation profonde, dépression respiratoire, décès "
+SNC = ("Benzodiazépines, gabapentinoïdes, alcool et autres dépresseurs du SNC : sédation profonde, dépression respiratoire, décès "
        "(mise en garde encadrée)")
 OPI_CI = ("dépression respiratoire importante, asthme aigu ou grave, occlusion intestinale (y compris iléus paralytique), abdomen aigu, "
           "alcoolisme aigu, delirium tremens, troubles convulsifs, hypertension intracrânienne ou traumatisme crânien, IMAO (dans les "
