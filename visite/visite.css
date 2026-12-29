@@ -1,5 +1,5 @@
 /* Guides de visite : complète /antidepresseurs/choix/choix.css et /antibiotiques/antibiotiques.css. */
-.grp[hidden], .v-ch[hidden] { display: none; }
+.grp[hidden], .v-ch[hidden] { display: none; } .v-ch, .champs { clear: both; }
 .grp legend + *, .v-ch + .v-ch, .champs + .v-ch, .v-ch + .champs { margin-top: 12px; }
 #type { margin: 14px 0 4px; }
 .v-q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--filet); }

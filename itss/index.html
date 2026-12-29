@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Les ITSS — Aide à la décision | Guide Morand</title>
+<meta name="description" content="ITSS dès 14 ans : quoi dépister selon les facteurs de risque, traitements de l&#x27;INESSS (novembre 2026), partenaires, prophylaxies du VIH et de l&#x27;hépatite B, vaccins, et une note à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<link rel="stylesheet" href="/visite/visite.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Les <em>ITSS</em></h1>
+<div class="chapeau"><span>Quoi dépister, comment traiter, qui aviser, selon l&#x27;INESSS et le ministère.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Trois visites : dépistage, symptômes ou diagnostic, partenaire ou exposition. Les facteurs de risque donnent les analyses, l&#x27;infection donne le traitement, et chaque conduite porte sa source. Rien n&#x27;est choisi d&#x27;avance : cliquez une conduite pour l&#x27;ajouter au plan de la note.</p></div></details></div>
+<p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Dépistage.</b> Outil « ITSS à rechercher selon les facteurs de risque décelés » et Guide québécois de dépistage des ITSS, ministère de la Santé (2019, toujours en vigueur).</p>
+<p><b>Traitement.</b> Guides de l&#x27;INESSS : chlamydia et gonorrhée (novembre 2026), approche syndromique (décembre 2024), syphilis (révisé en février 2025), herpès génital (novembre 2024), Mycoplasma genitalium et Trichomonas vaginalis (janvier 2025). LGV : outil du ministère.</p>
+<p><b>Prophylaxies.</b> Postexposition au VIH et à l&#x27;hépatite B (décembre 2023), PPrE (2019) et doxycycline postexposition (avis de mars 2025), guides du ministère.</p>
+<p><b>Vaccins.</b> Protocole d&#x27;immunisation du Québec : hépatites A et B, VPH et mpox. La gratuité est à vérifier selon l&#x27;âge et le groupe visé.</p>
+<p><b>Hors du guide.</b> Moins de 14 ans, nouveau-né, suivi du VIH et des hépatites chroniques. Allergie sévère pendant la grossesse : avis d&#x27;un collègue.</p>
+<ul id="sources"></ul>
+</details>
+<p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/assets/marques.js"></script>
+<script src="/visite/visite.js"></script>
+<script src="/itss/itss.js"></script>
+</body>
+</html>
