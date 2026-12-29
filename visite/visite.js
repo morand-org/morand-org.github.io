@@ -67,7 +67,7 @@
     }
 
     /* ---------------------------------------------- résultats */
-    function lienSrc(k) { const w = el("span", "v-src"); (Array.isArray(k) ? k : [k]).filter(Boolean).forEach((x, i) => { const [id, page] = String(x).split("#"), s = G.src[id]; if (!s) return; if (i) w.append(" · "); const t = s[0] + (s[1] ? " (" + s[1] + ")" : ""), a = el(s[2] ? "a" : "span", "src", t); if (s[2]) { a.href = s[2] + (page ? "#page=" + page : ""); a.target = "_blank"; a.rel = "noopener"; } w.append(a); }); return w; }
+    function lienSrc(k) { const w = el("span", "v-src"); (Array.isArray(k) ? k : [k]).filter(Boolean).forEach((x, i) => { const [id, page] = String(x).split("#"), s = G.src[id]; if (!s) return; if (i) w.append(" · "); const t = i && page && [].concat(k).findIndex(y => String(y).split("#")[0] === id) < i ? "p. " + page : s[0] + (s[1] ? " (" + s[1] + ")" : ""), a = el(s[2] ? "a" : "span", "src", t); if (s[2]) { a.href = s[2] + (page ? "#page=" + page : ""); a.target = "_blank"; a.rel = "noopener"; } w.append(a); }); return w; }
     function motifs(l) { const u = el("ul", "motifs"); l.forEach(m => { const li = el("li", "m-" + m.n, m.t + " "); if (m.s) li.append(lienSrc(m.s)); u.append(li); }); return u; }
     function boutonPlan(k, txt, note, data) { const b = pil(txt, plan.has(k), Object.assign({ plan: k }, data)); b.dataset.note = note; return b; }
     const cles = new Set();
@@ -95,7 +95,7 @@
       const u = (r.alertes || []).filter(a => a.n === "stop" || a.n === "att").length, e = (r.etapes || []).reduce((n, x) => n + (x.choix || []).length, 0) + (r.options || []).reduce((n, g) => n + g.cartes.length, 0);
       $("compte").textContent = u ? u + (u > 1 ? " alertes" : " alerte") : e ? e + (e > 1 ? " conduites offertes" : " conduite offerte") : "Note de la visite"; const a0 = (r.alertes || [])[0]; $("voir-top").textContent = a0 ? a0.t : (r.resume || [])[0] ? (r.resume[0].v || r.resume[0].t) : ""; bouton();
     }
-    const valeur = c => { const v = S[c.k]; if (c.t === "ta") { const a = S[c.k + "s"], b = S[c.k + "d"]; return a ? a + (b ? "/" + b : "") : ""; } if (c.t === "nb") return v == null ? "" : nb(v); if (c.t === "txt") return v; if (c.t === "multi") return c.o.filter(o => v.has(o[0])).map(o => o[2] || bas(o[1])).join(", "); if (c.t === "meds") return v.map(m => m.def.l + (m.d ? " " + m.d : "") + (m.r ? " (" + bas(c.motifs.find(x => x[0] === m.r)[1]) + ")" : "")).join(" ; "); const o = c.o.find(o => o[0] === v); return o ? o[2] || bas(o[1]) : ""; };
+    const valeur = c => { const v = S[c.k]; if (c.t === "ta") { const a = S[c.k + "s"], b = S[c.k + "d"]; return a ? a + (b ? "/" + b : "") : ""; } if (c.t === "nb") return v == null ? "" : nb(v); if (c.t === "txt") return v; if (c.t === "multi") return c.o.filter(o => v.has(o[0])).map(o => o[2] != null ? o[2] : bas(o[1])).filter(Boolean).join(", "); if (c.t === "meds") return v.map(m => m.def.l + (m.d ? " " + m.d : "") + (m.r ? " (" + bas(c.motifs.find(x => x[0] === m.r)[1]) + ")" : "")).join(" ; "); const o = c.o.find(o => o[0] === v); return o ? o[2] || bas(o[1]) : ""; };
     const bas = t => /^[A-ZÀ-Ý]{2}|^[A-Z]\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
     function ecrireNote(r) {
       const t = $("note"); if (touche) { $("note-refaire").hidden = false; return; }

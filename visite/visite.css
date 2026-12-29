@@ -35,3 +35,4 @@
 #sources li { margin: 6px 0; }
 .v-liens { display: flex; gap: 14px; align-items: baseline; }
 .v-note { font: 500 10px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--or-texte); text-underline-offset: 4px; padding: 8px 0; }
+.v-etape b + .v-src { display: block; margin-top: 4px; }

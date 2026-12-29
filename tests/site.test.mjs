@@ -1860,7 +1860,7 @@ async function visite(nav) {
     }
     const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
     const note = await p.inputValue("#note");
-    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + lib) && !erreurs.length, [casse, lib, erreurs]);
+    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + MARQUES.nommer(lib)) && !erreurs.length, [casse, lib, erreurs]);
     await p.fill("#note", "retouché"); await p.locator("#groupes .pil:visible").first().click(); const garde = await p.inputValue("#note"); await p.click("#note-refaire");
     verifier(`${n} : une note retouchée à la main n'est pas écrasée, puis se refait sur demande; « Effacer » vide tout`, garde === "retouché" && (await p.inputValue("#note")).length > 10 && await (async () => { await p.click("#profil .effacer"); await p.waitForTimeout(60); return !(await p.locator("#groupes .pil.on").count()) && !(await p.inputValue("#note")).includes("Plan"); })());
     verifier(`${n} : page non indexée, sources ouvertes dans un nouvel onglet`, lire(`${k}/index.html`).includes('content="noindex, nofollow"') && await p.evaluate(() => [...document.querySelectorAll("#sources a")].length > 1 && [...document.querySelectorAll("#sources a")].every(a => a.target === "_blank" && a.rel === "noopener" && a.href.startsWith("https://"))));
