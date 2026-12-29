@@ -541,7 +541,7 @@
     const premier = o.exclu[0] || o.pour[0];
     if (o.exclu.length) s.append(el("span", "motif non", o.exclu[0].t));
     else if (premier) s.append(el("span", "motif", "+ " + premier.t));
-    if (!o.exclu.length && (o.contre.length || o.prud.length)) s.append(el("span", "motif prud", (o.contre[0] ? "- " + o.contre[0].t : "Prudence : " + o.prud[0].t)));
+    if (!o.exclu.length && (o.contre.length || o.prud.length)) { const reste = o.contre.length + o.prud.length - 1; s.append(el("span", "motif prud", (o.contre[0] ? "- " + o.contre[0].t : "Prudence : " + o.prud[0].t) + (reste ? " (+ " + reste + (reste > 1 ? " autres points" : " autre point") + " dans les détails)" : ""))); }
     const det = el("div", "det"), ul = el("ul", "motifs");
     [["non", "Écarté", o.exclu], ["oui", "+", o.pour], ["moins", "-", o.contre], ["prud", "!", o.prud]].forEach(([cls, sg, l]) => l.forEach(x => {
       const i = el("li", "mo-" + cls), t = el("div");

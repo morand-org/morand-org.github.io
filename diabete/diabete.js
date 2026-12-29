@@ -11,7 +11,7 @@
     asp: ["Santé Canada, GLP-1 et anesthésie", "mars 2026", "https://pmps.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR1773942015728"],
     dq26: ["Diabète Québec, tableau", "mars 2026", "https://www.diabete.qc.ca/wp-content/uploads/2024/05/DQ26-TableauMedicaments-FR-web_mars2026.pdf"],
     dx: dc(3, "diagnostic"), cib: dc(8, "cibles"), gly: dc(9, "surveillance"), hypo: dc("14-2023-update", "hypoglycémie", "2023"), urg: dc(15, "urgences"), vac: dc(19, "vaccins"), cv: dc(23, "protection cardiovasculaire"),
-    lip: dc(25, "lipides"), hta: dc(26, "hypertension"), ic: dc(28, "insuffisance cardiaque"), rein: dc("29-2025-update", "rein", "2025"), foie: dc(42, "foie", "2025"), ker: ["Monographie de Kerendia", "janv. 2026", "https://pdf.hres.ca/dpd_pm/00083207.PDF"], kin: ["INESSS, finérénone", "décision du 6 nov. 2025", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/kerendia-nephropathie-diabetique-7820.html"], yeux: dc(30, "rétinopathie"), neu: dc(31, "neuropathie"), pied: dc(32, "pieds"), gros: dc(36, "grossesse"), aine: dc(37, "aînés"),
+    lip: dc(25, "lipides"), hta: dc(26, "hypertension"), ic: dc(28, "insuffisance cardiaque"), rein: dc("29-2025-update", "rein", "2025"), foie: dc(42, "foie", "2025"), ker: ["Monographie de Kerendia", "janv. 2026", "https://pdf.hres.ca/dpd_pm/00083207.PDF"], kin: ["INESSS, finérénone", "décision du 6 nov. 2025", "https://www.inesss.qc.ca/thematiques/medicaments/medicaments-evaluation-aux-fins-dinscription/extrait-davis-au-ministre/kerendia-nephropathie-diabetique-7820.html"], yeux: dc(30, "rétinopathie"), neu: dc(31, "neuropathie"), pied: dc(32, "pieds"), gros: dc(36, "grossesse"), prev: dc(5, "réduire le risque de diabète"), depi: dc(4, "dépistage"), aine: dc(37, "aînés"),
   };
   /* c : classes; d : [dose, total par jour ou par semaine]; dep : doses de départ; nx : paliers fixes (dose suivante exacte); pal : palier; r : RAMQ {s : seul, m : + metformine, u : + sulfonylurée, x : texte}. */
   const M = [], A = (g, v, l, c, d, o) => M.push(Object.assign({ g, v, l, c, dt: d, d: d.map(x => x[0]), dep: [] }, o));
@@ -179,6 +179,7 @@
     const rq = d => { const r = d.r || {}; if (r.x) return r.x; const l = []; if (r.m) l.push(r.m + " avec la metformine, si une sulfonylurée est contre-indiquée, non tolérée ou inefficace"); if (r.u && (cl.has(SU) || !cl.has(ME))) l.push(r.u + " avec une sulfonylurée, si la metformine est contre-indiquée, non tolérée ou inefficace"); if (r.cv && a.has("mcv")) l.push(r.cv + " : maladie coronarienne ou vasculaire, HbA1c de 7 % ou plus, avec un autre antidiabétique"); if (r.s) l.push(r.s + " si metformine et sulfonylurée sont contre-indiquées ou non tolérées"); return l.join("; "); };
     const mot = d => { const m = [], c = d.c[0], r = rein(d.v, f), P = (n, t, src) => m.push({ n, t, s: src });
       if (r.ci) P("ci", r.ci, srcRein(d.v));
+      if (s.gros === "proj" && ![ME, BA, BO, GP, GI, SG].includes(c) && d.v !== "glyb") P("prec", "Grossesse planifiée : à remplacer par l'insuline avant la conception.", "gros");
       if (gros && c !== ME && ![BA, BO].includes(c)) P("ci", "Grossesse ou allaitement.", "pmn#1");
       if (c === ME) { if (u.has("hep")) P("ci", "Insuffisance hépatique grave.", "pmn#8"); if (u.has("alc")) P("prec", "Abus d'alcool : risque d'acidose lactique.", "pmn#8"); if (a.has("ic")) P("prec", "Prudence si l'insuffisance cardiaque est instable ou décompensée.", "pmn#8"); if (d.v === "metlp") P("ok", "Si la forme ordinaire est mal tolérée.", "pmn#8"); }
       if (c === GI && co.has("cor")) P("prec", "Contraceptif oral : méthode non orale, ou barrière ajoutée 4 semaines après le début et après chaque hausse.", "mou#12");
@@ -224,7 +225,9 @@
       if (cardio) { const l = cartes(cardioCartes().filter(v => (vus.add(v), 1)), ajoutPour); if (l.length) op.push({ t: "Protection cardiaque et rénale", d: "Indiquée quel que soit l'HbA1c. Un agoniste du GLP-1 et un inhibiteur du SGLT2 peuvent être combinés.", cartes: l }); }
       if (fort && !hyper) autresClasses(vus, "2e agent à ajouter à la metformine.");
     }
-    if (dg && etat === "pre") et.push({ t: "Prochaine étape", choix: [{ k: "hv", l: "Alimentation, activité physique et perte de poids", d: "Le prédiabète augmente le risque de diabète et le risque cardiovasculaire.", note: "Habitudes de vie : alimentation, activité physique et perte de poids", s: "dx" }, fibro() ? (fibro().k ? fibro() : null) : { k: "rfib", l: "AST, ALT et plaquettes", d: "Pour calculer le FIB-4 : fibrose du foie liée à la stéatose, à considérer aussi au stade du prédiabète.", note: "AST, ALT et plaquettes pour le FIB-4", s: "foie" }].filter(Boolean) });
+    if (dg && etat === "pre") et.push({ t: "Prochaine étape", choix: [{ k: "hv", l: "Alimentation, activité physique et perte de poids", d: "Le prédiabète augmente le risque de diabète et le risque cardiovasculaire.", note: "Habitudes de vie : alimentation, activité physique et perte de poids", s: "dx" }, fibro() ? (fibro().k ? fibro() : null) : { k: "rfib", l: "AST, ALT et plaquettes", d: "Pour calculer le FIB-4 : fibrose du foie liée à la stéatose, à considérer aussi au stade du prédiabète.", note: "AST, ALT et plaquettes pour le FIB-4", s: "foie" },
+      s.gros !== "oui" && (f == null || f >= 30) && !u.has("hep") ? { k: "pmet", l: "Metformine à envisager", d: "Peut réduire le risque de diabète de type 2; peut-être plus efficace avant 60 ans, avec un IMC de plus de 35 ou après un diabète gestationnel.", note: "Metformine pour réduire le risque de diabète de type 2", s: "prev" } : null,
+      { k: "p612", l: "Glycémie à jeun ou HbA1c dans 6 à 12 mois", d: "Suivi plus rapproché que les 3 ans habituels, à envisager si le risque est très élevé.", note: "Glycémie à jeun ou HbA1c de contrôle dans 6 à 12 mois", s: "depi", x: "rv" }].filter(Boolean) });
 
     /* --- ajustement */
     if (!dg && tx.length && !gros) {
@@ -267,12 +270,22 @@
         if (!cl.has(ME)) { const l = cartes(["met", "metlp"]); if (l.length) op.push({ t: "Metformine", d: "Pas dans le traitement actuel.", cartes: l }); }
         autresClasses(vus, "À ajouter au traitement.");
         if (cl.has(BA) && !prand) op.push({ t: "Insuline prandiale", d: glpOn ? "Si l'agoniste du GLP-1 est déjà à la dose optimale." : "Si un agoniste du GLP-1 ne peut pas être ajouté.", replie: !glpOn, cartes: insP() });
-        if (!ins && !hyper) op.push({ t: "Insuline basale", d: "Si les autres classes ne suffisent pas ou ne conviennent pas. Garder l'incrétine et l'inhibiteur du SGLT2.", replie: true, cartes: insB() });
+        if (!ins && !hyper) op.push({ t: "Insuline basale", d: s.gros === "proj" ? "À préférer si une grossesse est planifiée : glargine, détémir ou NPH." : "Si les autres classes ne suffisent pas ou ne conviennent pas. Garder l'incrétine et l'inhibiteur du SGLT2.", replie: true, cartes: insB() });
       }
     } else if (!dg && !tx.length && hba == null) ajoute("info", "Inscrivez le traitement actuel et l'HbA1c pour voir la prochaine étape.");
     if (!dg && !gros && tx.length && hba == null) ajoute("info", "Inscrivez l'HbA1c pour voir la prochaine étape.");
 
     if (gros) et.push({ t: "Grossesse ou allaitement", choix: [{ k: "refg", l: "Référence à une équipe de diabète et grossesse", d: "Suivi par une équipe interdisciplinaire spécialisée.", note: "Référence sans délai à une équipe de diabète et grossesse", s: "gros" }] });
+    if (db && s.gros === "proj") {
+      const autres = tx.filter(m => ![ME, BA, BO].includes(m.def.c[0]) && m.v !== "glyb");
+      et.push({ t: "Si une grossesse est planifiée", d: "Contraception fiable jusqu'à ce que la cible soit atteinte et les médicaments révisés.", choix: [
+        { k: "pcaf", l: "Multivitamine avec 1 mg d'acide folique", d: "Au moins 3 mois avant la conception, puis jusqu'à 12 semaines de grossesse ou plus.", note: "Multivitamine avec 1 mg d'acide folique, 3 mois avant la conception", s: "gros" },
+        { k: "pchb", l: "HbA1c de 7,0 % ou moins avant la conception", d: "6,5 % ou moins si possible sans danger.", note: "Viser une HbA1c de 7,0 % ou moins avant la conception (6,5 % si possible sans danger)", s: "gros" },
+        { k: "pcrx", l: autres.length ? "Passer à l'insuline avant la conception" : "Metformine et glyburide : possibles jusqu'à la conception", d: "Metformine et glyburide peuvent être poursuivis si la glycémie est maîtrisée. Les autres antidiabétiques sont remplacés par l'insuline.", note: autres.length ? "Planifier le passage à l'insuline avant la conception" : "Metformine ou glyburide poursuivi jusqu'à la grossesse si la glycémie est maîtrisée", s: "gros" },
+        { k: "pcst", l: "Cesser la statine; IECA et ARA à revoir", d: "HTA seule : cesser l'IECA ou l'ARA avant la conception. Maladie rénale : le cesser dès que la grossesse est connue.", note: "Avant la conception : cesser la statine, revoir l'IECA ou l'ARA", s: "gros" },
+        { k: "pcye", l: "Examen des yeux pendant la planification", d: "Puis au 1er trimestre.", note: "Examen des yeux avant la grossesse", s: "gros" },
+        { k: "pceq", l: "Consultation préconception", d: "De préférence avec une équipe de diabète et grossesse.", note: "Référence en préconception, équipe de diabète et grossesse", s: "gros" }] });
+    }
     if (fdv && (secr || ins)) et.push({ t: "Fin de vie", choix: [{ k: "alleg", l: "Alléger le traitement", d: "Réduire ou cesser ce qui cause des hypoglycémies.", note: "Alléger le traitement antidiabétique (fin de vie)", s: ["pmn#4", "pmn#5"] }] });
     /* --- protection vasculaire */
     if (db && !gros && !fdv) {
@@ -314,7 +327,7 @@
       if (tx.some(m => m.def.v === "sema" || m.def.v === "semapo")) en.push({ k: "vue", l: "Sémaglutide : consulter en urgence si la vision baisse soudainement", d: "Neuropathie optique ischémique, très rare. Cesser le sémaglutide si elle est confirmée.", note: "Enseignement : consulter en urgence si baisse soudaine de la vision (sémaglutide)", s: "noian" });
       if (cl.has(GP) || cl.has(GI)) en.push({ k: "anes", l: "Aviser avant une anesthésie générale ou une sédation profonde", d: "La vidange de l'estomac est ralentie : risque d'aspiration, même à jeun.", note: "Enseignement : aviser l'équipe avant une anesthésie ou une sédation (agoniste du GLP-1)", s: "asp" });
       et.push({ t: "Enseignement", fin: 1, replie: 1, choix: en });
-      const rv = !dg && ecart != null && !haut ? [{ k: "rv6", l: "HbA1c et RV dans 6 mois", d: "Cible atteinte et traitement stable.", s: ["pmn#3", "gly"], x: "rv" }, { k: "rv3", l: "HbA1c et RV dans 3 mois", d: "Si le traitement change.", s: "gly", x: "rv" }] : [{ k: "rv3", l: "HbA1c et RV dans 3 mois", d: "Tant que la cible n'est pas atteinte; viser 3 à 6 mois.", s: ["pmn#3", "pmn#6"], x: "rv" }];
+      const rv = !dg && ecart != null && !haut && !trop ? [{ k: "rv6", l: "HbA1c et RV dans 6 mois", d: "Cible atteinte et traitement stable.", s: ["pmn#3", "gly"], x: "rv" }, { k: "rv3", l: "HbA1c et RV dans 3 mois", d: "Si le traitement change.", s: "gly", x: "rv" }] : [{ k: "rv3", l: "HbA1c et RV dans 3 mois", d: trop ? "Après la réduction du traitement." : "Tant que la cible n'est pas atteinte; viser 3 à 6 mois.", s: trop ? "gly" : ["pmn#3", "pmn#6"], x: "rv" }];
       if (dg || ecart != null) et.push({ t: "Prochain rendez-vous", fin: 1, choix: rv });
     }
     /* FIB-4 = âge x AST / (plaquettes x racine de l'ALT); seuils de Diabète Canada 2025. */

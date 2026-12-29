@@ -33,4 +33,6 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["projet de grossesse sous ramipril", { type: "ajust", tas: 142, tad: 92, gros: "oui", tx: [m("ram", "5 mg DIE")] }, "Cesser l'IECA, l'ARA ou la spironolactone", "!RV dans 1 à 3 mois", "!TA systolique sous 130"],
   ["IECA et ARA : en cesser un", { type: "ajust", tas: 142, tad: 80, eff: S("toux"), tx: [m("per", "4 mg DIE"), m("can", "8 mg DIE")] }, "Garder l'ARA seul", "Ajouter une 2e classe", "!Remplacer l'IECA par un ARA"],
   ["angiœdème sous IECA", { type: "ajust", tas: 142, tad: 80, eff: S("ang", "toux"), tx: [m("per", "4 mg DIE")] }, "Cesser l'IECA ou l'ARA", "!Remplacer l'IECA par un ARA", "!Doubler la dose"],
+  ["32 ans, à traiter", { type: "ajust", age: 32, tas: 148, tad: 94, gros: "non", tx: [m("ram", "5 mg DIE")] }, "Risque pour le fœtus des IECA et des ARA"],
+  ["72 ans, à traiter", { type: "ajust", age: 72, tas: 148, tad: 94, tx: [m("ram", "5 mg DIE")] }, "!Risque pour le fœtus"],
 ]; };
