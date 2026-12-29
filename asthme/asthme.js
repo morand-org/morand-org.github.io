@@ -5,6 +5,7 @@
   const U = "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/", B = "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/";
   const SRC = {
     tab: ["INESSS, cessation tabagique", "oct. 2026", "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Medicaments/Outil_Cessation_tabagique_INESSS.pdf"],
+    bda: ["Santé Canada, base de données", "nov. 2026", "https://health-products.canada.ca/dpd-bdpp/info?lang=fra&code=92309"],
     out: ["INESSS, asthme", "déc. 2023", U + "Asthme_Outil_prise_en_charge_VF.pdf"],
     rap: ["INESSS, asthme, rapport en soutien", "sept. 2023", U + "INESSS_Asthme_GN.pdf"],
     med: ["BC Guidelines, asthme, tableau des médicaments", "juill. 2023", B + "asthma_appendix_c.pdf"],
@@ -32,7 +33,7 @@
   A("CSI", "bud", "Budésonide", { c: "csi", m: "bud", f: "p", min: 6, r: REG, s: "med#2" }, { "100 mcg BID": 200, "200 mcg BID": 400, "400 mcg BID": 800, "800 mcg BID": 1600 });
   A("CSI", "cic", "Ciclésonide", { c: "csi", m: "cic", f: "a", min: 1, r: REG, s: "med#3" }, { "100 mcg DIE": 100, "200 mcg DIE": 200, "400 mcg DIE": 400, "400 mcg BID": 800 });
   A("CSI", "ffu", "Furoate de fluticasone", { c: "csi", m: "ff", f: "p", min: 12, r: REG, s: "med#3" }, { "100 mcg DIE": 100, "200 mcg DIE": 200 });
-  A("CSI", "mom", "Furoate de mométasone", { c: "csi", m: "mom", f: "p", min: 6, r: "Régulière pour 200 et 400 mcg; 100 mcg non couvert", s: "med#4" }, { "100 mcg DIE": 100, "200 mcg DIE": 200, "400 mcg DIE": 400, "400 mcg BID": 800 });
+  A("CSI", "mom", "Furoate de mométasone", { c: "csi", m: "mom", f: "p", min: 6, fin: 1, r: "Régulière pour 200 et 400 mcg; 100 mcg non couvert", s: "med#4" }, { "100 mcg DIE": 100, "200 mcg DIE": 200, "400 mcg DIE": 400, "400 mcg BID": 800 });
   A("CSI", "bec", "Béclométhasone", { c: "csi", m: "bec", f: "a", min: 1, r: REG, s: "med#2" }, { "50 mcg BID": 100, "100 mcg BID": 200, "200 mcg BID": 400, "400 mcg BID": 800 });
   A("CSI + BALA", "flsd", "Fluticasone/salmétérol, poudre sèche", { c: "csi bala", m: "fp", f: "p", min: 6, r: EXC, s: "med#6" }, { "100/50 mcg, 1 inhalation BID": 200, "250/50 mcg, 1 inhalation BID": 500, "500/50 mcg, 1 inhalation BID": 1000 });
   A("CSI + BALA", "flsa", "Fluticasone/salmétérol, aérosol-doseur", { c: "csi bala", m: "fp", f: "a", min: 12, r: EXC, s: "med#6" }, { "125/25 mcg, 2 inhalations BID": 500, "250/25 mcg, 2 inhalations BID": 1000 });
@@ -114,6 +115,7 @@
     const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
     if (s.bac === "13") ajoute("att", "Plus de 1 inhalateur de BACA par mois : risque de mortalité accru.", "out#5");
     if (has("dec", "bet")) ajoute("att", "Bêtabloqueur : déclencheur possible, à réévaluer.", "out#3"); if (has("dec", "ain")) ajoute("att", "AINS ou aspirine : déclencheur possible, à éviter.", ["out#3", "bc#5"]);
+    if (tx.some(m => m.v === "mom")) ajoute("info", "Mométasone inhalée seule : vente cessée au Canada en 2026. Prévoir un autre CSI.", "bda");
     if (has("dec", "tra")) motifs.push("asthme lié au travail");
 
     /* --- cartes */
@@ -127,7 +129,7 @@
       const l = [["Forme", DI[d.f]], ["RAMQ", d.r]].concat(v === "mgi" ? [["Paiement", "Asthme mal maîtrisé malgré un BALA et un CSI à dose moyenne ou élevée, avec au moins 1 exacerbation dans l'année; ou trithérapie inhalée depuis plus d'un an"]] : []), cov = d.r.startsWith("Médic") || d.r.startsWith("À vér"), S0 = [].concat(d.s);
       if (d.m && d.m !== "ate") S0.push("out#11"); S0.push({ csi: "apq#56", "csi bala": "apq#65", form: "apq#65", baca: "apq#60", bala: "apq#58", amla: "apq#59", arlt: "apq#62" }[d.c] || "enm#5"); if (v === "budf") S0.push("rap#52");
       return Object.assign({ k: v + suf, t: d.l, sous: o.sous || (d.g === "Ajouts" ? "" : d.g), doses: dd, l, m: q, s: [...new Set(S0)], x, fin: cov ? "RAMQ : " + (d.r.split("code ")[1] || "couverture") + (d.r.startsWith("À") ? " à vérifier" : ", indication de paiement à vérifier") : undefined }, o.x || {}); };
-    const csi = (c, suf, cl) => M.filter(d => d.c === (cl || "csi") && d.min <= s.age).map(d => { const dd = d.d.filter(y => cat(d.m, d.q[y], g) === c); return dd.length ? carte(d.v, dd, suf, "ent") : null; }).filter(Boolean);
+    const csi = (c, suf, cl) => M.filter(d => d.c === (cl || "csi") && d.min <= s.age && !d.fin).map(d => { const dd = d.d.filter(y => cat(d.m, d.q[y], g) === c); return dd.length ? carte(d.v, dd, suf, "ent") : null; }).filter(Boolean);
     const mont = suf => s.age < 2 || cl("arlt") ? [] : [carte("mont", [s.age < 6 ? "4 mg DIE" : s.age < 15 ? "5 mg DIE" : "10 mg DIE"], suf, "arlt")], salm = suf => [carte("salm", par.salm.d, suf, "bala", [{ n: "prec", t: "Jamais sans CSI.", s: "out#5" }])];
     const F = par.budf.d, form = (i, suf) => [carte("budf", [F[i]], suf, "ent", i === 0 ? [{ n: "ok", t: "Aucun BACA en plus : ce médicament le remplace.", s: "out#12" }] : [{ n: "ok", t: "Même inhalateur pour l'entretien et le secours, maximum 8 inhalations par jour.", s: "out#12" }])];
     const SO = " Sans ordre de préférence.", vus = new Set();

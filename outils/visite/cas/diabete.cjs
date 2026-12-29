@@ -40,4 +40,5 @@ module.exports = C => { const m = (v, d) => ({ v, d, def: C.M.find(x => x.v === 
   ["sans projet de grossesse", { type: "suivi", hba: 6.6, age: 33, gros: "non", tx: [m("met", "1000 mg BID")] }, "!acide folique"],
   ["prédiabète", { type: "diag", age: 48, gaj: 6.5, hbd: 6.3 }, "Prédiabète", "Metformine à envisager", "Glycémie à jeun ou HbA1c dans 6 à 12 mois"],
   ["HbA1c trop basse sous gliclazide", { type: "suivi", hba: 6.2, age: 82, cprof: S("frag"), tx: [m("glic", "80 mg BID")] }, "HbA1c et RV dans 3 mois", "!Cible atteinte et traitement stable"],
+  ["détémir : plus vendue", { type: "suivi", age: 60, tx: [m("det", null)] }, "plus vendue au Canada"],
 ]; };
