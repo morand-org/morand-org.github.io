@@ -15,7 +15,7 @@
   const voir = document.getElementById("voir"), compte = document.getElementById("compte"), resultats = document.getElementById("resultats");
   const listeEssais = document.getElementById("liste-essais"), ajouter = document.getElementById("ajouter-essai");
   const LIGNES = Object.fromEntries(D.lignes.map(l => [l.id, l]));
-  const MOL = Object.fromEntries(D.molecules.map(m => [m.id, m]));
+  const MOL = Object.fromEntries(window.MARQUES.molecules(D.molecules).map(m => [m.id, m]));
   const EFFETS = Object.fromEntries(E.effets.map(x => [x.id, x]));
   const ORDRE = D.molecules.map(m => m.id);
   const ISSUES = [["inefficace", "Inefficace"], ["effets", "Effets indésirables"], ["bonne", "Bonne réponse"]];
@@ -26,7 +26,7 @@
   function el(tag, cls, texte) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (texte !== undefined) e.textContent = texte;
+    if (texte !== undefined) e.textContent = window.MARQUES.nommer(texte);
     return e;
   }
   const signe = p => window.Moteur.nombre(p);
@@ -171,7 +171,7 @@
     const nom = el("div", "nom"), h3 = el("h3");
     h3.append(m.dci);
     if (avecRang && r.exaequo) h3.append(" ", el("span", "eq", "ex æquo"));
-    nom.append(h3, el("span", "mq", m.marque));
+    nom.append(h3); if (m.marque) nom.append(el("span", "mq", m.marque));
     const pt = el("span", "pts" + (r.pts > 0 ? " plus" : r.pts < 0 ? " moins" : ""), signe(r.pts));
     pt.append(el("small", null, Math.abs(r.pts) > 1 ? " points" : " point"));
     tete.append(nom, pt);

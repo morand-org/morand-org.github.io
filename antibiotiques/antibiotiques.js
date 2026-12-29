@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   const X = window.ATB, R = window.ATB_RAISONS, E = window.ATB_MOTEUR, $ = id => document.getElementById(id);
-  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  const MQ = window.MARQUES.nommer; /* nom commercial après chaque nom générique */
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = c === "src" ? x : MQ(x); return n; };
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let vus = false; const bouton = () => { $("voir").hidden = !raison || vus; };
   const p = E.vide(); let raison = null, choisi = null, tout = false, copieT;
@@ -78,7 +79,7 @@
     const pt = [p.age == null ? "" : $("age").value + ($("age-u").value === "m" ? " mois" : " ans"), p.kg ? E.nb(p.kg) + " kg" : "", p.cl ? "clairance " + E.nb(p.cl) + " ml/min" : "", p.g ? "grossesse, " + { t1: "1er", t2: "2e", t3: "3e" }[p.g] + " trimestre" : "", p.al ? "allaitement" : ""].filter(Boolean);
     const at = [...p.t].map(k => X.TERRAIN[k]).concat([...p.md].map(k => X.MEDIC[k])); if (pt.length || at.length) l.push("Patient : " + pt.concat(at.map(x => /^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1))).join(", ") + ".");
     l.push("Allergie : " + (p.pen ? "pénicilline, " + AL[p.pen].charAt(0).toLowerCase() + AL[p.pen].slice(1) : "aucune connue à la pénicilline") + (p.aut.size ? " ; " + [...p.aut].map(k => X.AUTRES[k].toLowerCase()).join(", ") : "") + ".");
-    const ec = ev.ecartes.slice(0, 3).map(e => nomOpt(e.o).replace(/ \((mono|macro)[^)]*\)/, "") + ", " + e.motifs.filter(m => m.n === "ci").map(m => m.t.charAt(0).toLowerCase() + m.t.slice(1).replace(/\.$/, "")).join(", ")).filter((t, i, l) => l.indexOf(t) === i);
+    const ec = ev.ecartes.slice(0, 3).map(e => nomOpt(e.o).replace(/, (mono|macro).*/, "") + ", " + e.motifs.filter(m => m.n === "ci").map(m => m.t.charAt(0).toLowerCase() + m.t.slice(1).replace(/\.$/, "")).join(", ")).filter((t, i, l) => l.indexOf(t) === i);
     const hs = X.SRC[ev.s].hors;
     l.push("Choix : " + nomOpt(o) + " (" + groupe(gr.t) + ", " + (hs ? X.SRC[ev.s].t : "INESSS") + ")." + (ec.length ? " Écarté : " + ec.join(" ; ") + "." : ""));
     const re = ev.fin.find(f => /éévaluer|evoir|48|72|contrôle|Confirmer/.test(f)); if (re) l.push(re);
@@ -113,7 +114,7 @@
     const z = $("sortie"); z.replaceChildren(); $("ordo").hidden = true; $("voir-top").textContent = "";
     if (!raison) { z.append(el("p", "neutre", "Choisissez d'abord la raison : tapez « bronchite », « OMA » ou « cystite ».")); $("compte").textContent = "Aucune raison choisie"; return; }
     const ev = E.evaluer(raison, p); let sel = null;
-    ev.b.forEach(b => { const d = el("p", "ban b-" + b.n); if (b.n === "stop") d.setAttribute("role", "note"); d.textContent = b.t; z.append(d); });
+    ev.b.forEach(b => { const d = el("p", "ban b-" + b.n); if (b.n === "stop") d.setAttribute("role", "note"); d.textContent = MQ(b.t); z.append(d); });
     if (ev.deplace) z.append(el("p", "exaequo", "La 1re intention est déconseillée ou exige des précautions chez ce patient : les options suivantes passent devant."));
     let premier = "";
     ev.g.forEach(gr => {
@@ -128,12 +129,12 @@
     if (ev.fin.length) { const d = el("section", "suite"); d.append(el("h3", "", "Suivi")); const u = el("ul"); ev.fin.forEach(f => u.append(el("li", "", f))); d.append(u); z.append(d); }
     const ps = el("p", "source-g"); ps.append("Source : "); [...new Set([ev.s].concat(raison.s.filter(s => s === ev.s || !/-(ad|enf)$/.test(s) || s.endsWith(p.enf ? "-enf" : "-ad"))))].forEach((s, i) => { if (i) ps.append(" · "); ps.append(src(s)); }); z.append(ps);
     const n = ev.g.reduce((s, g) => s + g.opts.length, 0);
-    $("compte").textContent = n ? n + (n > 1 ? " options" : " option") : "Aucun antibiotique proposé"; $("voir-top").textContent = premier || (ev.b[0] ? ev.b[0].t : "");
+    $("compte").textContent = n ? n + (n > 1 ? " options" : " option") : "Aucun antibiotique proposé"; $("voir-top").textContent = MQ(premier) || (ev.b[0] ? ev.b[0].t : "");
     if (choisi && !sel) choisi = null;
     if (sel) {
       $("ordo").hidden = false; const g = reg(choisi), o = sel[0], seul = o.comp.length === 1 && total(o) > 1 && o.comp[0].ph.length === 1 && !o.comp[0].ph[0].qte;
       $("duree-z").hidden = !seul; $("jours").value = seul ? g.j || total(o) : "";
-      $("ordo-txt").value = rx(o); $("note-txt").value = noteTxt(o, sel[1], ev); [$("ordo-txt"), $("note-txt")].forEach(haut);
+      const mq = t => t.split("\n").map(MQ).join("\n"); $("ordo-txt").value = mq(rx(o)); $("note-txt").value = mq(noteTxt(o, sel[1], ev)); [$("ordo-txt"), $("note-txt")].forEach(haut);
     }
   }
   const haut = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };

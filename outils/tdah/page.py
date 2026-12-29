@@ -206,6 +206,7 @@ PAGE = """<!doctype html>
 <p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la supervision, ni les monographies et protocoles en vigueur.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/tdah/donnees.js"></script>
 <script src="/tdah/tdah.js"></script>
 </body>
@@ -214,7 +215,7 @@ PAGE = """<!doctype html>
 
 
 def donnees():
-    cles = ("id", "nom", "dci", "classe", "action", "h", "h0", "h1", "moment", "intention", "depart", "departTxt", "palier", "palierTxt", "max", "maxTxt", "doses", "prise", "priseTxt", "couv", "ramq", "mono")
+    cles = ("id", "nom", "court", "dci", "classe", "action", "h", "h0", "h1", "moment", "intention", "depart", "departTxt", "palier", "palierTxt", "max", "maxTxt", "doses", "prise", "priseTxt", "couv", "ramq", "mono")
     d = {"maj": data.MAJ, "sources": {k: [v[0], v[2]] for k, v in data.SOURCES.items()}, "types": data.TYPES, "ages": data.AGES, "niveaux": data.NIVEAUX,
          "inatt": data.INATT, "hyper": data.HYPER, "autresCrit": [[k, n] for k, _, _, n in data.AUTRES_CRIT], "echelles": [[k, l.split(" (")[0]] for k, l, _, _ in data.ECHELLES],
          "questions": [{k: q[k] for k in ("id", "lib", "opts", "conduites")} for q in data.QUESTIONS], "effets": data.EFFETS, "examen": data.EXAMEN,

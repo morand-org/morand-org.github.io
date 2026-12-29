@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   window.VISITE = function (G) {
-    const $ = id => document.getElementById(id), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+    const MQ = window.MARQUES ? window.MARQUES.nommer : x => x; /* nom commercial après chaque nom générique */
+    const $ = id => document.getElementById(id), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = c === "src" ? x : MQ(x); return n; };
     const V = { type: G.types ? G.types[0][0] : "" }, plan = new Map(); let copieT, vus = false, touche = false, res = null, S = null;
     const CH = {}; G.groupes.forEach(g => g.ch.forEach(c => { CH[c.k] = c; c.g = g; V[c.k] = vide(c); }));
     function vide(c) { return c.t === "multi" ? new Set() : c.t === "meds" ? [] : ""; }
@@ -26,7 +27,7 @@
     const pil = (txt, on, d) => { const b = el("button", "pil" + (on ? " on" : ""), txt); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false"); Object.assign(b.dataset, d); return b; };
     function champ(c) {
       const d = el("div", "v-ch v-" + c.t); d.dataset.ch = c.k;
-      if (c.t === "nb") { const l = el("label", "champ", c.l + (c.u ? " (" + c.u + ")" : "")), i = el("input"); i.id = "f-" + c.k; i.inputMode = "decimal"; i.maxLength = 6; if (c.ex) i.placeholder = c.ex; i.dataset.n = c.k; l.append(i); d.append(l); }
+      if (c.t === "nb") { const l = el("label", "champ"), lt = el("span", "", c.l), i = el("input"); if (c.u) lt.append(" ", el("span", "u", "(" + c.u + ")")); l.append(lt); i.id = "f-" + c.k; i.inputMode = "decimal"; i.maxLength = 6; if (c.ex) i.placeholder = c.ex; i.dataset.n = c.k; l.append(i); d.append(l); }
       else if (c.t === "ta") { const l = el("div", "champ", c.l), z = el("span", "duo"); [[c.k + "s", "systolique"], [c.k + "d", "diastolique"]].forEach(([k, a], n) => { if (n) z.append(el("span", "barre", "/")); const i = el("input"); i.id = "f-" + k; i.inputMode = "numeric"; i.maxLength = 3; i.dataset.n = k; i.setAttribute("aria-label", c.l + ", " + a); z.append(i); }); l.append(z); d.append(l); }
       else if (c.t === "txt") { const l = el("label", "champ large-l", c.l), i = el("input"); i.id = "f-" + c.k; i.maxLength = 300; i.dataset.n = c.k; if (c.ex) i.placeholder = c.ex; l.append(i); d.append(l); }
       else if (c.t === "meds") { d.append(el("div", "v-lignes")); const b = el("button", "lien", c.plus || "Ajouter un médicament"); b.type = "button"; b.dataset.ajout = c.k; d.append(b); if (c.l) { d.prepend(el("p", "sous", c.l)); d.setAttribute("role", "group"); d.setAttribute("aria-label", c.l); } }
@@ -102,7 +103,7 @@
       const themes = []; G.groupes.forEach(g => { if (!montre(g, S)) return; const l = []; g.ch.forEach(c => { if (!montre(c, S) || c.nn) return; const v = valeur(c); if (!v) return; const lib = c.n === undefined ? c.l : c.n; l.push((lib ? lib + " : " : "") + (lib ? v : v.charAt(0).toUpperCase() + v.slice(1)) + (c.t === "nb" && c.u ? " " + c.u : "")); }); if (l.length) themes.push([g.nt || g.t, l]); });
       const x = G.note ? G.note(S, r, { nb }) : {}; if (x.impression && x.impression.length) themes.push(["Impression", x.impression]);
       const pl = [...plan.values()].concat(x.plan || []); if (pl.length) themes.push(["Plan", pl]);
-      themes.forEach(([a, l]) => { L.push("", a); l.forEach(i => L.push("- " + i)); }); t.value = L.join("\n"); t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; $("note-refaire").hidden = true;
+      themes.forEach(([a, l]) => { L.push("", a); l.forEach(i => L.push("- " + i)); }); t.value = L.map(MQ).join("\n"); t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; $("note-refaire").hidden = true;
     }
     const bouton = () => { $("voir").hidden = vus; };
 

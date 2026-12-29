@@ -142,6 +142,7 @@ spécialité : l'outil le signale sans le détailler.</p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni les fiches du
 MSSS, ni le PIQ en vigueur.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/bilan/donnees.js"></script>
 <script src="/bilan/bilan.js"></script>
 </body>

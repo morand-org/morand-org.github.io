@@ -39,6 +39,13 @@ const PAGES = [...Object.keys(VISITES).map(k => `/${k}/`), "/", "/guides/", "/gu
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
 
+const MARQUES = createRequire(import.meta.url)("../assets/marques.js"), donneesOutil = f => { const s = fs.readFileSync(new URL(".." + f, import.meta.url), "utf8"); return JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); };
+function nomsCourts(chemin) {
+  const c = chemin.split(/[?#]/)[0]; if (c === "/tdah/") return donneesOutil("/tdah/donnees.js").meds.map(m => [m.nom, m.court]);
+  if (!/^\/(antidepresseurs|anxiete|insomnie|migraine|douleur|contraception)\/choix\/$/.test(c)) return [];
+  const d = donneesOutil(c + "donnees.js"), l = d.molecules.concat((d.essais || {}).autres || []), brut = l.map(m => m.dci); return MARQUES.molecules(l).map((m, i) => [m.dci, brut[i]]).filter(x => x[0] !== x[1]).flatMap(x => x[1].includes(", ") ? [x, x.map(t => t.split(", ").pop())] : [x]);   // listes séparées par des virgules
+}
+const sansMarque = (t, l) => l.slice().sort((a, b) => b[0].length - a[0].length).reduce((t, [n, c]) => { const e = x => JSON.stringify(x).slice(1, -1), b = x => x.charAt(0).toLowerCase() + x.slice(1); return t.split(e(n)).join(e(c)).split(e(b(n))).join(e(b(c))); }, t);
 async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = false, stockage = null, userAgent, horloge = null, installer = false } = {}) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: hauteur }, serviceWorkers: "block", colorScheme: sombre ? "dark" : "light", ...(userAgent ? { userAgent, isMobile: true, hasTouch: true } : {}) });
   await ctx.addInitScript(s => { try { sessionStorage.setItem("morand.ouverture", "1"); if (s) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } }, stockage);
@@ -47,6 +54,8 @@ async function ouvrir(nav, chemin, { largeur = 390, hauteur = 844, sombre = fals
   // CMFC : la page met des espaces insécables (« ? », « : »…) que la banque n'a pas ; les textes lus sont comparés sans cette différence.
   if (chemin === "/cmfc/") for (const m of ["evaluate", "textContent", "$$eval"]) { const f = p[m].bind(p);
     p[m] = async (...a) => { const v = await f(...a); return v === undefined || v === null ? v : JSON.parse(JSON.stringify(v).replace(/\u00a0/g, " ")); }; }
+  // Outils d'aide à la décision : « Sertraline (Zoloft) » à l'écran ; les scénarios raisonnent sur le nom court, l'affichage est vérifié à part (scénario marques).
+  const courts = nomsCourts(chemin); if (courts.length) for (const m of ["evaluate", "textContent", "inputValue"]) { const f = p[m].bind(p); p[m] = async (...a) => { const v = await f(...a); return v == null ? v : JSON.parse(sansMarque(JSON.stringify(v), courts)); }; }
   if (horloge && installer) await p.clock.install({ time: new Date(horloge) });   // horloge factice : Date, performance.now et minuteries (runFor, fastForward)
   else if (horloge) await p.clock.setFixedTime(new Date(horloge));   // heure figée (Date seulement ; les minuteries tournent)
   // Les appels bloqués vers d'autres sites (fond de carte) ne comptent pas comme des erreurs de la page.
@@ -1880,7 +1889,7 @@ async function antibiotiques(nav) {
   await p.fill("#cherche", "bronchite > 14j"); const l = await p.locator(".res").allTextContents();
   verifier("Antibiotiques : « bronchite > 14j » trouve la bronchite", l.length === 2 && l.every(x => x.startsWith("Bronchite")), l);
   await p.fill("#cherche", "OMA non perforée"); await p.press("#cherche", "Enter"); await p.fill("#age", "3"); await p.fill("#poids", "15"); await p.click("[data-opt]");
-  verifier("Antibiotiques : ordonnance et note", (await p.inputValue("#ordo-txt")).startsWith("Amoxicilline 250 mg/5 ml : 13,5 ml") && /3 ans, 15 kg/.test(await p.inputValue("#note-txt")), await p.inputValue("#note-txt"));
+  verifier("Antibiotiques : ordonnance et note", (await p.inputValue("#ordo-txt")).startsWith("Amoxicilline (Amoxil) 250 mg/5 ml : 13,5 ml") && /3 ans, 15 kg/.test(await p.inputValue("#note-txt")), await p.inputValue("#note-txt"));
   await p.fill("#jours", "7"); verifier("Antibiotiques : durée modifiable, quantité recalculée", /7 jours\. Quantité : 189 ml/.test(await p.inputValue("#ordo-txt")), await p.inputValue("#ordo-txt"));
   await p.selectOption("#pen", "choc"); verifier("Antibiotiques : une option écartée retire l'ordonnance", await p.isHidden("#ordo") && /Amoxicilline/.test(await p.textContent(".ecartees")));
   let casse = [];
@@ -3377,7 +3386,17 @@ async function lumisigouin(nav) {
   verifier("Lumisigouin : aucune erreur", !erreurs.length, erreurs); await ctx.close();
 }
 
-const SCENARIOS = { lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, sombre };
+/* Nom commercial entre parenthèses après chaque nom générique (demande du propriétaire). */
+async function marques(nav) {
+  const N = MARQUES.nommer, preuves = Object.keys(JSON.parse(fs.readFileSync(new URL("../outils/marques/preuves.json", import.meta.url), "utf8"))).map(k => k.split("|")[0]);
+  verifier("Noms commerciaux : ajoutés une fois, après le générique, sans doublon", N("Débuter amoxicilline-clavulanate 875 mg") === "Débuter amoxicilline-clavulanate (Clavulin) 875 mg" && N("Metformine (Glucophage)") === "Metformine (Glucophage)" && N(N("ramipril/HCTZ")) === "ramipril/HCTZ (Altace HCT)" && N("aminopénicilline") === "aminopénicilline");
+  verifier("Noms commerciaux : tous vérifiés dans la base de Santé Canada", Object.values(MARQUES.T).flatMap(x => x.split(" ou ")).every(m => preuves.includes(m)));
+  for (const [u, attendu] of [["/antidepresseurs/choix/", "Sertraline (Zoloft)"], ["/anxiete/choix/", "Buspirone (BuSpar)"], ["/insomnie/choix/", "Zopiclone (Imovane)"], ["/migraine/choix/", "Frovatriptan (Frova)"], ["/douleur/choix/", "Naproxène (Naprosyn)"], ["/contraception/choix/", "Lévonorgestrel / EE 20 (Alesse)"], ["/tdah/", "Lisdexamfétamine (Vyvanse)"]]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, u); const v = await p.locator("body").evaluate(b => b.textContent + [...b.querySelectorAll("option")].map(o => o.textContent).join("|"));
+    verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
+  }
+}
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

@@ -50,12 +50,12 @@
 <fieldset class="grp"><legend><span class="no">I.</span><span class="t">Patient</span></legend>
 <div class="champs">
 <label class="champ">Âge<span class="duo"><input id="age" inputmode="decimal" maxlength="5"><select id="age-u" aria-label="Unité de l'âge"><option value="a">ans</option><option value="m">mois</option></select></span></label>
-<label class="champ">Poids (kg)<input id="poids" inputmode="decimal" maxlength="5"></label>
-<label class="champ">Clairance (ml/min)<input id="clcr" inputmode="decimal" maxlength="5"></label>
+<label class="champ"><span>Poids <span class="u">(kg)</span></span><input id="poids" inputmode="decimal" maxlength="5"></label>
+<label class="champ"><span>Clairance <span class="u">(ml/min)</span></span><input id="clcr" inputmode="decimal" maxlength="5"></label>
 </div>
 <p class="mini" id="age-note"></p>
 <details class="calc"><summary>Calculer la clairance</summary>
-<div class="champs"><label class="champ">Créatinine (µmol/L)<input id="creat" inputmode="decimal" maxlength="5"></label>
+<div class="champs"><label class="champ"><span>Créatinine <span class="u">(µmol/L)</span></span><input id="creat" inputmode="decimal" maxlength="5"></label>
 <label class="champ">Sexe<select id="sexe"><option value="f">Femme</option><option value="h">Homme</option></select></label></div>
 <p class="mini"><span id="cl-calc"></span> <button type="button" class="lien" id="cl-prendre" hidden>Utiliser cette valeur</button></p></details>
 <p class="sous">Grossesse et allaitement</p>
@@ -105,6 +105,7 @@
 <p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la résistance locale, ni les monographies.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/antibiotiques/donnees.js"></script>
 <script src="/antibiotiques/raisons.js"></script>
 <script src="/antibiotiques/moteur.js"></script>

@@ -53,6 +53,7 @@ for k, p in P.items():
 <p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/visite/visite.js"></script>
 <script src="/{k}/{k}.js"></script>
 </body>

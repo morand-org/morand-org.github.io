@@ -14,7 +14,7 @@
   function el(tag, cls, txt) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (txt != null) n.textContent = txt;
+    if (txt != null) n.textContent = window.MARQUES.nommer(String(txt));
     return n;
   }
 
@@ -278,7 +278,7 @@
     cb.type = "checkbox"; cb.id = "note-non"; cb.checked = noteNon;
     opt.append(cb, el("span", null, "Inclure les éléments non recommandés"));
     const ta = el("textarea", "note-texte");
-    ta.id = "note-texte"; ta.readOnly = true; ta.rows = 12; ta.value = note(dernier);
+    ta.id = "note-texte"; ta.readOnly = true; ta.rows = 12; ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n");
     ta.setAttribute("aria-label", "Note au dossier");
     nd.append(opt, ta);
     sortie.append(nd);
@@ -322,7 +322,7 @@
 
   function copierNote(bouton) {
     if (!dernier) return;
-    const texte = note(dernier);
+    const texte = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n");
     const ok = () => { bouton.textContent = "Note copiée ✓"; etat.textContent = "Note copiée dans le presse-papiers."; setTimeout(() => { bouton.textContent = "Copier la note"; }, 2200); };
     const repli = () => {
       const ta = document.getElementById("note-texte"), nd = ta && ta.closest("details");
@@ -355,7 +355,7 @@
     if (e.target.id === "note-non") {
       noteNon = e.target.checked;
       const ta = document.getElementById("note-texte");
-      if (ta && dernier) ta.value = note(dernier);
+      if (ta && dernier) ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n");
     }
   });
   sortie.addEventListener("toggle", e => {

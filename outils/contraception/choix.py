@@ -237,6 +237,7 @@ Contraceptive failure in the United States. Contraception 2011;83(5):397-404 · 
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
+<script src="/assets/marques.js"></script>
 <script src="/contraception/choix/donnees.js"></script>
 <script src="/antidepresseurs/choix/moteur.js"></script>
 <script src="/contraception/choix/choix.js"></script>
