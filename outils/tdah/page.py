@@ -199,7 +199,7 @@ PAGE = """<!doctype html>
 <p><b>Mesures et lettres.</b> Mesures tirées des tableaux 4.2 à 4.4 de CADDRA et de l'INESSS. Les lettres sont des modèles à relire et à signer ; elles ne nomment pas le TDAH sans votre choix.</p>
 <p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
 <p><b>Aucun seuil propre à l'outil.</b> CADDRA et l'INESSS ne fixent pas de seuil pour la FC, la TA basse ou la perte de poids : c'est vous qui les jugez, dans les questions. Les seuils de TA élevée viennent d'Hypertension Canada.</p>
-<p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent de l'INESSS (mai 2026) et de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
+<p><b>Couverture.</b> La liste de la RAMQ n'a pas pu être consultée directement. Les mentions viennent des avis de l'INESSS et des décisions de la ministre (juin à décembre 2026) et, pour les codes, de documents québécois de 2019 et 2024 : vérifier la liste en vigueur.</p>
 <p><b>Critères du DSM-5.</b> Libellés abrégés. Le décompte aide le jugement clinique, il ne pose pas le diagnostic.</p>
 <p class="sources">{refs}</p>
 </details>

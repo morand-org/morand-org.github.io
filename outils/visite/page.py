@@ -10,6 +10,12 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = json.load(open(os.path.join(R, "outils/visite/pages.json"), encoding="utf-8"))
 M = open(os.path.join(R, "antibiotiques/index.html"), encoding="utf-8").read()
 e = html.escape
+OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"), "bilan": ("/bilan/", "Bilan de santé"), "atb": ("/antibiotiques/", "Antibiotiques"),
+         "contra": ("/contraception/choix/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
+         "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS")}
+VOIR = {k: [OUTIL[x] for x in v.split()] for k, v in {
+    "hta": "diabete bilan", "diabete": "hta bilan", "itss": "atb contra bilan", "menopause": "contra insomnie osteo", "mpoc": "asthme atb",
+    "asthme": "mpoc", "osteoporose": "meno bilan"}.items()}
 for k, p in P.items():
     t = M[:M.index('<a class="saut"')]
     t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)
@@ -50,7 +56,7 @@ for k, p in P.items():
 ''' + "\n".join("<p><b>%s.</b> %s</p>" % (e(a), e(b)) for a, b in p["methode"]) + f'''
 <ul id="sources"></ul>
 </details>
-<p class="liens"><a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<p class="liens">Voir aussi : {" · ".join('<a href="%s">%s</a>' % (u, e(n)) for u, n in VOIR[k])} · <a href="/guides/aide-decision/">Tous les outils</a></p>
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
 </footer>
 <script src="/assets/marques.js"></script>

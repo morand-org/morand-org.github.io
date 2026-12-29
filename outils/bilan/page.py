@@ -150,6 +150,15 @@ MSSS, ni le PIQ en vigueur.</p>
 """
 
 
+# Outil d'aide à la décision qui prolonge une ligne du bilan.
+LIENS = {k: v for ks, v in [
+    (("ta", "hta_ta", "hta_lab"), ["/hta/", "Outil Hypertension"]),
+    (("diabete", "db_a1c", "db_rein"), ["/diabete/", "Outil Diabète"]),
+    (("frax_f", "frax_h", "frax_fracture", "osteo_suivi"), ["/osteoporose/", "Outil Ostéoporose"]),
+    (("itss", "itss_25", "itss_fr"), ["/itss/", "Outil ITSS"]),
+] for k in ks}
+
+
 def donnees():
     garder = ("id", "groupe", "theme", "titre", "freq", "texte", "src", "si", "statut", "dp", "cout", "prevoir", "ajouts",
               "maladie", "pas_si")
@@ -158,6 +167,8 @@ def donnees():
         x = {k: r[k] for k in garder if k in r and r[k] not in (None, "", [], {})}
         if "si" not in x:
             x["si"] = {}
+        if r["id"] in LIENS:
+            x["lien"] = LIENS[r["id"]]
         if "ajouts" in x:
             x["ajouts"] = [[c, t] for c, t in x["ajouts"]]
         regles.append(x)
