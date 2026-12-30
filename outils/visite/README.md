@@ -38,7 +38,7 @@ Les règles du guide restent dans `<guide>/<guide>.js` ; `<guide>/plus.js` ajout
 - Les codes de réponse sont préfixés par leur champ (`eff_toux`) dans `np`, `lex`, `si` et `nn` ; `b` (réponses remises comme le guide les attend) garde les codes d'origine.
 - `ordre` nomme tous les groupes, y compris les groupes communs (`n-atc n-rx n-hdv n-hma n-ep n-bil`) ; `sv` : signes vitaux ; `groupes`, `ch` : réglages ; `plus` : champs ajoutés ; `retire` : champs enlevés.
 - `co: {champ: {réponse: "classes" | fn(p) | null}}` : réponse retirée du formulaire, déduite des médicaments ou des habitudes ; `derive(b, p)` pour le reste. `p` : `f h age rx has() a() tab alc act imc pds tail`.
-- `pret`, `lignes` : plan proposé d'avance (`[thème, texte, source, retirée, clé]`) ; `si` : conseils cochés d'avance ; `conseils`, `suivi`, `themes` : étapes du guide changées en lignes du plan.
+- `pret`, `lignes` : plan proposé d'avance (`[thème, texte, source, retirée, clé, avec]` ; `avec` : ligne montrée seulement si une conduite au plan correspond) ; `si` : conseils cochés d'avance ; `conseils`, `suivi`, `themes` : étapes du guide changées en lignes du plan.
 - `fiches` : `{id, n, d, sx: [[signe, source]], x: [[diagnostic, ce qui distingue]], s, m: (b, p, q) => [motifs], ph, tx}`. Une fiche avec motif passe devant.
 - Vérifier : `node outils/visite/verifier.cjs <guide>` (les deux versions) et notes inventées de `outils/visite/cas/notes.json` (`SCENARIOS=notesguides`).
 

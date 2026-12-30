@@ -79,7 +79,7 @@ def marques(t):
 
 page = open(PAGE, encoding="utf-8").read()
 fiches = []
-for carte in re.findall(r'<li class="carte">(.*?)</li>', page, re.S):
+for carte in re.findall(r'<li class="carte(?: vedette)?">(.*?)</li>', page, re.S):
     domaine = texte(re.search(r'class="domaine">(.*?)</span>', carte, re.S).group(1))
     lien = re.search(r'<h3><a href="([^"]+)">(.*?)</a></h3>', carte, re.S)
     u, titre = lien.group(1), texte(lien.group(2))

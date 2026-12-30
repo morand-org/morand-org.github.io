@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Écrit <guide>/index.html pour chaque guide de visite, à partir de l'en-tête commun. La logique et le contenu de chaque guide sont dans
 <guide>/<guide>.js, le moteur dans /visite/visite.js.   python3 -I outils/visite/page.py"""
-import html
+import hashlib, html
 import json
 import os
 import re
@@ -76,13 +76,14 @@ for k, p in P.items():
 ROM = ["XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"] + ["XX" + x for x in "I II III IV V VI VII VIII IX".split()] + ["XXX"]
 A = os.path.join(R, "guides/aide-decision/index.html")
 s = open(A, encoding="utf-8").read()
-s = re.sub(r'<li class="carte">(?:(?!</li>).)*?<h3><a href="/(?:%s)/">.*?</li>\n' % "|".join(P), "", s, flags=re.S) if any('href="/%s/"' % k in s for k in P) else s
-li = ""
-for n, (k, p) in zip(ROM, P.items()):
+s = re.sub(r'<li class="carte(?: vedette)?">(?:(?!</li>).)*?<h3><a href="/(?:%s)/">.*?</li>\n' % "|".join(P), "", s, flags=re.S) if any('href="/%s/"' % k in s for k in P) else s
+# « vedette » dans pages.json : grande carte dorée, pleine largeur, en tête de page ; les autres gardent leur chiffre romain.
+li = tete = ""
+for n, (k, p) in list(zip(ROM, ((k, p) for k, p in P.items() if not p.get("vedette")))) + [("", (k, p)) for k, p in P.items() if p.get("vedette")]:
     c = p["carte"]
     t = re.sub("<.*?>", "", p["h1"])
-    li += f'''<li class="carte">
-<div class="haut"><span class="no" aria-hidden="true">{n}.</span><span class="domaine">{e(c["domaine"])}</span>
+    x = f'''<li class="carte{"" if n else " vedette"}">
+<div class="haut">{'<span class="no" aria-hidden="true">' + n + '.</span>' if n else '<span class="no" aria-hidden="true">★</span>'}<span class="domaine">{e(c["domaine"])}</span>
 <details class="info"><summary aria-label="En savoir plus : {e(t)}">i</summary><div>
 <p>{e(c["detail"], quote=False)}</p>
 <p class="liens"><a href="{c["pdf"][0]}" type="application/pdf">{e(c["pdf"][1])}</a></p>
@@ -93,5 +94,11 @@ for n, (k, p) in zip(ROM, P.items()):
 <div class="bas"><span class="revision">Révision : {p["date"].lower()}</span><a class="ouvrir" href="/{k}/">Ouvrir l'outil <span aria-hidden="true">→</span></a></div>
 </li>
 '''
+    if n: li += x
+    else: tete += x
+s = s.replace('<ol class="offerts">\n', '<ol class="offerts">\n' + tete, 1)
 i = s.rindex("</ol>", 0, s.index("</main>"))
-open(A, "w", encoding="utf-8").write(s[:i] + li + s[i:])
+s = s[:i] + li + s[i:]
+# Empreinte de la feuille de style (cache de la PWA des guides).
+s = re.sub(r"aide-decision\.css\?v=\w+", "aide-decision.css?v=" + hashlib.sha256(open(os.path.join(R, "guides/aide-decision/aide-decision.css"), "rb").read()).hexdigest()[:10], s)
+open(A, "w", encoding="utf-8").write(s)

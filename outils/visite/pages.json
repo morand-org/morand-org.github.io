@@ -179,7 +179,13 @@
     "Outil de l'INESSS, février 2026 (PDF)"
    ],
    "detail": "Trois visites. Évaluation : statut, contre-indications, voie orale ou transdermique, progestagène continu ou cyclique, traitement local ou non hormonal. Ajustement : palier suivant, estradiol sérique, effets indésirables et saignements. Suivi annuel : dose minimale efficace, durée et essai d'arrêt."
-  }
+  },
+  "v2": true,
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/niveau2.js",
+   "plus.js"
+  ]
  },
  "mpoc": {
   "titre": "MPOC",
@@ -429,6 +435,7 @@
  },
  "periodique": {
   "titre": "Visite périodique complète",
+  "vedette": true,
   "h1": "<em>Visite</em> périodique complète",
   "date": "Décembre 2026",
   "css": "periodique.css",
