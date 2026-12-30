@@ -1887,6 +1887,18 @@ async function notecollee(nav) {
   }
 }
 /* Anxiété et dépression : note collée (patients inventés), traitement en cours, sécurité, plusieurs diagnostics. */
+/* guides mis à niveau (visite/niveau2.js) : notes inventées, collées telles quelles ; ce que la note finale doit contenir ou non : outils/visite/cas/notes.json */
+async function notesguides(nav) {
+  const L = JSON.parse(lire("outils/visite/cas/notes.json"));
+  for (const [g, cas] of Object.entries(L)) for (const [i, c] of cas.entries()) {
+    const largeur = i % 2 ? 1280 : 390, { ctx, p, erreurs } = await ouvrir(nav, `/${g}/`, { largeur }), req = [], T = `Note collée, ${g}, ${c.nom} (${largeur} px)`; p.on("request", r => req.push(r.url()));
+    await p.locator(".v-coller summary").click(); await p.fill("#colle", c.note); await p.click("#lire-note"); const n = await p.inputValue("#note"), type = (await p.locator("#type .on").first().textContent().catch(() => "")).trim();
+    verifier(`${T} : type de visite reconnu`, type === c.type, type); c.oui.forEach(x => verifier(`${T} : « ${x.split("\n").pop()} »`, n.includes(x), n)); c.non.forEach(x => verifier(`${T} : sans « ${x.split("\n").pop()} »`, !n.includes(x), n));
+    verifier(`${T} : pas de ligne en double, de valeur vide ni de mot parasite`, !/undefined|NaN|\[object|null/.test(n) && new Set(n.split("\n").filter(x => x.startsWith("- "))).size === n.split("\n").filter(x => x.startsWith("- ")).length, n);
+    const f = p.locator("#sortie details.rx-pli"); if (await f.count()) { await p.evaluate(() => document.querySelectorAll("#sortie details").forEach(d => { d.open = true; })); verifier(`${T} : fiches lisibles, avec leur source`, await p.locator("#sortie article .source-l a").count() > 0 && await f.first().isVisible()); }
+    verifier(`${T} : rien n'est envoyé, aucun débordement ni erreur`, !req.some(u => !u.startsWith("data:") && !u.includes("/rash/photos/")) && !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), [req, erreurs]); await ctx.close();
+  }
+}
 async function humeur(nav) {
   for (const largeur of [390, 1280]) {
     const { ctx, p, erreurs } = await ouvrir(nav, "/humeur/", { largeur }), T = `Humeur (${largeur} px)`, sortie = () => p.textContent("#sortie"), clic = async l => { for (const v of l.split(" ")) await p.locator(`#groupes [data-v="${v}"]`).first().click(); };
@@ -3472,7 +3484,7 @@ async function marques(nav) {
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
   }
 }
-const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, humeur, periodique, sombre };
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, notesguides, humeur, periodique, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

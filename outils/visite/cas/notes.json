@@ -1,0 +1,93 @@
+{
+ "hta": [
+  {
+   "nom": "suivi, AINS et ronflements",
+   "note": "Homme de 58 ans, camionneur\n\nRC : suivi HTA\n\nRx\n- Ramipril 5 mg die\n- Naproxène 500 mg BID prn\n- Metformine 500 mg BID\n\nATCD\n- DB2\n- Dyslipidémie\nAllergies : aucune\n\nHDV\n- Tabac : 1 paquet par jour\n- Alcool : 6 consommations par semaine\n\nHMA\n- TA à la maison autour de 145/85\n- Ronfle, somnolence diurne. Pas de DRS, pas de dyspnée, pas de céphalée\n- Pas de toux. Observance bonne\n\nE/P\nTA 148/88, FC 78, poids 104 kg, taille 175 cm\n\nBilans\nK 4,2, créatinine 88, DFGe 82\n",
+   "type": "Ajustement",
+   "oui": [
+    "Médication pertinente\n- Ramipril (Altace) 5 mg die\n- Naproxène (Naprosyn) 500 mg BID prn",
+    "1- HTA, cible non atteinte",
+    "Facteur contributif possible : naproxène (Naprosyn)",
+    "apnée obstructive du sommeil",
+    "- Arrêt tabagique",
+    "Suivi :\n- RV dans 3 à 4 semaines"
+   ],
+   "non": [
+    "Ramipril (Altace)\n- Ramipril"
+   ]
+  },
+  {
+   "nom": "premier bilan, cause secondaire",
+   "note": "Femme 34 ans. Connue pour migraine. TA 152/96 à la pharmacie. Prend Alesse. Potassium 3,2. Ne fume pas. Pas d'allergie. Accès de céphalées, palpitations et sueurs depuis 2 mois.\n",
+   "type": "Diagnostic",
+   "oui": [
+    "1- TA élevée au bureau, à confirmer hors bureau",
+    "contraceptif oral combiné (Alesse)",
+    "hyperaldostéronisme primaire (hypokaliémie)",
+    "phéochromocytome"
+   ],
+   "non": [
+    "Arrêt tabagique"
+   ]
+  }
+ ],
+ "diabete": [
+  {
+   "nom": "suivi sous corticostéroïde",
+   "note": "Femme de 62 ans, enseignante retraitée\nRC : suivi diabète\nRx\n- Metformine 1000 mg BID\n- Jardiance 10 mg die\n- Perindopril 4 mg die\n- Prednisone 20 mg die depuis 2 semaines\nATCD\n- DB2 depuis 8 ans\n- HTA\n- Pancréatite 2019\nAllergies : pénicilline (rash)\nHDV\n- Jamais fumé\n- Alcool : nil\n- Marche 30 min par jour\nHMA\n- Polyurie et fatigue depuis 10 jours. Pas de vomissement, pas de perte de poids\n- Pas d'hypoglycémie. Une mycose génitale le mois passé\nE/P\nTA 134/78, FC 70, poids 82 kg, taille 160 cm\nBilans\nHbA1c 8,9 %, DFGe 71, RAC 4,1, K 4,5, LDL 2,9\n",
+   "type": "Ajustement",
+   "oui": [
+    "- Empagliflozine (Jardiance) 10 mg die",
+    "1- Diabète de type 2, cible non atteinte",
+    "diabète secondaire (prend prednisone (Deltasone), pancréatite)",
+    "même si la glycémie est presque normale",
+    "- HbA1c et RV dans 3 mois"
+   ],
+   "non": [
+    "Diabète de type 1"
+   ]
+  },
+  {
+   "nom": "jeune, cétones et perte de poids",
+   "note": "Homme 28 ans. Polyurie-polydipsie x 3 semaines avec perte de poids de 6 kg. Glycémie 16,2, HbA1c 11,2. Cétones 2+ urinaires. Poids 63 kg, taille 178 cm. Pas de vomissement, pas de confusion. Aucun médicament. Pas d'allergie.\n",
+   "type": "Diagnostic",
+   "oui": [
+    "- Poids 63 kg, taille 178 cm",
+    "Acidocétose ou syndrome hyperosmolaire possible",
+    "diabète de type 1, y compris LADA",
+    "- Évaluation à l'urgence le jour même"
+   ],
+   "non": [
+    "Poids 6 kg"
+   ]
+  }
+ ],
+ "itss": [
+  {
+   "nom": "cervicite",
+   "note": "Femme de 24 ans\nRC : pertes vaginales\nHMA\nPertes vaginales jaunâtres depuis 1 semaine, saignement post-coïtal x 2. Pas de fièvre, pas de douleur pelvienne ni dyspareunie. Nouveau partenaire depuis 2 mois, condom rarement. \nATCD : chlamydia 2023. Pas enceinte.\nRx : Alesse die\nAllergies : aucune\nHDV : vapote, alcool 3 cons/sem\nE/P : col friable avec écoulement mucopurulent, cervicite. Pas de douleur à la mobilisation du col.\n",
+   "type": "Symptômes ou diagnostic",
+   "oui": [
+    "1- Cervicite, résultats en attente",
+    "- Partenaires des 60 derniers jours à aviser",
+    "Suivi :\n- Dépistage de contrôle"
+   ],
+   "non": [
+    "Homme"
+   ]
+  },
+  {
+   "nom": "ulcère indolore",
+   "note": "Homme 33 ans, HARSAH. Plaie au pénis depuis 5 jours, ulcère indolore de 1 cm, adénopathies inguinales. Pas de fièvre, pas d'éruption. 3 partenaires dans les 6 derniers mois. VIH négatif en octobre. Aucun médicament. NKDA.\n",
+   "type": "Symptômes ou diagnostic",
+   "oui": [
+    "1- Ulcère génital, résultats en attente",
+    "À départager : syphilis primaire (ulcère indolore, ganglions)",
+    "Contacts sexuels jusqu'au résultat"
+   ],
+   "non": [
+    "1- Herpès"
+   ]
+  }
+ ]
+}

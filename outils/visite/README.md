@@ -30,6 +30,18 @@ Modèle : `humeur/`. `DIAG({...})` rend la configuration de `VISITE` : classemen
 - `derive(t, s)` : signes déduits d'un score, d'une analyse ou d'un médicament ; `connus(s)` : diagnostics déjà posés, retenus d'office au suivi ; `plus`, `lignes`, `impact`, `alertes` : règles communes.
 - `outils/visite/cles.py <guide>` : écrit `<guide>/sources.js` avec les citations vérifiées du guide CMFC employées par `X("005.k-tcc GEN.CANMAT-bilan")`. `--lire 005 k-tcc` montre l'extrait ; `--relire <guide>` place chaque phrase à côté de son extrait.
 
+## Mettre un guide existant au modèle v2 (`visite/niveau2.js`)
+
+Les règles du guide restent dans `<guide>/<guide>.js` ; `<guide>/plus.js` ajoute la note collée, les médicaments actuels, les habitudes, l'examen, les négatifs, le plan et les fiches. Modèle : `hta/plus.js`.
+
+- Brancher : dernière ligne du guide `window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C)` ; dans `pages.json`, `"v2": true`, `"css": "/visite/diagnostic.css"`, `"scripts": ["/visite/niveau2.js", "plus.js"]`.
+- Les codes de réponse sont préfixés par leur champ (`eff_toux`) dans `np`, `lex`, `si` et `nn` ; `b` (réponses remises comme le guide les attend) garde les codes d'origine.
+- `ordre` nomme tous les groupes, y compris les groupes communs (`n-atc n-rx n-hdv n-hma n-ep n-bil`) ; `sv` : signes vitaux ; `groupes`, `ch` : réglages ; `plus` : champs ajoutés ; `retire` : champs enlevés.
+- `co: {champ: {réponse: "classes" | fn(p) | null}}` : réponse retirée du formulaire, déduite des médicaments ou des habitudes ; `derive(b, p)` pour le reste. `p` : `f h age rx has() a() tab alc act imc pds tail`.
+- `pret`, `lignes` : plan proposé d'avance (`[thème, texte, source, retirée, clé]`) ; `si` : conseils cochés d'avance ; `conseils`, `suivi`, `themes` : étapes du guide changées en lignes du plan.
+- `fiches` : `{id, n, d, sx: [[signe, source]], x: [[diagnostic, ce qui distingue]], s, m: (b, p, q) => [motifs], ph, tx}`. Une fiche avec motif passe devant.
+- Vérifier : `node outils/visite/verifier.cjs <guide>` (les deux versions) et notes inventées de `outils/visite/cas/notes.json` (`SCENARIOS=notesguides`).
+
 ## Visite périodique (`/periodique/`)
 - Réunit les guides dans une seule page : `"avant": true` dans `pages.json` charge le moteur après eux ; `periodique/capture.js` retient leur configuration au lieu de l'afficher.
 - `visite/assembler.js` : `assembler(C, {id, t, court, partage, sansEtapes, sansChoix, champs, apres}, registre)` donne un groupe de questions courtes (`court`) et un calcul ; codes et clés préfixés `id_`, sources réunies sans doublon. Les données communes (âge, TA, analyses, médicaments) passent par `partage(S)`.

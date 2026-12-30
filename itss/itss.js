@@ -282,5 +282,5 @@
     const d = x.find(z => z.t === "À rechercher"); if (d) l.push("Dépistage indiqué : " + d.v.replace(/(^|, )([CGSH])/g, (m, a, b) => a + b.toLowerCase())); const p = x.find(z => z.t === "PPE du VIH"); if (p) l.push("PPE du VIH : " + p.v.toLowerCase()); r.alertes.filter(a => a.n === "stop").forEach(a => l.push(a.t)); return { impression: l };
   }
   const C = { nom: "ITSS", src: SRC, types: [["dep", "Dépistage"], ["sym", "Symptômes ou diagnostic", "symptômes ou diagnostic"], ["exp", "Partenaire ou exposition"]], groupes: G, calc, note, attente: "Inscrivez l'âge, le sexe et les facteurs de risque, ou la raison de la visite." };
-  if (typeof window !== "undefined" && window.VISITE) window.VISITE(C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M: [], NOMS: [], analyses });
+  if (typeof window !== "undefined" && window.VISITE) window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M: [], NOMS: [], analyses });
 })();
