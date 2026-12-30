@@ -19,7 +19,7 @@
     function lire() {
       const s = { type: V.type }; Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? null : vide(c); if (c.t === "ta") { s[c.k + "s"] = null; s[c.k + "d"] = null; } });
       G.groupes.forEach(g => { if (!montre(g, s)) return; g.ch.forEach(c => { if (!montre(c, s)) return; const v = V[c.k];
-        if (c.t === "nb") s[c.k] = nombre(v); else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
+        if (c.t === "nb") { s[c.k] = nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = null; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
         else if (c.t === "multi") s[c.k] = new Set([...v].filter(k => c.o.some(o => o[0] === k && (!o[3] || o[3](s)))));
         else if (c.t === "meds") s[c.k] = v.filter(m => m.v).map(m => Object.assign({}, m, { def: c.liste.find(x => x.v === m.v) }));
         else if (c.t === "rx") s[c.k] = v.map(m => Object.assign({}, m, { def: M2.P[m.id] }));
