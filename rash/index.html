@@ -30,7 +30,7 @@
 <div class="intro">
 <p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
 <h1>Les <em>éruptions cutanées</em></h1>
-<div class="chapeau"><span>De la lésion au diagnostic, puis au traitement.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez l&#x27;histoire, les expositions et l&#x27;examen : les diagnostics se classent à chaque clic, avec ce qui appuie ou contredit chacun. Retenez un diagnostic pour voir le traitement adapté au patient et l&#x27;ajouter à la note. 61 fiches avec description, diagnostic différentiel et photos.</p></div></details></div>
+<div class="chapeau"><span>De la lésion au diagnostic, puis au plan complet.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun. Retenez-en un pour obtenir le traitement, les conseils, l&#x27;évolution attendue, les signes de retour et le suivi, ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles. 61 fiches avec description, diagnostic différentiel et photos.</p></div></details></div>
 <p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
 </div>
 <main class="outil">
@@ -56,8 +56,11 @@
 <a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
 <footer class="pied">
 <details class="methode"><summary><h2>Méthode et sources</h2></summary>
-<p><b>Classement.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels. C&#x27;est une aide à la réflexion, pas une probabilité.</p>
+<p><b>Classement.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels, signe typique absent (3 points au plus). C&#x27;est une aide à la réflexion, pas une probabilité.</p>
+<p><b>Études.</b> Pour 17 diagnostics, « Ce que disent les études » donne la sensibilité et la spécificité publiées des signes. Pour les autres, aucune étude de ce genre n&#x27;a été retenue : le classement repose sur les descriptions des sources.</p>
 <p><b>Urgences.</b> Certaines combinaisons (purpura et fièvre, muqueuses érodées, œdème du visage après un médicament, douleur hors de proportion) passent toujours en premier.</p>
+<p><b>Note collée.</b> Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus : une tournure inhabituelle peut échapper à la lecture.</p>
+<p><b>Plan.</b> Chaque ligne porte sa source ; une ligne avec « ___ » n&#x27;a pas de délai publié dans les sources consultées. Le NHS britannique, DermNet et l&#x27;American Family Physician complètent les sources d&#x27;ici.</p>
 <p><b>Sources.</b> Algorithmes de dermatologie du CIUSSS de l&#x27;Estrie-CHUS (2019), INESSS, CHU Sainte-Justine, ministère de la Santé, Société canadienne de pédiatrie et monographies de Santé Canada ; Manuel Merck, American Family Physician et protocole français du DRESS pour compléter. Les codes de la RAMQ datent de 2019 et sont à confirmer.</p>
 <p><b>Photos.</b> CDC (domaine public) et DermNet (filigrane conservé, licence CC BY-NC-ND 4.0), avec crédit et lien sous chaque photo. Les éruptions se voient moins bien ou autrement sur une peau foncée.</p>
 <p><b>Hors du guide.</b> Tumeurs, verrues, molluscum, maladies des ongles et des cheveux, nouveau-né.</p>
@@ -67,10 +70,15 @@
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
 </footer>
 <script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
 <script src="/visite/visite.js"></script>
 <script src="/rash/fiches1.js"></script>
 <script src="/rash/fiches2.js"></script>
 <script src="/rash/photos.js"></script>
+<script src="/rash/plan.js"></script>
+<script src="/rash/etudes.js"></script>
+<script src="/rash/note.js"></script>
 <script src="/rash/dx.js"></script>
 <script src="/rash/rash.js"></script>
 </body>

@@ -2,9 +2,9 @@
 (function (r) {
   "use strict";
   const GR = [["urg", "Urgences"], ["med", "Médicaments et urticaire"], ["ecz", "Eczémas"], ["pap", "Psoriasis et apparentés"], ["myc", "Mycoses"], ["par", "Parasites et piqûres"], ["bac", "Infections bactériennes"], ["vir", "Infections virales"], ["vis", "Visage"], ["aut", "Autres"]];
-  const usine = ({ F, FID, conduite, OM }) => {
-    const E = { dx: "", ddx: new Set(), vu: "" }, ouverts = new Set(); let S = null, A = null, X = null;
-    const bas = t => /^[A-ZÀ-Ý]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  const usine = ({ F, FID, ET, conduite, OM }) => {
+    const E = { dx: "", ddx: new Set(), non: new Set(), sur: "prob", vu: "" }, ouverts = new Set(); let S = null, A = null, X = null, AU = [];
+    const bas = t => /^([A-ZÀ-Ý]{2}|Stevens|Gianotti)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
     const lien = (t, d) => { const b = A.el("button", "lien", t); b.type = "button"; Object.assign(b.dataset, d); return b; };
     /* section dépliable : contenu créé à l'ouverture (photos chargées seulement si demandées), restée ouverte d'un clic à l'autre */
     function pli(cle, titre, remplir) { const d = A.el("details", "rx-pli"), s = A.el("summary", "", titre); d.append(s); let plein = false; const ouvrir = () => { if (!plein) { plein = true; remplir(d); } }; if (ouverts.has(cle)) { d.open = true; ouvrir(); } d.addEventListener("toggle", () => { if (d.open) { ouverts.add(cle); ouvrir(); } else ouverts.delete(cle); }); return d; }
@@ -16,7 +16,8 @@
       const f = x.f, a = A.el("article", "carte atb rx" + (rang === "!" ? " n-ci" : " n-ok")), t = A.el("div", "tete-carte"); t.append(A.el("span", "rang", rang || ""), A.el("h3", "", f.n)); a.append(t); if (ou) a.id = ou;
       if (x.pour.length) { const p = A.el("p", "rx-m"); p.append(A.el("b", "", "Pour : "), x.pour.map(bas).join(", ")); a.append(p); }
       if (x.contre.length) { const p = A.el("p", "rx-m rx-c"); p.append(A.el("b", "", "Contre : "), x.contre.map(bas).join(", ")); a.append(p); }
-      const w = A.el("div", "choix petit"); w.append(A.pil(E.dx === f.id ? "Retenu ✓" : "Retenir", E.dx === f.id, { retenir: f.id }), A.pil("Au différentiel", E.ddx.has(f.id), { differentiel: f.id })); a.append(w);
+      const w = A.el("div", "choix petit"); w.append(A.pil(E.dx === f.id ? "Retenu ✓" : "Retenir", E.dx === f.id, { retenir: f.id }), A.pil("Au différentiel", E.ddx.has(f.id) || !!(E.dx && AU.includes(f.id)), { differentiel: f.id })); a.append(w);
+      if (ET[f.id]) a.append(pli(f.id + "|e", "Ce que disent les études", z => { const u = A.el("ul", "v-liste"); ET[f.id].forEach(([t, src]) => { const li = A.el("li", "", t + " "); li.append(A.lienSrc(src)); u.append(li); }); z.append(u); }));
       const n = (r.RASH_PHOTOS[f.ph || f.id] || []).length;
       a.append(pli(f.id + "|d", "Description et diagnostic différentiel", z => { z.append(A.el("p", "", f.d)); ddx(f, z); }));
       if (n) a.append(pli(f.id + "|p", "Photos (" + n + ")", z => photos(f, z)));
@@ -40,21 +41,24 @@
     }
     E.api = {
       vise: "",
-      lire(s) { s.dx = E.dx; s.ddx = new Set(E.ddx); },
+      lire(s) { s.dx = E.dx; s.dxs = E.sur; s.ddx = new Set(E.ddx); s.ddxnon = new Set(E.non); },
       rendre(res, s, api) {
-        S = s; A = api; X = res.dx; const f = FID[E.dx];
+        S = s; A = api; X = res.dx; AU = res.ddx || []; const f = FID[E.dx];
         if (!f) return { avant: [...liste(false), choix()], apres: [] };
         const x = X.tous.find(y => y.id === E.dx), z = bloc("Diagnostic retenu"), c = carte(x, "✓"); c.classList.add("choisie"); c.id = "rx-dx"; c.querySelector(".choix").replaceChildren(A.pil("Retenu ✓", true, { retenir: f.id })); [...c.querySelectorAll(".rx-pli")].filter(d => d.querySelector("summary").textContent === "Traitement").forEach(d => d.remove()); z.append(c);
+        const w = A.el("div", "choix petit"); w.append(A.el("span", "lbl", "Certitude")); [["prob", "Probable"], ["poss", "Possible"], ["conf", "Diagnostic clinique"]].forEach(([k, t]) => w.append(A.pil(t, E.sur === k, { surete: k }))); c.querySelector(".choix").after(w);
+        const q = A.el("div", "rx-moins"); q.append(A.el("h4", "", "Moins probables, dans l'impression")); const v = A.el("div", "choix petit"); AU.forEach(k => { const b = A.pil(FID[k].n, true, { differentiel: k }); b.setAttribute("aria-label", "Retirer du différentiel : " + FID[k].n); v.append(b); }); const e = A.el("select", "large"), o0 = A.el("option", "", "Ajouter un diagnostic"); e.setAttribute("aria-label", "Ajouter un diagnostic moins probable"); o0.value = ""; e.append(o0); F.filter(y => y.id !== E.dx && !AU.includes(y.id)).sort((a, b) => a.n.localeCompare(b.n, "fr")).forEach(y => { const o = A.el("option", "", y.n); o.value = y.id; e.append(o); }); e.addEventListener("change", () => { if (e.value) { E.ddx.add(e.value); E.non.delete(e.value); A.refaire(); } }); q.append(v, e); z.append(q);
         return { avant: [z], apres: [...liste(true), choix()] };
       },
       clic(d) {
         this.vise = "";
-        if (d.retenir) { if (E.dx === d.retenir) E.dx = ""; else { E.dx = d.retenir; E.ddx.delete(d.retenir); if (E.vu === d.retenir) E.vu = ""; this.vise = "rx-dx"; } return true; }
-        if (d.differentiel) { if (E.ddx.has(d.differentiel)) E.ddx.delete(d.differentiel); else E.ddx.add(d.differentiel); return true; }
+        if (d.surete) { E.sur = d.surete; return true; }
+        if (d.retenir) { E.non.clear(); E.sur = "prob"; if (E.dx === d.retenir) E.dx = ""; else { E.dx = d.retenir; E.ddx.delete(d.retenir); if (E.vu === d.retenir) E.vu = ""; this.vise = "rx-dx"; } return true; }
+        if (d.differentiel) { const k = d.differentiel; if (E.ddx.has(k) || E.dx && AU.includes(k)) { E.ddx.delete(k); E.non.add(k); } else { E.ddx.add(k); E.non.delete(k); } return true; }
         if (d.fiche) { if (d.fiche === E.dx) { this.vise = "rx-dx"; return true; } E.vu = d.fiche; ouverts.add(d.fiche + "|d"); this.vise = "rx-vu"; return true; }
         return false;
       },
-      vider() { E.dx = ""; E.vu = ""; E.ddx.clear(); ouverts.clear(); }
+      vider() { E.dx = ""; E.vu = ""; E.ddx.clear(); E.non.clear(); E.sur = "prob"; ouverts.clear(); }
     };
     return E.api;
   };

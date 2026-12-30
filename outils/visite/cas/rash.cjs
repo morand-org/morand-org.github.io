@@ -24,6 +24,6 @@ module.exports = C => {
     T("hydroxyzine et grossesse", "du7 prur plaq poig", { age: 30, gross: "enc", dx: "contact" }, "Contre-indiquée en début de grossesse"), T("allaitement : ivermectine topique écartée", "duc papu visa tela", { age: 35, gross: "alla", dx: "rosac" }, "monographie de Rosiver", "Métronidazole 1 %"), T("rein et zona", "du7 vesi tron derm arei", { age: 80, dx: "zona" }, "Maladie du rein : ajuster"),
     T("herpès 6 ans", "du1 vesi bouc grou", { age: 6, poids: 20, dx: "hsv" }, "Avant 12 ans", "!2 g PO BID"), T("folliculite enfant", "du7 pust fess folc", { age: 6, poids: 20, dx: "foll" }, "Céphalexine selon le poids"),
     T("dose sans poids", "du7 vesi visa miel", { age: 5, dx: "imp" }, "Inscrivez le poids"),
-    T("note", "du7 prur ebij plaq poig", { age: 28, dx: "contact", ddx: S("da") }, "En faveur :", "Diagnostic différentiel : dermatite atopique")
+    T("note", "du7 prur ebij plaq poig", { age: 28, dx: "contact", ddx: S("da") }, "Dermatite de contact, probable : ", "bijou", "Moins probables : ", "dermatite atopique", "Revoir si pas guéri à 3 semaines")
   ];
 };
