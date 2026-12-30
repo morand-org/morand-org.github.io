@@ -408,5 +408,74 @@
    "detail": "Évaluation ou suivi, dès 6 ans : symptômes, contexte, sécurité, indices de bipolarité, essais antérieurs, médicaments en cours, habitudes de vie, examen mental et échelles. Plusieurs diagnostics peuvent être retenus. Les médicaments en cours changent le diagnostic différentiel et la conduite : cause possible, interaction, dose à optimiser, ajout ou changement. Le plan complet se retouche ligne par ligne."
   },
   "v2": true
+ },
+ "periodique": {
+  "titre": "Visite périodique complète",
+  "h1": "<em>Visite</em> périodique complète",
+  "date": "Décembre 2026",
+  "css": "periodique.css",
+  "avant": true,
+  "scripts": [
+   "capture.js",
+   "/hta/hta.js",
+   "/diabete/diabete.js",
+   "/mpoc/mpoc.js",
+   "/asthme/asthme.js",
+   "/osteoporose/osteoporose.js",
+   "/menopause/menopause.js",
+   "/visite/diagnostic.js",
+   "/antidepresseurs/choix/donnees.js",
+   "/anxiete/choix/donnees.js",
+   "/humeur/sources.js",
+   "/humeur/fiches.js",
+   "/humeur/traitement.js",
+   "/humeur/humeur.js",
+   "/bilan/donnees.js",
+   "/bilan/moteur.js",
+   "/visite/assembler.js",
+   "sources.js",
+   "suivis.js"
+  ],
+  "description": "Visite périodique ou prise en charge en médecine familiale : habitudes de vie, médicaments, plaintes, suivi court de chaque problème de santé, analyses, dépistages et vaccins dus selon la date du dernier, note à copier.",
+  "chapeau": "Tous les problèmes du patient, la prévention et la note, dans une seule visite.",
+  "info": "Cochez les problèmes de santé : chacun ouvre son suivi court et sa prochaine étape. L'âge, la tension, les analyses et les médicaments ne s'inscrivent qu'une fois. Ajoutez la date du dernier examen ou vaccin pour savoir ce qui est dû. Un problème nouveau ou complexe ? Ouvrez son guide complet, puis ajoutez-le à la note. Le Bilan de santé et les guides par maladie restent disponibles à part.",
+  "methode": [
+   [
+    "Suivis repris des guides",
+    "HTA, diabète, MPOC, asthme, ostéoporose, ménopause, anxiété et dépression : mêmes calculs et mêmes sources que leur guide. Seules les questions essentielles d'un suivi sont posées ici ; le guide complet s'ouvre dans la même page."
+   ],
+   [
+    "Suivis propres à cette page",
+    "Dyslipidémie, maladie coronarienne, fibrillation auriculaire, insuffisance cardiaque, maladie rénale, hypothyroïdie, goutte, RGO, obésité, apnée du sommeil, insomnie, migraine, douleur chronique, contraception et TDAH. Lignes directrices canadiennes d'abord ; NICE quand aucune source canadienne accessible ne précise la conduite."
+   ],
+   [
+    "Dépistages, vaccins et analyses",
+    "Mêmes règles que le Bilan de santé (MSSS, INESSS, PIQ, groupes canadiens). « Dû » : l'intervalle maximal est dépassé depuis la date inscrite. Sans date, la page dit seulement ce qui est indiqué."
+   ],
+   [
+    "Clairance de la créatinine",
+    "Cockcroft-Gault, avec l'âge, le poids, le sexe et la créatinine, pour la dose des anticoagulants directs et l'ostéoporose."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant, grossesse, soins palliatifs, bilan d'une plainte nouvelle : la page la consigne et renvoie au guide correspondant s'il existe."
+   ]
+  ],
+  "carte": {
+   "domaine": "Prévention et suivi",
+   "but": "Une visite, tous les problèmes : suivi, prévention et note.",
+   "chiffres": "22 suivis · 86 règles de prévention",
+   "mots": "visite périodique examen annuel EMP PEC prise en charge examen médical périodique suivi maladies chroniques multimorbidité dyslipidémie hypothyroïdie insuffisance cardiaque fibrillation auriculaire coronarien goutte reflux obésité apnée maladie rénale dépistage vaccins labos",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/ServicesSociaux/INESSS_TDAH_Outil_Prise_en_charge.pdf",
+    "TDAH, outil de prise en charge de l'INESSS (PDF)"
+   ],
+   "detail": "Visite périodique ou prise en charge de l'adulte : antécédents, médicaments et observance, habitudes de vie, plaintes, examen, analyses. Chaque problème coché ouvre un suivi de quelques questions, avec la prochaine étape et ses sources. Dépistages, vaccins et analyses : dû, à jour ou à prévoir selon la date du dernier. La note regroupe les problèmes, les négatifs utiles et le plan."
+  },
+  "v2": true
  }
 }

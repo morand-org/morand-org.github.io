@@ -11,14 +11,15 @@ P = json.load(open(os.path.join(R, "outils/visite/pages.json"), encoding="utf-8"
 M = open(os.path.join(R, "antibiotiques/index.html"), encoding="utf-8").read()
 e = html.escape
 V2 = '<script src="/visite/medicaments.js"></script>\n<script src="/visite/lecture.js"></script>\n'
+MOT = '<script src="/visite/visite.js"></script>\n'  # « avant » : le moteur se charge après les guides réunis dans la page
 ch = lambda k, x: x if x[0] == "/" else "/%s/%s" % (k, x)  # chemin absolu, ou fichier du guide
 OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"), "bilan": ("/bilan/", "Bilan de santé"), "atb": ("/antibiotiques/", "Antibiotiques"),
          "contra": ("/contraception/choix/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
          "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS"),
-         "ad": ("/antidepresseurs/choix/", "Choisir un antidépresseur"), "anx": ("/anxiete/choix/", "Traiter un trouble anxieux"), "tdah": ("/tdah/", "TDAH")}
+         "ad": ("/antidepresseurs/choix/", "Choisir un antidépresseur"), "anx": ("/anxiete/choix/", "Traiter un trouble anxieux"), "tdah": ("/tdah/", "TDAH"), "humeur": ("/humeur/", "Anxiété et dépression"), "periodique": ("/periodique/", "Visite périodique complète")}
 VOIR = {k: [OUTIL[x] for x in v.split()] for k, v in {
-    "hta": "diabete bilan", "diabete": "hta bilan", "itss": "atb contra bilan", "menopause": "contra insomnie osteo", "mpoc": "asthme atb",
-    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss", "humeur": "ad anx insomnie tdah"}.items()}
+    "hta": "diabete bilan periodique", "diabete": "hta bilan periodique", "itss": "atb contra bilan", "menopause": "contra insomnie osteo", "mpoc": "asthme atb",
+    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss", "humeur": "ad anx insomnie tdah", "periodique": "bilan hta diabete humeur"}.items()}
 for k, p in P.items():
     t = M[:M.index('<a class="saut"')]
     t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)
@@ -63,8 +64,7 @@ for k, p in P.items():
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
 </footer>
 <script src="/assets/marques.js"></script>
-{V2 if p.get("v2") else ""}<script src="/visite/visite.js"></script>
-{"".join('<script src="%s"></script>' % ch(k, x) + chr(10) for x in p.get("scripts", []))}<script src="/{k}/{k}.js"></script>
+{V2 if p.get("v2") else ""}{"" if p.get("avant") else MOT}{"".join('<script src="%s"></script>' % ch(k, x) + chr(10) for x in p.get("scripts", []))}{MOT if p.get("avant") else ""}<script src="/{k}/{k}.js"></script>
 </body>
 </html>
 '''

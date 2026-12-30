@@ -144,6 +144,7 @@ MSSS, ni le PIQ en vigueur.</p>
 </footer>
 <script src="/assets/marques.js"></script>
 <script src="/bilan/donnees.js"></script>
+<script src="/bilan/moteur.js"></script>
 <script src="/bilan/bilan.js"></script>
 </body>
 </html>

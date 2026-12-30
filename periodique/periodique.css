@@ -1,0 +1,33 @@
+/* Visite périodique : suivi dépliable par problème, dates des derniers examens, guide complet dans une fenêtre. */
+.v-prob { border-top: 1px solid var(--filet); }
+.v-prob > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; }
+.v-prob > summary::-webkit-details-marker { display: none; }
+.v-pn { font: 400 1.2rem/1.3 var(--serif); }
+.v-pn::before { content: "+"; display: inline-block; width: 1.1em; color: var(--or-texte); }
+.v-prob[open] > summary .v-pn::before { content: "−"; }
+.v-pe { font: 500 .84rem/1.35 var(--sans); color: var(--encre-2); text-align: right; }
+.v-pe.n-stop { color: var(--rouge, #9b2c2c); font-weight: 600; } .v-pe.n-att { color: var(--or-texte); font-weight: 600; }
+.v-pc { padding: 0 0 18px; }
+.v-pc.pilules { display: flex; flex-wrap: wrap; gap: 8px; }
+.vp-bas { margin: 12px 0 0; }
+.vp-i { margin: 0 0 8px; font-size: .88rem; line-height: 1.45; color: var(--encre-2); }
+.vp-h { margin: 14px 0 0; font: 400 1.08rem/1.3 var(--serif); }
+.vp-l { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--filet); font-size: .94rem; line-height: 1.4; }
+.vp-h + .vp-l { border-top: 0; }
+.vp-t b { font-weight: 500; } .vp-f { color: var(--encre-2); font-size: .86rem; }
+.vp-t b + .vp-f::before { content: " · "; }
+.vp-x { font-size: .86rem; color: var(--encre-2); } .vp-x summary { display: inline-block; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--filet); } .vp-x p { margin: 2px 0 6px; line-height: 1.5; }
+.vp-d { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte); color: var(--encre); font: 400 1rem/1.2 var(--serif); }
+.vp-s { font: 500 .86rem/1.35 var(--sans); color: var(--encre-2); } .s-du .vp-s { color: var(--or-texte); font-weight: 600; }
+.vp-l .pil { justify-self: stretch; justify-content: center; text-align: center; }
+.vp-non { margin-top: 12px; font-size: .9rem; } .vp-non summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; } .vp-non li { margin: 4px 0; line-height: 1.45; }
+.vp-im { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.vp-dlg { width: min(1180px, 96vw); height: 94vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--filet); border-radius: 14px; background: var(--carte); color: var(--encre); overflow: hidden; }
+.vp-dlg[open] { display: flex; flex-direction: column; } .vp-dlg::backdrop { background: rgb(0 0 0 / .45); }
+.vp-dh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--filet); }
+.vp-dh strong { flex: 1 1 140px; font: 400 1.15rem/1.3 var(--serif); }
+.vp-dh button { min-height: 44px; padding: 0 16px; border: 1px solid var(--or-texte); border-radius: 999px; background: transparent; color: var(--encre); font: 500 .92rem/1.2 var(--sans); cursor: pointer; }
+.vp-ok { background: var(--or-texte) !important; color: var(--carte) !important; } .vp-dh [hidden] { display: none; }
+.vp-m { margin: 0; padding: 0 14px; font-size: .9rem; } .vp-m:not(:empty) { padding: 10px 14px; }
+.vp-dlg iframe { flex: 1; width: 100%; border: 0; background: var(--papier, var(--carte)); }
+@media (min-width: 620px) { .vp-l { grid-template-columns: minmax(0, 1fr) 112px auto; gap: 2px 12px; } .vp-t { grid-column: 1; } .vp-s { grid-column: 1; grid-row: 2; } .vp-d { grid-column: 2; grid-row: 1; } .vp-l .pil { grid-column: 3; grid-row: 1; } }
