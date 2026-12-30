@@ -30,6 +30,10 @@ Modèle : `humeur/`. `DIAG({...})` rend la configuration de `VISITE` : classemen
 - `derive(t, s)` : signes déduits d'un score, d'une analyse ou d'un médicament ; `connus(s)` : diagnostics déjà posés, retenus d'office au suivi ; `plus`, `lignes`, `impact`, `alertes` : règles communes.
 - `outils/visite/cles.py <guide>` : écrit `<guide>/sources.js` avec les citations vérifiées du guide CMFC employées par `X("005.k-tcc GEN.CANMAT-bilan")`. `--lire 005 k-tcc` montre l'extrait ; `--relire <guide>` place chaque phrase à côté de son extrait.
 
+### Classement repris d'un comparateur (`visite/classement.js`)
+
+`CLASSEMENT.classer(D, {...})` applique le tableau d'une page `/<guide>/choix/` (`donnees.js`) au profil de la visite, avec les mêmes points que le comparateur : une seule source à corriger. Modèle : `sommeil/sommeil.js`.
+
 ## Mettre un guide existant au modèle v2 (`visite/niveau2.js`)
 
 Les règles du guide restent dans `<guide>/<guide>.js` ; `<guide>/plus.js` ajoute la note collée, les médicaments actuels, les habitudes, l'examen, les négatifs, le plan et les fiches. Modèle : `hta/plus.js`.
