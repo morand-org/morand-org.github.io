@@ -243,7 +243,7 @@ International Headache Society global practice recommendations for the acute pha
 2024;44(8) · Autres références : voir les tableaux.</p>
 </details>
 <p class="liens"><a href="/migraine/">Tableaux 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
-<a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<a href="/cephalee/">Visite : céphalées et migraine</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni l'outil de
 l'INESSS, ni les monographies; vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>

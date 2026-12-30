@@ -304,5 +304,59 @@
     "- Femme 74 ans"
    ]
   }
+ ],
+ "cephalee": [
+  {
+   "nom": "migraine, première visite",
+   "note": "Femme de 34 ans\n\nRC: Céphalées récurrentes\n\nATCD: asthme léger, migraines chez sa mère\n\nRx: Advil 400 mg PRN, Alesse\n\nAllergie: aucune connue\n\nHDV: ne fume pas, roh occasionnel\n\nHMA:\n- Céphalées depuis 5 ans, 2-3 crises par mois, durée 12 à 24 h\n- Hémicrânie droite pulsatile, 8/10, avec nausées, photophobie et phonophobie, doit se coucher dans le noir\n- Pire autour des règles, vin rouge déclenche\n- Pas d'aura, pas de fièvre, pas de faiblesse, pas de trauma\n- Advil peu efficace\n\nEP:\nTA 118/74, FC 72\nExamen neuro normal, fond d'oeil normal",
+   "type": "Évaluation",
+   "oui": [
+    "- Femme de 34 ans",
+    "Ibuprofène (Advil) 400 mg PRN, contraceptif oral combiné (Alesse)",
+    "HMA\n- Céphalées depuis 5 ans"
+   ],
+   "non": [
+    "Transfert à l'urgence",
+    "tabac ou vapotage"
+   ]
+  },
+  {
+   "nom": "suivi sous préventif",
+   "note": "Suivi migraine\n\nHomme de 45 ans\n\nATCD: HTA, SAOS sous CPAP\n\nRx:\n- Candésartan 8 mg die depuis 3 mois, effet partiel\n- Rizatriptan 10 mg PRN, efficace\n\nHMA:\n- Céphalées 9 jours par mois, vs 14 avant\n- Prend rizatriptan 8 jours par mois\n- Essai antérieur propranolol 80 mg cessé pour fatigue\n- Pas de signe neurologique\n\nEP: TA 128/80 FC 66",
+   "type": "Suivi",
+   "oui": [
+    "Raison de consultation\n- Suivi migraine",
+    "Candésartan (Atacand) 8 mg die depuis 3 mois, effet partiel",
+    "- Candésartan (Atacand) : réponse partielle",
+    "près du seuil de surconsommation"
+   ],
+   "non": [
+    "examen rassurant",
+    "- Homme de 45 ans\n- Homme"
+   ]
+  },
+  {
+   "nom": "artérite temporale",
+   "note": "Femme de 73 ans\n\nRC: nouvelle céphalée depuis 3 semaines\n\nHMA:\n- Céphalée temporale gauche, cuir chevelu douloureux en se peignant, douleur à la mâchoire en mangeant\n- Vision embrouillée ce matin quelques minutes\n- Fatigue, perte de poids 3 kg\n- Pas de fièvre\n\nEP: artère temporale indurée, TA 142/82\n\nBilan: VS élevée",
+   "type": "Évaluation",
+   "oui": [
+    "Raison de consultation\n- Nouvelle céphalée depuis 3 semaines",
+    "artérite à cellules géantes"
+   ],
+   "non": [
+    "migraine sans aura"
+   ]
+  },
+  {
+   "nom": "coup de tonnerre, texte court",
+   "note": "H 58 ans, HTA, fumeur\nRC: céphalée\nHMA: Céphalée subite la pire de sa vie ce matin au gym, vomissements x 2, raideur nuque. Pas de trauma. Pas de fièvre.\nEP: TA 176/98 FC 96, nuque raide, neuro sans déficit",
+   "type": "Évaluation",
+   "oui": [
+    "hémorragie sous-arachnoïdienne"
+   ],
+   "non": [
+    "Pour la crise"
+   ]
+  }
  ]
 }

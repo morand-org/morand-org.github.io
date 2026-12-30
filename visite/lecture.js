@@ -9,12 +9,14 @@
     ["ep", /^(e\/p|ep|examen( physique| objectif)?|objectif|o|sv|signes vitaux)\b/], ["bilan", /^(bilans?|labos?|laboratoires?|analyses|resultats|investigations?|imagerie)\b/], ["dx", /^(donc|impressions?|imp|dx|diagnostics?|a|analyse|evaluation|assessment)\b/], ["cat", /^(cat|conduite|plan|p|pic|recommandations?|suivi)\b/]];
   const IDENT = /^((homme|femme|gar[cç]on|fille|patiente?|h|f|enfant|dame|monsieur|b[ée]b[ée]|nourrisson)\b.{0,60}\b(ans|a|mois)\b.{0,60}|(double identification|patiente? (de|du|suivi)|rencontr|accompagn|dossier|date).*)$/i;
   const COURTS = ["rc", "att", "all"]; /* titre et réponse sur la même ligne : la ligne suivante, sans puce, est l'histoire */
+  /* « Suivi migraine », « Contrôle HTA » en tête de note : la raison de consultation, pas le titre du plan */
+  const SUIVI = /^(rv |visite )?(de )?(suivi|controle|relance)( [a-z0-9\/' ,-]{2,60})?\s*\.?$/;
   /* le texte tel qu'écrit, par section : ce qui précède le premier titre est l'identification, un texte sans titre est l'histoire */
   const VERS = { id: "ID", rc: "RC", att: "ATT", rx: "RX", atcd: "ATCD", fam: "ATCD", all: "ALL", hdv: "HDV", hma: "HMA", ep: "EP", bilan: "BIL", dx: "DX", cat: "CAT" };
   function sections(texte) {
     const o = {}; let sec = "", vu = false, court = false; const met = (k, t) => { if (t) (o[k] = o[k] || []).push(t); };
-    String(texte || "").slice(0, 20000).split("\n").forEach(l => { const n = net(l), nu = n.replace(/^[\s\-*•·>#]+/, ""); if (court && nu && !/^\s*[-*•·>]/.test(n)) sec = "hma"; if (nu) court = false; const m = nu.match(/^(?:\d+[.)-]\s*)?([a-z][a-z\/ ()]{0,40}?)\s*(:|$)/); let reste = l;
-      if (m) { const mot = m[1].trim(), t = TITRES.find(x => x[1].test(mot) && (m[2] === ":" || mot.length < 26 && mot.match(x[1])[0].length >= mot.length - 14)); if (t && (m[2] === ":" || mot.length > 1)) { sec = t[0]; vu = true; reste = m[2] === ":" ? l.slice(n.indexOf(":") + 1) : ""; court = COURTS.includes(sec) && reste.trim().length > 1; if (sec === "fam" && reste.trim()) reste = "Familiaux : " + reste.trim(); } }
+    String(texte || "").slice(0, 20000).split("\n").forEach(l => { const n = net(l), nu = n.replace(/^[\s\-*•·>#]+/, ""); if (court && nu && !/^\s*[-*•·>]/.test(n)) sec = "hma"; if (nu) court = false; if (!sec && !o.RC && SUIVI.test(nu.trim())) return met("RC", l.replace(/^[\s\-*•·>#]+/, "").replace(/\s*\.?\s*$/, "").replace(/^./, c => c.toUpperCase())); const m = nu.match(/^(?:\d+[.)-]\s*)?([a-z][a-z\/ ()]{0,40}?)\s*(:|$)/); let reste = l;
+      if (m) { const mot = m[1].trim(), t = TITRES.find(x => x[1].test(mot) && (m[2] === ":" || mot.length < 26 && !/^suivi ./.test(mot) && mot.match(x[1])[0].length >= mot.length - 14)); if (t && (m[2] === ":" || mot.length > 1)) { sec = t[0]; vu = true; reste = m[2] === ":" ? l.slice(n.indexOf(":") + 1) : ""; court = COURTS.includes(sec) && reste.trim().length > 1; if (sec === "fam" && reste.trim()) reste = "Familiaux : " + reste.trim(); } }
       if (/^\s*(tabac|alcool|drogues?|cannabis|vapot|fumeu|non.?fumeu|ex.?fumeu)/.test(net(reste)) && ["", "atcd", "rx", "all", "hma"].includes(sec)) { /* « Fumeur, 35 paquets-année. Dyspnée depuis 2 ans » : les habitudes s'arrêtent où l'histoire commence */
         const ph = reste.replace(/^[\s\-*•·>]+/, "").trim().split(/(?<=[.;])\s+(?=[A-ZÀ-ÝØ])/), k = ph.findIndex(x => !/^(tabac|alcool|drogues?|cannabis|vapot|\w*.?fume|boit|aucune? |pas d|cafe|marche|sport|exerci|activite|sedentaire|travail|retraite|vit |alimentation|sommeil|\d+ (verres?|cons|bieres?|cig|min))/.test(net(x))); met("HDV", (k < 0 ? ph : ph.slice(0, k)).join(" ").replace(/\s*[.;]$/, "")); if (k < 0) return; reste = ph.slice(k).join(" "); if (sec !== "hma") sec = "hma"; }
       reste = reste.replace(/^[\s\-*•·>]+/, "").replace(/\s+/g, " ").replace(/\s*[.;]$/, "").trim(); if (reste.length > 1) met(VERS[sec] || "", reste.charAt(0).toUpperCase() + reste.slice(1)); });
@@ -41,9 +43,9 @@
   }
   /* phrases, chacune avec sa section et sa place dans le texte */
   function decouper(texte) {
-    const o = []; let sec = "", i = 0, court = false;
-    texte.split("\n").forEach(l => { const n = net(l), nu = n.replace(/^[\s\-*•·>#\d.)]+/, "").replace(/^\s+/, ""); if (court && nu && !/^\s*[-*•·>]/.test(n)) sec = ""; if (nu) court = false; const m = nu.match(/^([a-z][a-z\/ ()]{0,40}?)\s*(:|$)/); let debut = 0;
-      if (m) { const t = TITRES.find(x => x[1].test(m[1].trim()) && (m[2] === ":" || m[1].trim().length < 26 && m[1].trim().match(x[1])[0].length >= m[1].trim().length - 14)); if (t && (m[2] === ":" || m[1].trim().length > 1)) { sec = t[0]; debut = m[2] === ":" ? n.indexOf(":") + 1 : l.length; court = COURTS.includes(sec) && n.slice(debut).trim().length > 1; } }
+    const o = []; let sec = "", i = 0, court = false, rc1 = false;
+    texte.split("\n").forEach(l => { const n = net(l), nu = n.replace(/^[\s\-*•·>#\d.)]+/, "").replace(/^\s+/, ""); if (court && nu && !/^\s*[-*•·>]/.test(n)) sec = ""; if (nu) court = false; if (!sec && !rc1 && SUIVI.test(nu.trim())) { rc1 = true; o.push({ sec: "rc", t: n, i }); i += l.length + 1; return; } const m = nu.match(/^([a-z][a-z\/ ()]{0,40}?)\s*(:|$)/); let debut = 0;
+      if (m) { const t = TITRES.find(x => x[1].test(m[1].trim()) && (m[2] === ":" || m[1].trim().length < 26 && !/^suivi ./.test(m[1].trim()) && m[1].trim().match(x[1])[0].length >= m[1].trim().length - 14)); if (t && (m[2] === ":" || m[1].trim().length > 1)) { sec = t[0]; debut = m[2] === ":" ? n.indexOf(":") + 1 : l.length; court = COURTS.includes(sec) && n.slice(debut).trim().length > 1; } }
       const c = n.slice(debut), re = /[^.;]+(?:\.(?=\d)[^.;]*)*[.;]?/g; let k; while ((k = re.exec(c))) if (k[0].trim().length > 1) o.push({ sec, t: k[0], i: i + debut + k.index });
       i += l.length + 1; }); return o;
   }
@@ -54,6 +56,7 @@
     const av = p.slice(0, a), ap = p.slice(b, b + 34);
     if (/^\s*(\?|(non|pas) (confirme|mesure|evalue|verifie|precise|objective)|(est )?a (eliminer|exclure|ecarter)|a verifier)/.test(ap) || /(r\/o|eliminer|exclure|ecarter|craint|peur (de|d')|risque (de|d')|surveiller( la| le| l'| une?)?|si|prevenir)\s*$/.test(av)) return "?";
     if (/^\s*(:|=)?\s*(non|absente?s?|negatif|negative|neg|nil|0|aucune?|niee?s?)(?![a-z0-9,.])/.test(ap) || /^\s*\(?-\)?\s*($|[,;.])/.test(ap)) return "non";
+    if (/(^|[^a-z])(ne|n')\s*$/.test(av) && /^\s*(pas|plus|jamais)(?![a-z])/.test(ap)) return "non"; /* « ne fume pas » */
     let d = null, m; NEG.lastIndex = 0; while ((m = NEG.exec(av))) { d = { i: m.index + m[1].length, mot: m[2] }; NEG.lastIndex = m.index + m[0].length; }
     if (!d) return "oui";
     const entre = av.slice(d.i + d.mot.length); if (/^\s*(de |d'|du )?(change|amelior|efface|plus que|seulement|que )/.test(entre) || BRIS.test(entre)) return "oui";
@@ -73,6 +76,14 @@
   function jours(t, a, b) { const av = t.slice(Math.max(0, a - 60), a), ap = t.slice(b, b + 70), Q = "(\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\\s*(jours?|jrs?|j|semaines?|sem|mois|ans?)", v = m => (NB[m[1]] || +m[1]) * U(m[2]); let m = av.match(new RegExp(Q + "\\s*(?:apres|suivant)[^,.;]{0,30}$")) || ap.match(new RegExp("^(?:[^,;]|,(?=\\d)){0,40}?(?:depuis|il y a|x)\\s*" + Q)); return m ? v(m) : null; }
   const VIDE = /^(aucune?|autres?|oui|non|inconnue?|normale?|ne sait pas|absente?|presente?)( connue?| pertinent)?$/;
   const auto = l => net(l).replace(/\([^)]*\)/g, "").split(/ ou |, |\//).map(x => x.trim()).filter(x => x.length > 4 && !VIDE.test(x)).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[ -]"));
+  /* réponse écrite juste après le médicament : « effet partiel », « peu efficace », « cessé pour fatigue » */
+  function reponse(t) {
+    const sec = /effets? (secondaires?|indesirables?)|e\.?i\.?(?![a-z])/;
+    if (/(mal|non|pas|peu) toler|intoleran|(cesse\w*|arrete\w*) (pour|car|a cause|vu)(?! (gross|allait|mieux|remis))/.test(t) || sec.test(t) && !/(sans|pas d'|pas de|aucuns?) ?(effets? (secon|indes)|e\.?i)/.test(t)) return "eff";
+    if (/(effet|reponse|efficacite|soulagement|amelioration) (partiel|modere|incomple)|partiellement|un peu (mieux|efficace|d'effet)/.test(t)) return "par";
+    if (/(peu|pas|aucune?|sans) (tres |vraiment )?(d'|de )?(effet(?!s? (secon|indes))|efficace|reponse|amelioration|succes|soulagement)|inefficace|echec|ne (fonctionne|marche|soulage) (pas|plus)/.test(t)) return "nul";
+    return /efficace|bonne? (reponse|effet)|(fonctionne|soulage|controle|marche) bien|bien (controle|soulage)/.test(t) ? "bon" : "";
+  }
   function lire(texte, G) {
     const brut = String(texte || "").slice(0, 20000), P = decouper(brut), tout = net(brut), o = { v: {}, abs: new Set(), ex: {}, conf: [], meds: [], n: 0, texte: sections(brut) }, X = G.lex || {};
     const extrait = (p, a, b) => { let s = brut.slice(p.i, p.i + p.t.length).trim(); if (s.length > 110) { const d = Math.max(0, a - 45); s = (d ? "… " : "") + brut.slice(p.i + d, p.i + Math.min(p.t.length, b + 45)).trim() + " …"; } return s; };
@@ -85,7 +96,7 @@
     const age = mo ? +mo[2] / 12 : am ? +am[1] : ident ? +ident[1] : null; ctx.age = age;
     ctx.sexe = /(^|[^a-z])(femme|patiente|fille|fillette|dame|madame|mme|enceinte)(?![a-z])/.test(tout) ? "f" : /(^|[^a-z])(homme|patient|garcon|monsieur)(?![a-z])/.test(tout) ? "h" : ""; if (/(^|[^a-z])f\s?\d{1,3}\s?ans/.test(tout)) ctx.sexe = "f"; if (/(^|[^a-z])h\s?\d{1,3}\s?ans/.test(tout)) ctx.sexe = "h";
     /* médicaments : allergies, familiaux et plan exclus ; un médicament cessé ou nié n'est pas actuel */
-    if (MED) { const vus = {}; P.forEach(p => { if (["all", "fam", "cat", "dx"].includes(p.sec) || /allerg/.test(p.t)) return; MED.trouver(p.t).forEach(m => { if (/^(calcium|vitamined|fer|potassium|lithium)$/.test(m.id) && (p.sec === "bilan" || /^\s*(corrige|serique|total|ionise)?\s*(:|=|a )?\s*(normal|n(?![a-z])|bas|abaisse|eleve|\d(?![^.;]*(mg|ui|mcg|unite|co\b|comp|die|bid)))/.test(p.t.slice(m.f)))) return; const av = p.t.slice(Math.max(0, m.i - 60), m.i), ap = p.t.slice(m.f, m.f + 60), fini = polarite(p.t, m.i, m.f) === "non" || /(cesse|arrete|ancien|a deja (pris|essaye)|essaye|essai (de|d')|echec (de|a|au|du|d')|tente|sous\s.*dans le passe)[^,]*$/.test(av) || /^[^,;]{0,40}(cesse|arrete|sans (effet|succes|amelioration)|inefficace|echec|non tolere|mal tolere)/.test(ap); const x = { id: m.id, dose: m.dose + (m.fq ? " " + m.fq : ""), n: m.n, fq: m.fq, fini, mot: m.mot, t: p.t.slice(m.i, m.f + 60), ex: extrait(p, m.i, m.f), rx: p.sec === "rx", j: jours(p.t, m.i, m.f), sevrage: /sevrage|diminu/.test(av + ap) }; const d = vus[m.id]; if (!d) { vus[m.id] = x; o.meds.push(x); } else { if (d.j == null && x.j != null) d.j = x.j; if (!d.dose && x.dose && !x.fini) { d.dose = x.dose; d.n = x.n; } if (d.fini && !x.fini && x.rx) Object.assign(d, x); } }); }); }
+    if (MED) { const vus = {}; P.forEach(p => { if (["all", "fam", "cat", "dx"].includes(p.sec) || /allerg/.test(p.t)) return; MED.trouver(p.t).forEach((m, im, lm) => { if (/^(calcium|vitamined|fer|potassium|lithium)$/.test(m.id) && (p.sec === "bilan" || /^\s*(corrige|serique|total|ionise)?\s*(:|=|a )?\s*(normal|n(?![a-z])|bas|abaisse|eleve|\d(?![^.;]*(mg|ui|mcg|unite|co\b|comp|die|bid)))/.test(p.t.slice(m.f)))) return; const av = p.t.slice(Math.max(0, m.i - 60), m.i), ap = p.t.slice(m.f, m.f + 60), fini = polarite(p.t, m.i, m.f) === "non" || /(cesse|arrete|ancien|a deja (pris|essaye)|essaye|essai (de|d')|echec (de|a|au|du|d')|tente|sous\s.*dans le passe)[^,]*$/.test(av) || /^[^,;]{0,40}(cesse|arrete|sans (effet|succes|amelioration)|inefficace|echec|non tolere|mal tolere)/.test(ap); const x = { id: m.id, dose: m.dose + (m.fq ? " " + m.fq : ""), n: m.n, fq: m.fq, fini, mot: m.mot, t: p.t.slice(m.i, m.f + 60), ex: extrait(p, m.i, m.f), rx: p.sec === "rx", j: jours(p.t, m.i, m.f), rep: reponse(p.t.slice(m.f, Math.min(m.f + 80, lm[im + 1] ? lm[im + 1].i : 1e9))), sevrage: /sevrage|diminu/.test(av + ap) }; const d = vus[m.id]; if (!d) { vus[m.id] = x; o.meds.push(x); } else { if (d.j == null && x.j != null) d.j = x.j; if (!d.rep && x.rep) d.rep = x.rep; if (!d.dose && x.dose && !x.fini) { d.dose = x.dose; d.n = x.n; } if (d.fini && !x.fini && x.rx) Object.assign(d, x); } }); }); }
     ctx.meds = o.meds;
     const met = (c, v, ex) => { if (v == null || v === "") return; o.v[c.k] = v; o.ex[c.k] = ex || ""; o.n++; };
     G.groupes.forEach(g => g.ch.forEach(c => {
