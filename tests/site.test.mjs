@@ -1889,6 +1889,8 @@ async function notecollee(nav) {
 /* Anxiété et dépression : note collée (patients inventés), traitement en cours, sécurité, plusieurs diagnostics. */
 /* guides mis à niveau (visite/niveau2.js) : notes inventées, collées telles quelles ; ce que la note finale doit contenir ou non : outils/visite/cas/notes.json */
 async function notesguides(nav) {
+  { const { ctx, p } = await ouvrir(nav, "/guides/aide-decision/", { largeur: 1280 }), v = await p.evaluate(() => { const c = [...document.querySelectorAll(".offerts > .carte")], r = x => x.getBoundingClientRect().width; return { un: c[0].matches(".vedette") && !!c[0].querySelector('h3 a[href="/periodique/"]'), n: c.filter(x => x.matches(".vedette")).length, large: r(c[0]) > r(c[1]) * 1.9 }; });
+    verifier("Aide à la décision : la visite complète en tête, seule carte dorée, pleine largeur", v.un && v.n === 1 && v.large, v); await ctx.close(); }
   const L = JSON.parse(lire("outils/visite/cas/notes.json"));
   for (const [g, cas] of Object.entries(L)) for (const [i, c] of cas.entries()) {
     const largeur = i % 2 ? 1280 : 390, { ctx, p, erreurs } = await ouvrir(nav, `/${g}/`, { largeur }), req = [], T = `Note collée, ${g}, ${c.nom} (${largeur} px)`; p.on("request", r => req.push(r.url()));

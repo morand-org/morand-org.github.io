@@ -328,5 +328,5 @@
     r.alertes.filter(a => a.n === "stop" && !/avant 40 ans/.test(a.t)).forEach(a => l.push(a.t.replace(/\.$/, ""))); return { impression: l };
   }
   const C = { nom: "Ménopause", src: SRC, types: [["eval", "Évaluation"], ["ajust", "Ajustement"], ["suivi", "Suivi annuel"]], groupes: G, calc, note, attente: "Inscrivez d'abord l'âge et les symptômes." };
-  if (typeof window !== "undefined" && window.VISITE) window.VISITE(C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
+  if (typeof window !== "undefined" && window.VISITE) window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
 })();

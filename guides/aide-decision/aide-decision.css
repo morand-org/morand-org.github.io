@@ -87,6 +87,23 @@ a { color: inherit; }
 .ouvrir span { display: inline-block; letter-spacing: 0; transition: transform .2s ease; }
 .ouvrir:hover span { transform: translateX(3px); }
 
+/* Carte vedette : l'outil qui réunit tous les autres, en tête, pleine largeur, sur fond or (encre foncée dans les deux modes). */
+.carte.vedette { --papier: #f3e4b8; --carte: #f7ebc9; --encre: #17160f; --encre-2: #2f2a1b; --discret: #4a4028; --filet: rgba(72, 54, 14, .32); --or-texte: #4a3710; --or-pale: rgba(255, 250, 232, .75);
+  color: var(--encre); padding: 32px 36px 18px; border-color: #a9853a; background: linear-gradient(118deg, #e9d59c 0%, #d9be7c 46%, #cdac60 100%); box-shadow: 0 20px 44px -26px rgba(110, 80, 20, .75); }
+.carte.vedette:hover, .carte.vedette:focus-within { border-color: #6d5118; }
+.vedette :is(a, summary):focus-visible { outline-color: #17160f; }
+.vedette .domaine { border-left-color: #6d5118; }
+.vedette h3 { font-size: clamp(1.95rem, 4.6vw, 2.9rem); line-height: 1.06; }
+.vedette .but { max-width: 720px; font-size: 1.18rem; }
+.vedette .ouvrir { margin: 12px 0 4px; padding: 0 20px; border-radius: 999px; background: #17160f; color: #f7ebc9; }
+.vedette .ouvrir:hover { background: #2f2a1b; text-decoration: none; }
+.vedette .info > summary { border-color: #6d5118; }
+@media (min-width: 760px) {
+  .offerts > .vedette { grid-column: 1 / -1; }
+  .offerts:has(> .vedette) > .carte:last-child:nth-child(odd) { grid-column: auto; }
+  .offerts:has(> .vedette) > .carte:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+
 /* « i » : <details class="info"><summary>i</summary><div>…</div></details>. La bulle se place dans la largeur de la carte. */
 .info { margin-left: auto; }
 .info > summary { list-style: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--or); border-radius: 50%;
@@ -119,10 +136,12 @@ a { color: inherit; }
 
 @media (max-width: 560px) {
   .carte { padding: 20px 20px 10px; }
+  .carte.vedette { padding: 24px 22px 14px; }
   .no { font-size: 1.5rem; }
   .prep li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; }
 }
 @media print {
   .tete, .sous, .info, .ouvrir { display: none !important; }
   .carte { box-shadow: none; }
+  .carte.vedette { background: none; }
 }
