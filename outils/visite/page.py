@@ -11,17 +11,19 @@ P = json.load(open(os.path.join(R, "outils/visite/pages.json"), encoding="utf-8"
 M = open(os.path.join(R, "antibiotiques/index.html"), encoding="utf-8").read()
 e = html.escape
 V2 = '<script src="/visite/medicaments.js"></script>\n<script src="/visite/lecture.js"></script>\n'
+ch = lambda k, x: x if x[0] == "/" else "/%s/%s" % (k, x)  # chemin absolu, ou fichier du guide
 OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"), "bilan": ("/bilan/", "Bilan de santé"), "atb": ("/antibiotiques/", "Antibiotiques"),
          "contra": ("/contraception/choix/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
-         "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS")}
+         "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS"),
+         "ad": ("/antidepresseurs/choix/", "Choisir un antidépresseur"), "anx": ("/anxiete/choix/", "Traiter un trouble anxieux"), "tdah": ("/tdah/", "TDAH")}
 VOIR = {k: [OUTIL[x] for x in v.split()] for k, v in {
     "hta": "diabete bilan", "diabete": "hta bilan", "itss": "atb contra bilan", "menopause": "contra insomnie osteo", "mpoc": "asthme atb",
-    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss"}.items()}
+    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss", "humeur": "ad anx insomnie tdah"}.items()}
 for k, p in P.items():
     t = M[:M.index('<a class="saut"')]
     t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)
     t = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(p["description"], quote=True), t)
-    t = t.replace('<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">', '<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">\n<link rel="stylesheet" href="/visite/visite.css">' + ('\n<link rel="stylesheet" href="/%s/%s">' % (k, p["css"]) if p.get("css") else ""))
+    t = t.replace('<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">', '<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">\n<link rel="stylesheet" href="/visite/visite.css">' + ('\n<link rel="stylesheet" href="%s">' % ch(k, p["css"]) if p.get("css") else ""))
     tete = re.search(r'<header class="tete">.*?</header>', M, re.S)[0]
     t += f'''<a class="saut" href="#profil">Aller à la visite</a>
 {tete}
@@ -62,7 +64,7 @@ for k, p in P.items():
 </footer>
 <script src="/assets/marques.js"></script>
 {V2 if p.get("v2") else ""}<script src="/visite/visite.js"></script>
-{"".join('<script src="/%s/%s"></script>' % (k, x) + chr(10) for x in p.get("scripts", []))}<script src="/{k}/{k}.js"></script>
+{"".join('<script src="%s"></script>' % ch(k, x) + chr(10) for x in p.get("scripts", []))}<script src="/{k}/{k}.js"></script>
 </body>
 </html>
 '''
@@ -71,7 +73,7 @@ for k, p in P.items():
     print(k)
 
 # Cartes de la page « Aide à la décision », après les dix outils plus anciens.
-ROM = ["XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
+ROM = ["XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"] + ["XX" + x for x in "I II III IV V VI VII VIII IX".split()] + ["XXX"]
 A = os.path.join(R, "guides/aide-decision/index.html")
 s = open(A, encoding="utf-8").read()
 s = re.sub(r'<li class="carte">(?:(?!</li>).)*?<h3><a href="/(?:%s)/">.*?</li>\n' % "|".join(P), "", s, flags=re.S) if any('href="/%s/"' % k in s for k in P) else s

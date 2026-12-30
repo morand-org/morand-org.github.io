@@ -1886,6 +1886,21 @@ async function notecollee(nav) {
     verifier(`${T} : aucun débordement ni erreur`, !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs); await ctx.close();
   }
 }
+/* Anxiété et dépression : note collée (patients inventés), traitement en cours, sécurité, plusieurs diagnostics. */
+async function humeur(nav) {
+  for (const largeur of [390, 1280]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/humeur/", { largeur }), T = `Humeur (${largeur} px)`, sortie = () => p.textContent("#sortie"), clic = async l => { for (const v of l.split(" ")) await p.locator(`#groupes [data-v="${v}"]`).first().click(); };
+    await p.locator(".v-coller summary").click(); await p.fill("#colle", "Femme 34 ans, migraine. Suivie pour dépression depuis 4 mois. Rx : escitalopram 10 mg die depuis 10 semaines. Tristesse, anhédonie, insomnie, fatigue, difficultés de concentration. Prise de poids de 3 kg. Pas d'idées suicidaires. Mère : dépression. PHQ-9 à 14. TA 118/76."); await p.click("#lire-note");
+    verifier(`${T} : âge, score, symptômes et négatifs reconnus ; une prise de poids n'est pas le poids`, await p.inputValue("#f-age") === "34" && await p.inputValue("#f-phq") === "14" && await p.inputValue("#f-poids") === "" && await p.locator('[data-v="idsu"].abs').count() === 1 && await p.locator('#groupes [data-v="fdep"].on').count() === 1);
+    verifier(`${T} : la dépression arrive en tête`, (await p.locator("#sortie .rx h3").first().textContent()) === "Trouble dépressif caractérisé"); await p.locator('#sortie [data-retenir="tdm"]').first().click(); let n = await p.inputValue("#note");
+    verifier(`${T} : phrases sans titre rangées dans leur section`, n.includes("Identification\n- Femme de 34 ans\n") && /ATCD pertinents\n- Migraine\n/.test(n) && /Médication pertinente\n- Escitalopram \(Cipralex\) 10 mg die depuis 10 semaines\n/.test(n) && /Bilans\n- PHQ-9 à 14\n/.test(n) && /Examen physique\n- TA 118\/76\n/.test(n) && /1- Trouble dépressif caractérisé, gravité modérée \(PHQ-9 : 14\), probable\n/.test(n), n);
+    await p.locator('[data-rxf="rx"][data-p="rep"]').selectOption("par"); verifier(`${T} : réponse partielle à 10 semaines : poursuivre, augmenter ou ajouter`, /Augmenter à 20 mg/.test(await sortie()) && /Ajouter un médicament/.test(await sortie()));
+    await clic("inqu incn"); await p.locator('#sortie [data-retenir="tag"]').first().click(); n = await p.inputValue("#note"); verifier(`${T} : deux diagnostics retenus dans l'impression`, /\n1- Trouble dépressif/.test(n) && /\n2- Trouble d'anxiété généralisée/.test(n), n);
+    await clic("idsu plan"); verifier(`${T} : un plan suicidaire déclenche l'alerte et l'étape de sécurité`, /évaluation urgente aujourd'hui/.test(await sortie()) && /Garde préventive/.test(await sortie()));
+    await clic("bman msom"); verifier(`${T} : bipolarité possible : aucun antidépresseur proposé`, /ne pas donner un antidépresseur seul/.test(await sortie()) && !/Ajouter un médicament/.test(await sortie()));
+    verifier(`${T} : aucun débordement ni erreur`, !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs); await ctx.close();
+  }
+}
 async function visite(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
@@ -3441,7 +3456,7 @@ async function marques(nav) {
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
   }
 }
-const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, sombre };
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, humeur, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
