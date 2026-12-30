@@ -10,6 +10,7 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = json.load(open(os.path.join(R, "outils/visite/pages.json"), encoding="utf-8"))
 M = open(os.path.join(R, "antibiotiques/index.html"), encoding="utf-8").read()
 e = html.escape
+V2 = '<script src="/visite/medicaments.js"></script>\n<script src="/visite/lecture.js"></script>\n'
 OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"), "bilan": ("/bilan/", "Bilan de santé"), "atb": ("/antibiotiques/", "Antibiotiques"),
          "contra": ("/contraception/choix/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
          "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS")}
@@ -60,7 +61,7 @@ for k, p in P.items():
 <p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
 </footer>
 <script src="/assets/marques.js"></script>
-<script src="/visite/visite.js"></script>
+{V2 if p.get("v2") else ""}<script src="/visite/visite.js"></script>
 {"".join('<script src="/%s/%s"></script>' % (k, x) + chr(10) for x in p.get("scripts", []))}<script src="/{k}/{k}.js"></script>
 </body>
 </html>

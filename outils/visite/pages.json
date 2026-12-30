@@ -1,341 +1,357 @@
 {
-  "hta": {
-    "titre": "Le suivi de l'hypertension",
-    "h1": "Le suivi de <em>l'hypertension</em>",
-    "date": "Décembre 2026",
-    "description": "Hypertension artérielle : diagnostic, ajustement et suivi selon Hypertension Canada 2025 et le protocole de l'INESSS d'août 2026, avec les doses, la prochaine étape et une note à copier.",
-    "chapeau": "Le diagnostic, la prochaine étape et la note, selon Hypertension Canada 2025.",
-    "info": "Trois visites : diagnostic, ajustement et suivi. La TA, le risque et le traitement actuel donnent la prochaine étape, les doses et le suivi. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Base",
-        "Seuils, cible et étapes : ligne directrice d'Hypertension Canada pour les soins primaires (2025). Doses, paliers, analyses et fréquence du suivi : protocole médical national 628002 de l'INESSS (août 2026)."
-      ],
-      [
-        "Comorbidités",
-        "La ligne de 2025 renvoie les cas complexes à une ligne complète qui n'est pas encore parue. Les particularités par maladie viennent donc du tableau de 2020 d'Hypertension Canada, chaque fois nommé."
-      ],
-      [
-        "TA retenue",
-        "La mesure hors bureau l'emporte sur celle du bureau pour le diagnostic et le traitement."
-      ],
-      [
-        "Régime public",
-        "Seuls les médicaments que l'INESSS signale comme non remboursés portent cette mention (août 2026)."
-      ],
-      [
-        "Hors du guide",
-        "Enfant, grossesse, allaitement et DFGe sous 30 : la page le signale et ne propose pas de médicament."
-      ]
-    ],
-    "carte": {
-      "domaine": "Cardiovasculaire",
-      "but": "Diagnostic, ajustement et suivi, avec la prochaine étape et la note.",
-      "chiffres": "3 visites · 39 produits",
-      "mots": "hypertension artérielle HTA pression tension TA antihypertenseur IECA ARA BCC thiazidique diurétique MAPA automesure automesures suivi",
-      "pdf": [
-        "https://hypertension.ca/wp-content/uploads/2025/06/Ligne-Directrice-CMAJ.pdf",
-        "Hypertension Canada 2025 (PDF)"
-      ],
-      "detail": "Trois visites. Diagnostic : mesure hors bureau, risque cardiovasculaire, bilan et premier médicament. Ajustement : prochaine étape selon la TA, le traitement en cours, les ions et la créatinine. Suivi : cible, effets indésirables et prochain bilan. Doses et paliers du protocole de l'INESSS d'août 2026; particularités selon les comorbidités."
-    }
-  },
-  "diabete": {
-    "titre": "Le suivi du diabète de type 2",
-    "h1": "Le suivi du <em>diabète</em>",
-    "date": "Décembre 2026",
-    "description": "Diabète de type 2 de l'adulte : diagnostic, choix du traitement, ajustement des doses et de l'insuline, selon Diabète Canada 2024 et le protocole de l'INESSS, avec les critères de la RAMQ et une note à copier.",
-    "chapeau": "Le diagnostic, la prochaine étape et la note, selon Diabète Canada et l'INESSS.",
-    "info": "Trois visites : diagnostic, ajustement et suivi. L'HbA1c, le rein, le cœur et le traitement actuel donnent la prochaine étape, les doses et le suivi. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Base",
-        "Choix des classes : mise à jour 2024 de Diabète Canada. Doses, paliers, analyses et ajustement de l'insuline : protocole médical national 628004 de l'INESSS (août 2024)."
-      ],
-      [
-        "Ordre des options",
-        "La protection cardiaque et rénale passe d'abord, quel que soit l'HbA1c. Ensuite, la priorité que vous cochez : poids, hypoglycémies ou coût. Sans priorité, aucune classe n'est mise de l'avant."
-      ],
-      [
-        "Fonction rénale",
-        "Dose maximale et introduction selon le DFGe : tableau 2 de Diabète Canada (2024) et INESSS. En cas d'écart, la limite la plus prudente est retenue."
-      ],
-      [
-        "RAMQ",
-        "Codes et critères : tableau de Diabète Québec (mars 2026); à défaut, l'INESSS (août 2024). À confirmer dans la Liste des médicaments en vigueur."
-      ],
-      [
-        "Hors du guide",
-        "Type 1, enfant, grossesse et allaitement : la page le signale et ne propose pas de traitement."
-      ]
-    ],
-    "carte": {
-      "domaine": "Métabolique",
-      "but": "Diagnostic, traitement et ajustement, avec les doses et la note.",
-      "chiffres": "3 visites · 39 produits",
-      "mots": "diabète type 2 DB DM2 HbA1c hémoglobine glyquée glycémie metformine insuline SGLT2 GLP-1 DPP-4 sulfonylurée titrage prédiabète RAMQ médicament d'exception néphropathie hypoglycémie",
-      "pdf": [
-        "https://www.diabete.qc.ca/wp-content/uploads/2024/05/DQ26-TableauMedicaments-FR-web_mars2026.pdf",
-        "Tableau de Diabète Québec 2026 (PDF)"
-      ],
-      "detail": "Trois visites. Diagnostic : seuils, confirmation, type 1 à ne pas manquer et premier traitement. Ajustement : dose suivante, classe à ajouter, limites selon le rein, insuline selon les glycémies. Suivi : cible, dépistage des complications, statine, IECA ou ARA et prochain rendez-vous. Critères de la RAMQ pour chaque produit."
-    }
-  },
-  "itss": {
-    "titre": "Les ITSS",
-    "h1": "Les <em>ITSS</em>",
-    "date": "Décembre 2026",
-    "description": "ITSS dès 14 ans : quoi dépister selon les facteurs de risque, traitements de l'INESSS (novembre 2026), partenaires, prophylaxies du VIH et de l'hépatite B, vaccins, et une note à copier.",
-    "chapeau": "Quoi dépister, comment traiter, qui aviser, selon l'INESSS et le ministère.",
-    "info": "Trois visites : dépistage, symptômes ou diagnostic, partenaire ou exposition. Les facteurs de risque donnent les analyses, l'infection donne le traitement, et chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Dépistage",
-        "Outil « ITSS à rechercher selon les facteurs de risque décelés » et Guide québécois de dépistage des ITSS, ministère de la Santé (2019, toujours en vigueur)."
-      ],
-      [
-        "Traitement",
-        "Guides de l'INESSS : chlamydia et gonorrhée (novembre 2026), approche syndromique (décembre 2024), syphilis (révisé en février 2025), herpès génital (novembre 2024), Mycoplasma genitalium et Trichomonas vaginalis (janvier 2025). LGV : outil du ministère."
-      ],
-      [
-        "Prophylaxies",
-        "Postexposition au VIH et à l'hépatite B (décembre 2023), PPrE (2019) et doxycycline postexposition (avis de mars 2025), guides du ministère."
-      ],
-      [
-        "Vaccins",
-        "Protocole d'immunisation du Québec : hépatites A et B, VPH et mpox. La gratuité est à vérifier selon l'âge et le groupe visé."
-      ],
-      [
-        "Hors du guide",
-        "Moins de 14 ans, nouveau-né, suivi du VIH et des hépatites chroniques. Allergie sévère pendant la grossesse : avis d'un collègue."
-      ]
-    ],
-    "carte": {
-      "domaine": "Infections",
-      "but": "Quoi dépister, comment traiter et qui aviser, avec la note.",
-      "chiffres": "3 visites · 9 infections",
-      "mots": "ITSS ITS MTS chlamydia gonorrhée syphilis herpès génital VIH hépatite B hépatite C LGV trichomonas mycoplasma cervicite urétrite épididymite AIP rectite dépistage partenaire PPE PrEP PPrE prophylaxie doxycycline HARSAH TAAN",
-      "pdf": [
-        "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Outils/Guides_ITSS/Guide_ITSS-Chlamydia_gonorrhoeae.pdf",
-        "Guide de l'INESSS, novembre 2026 (PDF)"
-      ],
-      "detail": "Trois visites. Dépistage : analyses selon les facteurs de risque, sites à prélever, période fenêtre et prochain dépistage. Symptômes ou diagnostic : traitement du syndrome ou de l'infection, allergies, grossesse et test de contrôle. Partenaire ou exposition : traitement d'emblée, PPE du VIH et de l'hépatite B, PPrE et vaccins."
-    }
-  },
-  "menopause": {
-    "titre": "Ménopause et hormonothérapie",
-    "h1": "Ménopause et <em>hormonothérapie</em>",
-    "date": "Décembre 2026",
-    "description": "Ménopause et hormonothérapie : évaluer les symptômes, choisir la voie et la dose de départ selon l'INESSS (révisé en février 2026), ajuster, gérer les effets et les saignements, options non hormonales, et une note à copier.",
-    "chapeau": "Évaluer, choisir, ajuster et cesser, selon l'algorithme de l'INESSS.",
-    "info": "Trois visites : évaluation, ajustement, suivi annuel. Les antécédents et les comorbidités orientent la voie, l'utérus et les cycles orientent le progestagène, et chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Hormonothérapie",
-        "Outil d'aide à la prise en charge de l'INESSS (septembre 2024, révisé en février 2026) : amorce, voies, doses, ajustement, effets indésirables, saignements, durée et arrêt."
-      ],
-      [
-        "Risques",
-        "Outil de l'INESSS sur les bénéfices et les risques (révisé en novembre 2024). Les chiffres portent sur le 17β-estradiol; les preuves sont faibles à très faibles."
-      ],
-      [
-        "Sans hormones",
-        "L'INESSS n'aborde pas ces options. Doses de la Société canadienne de ménopause (2023) et de l'Association des pharmaciens du Canada (novembre 2026), sans ordre de préférence. Fézolinétant et élinzanétant : monographies canadiennes."
-      ],
-      [
-        "RAMQ",
-        "Statuts de l'outil de l'INESSS. « À confirmer » quand aucune source consultée ne le précise."
-      ],
-      [
-        "Hors du guide",
-        "Ménopause avant 40 ans, contraception, traitement du cancer du sein et de l'ostéoporose."
-      ]
-    ],
-    "carte": {
-      "domaine": "Santé des femmes",
-      "but": "Choisir la voie, la dose et le suivi de l'hormonothérapie, avec la note.",
-      "chiffres": "3 visites · 31 traitements",
-      "mots": "ménopause périménopause postménopause hormonothérapie THS THM bouffées de chaleur sueurs nocturnes estradiol estrogène progestérone Prometrium Estrogel Estradot timbre gel SGUM atrophie vaginale sécheresse vaginale Vagifem Veozah fézolinétant Lynkuet élinzanétant tibolone venlafaxine saignements",
-      "pdf": [
-        "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Hormonotherapie/INESSS_Hormono_Outil_prise_charge_FRANCAIS_VF.pdf",
-        "Outil de l'INESSS, février 2026 (PDF)"
-      ],
-      "detail": "Trois visites. Évaluation : statut, contre-indications, voie orale ou transdermique, progestagène continu ou cyclique, traitement local ou non hormonal. Ajustement : palier suivant, estradiol sérique, effets indésirables et saignements. Suivi annuel : dose minimale efficace, durée et essai d'arrêt."
-    }
-  },
-  "mpoc": {
-    "titre": "MPOC",
-    "h1": "Maladie pulmonaire <em>obstructive chronique</em>",
-    "date": "Décembre 2026",
-    "description": "MPOC : confirmer le diagnostic, choisir l'inhalateur selon l'INESSS (septembre 2026), intensifier ou retirer un corticostéroïde inhalé, traiter une exacerbation (avril 2026), codes de la RAMQ et une note à copier.",
-    "chapeau": "Confirmer, choisir l'inhalateur, ajuster et traiter l'exacerbation, selon l'INESSS.",
-    "info": "Trois visites : diagnostic, suivi, exacerbation. Le CRMm, le CAT et les exacerbations de l'année orientent le traitement; la capacité d'inhaler oriente le dispositif; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Diagnostic et entretien",
-        "Guide d'usage optimal de l'INESSS (mis à jour en septembre 2026) et son outil d'interprétation de la spirométrie : critères, gravité, traitement initial, ajustement, retrait du corticostéroïde inhalé, suivi."
-      ],
-      [
-        "Dispositif",
-        "Outil de l'INESSS (révisé en septembre 2025). Un inhalateur moins adapté reste offert, plus bas dans la liste, avec le motif."
-      ],
-      [
-        "Posologies",
-        "BC Guidelines (révisé en janvier 2025), car l'INESSS ne donne pas les doses des inhalateurs. Les prix et la couverture de la Colombie-Britannique sont exclus. Deux produits sont inscrits sans dose, faute de source."
-      ],
-      [
-        "Exacerbation",
-        "Guide de l'INESSS (avril 2026) et protocole médical national (novembre 2025) : gravité, prednisone, antibiotique, dose selon la fonction rénale. Pour une allergie à préciser, voir aussi le guide des antibiotiques."
-      ],
-      [
-        "RAMQ",
-        "Tableau de l'INESSS, d'après la liste du 14 août 2025. L'indication de paiement de chaque code est à vérifier au répertoire de la RAMQ."
-      ],
-      [
-        "Hors du guide",
-        "Azithromycine préventive, roflumilast, médicaments biologiques, oxygénothérapie et ventilation : avis en pneumologie."
-      ]
-    ],
-    "carte": {
-      "domaine": "Poumon",
-      "but": "Choisir l'inhalateur, l'ajuster et traiter l'exacerbation, avec la note.",
-      "chiffres": "3 visites · 22 inhalateurs",
-      "mots": "MPOC emphysème bronchite chronique spirométrie VEMS CVF CAT CRMm mMRC dyspnée AMLA BALA CSI LAMA LABA ICS inhalateur Spiriva Incruse Anoro Inspiolto Ultibro Trelegy Breztri Symbicort Advair Breo Ventolin RE176 RE384 RE172 exacerbation EAMPOC prednisone tabagisme réadaptation pulmonaire",
-      "pdf": [
-        "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/INESSS_MPOC_GUO_FR.pdf",
-        "Guide de l'INESSS, septembre 2026 (PDF)"
-      ],
-      "detail": "Trois visites. Diagnostic : critères, spirométrie, gravité et traitement initial. Suivi : adhésion, technique, étape suivante, retrait du corticostéroïde inhalé. Exacerbation : gravité, prednisone et antibiotique, avec la dose selon la fonction rénale."
-    }
-  },
-  "asthme": {
-    "titre": "Asthme",
-    "h1": "Suivi <em>de l'asthme</em>",
-    "date": "Décembre 2026",
-    "description": "Asthme dès 1 an : confirmer le diagnostic, évaluer la maîtrise, choisir le palier et l'inhalateur selon l'INESSS, traiter une exacerbation (PRAM, doses au poids), codes de la RAMQ et une note à copier.",
-    "chapeau": "Confirmer, évaluer la maîtrise, choisir le palier et traiter l'exacerbation, selon l'INESSS.",
-    "info": "Trois visites : évaluation, suivi, exacerbation. L'âge change tout : 5 ans et moins, 6 à 11 ans, 12 ans et plus. La maîtrise, le palier actuel et le palier suivant sont calculés; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Diagnostic, maîtrise et paliers",
-        "Outil de l'INESSS (septembre 2023, révisé en décembre 2023) : critères, amorce, paliers 1 à 5 selon l'âge, ajustement, zone jaune du plan d'action, suivi. Les options d'un même palier sans préférence écrite sont sans ordre."
-      ],
-      [
-        "Doses des inhalateurs",
-        "Dose faible, moyenne ou haute : annexe 1 de l'INESSS. Posologies : BC Guidelines (juillet 2023) et monographies. Un usage non approuvé par Santé Canada est signalé."
-      ],
-      [
-        "Exacerbation",
-        "Enfant : Société canadienne de pédiatrie (2021), avec le PRAM et les doses au poids. Adulte et critères de transfert : GINA (novembre 2025). Zone jaune et corticostéroïde oral : INESSS."
-      ],
-      [
-        "RAMQ",
-        "Boîte à outils de l'Association professionnelle des pharmaciens salariés du Québec (février 2025). L'indication de paiement de chaque code est à vérifier au répertoire de la RAMQ."
-      ],
-      [
-        "Hors du guide",
-        "Moins de 1 an, asthme grave, CSI à dose élevée, médicaments biologiques : médecine spécialisée."
-      ]
-    ],
-    "carte": {
-      "domaine": "Poumon",
-      "but": "Évaluer la maîtrise, choisir le palier et traiter l'exacerbation.",
-      "chiffres": "3 visites · 17 inhalateurs",
-      "mots": "asthme bronchospasme sifflement wheezing asthme enfant CSI BALA BACA CSI-formotérol SMART MART montélukast Symbicort Flovent Pulmicort Alvesco Qvar Asmanex Arnuity Advair Breo Atectura Zenhale Ventolin Singulair RE41 RE479 PRAM exacerbation prednisone dexaméthasone plan d'action DEP VEMS spirométrie",
-      "pdf": [
-        "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Asthme_Outil_prise_en_charge_VF.pdf",
-        "Outil de l'INESSS, décembre 2023 (PDF)"
-      ],
-      "detail": "Trois visites, dès 1 an. Évaluation : critères, spirométrie et palier d'amorce. Suivi : maîtrise, risque, adhésion, palier suivant ou réduction. Exacerbation : gravité, PRAM, salbutamol, corticostéroïde au poids, zone jaune et critères de départ."
-    }
-  },
-  "osteoporose": {
-    "titre": "Ostéoporose",
-    "h1": "<em>Ostéoporose</em>",
-    "date": "Décembre 2026",
-    "description": "Ostéoporose : à qui demander une DMO, quand traiter, quel médicament choisir selon les contre-indications, combien de temps, arrêt du dénosumab, statut RAMQ et une note à copier, selon Ostéoporose Canada (2023).",
-    "chapeau": "Évaluer le risque, choisir le traitement et en fixer la durée, selon Ostéoporose Canada.",
-    "info": "Deux visites : évaluation et suivi du traitement. L'âge, les fractures, le score T et le risque à 10 ans donnent l'indication; les contre-indications trient les médicaments; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
-    "methode": [
-      [
-        "Indication et traitement",
-        "Lignes directrices d'Ostéoporose Canada, publiées dans le JAMC en octobre 2023, leurs deux algorithmes et leur annexe 1 : DMO, imagerie de la colonne, seuils de traitement, doses, contre-indications, durée, relais du dénosumab. Elles visent la femme ménopausée et l'homme de 50 ans et plus."
-      ],
-      [
-        "Risque à 10 ans",
-        "La page ne calcule pas le FRAX : elle mène au calculateur canadien, puis utilise le pourcentage inscrit."
-      ],
-      [
-        "Compléments",
-        "PABP (février 2024) : analyses selon le tableau, façon de prendre un bisphosphonate, fracture en cours de traitement, corticostéroïde. Monographies de Jubbonti et d'Aclasta : calcium et fonction rénale avant chaque dose, dose oubliée."
-      ],
-      [
-        "RAMQ",
-        "Décisions du ministre publiées par l'INESSS, jusqu'au 30 juillet 2026. Le dénosumab passe à la section régulière : la date d'entrée en vigueur est à vérifier au répertoire de la RAMQ."
-      ],
-      [
-        "Hors du guide",
-        "Fortes doses de corticostéroïdes, cancer, maladie osseuse active, femme non ménopausée et homme de moins de 50 ans : avis d'un médecin ayant une expertise en ostéoporose."
-      ]
-    ],
-    "carte": {
-      "domaine": "Os et articulations",
-      "but": "Qui dépister, quand traiter, avec quoi et combien de temps, avec la note.",
-      "chiffres": "2 visites · 9 traitements",
-      "mots": "ostéoporose ostéopénie DMO densité minérale osseuse ostéodensitométrie score T T-score FRAX CAROC fracture de fragilisation fracture vertébrale hanche poignet bisphosphonate alendronate Fosamax risédronate Actonel acide zolédronique Aclasta dénosumab Prolia Jubbonti raloxifène Evista romosozumab Evenity tériparatide Forteo calcium vitamine D fenêtre thérapeutique congé thérapeutique chutes",
-      "pdf": [
-        "https://osteoporosis.ca/wp-content/uploads/2025/01/Algorithm-1-221647-guide-f1_March-22-2024_V1-B-HIGH-RES-Spacing-scaled-1.pdf",
-        "Algorithme d'Ostéoporose Canada, 2023 (PDF, en anglais)"
-      ],
-      "detail": "Deux visites. Évaluation : DMO, risque à 10 ans, imagerie de la colonne, bilan, indication et médicament selon les contre-indications. Suivi : adhésion, fracture sous traitement, durée, fenêtre thérapeutique, retard ou arrêt du dénosumab."
-    }
-  },
-  "rash": {
-    "titre": "Les éruptions cutanées",
-    "h1": "Les <em>éruptions cutanées</em>",
-    "date": "Décembre 2026",
-    "css": "rash.css",
-    "scripts": [
-      "fiches1.js",
-      "fiches2.js",
-      "photos.js",
-      "dx.js"
-    ],
-    "description": "Éruption cutanée au sans rendez-vous, enfant et adulte : diagnostics classés selon les signes cochés, urgences, photos, diagnostic différentiel, traitement et note à copier.",
-    "chapeau": "De la lésion au diagnostic, puis au traitement.",
-    "info": "Cochez l'histoire, les expositions et l'examen : les diagnostics se classent à chaque clic, avec ce qui appuie ou contredit chacun. Retenez un diagnostic pour voir le traitement adapté au patient et l'ajouter à la note. 61 fiches avec description, diagnostic différentiel et photos.",
-    "methode": [
-      [
-        "Classement",
-        "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels. C'est une aide à la réflexion, pas une probabilité."
-      ],
-      [
-        "Urgences",
-        "Certaines combinaisons (purpura et fièvre, muqueuses érodées, œdème du visage après un médicament, douleur hors de proportion) passent toujours en premier."
-      ],
-      [
-        "Sources",
-        "Algorithmes de dermatologie du CIUSSS de l'Estrie-CHUS (2019), INESSS, CHU Sainte-Justine, ministère de la Santé, Société canadienne de pédiatrie et monographies de Santé Canada ; Manuel Merck, American Family Physician et protocole français du DRESS pour compléter. Les codes de la RAMQ datent de 2019 et sont à confirmer."
-      ],
-      [
-        "Photos",
-        "CDC (domaine public) et DermNet (filigrane conservé, licence CC BY-NC-ND 4.0), avec crédit et lien sous chaque photo. Les éruptions se voient moins bien ou autrement sur une peau foncée."
-      ],
-      [
-        "Hors du guide",
-        "Tumeurs, verrues, molluscum, maladies des ongles et des cheveux, nouveau-né."
-      ]
-    ],
-    "carte": {
-      "domaine": "Peau",
-      "but": "Les diagnostics selon ce que vous voyez, puis le traitement et la note.",
-      "chiffres": "61 fiches · 114 photos",
-      "mots": "éruption rash dermatologie peau eczéma dermatite atopique contact psoriasis urticaire zona herpès varicelle rougeole scarlatine teigne mycose candidose gale punaises impétigo cellulite folliculite Lyme érythème migrant syphilis rosacée acné séborrhéique périorale pityriasis lichen plan purpura vasculite Kawasaki DRESS Stevens-Johnson pemphigoïde herbe à la puce prurit boutons plaques",
-      "pdf": [
-        "https://www.santeestrie.qc.ca/clients/SanteEstrie/Professionnels/Algorithmes-traitement/Dermatologie/Algorithmes_traitements_approche_premie%CC%80re_ligne_dermatologique2019.pdf",
-        "Algorithmes de dermatologie de l'Estrie, 2019 (PDF)"
-      ],
-      "detail": "Une visite de sans rendez-vous, enfant et adulte : signes d'alarme, histoire, médicaments, expositions, antécédents et examen. Les diagnostics se classent à chaque clic, avec les motifs et les signes qui départagent les deux premiers. Chaque fiche a sa description, son diagnostic différentiel, ses photos et son traitement avec les sources."
-    }
+ "hta": {
+  "titre": "Le suivi de l'hypertension",
+  "h1": "Le suivi de <em>l'hypertension</em>",
+  "date": "Décembre 2026",
+  "description": "Hypertension artérielle : diagnostic, ajustement et suivi selon Hypertension Canada 2025 et le protocole de l'INESSS d'août 2026, avec les doses, la prochaine étape et une note à copier.",
+  "chapeau": "Le diagnostic, la prochaine étape et la note, selon Hypertension Canada 2025.",
+  "info": "Trois visites : diagnostic, ajustement et suivi. La TA, le risque et le traitement actuel donnent la prochaine étape, les doses et le suivi. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Base",
+    "Seuils, cible et étapes : ligne directrice d'Hypertension Canada pour les soins primaires (2025). Doses, paliers, analyses et fréquence du suivi : protocole médical national 628002 de l'INESSS (août 2026)."
+   ],
+   [
+    "Comorbidités",
+    "La ligne de 2025 renvoie les cas complexes à une ligne complète qui n'est pas encore parue. Les particularités par maladie viennent donc du tableau de 2020 d'Hypertension Canada, chaque fois nommé."
+   ],
+   [
+    "TA retenue",
+    "La mesure hors bureau l'emporte sur celle du bureau pour le diagnostic et le traitement."
+   ],
+   [
+    "Régime public",
+    "Seuls les médicaments que l'INESSS signale comme non remboursés portent cette mention (août 2026)."
+   ],
+   [
+    "Hors du guide",
+    "Enfant, grossesse, allaitement et DFGe sous 30 : la page le signale et ne propose pas de médicament."
+   ]
+  ],
+  "carte": {
+   "domaine": "Cardiovasculaire",
+   "but": "Diagnostic, ajustement et suivi, avec la prochaine étape et la note.",
+   "chiffres": "3 visites · 39 produits",
+   "mots": "hypertension artérielle HTA pression tension TA antihypertenseur IECA ARA BCC thiazidique diurétique MAPA automesure automesures suivi",
+   "pdf": [
+    "https://hypertension.ca/wp-content/uploads/2025/06/Ligne-Directrice-CMAJ.pdf",
+    "Hypertension Canada 2025 (PDF)"
+   ],
+   "detail": "Trois visites. Diagnostic : mesure hors bureau, risque cardiovasculaire, bilan et premier médicament. Ajustement : prochaine étape selon la TA, le traitement en cours, les ions et la créatinine. Suivi : cible, effets indésirables et prochain bilan. Doses et paliers du protocole de l'INESSS d'août 2026; particularités selon les comorbidités."
   }
+ },
+ "diabete": {
+  "titre": "Le suivi du diabète de type 2",
+  "h1": "Le suivi du <em>diabète</em>",
+  "date": "Décembre 2026",
+  "description": "Diabète de type 2 de l'adulte : diagnostic, choix du traitement, ajustement des doses et de l'insuline, selon Diabète Canada 2024 et le protocole de l'INESSS, avec les critères de la RAMQ et une note à copier.",
+  "chapeau": "Le diagnostic, la prochaine étape et la note, selon Diabète Canada et l'INESSS.",
+  "info": "Trois visites : diagnostic, ajustement et suivi. L'HbA1c, le rein, le cœur et le traitement actuel donnent la prochaine étape, les doses et le suivi. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Base",
+    "Choix des classes : mise à jour 2024 de Diabète Canada. Doses, paliers, analyses et ajustement de l'insuline : protocole médical national 628004 de l'INESSS (août 2024)."
+   ],
+   [
+    "Ordre des options",
+    "La protection cardiaque et rénale passe d'abord, quel que soit l'HbA1c. Ensuite, la priorité que vous cochez : poids, hypoglycémies ou coût. Sans priorité, aucune classe n'est mise de l'avant."
+   ],
+   [
+    "Fonction rénale",
+    "Dose maximale et introduction selon le DFGe : tableau 2 de Diabète Canada (2024) et INESSS. En cas d'écart, la limite la plus prudente est retenue."
+   ],
+   [
+    "RAMQ",
+    "Codes et critères : tableau de Diabète Québec (mars 2026); à défaut, l'INESSS (août 2024). À confirmer dans la Liste des médicaments en vigueur."
+   ],
+   [
+    "Hors du guide",
+    "Type 1, enfant, grossesse et allaitement : la page le signale et ne propose pas de traitement."
+   ]
+  ],
+  "carte": {
+   "domaine": "Métabolique",
+   "but": "Diagnostic, traitement et ajustement, avec les doses et la note.",
+   "chiffres": "3 visites · 39 produits",
+   "mots": "diabète type 2 DB DM2 HbA1c hémoglobine glyquée glycémie metformine insuline SGLT2 GLP-1 DPP-4 sulfonylurée titrage prédiabète RAMQ médicament d'exception néphropathie hypoglycémie",
+   "pdf": [
+    "https://www.diabete.qc.ca/wp-content/uploads/2024/05/DQ26-TableauMedicaments-FR-web_mars2026.pdf",
+    "Tableau de Diabète Québec 2026 (PDF)"
+   ],
+   "detail": "Trois visites. Diagnostic : seuils, confirmation, type 1 à ne pas manquer et premier traitement. Ajustement : dose suivante, classe à ajouter, limites selon le rein, insuline selon les glycémies. Suivi : cible, dépistage des complications, statine, IECA ou ARA et prochain rendez-vous. Critères de la RAMQ pour chaque produit."
+  }
+ },
+ "itss": {
+  "titre": "Les ITSS",
+  "h1": "Les <em>ITSS</em>",
+  "date": "Décembre 2026",
+  "description": "ITSS dès 14 ans : quoi dépister selon les facteurs de risque, traitements de l'INESSS (novembre 2026), partenaires, prophylaxies du VIH et de l'hépatite B, vaccins, et une note à copier.",
+  "chapeau": "Quoi dépister, comment traiter, qui aviser, selon l'INESSS et le ministère.",
+  "info": "Trois visites : dépistage, symptômes ou diagnostic, partenaire ou exposition. Les facteurs de risque donnent les analyses, l'infection donne le traitement, et chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Dépistage",
+    "Outil « ITSS à rechercher selon les facteurs de risque décelés » et Guide québécois de dépistage des ITSS, ministère de la Santé (2019, toujours en vigueur)."
+   ],
+   [
+    "Traitement",
+    "Guides de l'INESSS : chlamydia et gonorrhée (novembre 2026), approche syndromique (décembre 2024), syphilis (révisé en février 2025), herpès génital (novembre 2024), Mycoplasma genitalium et Trichomonas vaginalis (janvier 2025). LGV : outil du ministère."
+   ],
+   [
+    "Prophylaxies",
+    "Postexposition au VIH et à l'hépatite B (décembre 2023), PPrE (2019) et doxycycline postexposition (avis de mars 2025), guides du ministère."
+   ],
+   [
+    "Vaccins",
+    "Protocole d'immunisation du Québec : hépatites A et B, VPH et mpox. La gratuité est à vérifier selon l'âge et le groupe visé."
+   ],
+   [
+    "Hors du guide",
+    "Moins de 14 ans, nouveau-né, suivi du VIH et des hépatites chroniques. Allergie sévère pendant la grossesse : avis d'un collègue."
+   ]
+  ],
+  "carte": {
+   "domaine": "Infections",
+   "but": "Quoi dépister, comment traiter et qui aviser, avec la note.",
+   "chiffres": "3 visites · 9 infections",
+   "mots": "ITSS ITS MTS chlamydia gonorrhée syphilis herpès génital VIH hépatite B hépatite C LGV trichomonas mycoplasma cervicite urétrite épididymite AIP rectite dépistage partenaire PPE PrEP PPrE prophylaxie doxycycline HARSAH TAAN",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Outils/Guides_ITSS/Guide_ITSS-Chlamydia_gonorrhoeae.pdf",
+    "Guide de l'INESSS, novembre 2026 (PDF)"
+   ],
+   "detail": "Trois visites. Dépistage : analyses selon les facteurs de risque, sites à prélever, période fenêtre et prochain dépistage. Symptômes ou diagnostic : traitement du syndrome ou de l'infection, allergies, grossesse et test de contrôle. Partenaire ou exposition : traitement d'emblée, PPE du VIH et de l'hépatite B, PPrE et vaccins."
+  }
+ },
+ "menopause": {
+  "titre": "Ménopause et hormonothérapie",
+  "h1": "Ménopause et <em>hormonothérapie</em>",
+  "date": "Décembre 2026",
+  "description": "Ménopause et hormonothérapie : évaluer les symptômes, choisir la voie et la dose de départ selon l'INESSS (révisé en février 2026), ajuster, gérer les effets et les saignements, options non hormonales, et une note à copier.",
+  "chapeau": "Évaluer, choisir, ajuster et cesser, selon l'algorithme de l'INESSS.",
+  "info": "Trois visites : évaluation, ajustement, suivi annuel. Les antécédents et les comorbidités orientent la voie, l'utérus et les cycles orientent le progestagène, et chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Hormonothérapie",
+    "Outil d'aide à la prise en charge de l'INESSS (septembre 2024, révisé en février 2026) : amorce, voies, doses, ajustement, effets indésirables, saignements, durée et arrêt."
+   ],
+   [
+    "Risques",
+    "Outil de l'INESSS sur les bénéfices et les risques (révisé en novembre 2024). Les chiffres portent sur le 17β-estradiol; les preuves sont faibles à très faibles."
+   ],
+   [
+    "Sans hormones",
+    "L'INESSS n'aborde pas ces options. Doses de la Société canadienne de ménopause (2023) et de l'Association des pharmaciens du Canada (novembre 2026), sans ordre de préférence. Fézolinétant et élinzanétant : monographies canadiennes."
+   ],
+   [
+    "RAMQ",
+    "Statuts de l'outil de l'INESSS. « À confirmer » quand aucune source consultée ne le précise."
+   ],
+   [
+    "Hors du guide",
+    "Ménopause avant 40 ans, contraception, traitement du cancer du sein et de l'ostéoporose."
+   ]
+  ],
+  "carte": {
+   "domaine": "Santé des femmes",
+   "but": "Choisir la voie, la dose et le suivi de l'hormonothérapie, avec la note.",
+   "chiffres": "3 visites · 31 traitements",
+   "mots": "ménopause périménopause postménopause hormonothérapie THS THM bouffées de chaleur sueurs nocturnes estradiol estrogène progestérone Prometrium Estrogel Estradot timbre gel SGUM atrophie vaginale sécheresse vaginale Vagifem Veozah fézolinétant Lynkuet élinzanétant tibolone venlafaxine saignements",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Hormonotherapie/INESSS_Hormono_Outil_prise_charge_FRANCAIS_VF.pdf",
+    "Outil de l'INESSS, février 2026 (PDF)"
+   ],
+   "detail": "Trois visites. Évaluation : statut, contre-indications, voie orale ou transdermique, progestagène continu ou cyclique, traitement local ou non hormonal. Ajustement : palier suivant, estradiol sérique, effets indésirables et saignements. Suivi annuel : dose minimale efficace, durée et essai d'arrêt."
+  }
+ },
+ "mpoc": {
+  "titre": "MPOC",
+  "h1": "Maladie pulmonaire <em>obstructive chronique</em>",
+  "date": "Décembre 2026",
+  "description": "MPOC : confirmer le diagnostic, choisir l'inhalateur selon l'INESSS (septembre 2026), intensifier ou retirer un corticostéroïde inhalé, traiter une exacerbation (avril 2026), codes de la RAMQ et une note à copier.",
+  "chapeau": "Confirmer, choisir l'inhalateur, ajuster et traiter l'exacerbation, selon l'INESSS.",
+  "info": "Trois visites : diagnostic, suivi, exacerbation. Le CRMm, le CAT et les exacerbations de l'année orientent le traitement; la capacité d'inhaler oriente le dispositif; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Diagnostic et entretien",
+    "Guide d'usage optimal de l'INESSS (mis à jour en septembre 2026) et son outil d'interprétation de la spirométrie : critères, gravité, traitement initial, ajustement, retrait du corticostéroïde inhalé, suivi."
+   ],
+   [
+    "Dispositif",
+    "Outil de l'INESSS (révisé en septembre 2025). Un inhalateur moins adapté reste offert, plus bas dans la liste, avec le motif."
+   ],
+   [
+    "Posologies",
+    "BC Guidelines (révisé en janvier 2025), car l'INESSS ne donne pas les doses des inhalateurs. Les prix et la couverture de la Colombie-Britannique sont exclus. Deux produits sont inscrits sans dose, faute de source."
+   ],
+   [
+    "Exacerbation",
+    "Guide de l'INESSS (avril 2026) et protocole médical national (novembre 2025) : gravité, prednisone, antibiotique, dose selon la fonction rénale. Pour une allergie à préciser, voir aussi le guide des antibiotiques."
+   ],
+   [
+    "RAMQ",
+    "Tableau de l'INESSS, d'après la liste du 14 août 2025. L'indication de paiement de chaque code est à vérifier au répertoire de la RAMQ."
+   ],
+   [
+    "Hors du guide",
+    "Azithromycine préventive, roflumilast, médicaments biologiques, oxygénothérapie et ventilation : avis en pneumologie."
+   ]
+  ],
+  "carte": {
+   "domaine": "Poumon",
+   "but": "Choisir l'inhalateur, l'ajuster et traiter l'exacerbation, avec la note.",
+   "chiffres": "3 visites · 22 inhalateurs",
+   "mots": "MPOC emphysème bronchite chronique spirométrie VEMS CVF CAT CRMm mMRC dyspnée AMLA BALA CSI LAMA LABA ICS inhalateur Spiriva Incruse Anoro Inspiolto Ultibro Trelegy Breztri Symbicort Advair Breo Ventolin RE176 RE384 RE172 exacerbation EAMPOC prednisone tabagisme réadaptation pulmonaire",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/INESSS_MPOC_GUO_FR.pdf",
+    "Guide de l'INESSS, septembre 2026 (PDF)"
+   ],
+   "detail": "Trois visites. Diagnostic : critères, spirométrie, gravité et traitement initial. Suivi : adhésion, technique, étape suivante, retrait du corticostéroïde inhalé. Exacerbation : gravité, prednisone et antibiotique, avec la dose selon la fonction rénale."
+  }
+ },
+ "asthme": {
+  "titre": "Asthme",
+  "h1": "Suivi <em>de l'asthme</em>",
+  "date": "Décembre 2026",
+  "description": "Asthme dès 1 an : confirmer le diagnostic, évaluer la maîtrise, choisir le palier et l'inhalateur selon l'INESSS, traiter une exacerbation (PRAM, doses au poids), codes de la RAMQ et une note à copier.",
+  "chapeau": "Confirmer, évaluer la maîtrise, choisir le palier et traiter l'exacerbation, selon l'INESSS.",
+  "info": "Trois visites : évaluation, suivi, exacerbation. L'âge change tout : 5 ans et moins, 6 à 11 ans, 12 ans et plus. La maîtrise, le palier actuel et le palier suivant sont calculés; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Diagnostic, maîtrise et paliers",
+    "Outil de l'INESSS (septembre 2023, révisé en décembre 2023) : critères, amorce, paliers 1 à 5 selon l'âge, ajustement, zone jaune du plan d'action, suivi. Les options d'un même palier sans préférence écrite sont sans ordre."
+   ],
+   [
+    "Doses des inhalateurs",
+    "Dose faible, moyenne ou haute : annexe 1 de l'INESSS. Posologies : BC Guidelines (juillet 2023) et monographies. Un usage non approuvé par Santé Canada est signalé."
+   ],
+   [
+    "Exacerbation",
+    "Enfant : Société canadienne de pédiatrie (2021), avec le PRAM et les doses au poids. Adulte et critères de transfert : GINA (novembre 2025). Zone jaune et corticostéroïde oral : INESSS."
+   ],
+   [
+    "RAMQ",
+    "Boîte à outils de l'Association professionnelle des pharmaciens salariés du Québec (février 2025). L'indication de paiement de chaque code est à vérifier au répertoire de la RAMQ."
+   ],
+   [
+    "Hors du guide",
+    "Moins de 1 an, asthme grave, CSI à dose élevée, médicaments biologiques : médecine spécialisée."
+   ]
+  ],
+  "carte": {
+   "domaine": "Poumon",
+   "but": "Évaluer la maîtrise, choisir le palier et traiter l'exacerbation.",
+   "chiffres": "3 visites · 17 inhalateurs",
+   "mots": "asthme bronchospasme sifflement wheezing asthme enfant CSI BALA BACA CSI-formotérol SMART MART montélukast Symbicort Flovent Pulmicort Alvesco Qvar Asmanex Arnuity Advair Breo Atectura Zenhale Ventolin Singulair RE41 RE479 PRAM exacerbation prednisone dexaméthasone plan d'action DEP VEMS spirométrie",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Asthme_Outil_prise_en_charge_VF.pdf",
+    "Outil de l'INESSS, décembre 2023 (PDF)"
+   ],
+   "detail": "Trois visites, dès 1 an. Évaluation : critères, spirométrie et palier d'amorce. Suivi : maîtrise, risque, adhésion, palier suivant ou réduction. Exacerbation : gravité, PRAM, salbutamol, corticostéroïde au poids, zone jaune et critères de départ."
+  }
+ },
+ "osteoporose": {
+  "titre": "Ostéoporose",
+  "h1": "<em>Ostéoporose</em>",
+  "date": "Décembre 2026",
+  "description": "Ostéoporose : à qui demander une DMO, quand traiter, quel médicament choisir selon les contre-indications, combien de temps, arrêt du dénosumab, statut RAMQ et une note à copier, selon Ostéoporose Canada (2023).",
+  "chapeau": "Évaluer le risque, choisir le traitement et en fixer la durée, selon Ostéoporose Canada.",
+  "info": "Deux visites : évaluation et suivi du traitement. L'âge, les fractures, le score T et le risque à 10 ans donnent l'indication; les contre-indications trient les médicaments; chaque conduite porte sa source. Rien n'est choisi d'avance : cliquez une conduite pour l'ajouter au plan de la note.",
+  "methode": [
+   [
+    "Indication et traitement",
+    "Lignes directrices d'Ostéoporose Canada, publiées dans le JAMC en octobre 2023, leurs deux algorithmes et leur annexe 1 : DMO, imagerie de la colonne, seuils de traitement, doses, contre-indications, durée, relais du dénosumab. Elles visent la femme ménopausée et l'homme de 50 ans et plus."
+   ],
+   [
+    "Risque à 10 ans",
+    "La page ne calcule pas le FRAX : elle mène au calculateur canadien, puis utilise le pourcentage inscrit."
+   ],
+   [
+    "Compléments",
+    "PABP (février 2024) : analyses selon le tableau, façon de prendre un bisphosphonate, fracture en cours de traitement, corticostéroïde. Monographies de Jubbonti et d'Aclasta : calcium et fonction rénale avant chaque dose, dose oubliée."
+   ],
+   [
+    "RAMQ",
+    "Décisions du ministre publiées par l'INESSS, jusqu'au 30 juillet 2026. Le dénosumab passe à la section régulière : la date d'entrée en vigueur est à vérifier au répertoire de la RAMQ."
+   ],
+   [
+    "Hors du guide",
+    "Fortes doses de corticostéroïdes, cancer, maladie osseuse active, femme non ménopausée et homme de moins de 50 ans : avis d'un médecin ayant une expertise en ostéoporose."
+   ]
+  ],
+  "carte": {
+   "domaine": "Os et articulations",
+   "but": "Qui dépister, quand traiter, avec quoi et combien de temps, avec la note.",
+   "chiffres": "2 visites · 9 traitements",
+   "mots": "ostéoporose ostéopénie DMO densité minérale osseuse ostéodensitométrie score T T-score FRAX CAROC fracture de fragilisation fracture vertébrale hanche poignet bisphosphonate alendronate Fosamax risédronate Actonel acide zolédronique Aclasta dénosumab Prolia Jubbonti raloxifène Evista romosozumab Evenity tériparatide Forteo calcium vitamine D fenêtre thérapeutique congé thérapeutique chutes",
+   "pdf": [
+    "https://osteoporosis.ca/wp-content/uploads/2025/01/Algorithm-1-221647-guide-f1_March-22-2024_V1-B-HIGH-RES-Spacing-scaled-1.pdf",
+    "Algorithme d'Ostéoporose Canada, 2023 (PDF, en anglais)"
+   ],
+   "detail": "Deux visites. Évaluation : DMO, risque à 10 ans, imagerie de la colonne, bilan, indication et médicament selon les contre-indications. Suivi : adhésion, fracture sous traitement, durée, fenêtre thérapeutique, retard ou arrêt du dénosumab."
+  }
+ },
+ "rash": {
+  "titre": "Les éruptions cutanées",
+  "h1": "Les <em>éruptions cutanées</em>",
+  "date": "Décembre 2026",
+  "css": "rash.css",
+  "scripts": [
+   "fiches1.js",
+   "fiches2.js",
+   "photos.js",
+   "plan.js",
+   "etudes.js",
+   "note.js",
+   "dx.js"
+  ],
+  "description": "Éruption cutanée au sans rendez-vous, enfant et adulte : diagnostics classés selon les signes cochés, urgences, photos, diagnostic différentiel, traitement et note à copier.",
+  "chapeau": "De la lésion au diagnostic, puis au plan complet.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun. Retenez-en un pour obtenir le traitement, les conseils, l'évolution attendue, les signes de retour et le suivi, ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles. 61 fiches avec description, diagnostic différentiel et photos.",
+  "methode": [
+   [
+    "Classement",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels, signe typique absent (3 points au plus). C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Études",
+    "Pour 17 diagnostics, « Ce que disent les études » donne la sensibilité et la spécificité publiées des signes. Pour les autres, aucune étude de ce genre n'a été retenue : le classement repose sur les descriptions des sources."
+   ],
+   [
+    "Urgences",
+    "Certaines combinaisons (purpura et fièvre, muqueuses érodées, œdème du visage après un médicament, douleur hors de proportion) passent toujours en premier."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus : une tournure inhabituelle peut échapper à la lecture."
+   ],
+   [
+    "Plan",
+    "Chaque ligne porte sa source ; une ligne avec « ___ » n'a pas de délai publié dans les sources consultées. Le NHS britannique, DermNet et l'American Family Physician complètent les sources d'ici."
+   ],
+   [
+    "Sources",
+    "Algorithmes de dermatologie du CIUSSS de l'Estrie-CHUS (2019), INESSS, CHU Sainte-Justine, ministère de la Santé, Société canadienne de pédiatrie et monographies de Santé Canada ; Manuel Merck, American Family Physician et protocole français du DRESS pour compléter. Les codes de la RAMQ datent de 2019 et sont à confirmer."
+   ],
+   [
+    "Photos",
+    "CDC (domaine public) et DermNet (filigrane conservé, licence CC BY-NC-ND 4.0), avec crédit et lien sous chaque photo. Les éruptions se voient moins bien ou autrement sur une peau foncée."
+   ],
+   [
+    "Hors du guide",
+    "Tumeurs, verrues, molluscum, maladies des ongles et des cheveux, nouveau-né."
+   ]
+  ],
+  "carte": {
+   "domaine": "Peau",
+   "but": "Les diagnostics selon ce que vous voyez, puis le traitement et la note.",
+   "chiffres": "61 fiches · 114 photos",
+   "mots": "éruption rash dermatologie peau eczéma dermatite atopique contact psoriasis urticaire zona herpès varicelle rougeole scarlatine teigne mycose candidose gale punaises impétigo cellulite folliculite Lyme érythème migrant syphilis rosacée acné séborrhéique périorale pityriasis lichen plan purpura vasculite Kawasaki DRESS Stevens-Johnson pemphigoïde herbe à la puce prurit boutons plaques",
+   "pdf": [
+    "https://www.santeestrie.qc.ca/clients/SanteEstrie/Professionnels/Algorithmes-traitement/Dermatologie/Algorithmes_traitements_approche_premie%CC%80re_ligne_dermatologique2019.pdf",
+    "Algorithmes de dermatologie de l'Estrie, 2019 (PDF)"
+   ],
+   "detail": "Une visite de sans rendez-vous, enfant et adulte : signes d'alarme, histoire, médicaments, expositions, antécédents et examen. Les diagnostics se classent à chaque clic, avec les motifs et les signes qui départagent les deux premiers. Chaque fiche a sa description, son diagnostic différentiel, ses photos et son traitement avec les sources. Une note peut être collée ; le plan complet (conseils, évolution, retour, suivi) se retouche ligne par ligne."
+  },
+  "v2": true
+ }
 }

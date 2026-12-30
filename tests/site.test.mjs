@@ -1863,9 +1863,27 @@ async function rash(nav) {
     await clic("lign"); verifier(`Éruptions (${largeur} px) : une section ouverte le reste d'un clic à l'autre`, await p.locator("#sortie .rx-pli[open]").count() === 1); await clic("lign");
     await p.selectOption("#rx-fiche", "gale"); verifier(`Éruptions (${largeur} px) : toute fiche s'ouvre depuis la liste`, await p.locator("#rx-vu h3").textContent() === "Gale"); await p.locator('#rx-vu [data-differentiel="gale"]').click();
     await p.locator('#sortie [data-retenir="pr"]').first().click(); await p.locator("#sortie [data-plan]").first().click(); const note = await p.inputValue("#note");
-    verifier(`Éruptions (${largeur} px) : diagnostic, motifs, différentiel et conduite dans la note`, note.includes("Impression\n- Pityriasis rosé") && note.includes("- En faveur : ") && note.includes("- Diagnostic différentiel : gale") && note.includes("Plan\n- "), note);
+    verifier(`Éruptions (${largeur} px) : diagnostic, motifs, différentiel et conduite dans la note`, /Impression\n1- Pityriasis rosé, probable : /.test(note) && /- Moins probables : [^\n]*gale/.test(note) && /Plan\nTraitement :\n- /.test(note) && note.includes("\nSuivi :\n- "), note);
     await clic("fiev tach purp"); verifier(`Éruptions (${largeur} px) : un purpura fébrile déclenche l'alerte, même après un diagnostic retenu`, /méningococcémie/i.test(await p.textContent("#sortie")) && !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs);
     await p.click("#profil .effacer"); await p.waitForTimeout(60); verifier(`Éruptions (${largeur} px) : « Effacer » retire aussi le diagnostic`, await p.locator("#sortie .rx").count() === 0 && !(await p.inputValue("#note")).includes("Pityriasis")); await ctx.close();
+  }
+}
+/* Note collée (patient inventé) : lecture sans envoi, phrases gardées, négatifs, médicaments, plan ligne par ligne. */
+async function notecollee(nav) {
+  for (const largeur of [390, 1280]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/rash/", { largeur }), req = []; await p.locator(".v-coller summary").click(); p.on("request", r => req.push(r.url()));
+    await p.fill("#colle", "ID : Femme de 34 ans\nRC : Rougeur au ventre\nAttentes : savoir si c'est contagieux\nRx :\n- Ramipril 5 mg die\nATCD :\n- HTA\nAllergies : aucune\nHDV : non fumeuse\nHMA :\n- Plaque prurigineuse depuis 5 jours, premier épisode, sous une boucle de ceinture\n- A essayé clotrimazole x 4 jours sans effet\n- Pas de fièvre\nE/P : plaque érythémateuse à l'abdomen, bien délimitée, vésicules. Pas de squames.");
+    await p.click("#lire-note"); const on = v => p.locator(`#groupes [data-v="${v}"].on`).count(), T = `Note collée (${largeur} px)`;
+    verifier(`${T} : âge, durée, symptômes, exposition et examen reconnus ; ce qui est nié n'est pas coché`, await p.inputValue("#f-age") === "34" && (await Promise.all(["sf", "du7", "epp", "prur", "ebij", "plaq", "vesi", "tron", "nets"].map(on))).every(x => x === 1) && !await on("fiev") && !await on("squa") && await p.locator('[data-v="fiev"].abs').count() === 1);
+    verifier(`${T} : médicament actuel et essai infructueux classés, avec leur effet sur la conduite`, /Ramipril \(Altace\)/.test(await p.textContent('[data-ch="rx"]')) && /Clotrimazole \(Canesten\)/.test(await p.textContent('[data-ch="essais"]')));
+    verifier(`${T} : rien n'est envoyé`, !req.some(u => /colle|ventre/i.test(u)), req);
+    await p.click('[data-reste="al"]'); await p.click('[data-retenir="contact"]'); let n = await p.inputValue("#note"); const ordre = ["Identification", "Raison de consultation", "Attentes", "Médication pertinente", "ATCD pertinents", "Allergies", "Habitudes de vie", "HMA", "Examen physique", "Impression", "Plan"].map(x => n.indexOf(x + "\n"));
+    verifier(`${T} : sections dans l'ordre du médecin, ses phrases gardées, négatifs sur une ligne`, ordre.every((x, i) => x >= 0 && (!i || x > ordre[i - 1])) && n.includes("- Rougeur au ventre") && n.includes("- Non fumeuse") && n.includes("- HTA") && /- Pas de [^\n]*dyspnée[^\n]*purpura[^\n]*\n/.test(n) && /1- Dermatite de contact, probable : bijou/.test(n) && /- Moins probables : /.test(n), n);
+    const l = p.locator("#plan-z [data-ligne]").first(), texte = (await l.getAttribute("aria-label")).replace("Retirer du plan : ", ""); await l.click(); n = await p.inputValue("#note"); verifier(`${T} : une ligne du plan se retire de la note`, !n.includes(texte)); await p.locator("#plan-z [data-ligne]").first().click();
+    await p.locator("#plan-z [data-perso]").first().click(); await p.locator("#plan-z textarea").fill("Photo au dossier"); await p.locator("#plan-z [data-fin]").click(); verifier(`${T} : une ligne ajoutée à la main va dans la note`, (await p.inputValue("#note")).includes("- Photo au dossier"));
+    await p.locator(".v-lus summary").click(); await p.locator('[data-oublie="ebij"]').click(); verifier(`${T} : un élément reconnu se retire d'un clic`, !await on("ebij"));
+    await p.fill('[data-rxq="rx"]', "zolo"); await p.press('[data-rxq="rx"]', "Enter"); verifier(`${T} : recherche d'un médicament par nom commercial`, /Sertraline \(Zoloft\)/.test(await p.textContent('[data-ch="rx"]')));
+    verifier(`${T} : aucun débordement ni erreur`, !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs); await ctx.close();
   }
 }
 async function visite(nav) {
@@ -1884,7 +1902,7 @@ async function visite(nav) {
     const dx = p.locator("#sortie [data-retenir]:visible").first(); if (await dx.count()) await dx.click(); /* éruptions : la conduite vient du diagnostic retenu */
     const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
     const note = await p.inputValue("#note");
-    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + MARQUES.nommer(lib)) && !erreurs.length, [casse, lib, erreurs]);
+    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + (VISITES[k].v2 ? MARQUES.nommer(note.split("Plan\n")[1]).includes(MARQUES.nommer(lib)) && MARQUES.nommer(lib) : MARQUES.nommer(lib))) && !erreurs.length, [casse, lib, erreurs]);
     await p.fill("#note", "retouché"); await p.locator("#groupes .pil:visible").first().click(); const garde = await p.inputValue("#note"); await p.click("#note-refaire");
     verifier(`${n} : une note retouchée à la main n'est pas écrasée, puis se refait sur demande; « Effacer » vide tout`, garde === "retouché" && (await p.inputValue("#note")).length > 10 && await (async () => { await p.click("#profil .effacer"); await p.waitForTimeout(60); return !(await p.locator("#groupes .pil.on").count()) && !(await p.inputValue("#note")).includes("Plan"); })());
     verifier(`${n} : page non indexée, sources ouvertes dans un nouvel onglet`, lire(`${k}/index.html`).includes('content="noindex, nofollow"') && await p.evaluate(() => [...document.querySelectorAll("#sources a")].length > 1 && [...document.querySelectorAll("#sources a")].every(a => a.target === "_blank" && a.rel === "noopener" && a.href.startsWith("https://"))));
@@ -3423,7 +3441,7 @@ async function marques(nav) {
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
   }
 }
-const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, sombre };
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

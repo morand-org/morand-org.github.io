@@ -36,3 +36,42 @@
 .v-liens { display: flex; gap: 14px; align-items: baseline; }
 .v-note { font: 500 10px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--or-texte); text-underline-offset: 4px; padding: 8px 0; }
 .v-etape b + .v-src { display: block; margin-top: 4px; }
+/* Note collée, médicaments actuels, négatifs et plan ligne par ligne (v2). */
+.v-coller { margin: 14px 0 6px; border: 1px solid var(--filet); border-radius: 14px; background: var(--carte); }
+.v-coller > summary { min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 400 1.12rem/1.3 var(--serif); }
+.v-coller > summary::-webkit-details-marker { display: none; }
+.v-coller > summary::after { content: "+"; font: 400 1.3rem/1 var(--serif); color: var(--or-texte); }
+.v-coller[open] > summary::after { content: "−"; }
+.v-coller > textarea, .v-pl textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--filet); border-radius: 10px; background: var(--papier, transparent); color: var(--encre); font: 400 1rem/1.45 var(--sans); }
+.v-coller > textarea { display: block; width: calc(100% - 32px); margin: 0 16px; resize: vertical; }
+.v-coller > .copier { margin: 10px 16px 14px; }
+#lu { padding: 0 16px; } #lu:not(:empty) { padding-bottom: 14px; }
+.v-lus > summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font: 500 .92rem/1.3 var(--sans); }
+.v-lus ul { list-style: none; margin: 0; padding: 0; }
+.v-lus li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--filet); font-size: .92rem; }
+.v-lus li b { font-weight: 500; } .v-lus li .mini { grid-column: 1; margin: 0; } .v-lus li .lien { grid-column: 2; grid-row: 1 / span 2; padding: 8px 0; }
+.v-confl { padding: 8px 0 10px; border-top: 1px solid var(--filet); } .v-confl p { margin: 0 0 8px; font-size: .92rem; line-height: 1.45; }
+.pil.lu { text-decoration: underline dotted; text-underline-offset: 4px; }
+.pil.abs { color: var(--encre-2); border-style: dashed; } .pil.abs::before { content: "− "; }
+.v-reste { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--filet); }
+.v-cib, .v-cibl:not(:empty), .v-rxr:not(:empty) { margin: 0 0 10px; }
+.v-cibl:not(:empty) { padding: 10px 0 10px 12px; border-left: 2px solid var(--or-texte); }
+.v-rx .champ input { min-height: 44px; }
+.v-rxr:not(:empty) { margin-top: 8px; }
+.v-rx .v-lignes:not(:empty) { margin-top: 12px; }
+.v-lrx { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); padding: 10px 0; border-top: 1px solid var(--filet); margin: 0; }
+.v-lrx .v-nom { grid-column: 1 / -1; font: 400 1.05rem/1.3 var(--serif); }
+.v-lrx select, .v-lrx select:first-child { grid-column: auto; min-width: 0; }
+.v-lrx input { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte); color: var(--encre); font: 400 1rem/1.2 var(--serif); }
+.v-lrx .v-x { grid-column: auto; justify-self: start; }
+.v-imp .motifs li b { font-weight: 600; }
+.v-pth { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.v-pth h4 { margin: 0; font: 400 1.12rem/1.3 var(--serif); } .v-pth .lien { padding: 6px 0; }
+.v-pl { list-style: none; margin: 4px 0 0; padding: 0; }
+.v-pl li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; border-top: 1px solid var(--filet); min-height: 48px; font-size: .95rem; line-height: 1.45; color: var(--encre-2); }
+.v-pl li.on { color: var(--encre); } .v-pt { padding: 9px 0; } .v-pl li:not(.on) .v-pt { text-decoration: line-through; text-decoration-color: var(--filet); }
+.v-pl textarea { margin: 6px 0; } .v-pl .lien { padding: 8px 0; }
+.v-coche { width: 28px; height: 28px; margin: 8px; padding: 0; border: 1px solid var(--or-texte); border-radius: 50%; background: transparent; color: var(--or-texte); font: 500 .9rem/1 var(--sans); cursor: pointer; position: relative; }
+.v-coche::after { content: ""; position: absolute; inset: -9px; }
+.v-pl li.on .v-coche { background: var(--or-texte); color: var(--carte); }
+.v-pa { padding: 10px 0; }
