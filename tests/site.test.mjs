@@ -1901,6 +1901,22 @@ async function humeur(nav) {
     verifier(`${T} : aucun débordement ni erreur`, !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs); await ctx.close();
   }
 }
+async function periodique(nav) {
+  for (const largeur of [390, 1280]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/periodique/", { largeur }), T = `Visite périodique (${largeur} px)`, note = () => p.inputValue("#note"), clic = async l => { for (const v of l.split(" ")) await p.locator(`#groupes [data-v="${v}"]:visible`).first().click(); };
+    await clic("sf"); await p.fill("#f-age", "68"); await clic("p_hta p_thy tnon"); await p.fill("#f-tas", "148"); await p.fill("#f-tad", "82"); await p.fill("#f-tsh", "2,1"); await clic("s_fat"); await p.fill("#f-x_fat", "depuis 2 mois, sans facteur déclenchant");
+    const n = await note(); verifier(`${T} : un problème par section, même numéro dans l'HMA et l'impression`, /Identification\n- Femme de 68 ans\n/.test(n) && /ATCD pertinents\n- HTA\n- Hypothyroïdie\n/.test(n) && /HMA\n1- Fatigue\n- Depuis 2 mois/.test(n) && /Impression\n1- Fatigue, à préciser\n2- HTA, cible non atteinte\n/.test(n) && /\n3- Hypothyroïdie\n- TSH 2,1/.test(n) && await p.locator("#sortie .v-prob[data-prob='hta']").count() === 1, n);
+    await p.locator('[data-reste="pl"]').click(); verifier(`${T} : « Le reste est négatif » tient sur une ligne de la revue des systèmes`, /Revue des systèmes\n- Pas de douleur thoracique, de dyspnée[^\n]* ni [^\n]*\n\n/.test(await note()), await note());
+    const prev = p.locator("#sortie .vp-prev"); if (!await prev.evaluate(d => d.open)) await prev.locator("summary").first().click(); await p.fill("#vpd-sein", "2020-05"); await p.press("#vpd-sein", "Tab"); await p.waitForTimeout(60); await p.fill("#vpd-v_dt", "2012"); await p.press("#vpd-v_dt", "Tab"); await p.waitForTimeout(60);
+    verifier(`${T} : une mammographie de 2020 est due, un rappel dT de 2012 est fait`, await p.locator(".vp-l.s-du #vpd-sein").count() === 1 && await p.locator(".vp-l.s-bon #vpd-v_dt").count() === 1 && /Dû, date du dernier : mammographie de dépistage \(PQDCS\) \(mai 2020\)/.test(await note()), await note());
+    await p.locator('[data-plan="prd_sein"]').click(); verifier(`${T} : l'examen dû passe au plan`, /Plan\n[\s\S]*Mammographie de dépistage \(PQDCS\)/.test(await note()), await note());
+    await p.locator("#sortie [data-prob='nouv'] summary").click(); await p.locator('#sortie [data-vpg="/rash/"]').click(); const f = p.frameLocator(".vp-dlg iframe"); await f.locator('#groupes [data-v]:visible').first().waitFor(); verifier(`${T} : le guide complet s'ouvre déjà rempli`, await f.locator("#f-age").inputValue() === "68");
+    await f.locator("#colle").evaluate(t => { t.closest("details").open = true; t.value = "Femme de 68 ans\nHMA\n- Plaque annulaire, bordure active, squames, prurit depuis 3 semaines au tronc"; }); await f.locator("#lire-note").click(); await f.locator("#sortie [data-retenir]").first().click(); await p.click(".vp-ok"); const m = await note();
+    verifier(`${T} : le problème du guide complet entre dans l'HMA, l'impression et le plan`, /\n2- Éruption cutanée\n- /.test(m) && /Plan\n[\s\S]*Éruption cutanée :\n- /.test(m) && await p.locator(".vp-dlg").count() === 0 && /ajouté à la visite/.test(await p.textContent("#sortie")), m);
+    await p.click("#profil .effacer"); await p.waitForTimeout(80); verifier(`${T} : « Effacer » retire aussi les dates et les guides ajoutés`, !/mai 2020|Éruption/.test(await note()));
+    verifier(`${T} : aucun débordement ni erreur`, !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs); await ctx.close();
+  }
+}
 async function visite(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
@@ -3456,7 +3472,7 @@ async function marques(nav) {
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
   }
 }
-const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, humeur, sombre };
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, notecollee, humeur, periodique, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {

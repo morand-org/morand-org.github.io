@@ -13,6 +13,7 @@
     const CH = {}; G.groupes.forEach(g => g.ch.forEach(c => { CH[c.k] = c; c.g = g; V[c.k] = vide(c); }));
     function vide(c) { return c.t === "multi" ? new Set() : c.t === "meds" || c.t === "rx" ? [] : ""; }
     const nombre = v => { const x = parseFloat(String(v).replace(/\s/g, "").replace(/[\u2212\u2013]/g, "-").replace(",", ".")); return isFinite(x) ? x : null; };
+    const romain = n => ["", "X", "XX", "XXX"][Math.floor(n / 10)] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10];
     const nb = (x, d) => (d == null ? String(Math.round(x * 100) / 100) : x.toFixed(d)).replace(".", ",");
 
     /* ---------------------------------------------- valeurs utiles : un champ caché ne compte pas */
@@ -45,10 +46,10 @@
       return d;
     }
     function batir() {
-      const z = $("groupes"); let n = 0; const rom = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+      const z = $("groupes"); let n = 0;
       if (G.types) { const c = $("type"); G.types.forEach(t => c.append(pil(t[1], false, { type: t[0] }))); }
       G.groupes.forEach(g => {
-        const f = el("fieldset", "grp"), l = el("legend"); f.dataset.g = g.id; l.append(el("span", "no", rom[n++] + "."), el("span", "t", g.t)); f.append(l);
+        const f = el("fieldset", "grp"), l = el("legend"); f.dataset.g = g.id; l.append(el("span", "no", romain(++n) + "."), el("span", "t", g.t)); f.append(l);
         if (g.normal) { const p = el("p", "v-normal"), b = el("button", "lien", g.normal === true ? "Tout normal" : g.normal); b.type = "button"; b.dataset.normal = g.id; p.append(b, el("span", "mini", "Remplit les questions sans réponse.")); f.append(p); }
         if (g.i) f.append(el("p", "mini", g.i));
         let nbz = null; g.ch.forEach(c => { const d = champ(c); if (c.t === "nb" || c.t === "ta") { if (!nbz) { nbz = el("div", "champs"); f.append(nbz); } nbz.append(d); } else { nbz = null; f.append(d); } });
@@ -66,7 +67,7 @@
         if (c.t === "multi") { if (v) v.forEach(x => { if (!V[c.k].has(x)) { V[c.k].add(x); lus.set(x, { k: c.k, ex: o.ex[x] }); } }); }
         else if (c.t === "ta") { if (o.v[c.k + "s"] && !V[c.k + "s"]) { ["s", "d"].forEach(y => { V[c.k + y] = o.v[c.k + y]; $("f-" + c.k + y).value = o.v[c.k + y]; }); lus.set(c.k, { k: c.k, ex: o.ex[c.k] }); } }
         else if (c.t === "rx") { o.meds.filter(m => !!m.fini === !!c.passe && (!c.garde || M2.P[m.id].cl.some(x => c.garde.split(" ").includes(x))) && !V[c.k].some(x => x.id === m.id)).forEach(m => { V[c.k].push({ id: m.id, dose: m.dose, dep: !c.passe && m.j != null ? (c.depJ || (j => j < 14 ? "d1" : j <= 28 ? "d2" : j <= 56 ? "d3" : "d4"))(m.j) : "", rep: c.passe && c.repd || "", lu: true }); lus.set(c.k + "|" + m.id, { k: c.k, ex: m.ex, med: m.id }); }); lignes(c); }
-        else if (c.t === "meds") { if (!V[c.k].some(m => m.v)) { const l = o.meds.filter(m => !m.fini).map(m => { const n = M2.net(M2.P[m.id].n), d = c.liste.find(x => x.med === m.id) || c.liste.find(x => M2.net(x.l).split(/ \(/)[0] === n) || c.liste.find(x => M2.net(x.l).startsWith(n + " ")); if (!d) return null; const q = m.n == null || !d.d ? "" : d.d.filter(x => parseFloat(x.replace(",", ".")) === m.n); return { v: d.v, d: q.length === 1 ? q[0] : "", lu: true, ex: m.ex, id: m.id }; }).filter(Boolean); if (l.length) { V[c.k] = l; l.forEach(m => lus.set(c.k + "|" + m.id, { k: c.k, ex: m.ex, med: m.id })); lignes(c); } } }
+        else if (c.t === "meds") { if (!V[c.k].some(m => m.v)) { const l = o.meds.filter(m => !m.fini).map(m => { const n = M2.net(M2.P[m.id].n), d = c.liste.find(x => x.med === m.id) || c.liste.find(x => M2.net(x.l).split(/ \(/)[0] === n) || c.liste.find(x => M2.net(x.l).startsWith(n + " ")); if (!d) return null; const q = m.n == null || !d.d ? "" : (q0 => q0.length > 1 && m.fq ? q0.filter(x => x.toUpperCase().includes(m.fq)) : q0)(d.d.filter(x => parseFloat(x.replace(",", ".")) === m.n)); return { v: d.v, d: q.length === 1 ? q[0] : "", lu: true, ex: m.ex, id: m.id }; }).filter(Boolean); if (l.length) { V[c.k] = l; l.forEach(m => lus.set(c.k + "|" + m.id, { k: c.k, ex: m.ex, med: m.id })); lignes(c); } } }
         else if (v != null && !V[c.k]) { V[c.k] = v; if (c.t === "nb" || c.t === "txt") $("f-" + c.k).value = v; lus.set(c.k, { k: c.k, ex: o.ex[c.k] }); } });
       o.abs.forEach(x => nie.add(x)); o.conf.forEach(x => { V[x.k].delete(x.v); }); touche = false; peindreLu(); rendre(); $("etat").textContent = lus.size + nie.size + " éléments reconnus dans la note.";
     }
@@ -101,8 +102,8 @@
     }
     function peindre() {
       S = lire(); document.querySelectorAll("#type .pil").forEach(b => { const on = b.dataset.type === V.type; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-      let n = 0; const rom = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-      G.groupes.forEach(g => { const f = document.querySelector('[data-g="' + g.id + '"]'), on = montre(g, S) && g.ch.some(c => montre(c, S)); f.hidden = !on; if (on) f.querySelector(".no").textContent = rom[n++] + ".";
+      let n = 0;
+      G.groupes.forEach(g => { const f = document.querySelector('[data-g="' + g.id + '"]'), on = montre(g, S) && g.ch.some(c => montre(c, S)); f.hidden = !on; if (on) f.querySelector(".no").textContent = romain(++n) + ".";
         g.ch.forEach(c => { const d = f.querySelector('[data-ch="' + c.k + '"]'); d.hidden = !montre(c, S); if (!["multi", "pil", "q"].includes(c.t)) return;
           const z = d.querySelector(".choix"), os = c.o.filter(o => !o[3] || o[3](S)), v = V[c.k], a = document.activeElement, foc = a && z.contains(a) ? a.dataset.v : null;
           z.replaceChildren(...os.map(o => { const b = pil(o[1], c.t === "multi" ? v.has(o[0]) : v === o[0], { k: c.k, v: o[0] }); if (G.v2) { const l = lus.get(c.t === "multi" ? o[0] : c.k); if (l && b.classList.contains("on")) { b.classList.add("lu"); b.title = l.ex; } if (S.abs.has(o[0])) { b.classList.add("abs"); b.setAttribute("aria-description", "absent"); } } return b; })); if (foc != null) { const b = [...z.children].find(b => b.dataset.v === foc); if (b) b.focus({ preventScroll: true }); } }); });
@@ -113,12 +114,24 @@
     function lienSrc(k) { const w = el("span", "v-src"); (Array.isArray(k) ? k : [k]).filter(Boolean).forEach((x, i) => { const [id, page] = String(x).split("#"), s = G.src[id]; if (!s) return; if (i) w.append(" · "); const t = i && page && [].concat(k).findIndex(y => String(y).split("#")[0] === id) < i ? "p. " + page : s[0] + (s[1] ? " (" + s[1] + ")" : ""), a = el(s[2] ? "a" : "span", "src", t); if (s[2]) { a.href = s[2] + (page ? "#page=" + page : ""); a.target = "_blank"; a.rel = "noopener"; } w.append(a); }); return w; }
     function motifs(l) { const u = el("ul", "motifs"); l.forEach(m => { const li = el("li", "m-" + m.n, m.t + " "); if (m.s) li.append(lienSrc(m.s)); u.append(li); }); return u; }
     function boutonPlan(k, txt, note, data) { const b = pil(txt, plan.has(k), Object.assign({ plan: k }, data)); b.dataset.note = note; return b; }
-    const cles = new Set();
+    const cles = new Set(), depl = new Map();
     function rendre() {
       peindre(); const z = $("sortie"); z.replaceChildren(); cles.clear();
-      const r = res = G.calc(S, { nb }) || {};
-      (r.alertes || []).forEach(a => { const p = el("p", "ban b-" + a.n, a.t + " "); if (a.s) p.append(lienSrc(a.s)); z.append(p); });
-      const extra = G.extra ? G.extra.rendre(r, S, { el, lienSrc, pil, refaire: rendre }) : null; if (extra) z.append(...extra.avant); /* panneau propre à un guide (éruptions) */
+      const r = res = G.calc(S, { nb }) || {}, alertes = (z, l) => (l || []).forEach(a => { const p = el("p", "ban b-" + a.n, a.t + " "); if (a.s) p.append(lienSrc(a.s)); z.append(p); });
+      alertes(z, r.alertes);
+      /* plusieurs problèmes dans une même visite : une section dépliable chacun */
+      (r.problemes || []).forEach(p => { const d = el("details", "v-prob"), u = el("summary"), w = el("div", "v-pc"); d.dataset.prob = p.id; d.open = depl.has(p.id) ? depl.get(p.id) : !!p.ouvert; u.append(el("span", "v-pn", p.t), el("span", "v-pe" + (p.niv ? " n-" + p.niv : ""), p.etat || "")); alertes(w, p.r.alertes); corps(w, p.r); if (p.bas) w.append(p.bas({ el, pil, lienSrc })); d.append(u, w); z.append(d); });
+      const extra = G.extra ? G.extra.rendre(r, S, { el, lienSrc, pil, refaire: rendre, plan: (k, t, note) => { cles.add(k); return boutonPlan(k, t, note); }, pris: k => plan.has(k) }) : null; if (extra) z.append(...extra.avant); /* panneau propre à un guide (éruptions) */
+      corps(z, r);
+      if (extra) z.append(...extra.apres);
+      [...plan.keys()].forEach(k => { if (!cles.has(k)) plan.delete(k); });
+      if (G.v2) { const e = editeur(r); if (e) { const ap = G.extra && extra.apres[0]; if (ap && ap.parentNode === z) z.insertBefore(e, ap); else z.append(e); } }
+      if (!z.childElementCount) z.append(el("p", "neutre", G.attente || "Les conduites s'affichent à mesure que la visite se remplit."));
+      ecrireNote(r);
+      const u = (r.alertes || []).filter(a => a.n === "stop" || a.n === "att").length, e = (r.etapes || []).reduce((n, x) => n + (x.choix || []).length, 0) + (r.options || []).reduce((n, g) => n + g.cartes.length, 0);
+      $("compte").textContent = r.compte ? r.compte : u ? u + (u > 1 ? " alertes" : " alerte") : e ? e + (e > 1 ? " conduites offertes" : " conduite offerte") : "Note de la visite"; const a0 = (r.alertes || [])[0]; $("voir-top").textContent = r.top != null ? r.top : a0 ? a0.t : (r.resume || [])[0] ? (r.resume[0].v || r.resume[0].t) : ""; bouton();
+    }
+    function corps(z, r) {
       if (r.impact && r.impact.length) { const s = el("section", "rgr v-imp"); s.append(el("h3", "gt", "Médicaments et essais")); const u = el("ul", "motifs"); r.impact.forEach(m => { const li = el("li", "m-" + m.n); li.append(el("b", "", m.t + " : "), MQ(m.d) + " "); if (m.s) li.append(lienSrc(m.s)); u.append(li); }); s.append(u); z.append(s); }
       const bloc = (t, rep) => { const s = el(rep ? "details" : "section", "rgr"); s.append(el(rep ? "summary" : "h3", "gt", t)); z.append(s); return s; };
       (r.resume || []).forEach(x => { const s = bloc(x.t); if (x.v) s.append(el("p", "v-grand", x.v)); if (x.d) s.append(el("p", "intro-r", x.d)); if (x.l) { const u = el("ul", "v-liste"); x.l.forEach(t => u.append(el("li", "", t))); s.append(u); } if (x.s) { const p = el("p", "source-l"); p.append(lienSrc(x.s)); s.append(p); } });
@@ -134,17 +147,10 @@
       if (r.ecartes && r.ecartes.length) { const d = el("section", "ecartees"); d.append(el("h3", "", "Écartés chez ce patient")); const u = el("ul"); r.ecartes.forEach(e => { const li = el("li"); li.append(el("b", "", e.t), motifs(e.m)); u.append(li); }); d.append(u); z.append(d); }
       (r.suivi || []).filter(x => x.l.length).forEach(x => { const s = bloc(x.t), u = el("ul", "v-liste"); x.l.forEach(i => { const li = el("li", "", (Array.isArray(i) ? i[0] : i) + " "); if (Array.isArray(i)) li.append(lienSrc(i[1])); u.append(li); }); s.append(u); });
       etapes((r.etapes || []).filter(e => e.fin));
-      if (extra) z.append(...extra.apres);
-      [...plan.keys()].forEach(k => { if (!cles.has(k)) plan.delete(k); });
-      if (G.v2) { const e = editeur(r); if (e) { const ap = G.extra && extra.apres[0]; if (ap && ap.parentNode === z) z.insertBefore(e, ap); else z.append(e); } }
-      if (!z.childElementCount) z.append(el("p", "neutre", G.attente || "Les conduites s'affichent à mesure que la visite se remplit."));
-      ecrireNote(r);
-      const u = (r.alertes || []).filter(a => a.n === "stop" || a.n === "att").length, e = (r.etapes || []).reduce((n, x) => n + (x.choix || []).length, 0) + (r.options || []).reduce((n, g) => n + g.cartes.length, 0);
-      $("compte").textContent = r.compte ? r.compte : u ? u + (u > 1 ? " alertes" : " alerte") : e ? e + (e > 1 ? " conduites offertes" : " conduite offerte") : "Note de la visite"; const a0 = (r.alertes || [])[0]; $("voir-top").textContent = r.top != null ? r.top : a0 ? a0.t : (r.resume || [])[0] ? (r.resume[0].v || r.resume[0].t) : ""; bouton();
     }
     /* plan ligne par ligne (v2) : conduites choisies, lignes proposées par thème, lignes ajoutées ; chacune se retire, se modifie ou se remet */
     function themesPlan(r) {
-      const T = new Map(), th = t => { if (!T.has(t)) T.set(t, []); return T.get(t); }; [...plan].forEach(([k, t]) => th("Traitement").push({ k, t, choisi: 1 })); (r.lignes || []).forEach(x => x.l.forEach(l => { if (l.avec && ![...plan.values()].some(t => l.avec.test(t))) return; const y = th(x.th); if (!y.some(z => z.t === l.t)) y.push(l); })); perso.forEach(p => th(p.th).push(p)); if (mots && lecture && lecture.texte.CAT) lecture.texte.CAT.forEach((t, i) => th("Déjà dans ma note").push({ k: "cat" + i, t })); return [...T].filter(x => x[1].length);
+      const T = new Map(), th = t => { if (!T.has(t)) T.set(t, []); return T.get(t); }; (r.ordre || []).forEach(th); [...plan].forEach(([k, t]) => th(G.themeDe ? G.themeDe(k) : "Traitement").push({ k, t, choisi: 1 })); (r.lignes || []).forEach(x => x.l.forEach(l => { if (l.avec && ![...plan.values()].some(t => l.avec.test(t))) return; const y = th(x.th); if (!y.some(z => z.t === l.t)) y.push(l); })); perso.forEach(p => th(p.th).push(p)); if (mots && lecture && lecture.texte.CAT) lecture.texte.CAT.forEach((t, i) => th("Déjà dans ma note").push({ k: "cat" + i, t })); return [...T].filter(x => x[1].length);
     }
     const actif = l => l.choisi || l.perso || !(l.off ? !ote.has("+" + l.k) : ote.has(l.k)), dit = l => mod.has(l.k) ? mod.get(l.k) : l.t;
     function editeur(r) {
@@ -164,15 +170,15 @@
     function negatifs(sec, r, tx) { const ks = Object.values(CH).filter(c => c.t === "multi" && (c.sec || c.g.sec) === sec && montre(c.g, S) && montre(c, S)).flatMap(c => c.o.map(o => o[0])).filter(k => S.abs.has(k)); const u = G.utiles ? G.utiles(S, r, ks, nie) : ks; const l = [...new Set(u.filter(k => S.abs.has(k) && ks.includes(k) && !(tx && nie.has(k))).map(phraseNeg).filter(Boolean))]; return l; }
     /* « Pas de fièvre, de dyspnée ni d'arthralgie ; vaccination à jour » */
     function phrase(l) { const A = [], B = []; l.forEach(x => (/^pas d/.test(x) && !/ ni |, /.test(x) ? A : B).push(x)); const a = A.map((x, i) => i ? (i === A.length - 1 ? " ni " : ", ") + x.slice(4) : x).join(""), t = [a, ...B.filter(x => /^(pas|aucun)/.test(x)), ...B.filter(x => !/^(pas|aucun)/.test(x))].filter(Boolean).join(", "); return t.charAt(0).toUpperCase() + t.slice(1); }
-    const SECS = [["ID", "Identification"], ["RC", "Raison de consultation"], ["ATT", "Attentes"], ["RX", "Médication pertinente"], ["ATCD", "ATCD pertinents"], ["ALL", "Allergies"], ["HDV", "Habitudes de vie"], ["HMA", "HMA"], ["EP", "Examen physique"], ["BIL", "Bilans"]];
+    const SECS = [["ID", "Identification"], ["RC", "Raison de consultation"], ["ATT", "Attentes"], ["RX", "Médication pertinente"], ["ATCD", "ATCD pertinents"], ["ALL", "Allergies"], ["HDV", "Habitudes de vie"], ["HMA", "HMA"], ["RDS", "Revue des systèmes"], ["EP", "Examen physique"], ["BIL", "Bilans"]];
     function ecrireNote2(r) {
       const L = [], D = {}, NG = {}, TX = Object.assign({}, mots && lecture && lecture.texte), api = { nb, ligneRx, c: CH, lu: k => (lus.get(k) || {}).ex || "" };
       /* S2 : seulement ce qui a été coché ou écrit en plus de la note collée */
       const S2 = Object.assign({}, S); Object.values(CH).forEach(c => { const v = S[c.k]; if (c.t === "multi") S2[c.k] = new Set([...v].filter(x => !lus.has(x))); else if (c.t === "rx" || c.t === "meds") S2[c.k] = v.filter(m => !m.lu); else if (lus.has(c.k)) { S2[c.k] = c.t === "nb" ? null : ""; if (c.t === "ta") S2[c.k + "s"] = S2[c.k + "d"] = null; } });
       if (G.composer) { const A = G.composer(S, api), B = G.composer(S2, api); new Set([...Object.keys(A), ...Object.keys(B)]).forEach(k => { const l = ((TX[k] ? B : A)[k] || []).filter(Boolean); if (l.length) D[k] = l; }); }
-      G.groupes.forEach(g => { if (!montre(g, S)) return; g.ch.forEach(c => { if (!montre(c, S) || (typeof c.nn === "function" ? c.nn(S) : c.nn)) return; const sec = c.sec || g.sec, SS = TX[sec] && !["RC", "ATT"].includes(sec) ? S2 : S; if (S.sn.has(c.k)) { if (c.t === "multi") (D[sec] = D[sec] || []).push((c.n ? c.n + " : " : "") + bas(c.o.find(o => o[0] === c.siNeg)[2] || c.o.find(o => o[0] === c.siNeg)[1])); else (NG[sec] = NG[sec] || []).push(c.np); return; } if (c.np && V[c.k] === c.siNeg) { if (!TX[sec] || !lus.has(c.k)) (NG[sec] = NG[sec] || []).push(c.np); return; } const v = valeur(c, SS); if (!v) return; const l = D[sec] = D[sec] || []; if (c.t === "rx") { if (c.passe) l.push((c.n || "Déjà essayé") + " : " + v); else SS[c.k].forEach(m => l.push(ligneRx(c, m))); return; } const lib = c.n === undefined ? c.l : c.n; l.push((lib ? lib + " : " : "") + (lib ? v : v.charAt(0).toUpperCase() + v.slice(1)) + (c.t === "nb" && c.u ? " " + c.u : "")); }); });
+      G.groupes.forEach(g => { if (!montre(g, S)) return; if (g.tete) { const t = g.tete(S); if (t) (D[g.sec] = D[g.sec] || []).push(t); } g.ch.forEach(c => { if (!montre(c, S) || (typeof c.nn === "function" ? c.nn(S) : c.nn)) return; const sec = c.sec || g.sec, SS = TX[sec] && !["RC", "ATT"].includes(sec) ? S2 : S; if (S.sn.has(c.k)) { if (c.t === "multi") (D[sec] = D[sec] || []).push((c.n ? c.n + " : " : "") + bas(c.o.find(o => o[0] === c.siNeg)[2] || c.o.find(o => o[0] === c.siNeg)[1])); else (NG[sec] = NG[sec] || []).push(c.np); return; } if (c.np && V[c.k] === c.siNeg) { if (!TX[sec] || !lus.has(c.k)) (NG[sec] = NG[sec] || []).push(c.np); return; } const v = valeur(c, SS); if (!v) return; const l = D[sec] = D[sec] || []; if (c.t === "rx") { if (c.passe) l.push((c.n || "Déjà essayé") + " : " + v); else SS[c.k].forEach(m => l.push(ligneRx(c, m))); return; } const lib = c.n === undefined ? c.l : c.n; l.push((lib ? lib + " : " : "") + (lib ? v : v.charAt(0).toUpperCase() + v.slice(1)) + (c.t === "nb" && c.u ? " " + c.u : "")); }); });
       if (!D.RC) D.RC = [(G.types ? G.rc ? G.types.find(x => x[0] === V.type)[1] + " : " + bas(G.rc) : (G.types.find(x => x[0] === V.type)[2] ? G.nom + " : " + G.types.find(x => x[0] === V.type)[2] : G.nom) : G.rc || G.nom)]; if (TX.ID) TX.ID = TX.ID.map(t => t.replace(/^(homme|femme|[hf])\s?(\d+)\s?(?:ans|a)\b/i, (m, x, n) => (/^h/i.test(x) ? "Homme" : "Femme") + " de " + n + " ans")); if (G.ident && !TX.ID) { const i = G.ident(S); if (i) D.ID = [i].concat(D.ID || []); }
-      SECS.forEach(([k, t]) => { const l = (TX[k] && !["RC", "ATT"].includes(k) ? TX[k] : []).concat(D[k] || []), n = (NG[k] || []).concat(negatifs(k, r, TX[k])); if (n.length) l.push(phrase(n)); if (!l.length && G.rien && G.rien[k] && G.groupes.some(g => g.sec === k && negatif.has(g.id))) l.push(G.rien[k]); if (l.length) { L.push(L.length ? "\n" + t : t); l.forEach(x => L.push((/^\d+\s?[-.)]/.test(x) ? "" : "- ") + (/^[a-zà-ÿœ][a-zà-ÿœ' ]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x))); } });
+      SECS.forEach(([k, t]) => { const l = (TX[k] && !["RC", "ATT"].includes(k) ? TX[k] : []).concat(D[k] || []), n = (NG[k] || []).concat(k === "RDS" && TX.HMA ? negatifs(k, r, TX.HMA) : negatifs(k, r, TX[k])); if (n.length) l.push(phrase(n)); if (!l.length && G.rien && G.rien[k] && G.groupes.some(g => g.sec === k && negatif.has(g.id))) l.push(G.rien[k]); if (l.length) { L.push(L.length ? "\n" + t : t); l.forEach(x => L.push((/^\d+\s?[-.)]/.test(x) ? "" : "- ") + (/^[a-zà-ÿœ][a-zà-ÿœ' ]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x))); } });
       const x = G.note ? G.note(S, r, { nb }) : {}, im = x.impression || []; if (im.length) { L.push("\nImpression"); let n = 0; im.forEach(i => { if (typeof i === "string") L.push("- " + i); else { L.push(++n + "- " + i.t); i.l.forEach(y => L.push("- " + y)); } }); }
       if (TX.DX && !(im.length && typeof im[0] !== "string")) { if (!im.length) L.push("\nImpression"); TX.DX.forEach(y => L.push((/^\d+\s?[-.)]/.test(y) ? "" : "- ") + y)); }
       const T = themesPlan(r).map(([t, l]) => [t, l.filter(actif).map(dit).filter(y => y.trim())]).filter(y => y[1].length); if (x.plan && x.plan.length) T.push(["Suite", x.plan]); if (T.length) { L.push("\nPlan"); T.forEach(([t, l]) => { if (T.length > 1) L.push(t + " :"); l.forEach(y => L.push("- " + y)); }); }
@@ -195,7 +201,7 @@
       if (d.type) { V.type = d.type; return rendre(); }
       if (G.v2 && clic2(b, d, haut)) return;
       if (G.extra && G.extra.clic(d)) { touche = false; rendre(); const n = document.getElementById(G.extra.vise); if (n) n.scrollIntoView({ block: "start" }); return; }
-      if (d.normal) { const g = G.groupes.find(x => x.id === d.normal); g.ch.forEach(c => { if (c.t === "q" && montre(c, S) && !V[c.k]) V[c.k] = c.o[0][0]; }); return rendre(); }
+      if (d.normal) { const g = G.groupes.find(x => x.id === d.normal); g.ch.forEach(c => { if (c.t === "q" && montre(c, S) && !V[c.k]) V[c.k] = c.o[0][0]; else if (c.norm && montre(c, S)) V[c.k] = new Set(c.o.filter(o => !o[3] || o[3](S)).map(o => o[0])); }); return rendre(); }
       if (d.ajout) { V[d.ajout].push({ v: "", d: "" }); lignes(CH[d.ajout]); const s = document.querySelectorAll('[data-med="' + d.ajout + '"]'); s[s.length - 1].focus(); return rendre(); }
       if (d.retire) { V[d.retire].splice(+d.i, 1); lignes(CH[d.retire]); document.querySelector('[data-ajout="' + d.retire + '"]').focus({ preventScroll: true }); return rendre(); }
       if (d.plan) { if (plan.has(d.plan)) plan.delete(d.plan); else { if (d.x) document.querySelectorAll("[data-plan]").forEach(o => { if (o.dataset.x === d.x) plan.delete(o.dataset.plan); }); plan.set(d.plan, d.note); } touche = false; rendre(); const n = [...document.querySelectorAll("[data-plan]")].find(o => o.dataset.plan === d.plan); if (n) { n.focus({ preventScroll: true }); window.scrollBy(0, n.getBoundingClientRect().top - haut); } $("etat").textContent = plan.has(d.plan) ? "Ajouté au plan." : "Retiré du plan."; return; }
@@ -203,6 +209,7 @@
       if (b.id === "note-refaire") { touche = false; return rendre(); }
       if (b.id === "copier") return copier(b);
     });
+    $("sortie").addEventListener("click", ev => { const u = ev.target.closest(".v-prob > summary"); if (u) depl.set(u.parentNode.dataset.prob, !u.parentNode.open); });
     const garder = (sel, haut) => { const n = document.querySelector(sel); if (n) { n.focus({ preventScroll: true }); window.scrollBy(0, n.getBoundingClientRect().top - haut); } };
     function clic2(b, d, haut) {
       if (b.id === "lire-note") { lireNote(); return true; }
@@ -229,7 +236,7 @@
     $("profil").addEventListener("input", e => { const t = e.target; if (t.dataset.rxq) { const c = CH[t.dataset.rxq], z = t.closest(".v-ch").querySelector(".v-rxr"), l = M2.chercher(t.value, (c.cib || []).flatMap(x => x[0].split(" "))); z.replaceChildren(...l.map(x => pil(M2.nom(x), false, { rxa: c.k, id: x.id }))); if (!l.length && t.value.trim().length > 2) z.append(el("span", "mini", "Aucun médicament de ce nom.")); return; } if (t.dataset.rxf) { V[t.dataset.rxf][+t.dataset.i][t.dataset.p] = t.value; return rendre(); } if (t.dataset.n) { V[t.dataset.n] = t.value; rendre(); } });
     $("profil").addEventListener("change", e => { const t = e.target, d = t.dataset; if (d.med) { V[d.med][+d.i] = { v: t.value, d: "" }; lignes(CH[d.med]); rendre(); const s = document.querySelector('[data-dose="' + d.med + '"][data-i="' + d.i + '"]'); if (s) s.focus({ preventScroll: true }); } else if (d.dose) { V[d.dose][+d.i].d = t.value; rendre(); } else if (d.motif) { V[d.motif][+d.i].r = t.value; rendre(); } });
     $("profil").addEventListener("submit", e => e.preventDefault());
-    $("profil").addEventListener("reset", () => setTimeout(() => { Object.values(CH).forEach(c => { V[c.k] = vide(c); if (c.t === "meds" || c.t === "rx") lignes(c); if (c.t === "ta") V[c.k + "s"] = V[c.k + "d"] = ""; }); plan.clear(); document.querySelectorAll(".v-cibl, .v-rxr").forEach(x => x.replaceChildren()); document.querySelectorAll("[data-rxc]").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); }); [nie, negatif, lus, ote, mod].forEach(x => x.clear()); perso.length = 0; edite = ""; lecture = null; peindreLu(); if (G.extra) G.extra.vider(); touche = false; rendre(); }));
+    $("profil").addEventListener("reset", () => setTimeout(() => { Object.values(CH).forEach(c => { V[c.k] = vide(c); if (c.t === "meds" || c.t === "rx") lignes(c); if (c.t === "ta") V[c.k + "s"] = V[c.k + "d"] = ""; }); plan.clear(); depl.clear(); document.querySelectorAll(".v-cibl, .v-rxr").forEach(x => x.replaceChildren()); document.querySelectorAll("[data-rxc]").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); }); [nie, negatif, lus, ote, mod].forEach(x => x.clear()); perso.length = 0; edite = ""; lecture = null; peindreLu(); if (G.extra) G.extra.vider(); touche = false; rendre(); }));
     $("note").addEventListener("input", () => { touche = true; $("note-refaire").hidden = false; });
     function copier(b) {
       const ta = $("note"), ok = () => { b.textContent = "Copié ✓"; $("etat").textContent = "Note copiée."; clearTimeout(copieT); copieT = setTimeout(() => { b.textContent = "Copier la note"; }, 2000); };

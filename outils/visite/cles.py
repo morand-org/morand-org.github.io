@@ -48,7 +48,7 @@ def appels(g):
         if f.endswith("/sources.js"):
             continue
         t = open(f, encoding="utf-8").read()
-        for m in re.finditer(r'\bX\("([^"]+)"\)', t):
+        for m in re.finditer(r'"( ?(?:\d{3}|GEN)\.[\w-]+(?: (?:\d{3}|GEN)\.[\w-]+)*)"', t):
             yield f, t, m
 
 

@@ -29,3 +29,11 @@ Modèle : `humeur/`. `DIAG({...})` rend la configuration de `VISITE` : classemen
 - Fiche : `id, g, n, nc, s, d`, `x` (diagnostic différentiel : `[fiche, ce qui distingue]`), `p` (signes et poids, « tris3 inso »), `c` (contre), `m` (poids si nié), `req` (« a|b c »), `ag`, `sx`, `u` (urgence) avec `al`, `k` (critères), `e` (études), `tx(s, H)` (conduites), `l(s, H)` (lignes du plan : `[thème, texte, source, condition, 0 | expression | "libre"]`), `grav`, `ph` (photos), `g2` (lien vers un autre guide).
 - `derive(t, s)` : signes déduits d'un score, d'une analyse ou d'un médicament ; `connus(s)` : diagnostics déjà posés, retenus d'office au suivi ; `plus`, `lignes`, `impact`, `alertes` : règles communes.
 - `outils/visite/cles.py <guide>` : écrit `<guide>/sources.js` avec les citations vérifiées du guide CMFC employées par `X("005.k-tcc GEN.CANMAT-bilan")`. `--lire 005 k-tcc` montre l'extrait ; `--relire <guide>` place chaque phrase à côté de son extrait.
+
+## Visite périodique (`/periodique/`)
+- Réunit les guides dans une seule page : `"avant": true` dans `pages.json` charge le moteur après eux ; `periodique/capture.js` retient leur configuration au lieu de l'afficher.
+- `visite/assembler.js` : `assembler(C, {id, t, court, partage, sansEtapes, sansChoix, champs, apres}, registre)` donne un groupe de questions courtes (`court`) et un calcul ; codes et clés préfixés `id_`, sources réunies sans doublon. Les données communes (âge, TA, analyses, médicaments) passent par `partage(S)`.
+- `periodique/suivis.js` : suivis courts sans guide propre (dyslipidémie, FA, goutte, etc.). Sources : `python3 outils/visite/cles.py periodique`.
+- Prévention : règles de `bilan/donnees.js`, évaluées par `bilan/moteur.js` ; `INT` (intervalles en mois) et `NOTE` (texte de la note) dans `periodique.js`. Une règle ajoutée au bilan doit y recevoir son intervalle et son texte.
+- `r.problemes` (moteur) : une section dépliable par problème ; `G.themeDe(clé)` et `r.ordre` rangent le plan.
+- « Nouveau problème » ouvre un guide complet dans une fenêtre, rempli par sa propre lecture de note, puis en reprend la note (`lireGuide`).
