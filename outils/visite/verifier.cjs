@@ -12,7 +12,7 @@ for (const g of P) {
   const okS = (s, ou) => (Array.isArray(s) ? s : [s]).filter(Boolean).forEach(x => { const [k, n] = String(x).split("#"); if (!src.has(k)) err(g, "source inconnue « " + x + " » : " + ou); utile.add(k); if (n && !/^\d+$/.test(n)) err(g, "page " + x); });
   const okT = (t, ou) => { if (t == null || t === "") return; if (/undefined|NaN|\[object|null|—|  /.test(t)) err(g, "texte « " + t + " » : " + ou); };
   const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
-  if (C.F) C.F.forEach(f => { okS(f.s, f.n); okT(f.n, f.id); okT(f.d, f.id); (f.x || []).forEach(x => { okT(x[0], f.id); okT(x[1], f.id); }); (f.sv || []).forEach(x => { okT(x[0], f.id); okS(x[1], f.id); }); }); /* fiches du guide des éruptions */
+  if (C.F) C.F.forEach(f => { okS(f.s, f.n); if (f.k) { okS(f.k.s, f.id); f.k.l.forEach(x => Array.isArray(x) && okS(x[1], f.id)); } okS(f.als, f.id); okT(f.n, f.id); okT(f.d, f.id); (f.x || []).forEach(x => { okT(x[0], f.id); okT(x[1], f.id); }); (f.sv || []).forEach(x => { okT(x[0], f.id); okS(x[1], f.id); }); }); /* fiches du guide des éruptions */
   if (C.etudes) Object.values(C.etudes).flat().forEach(x => { okT(x[0], "étude"); okS(x[1], x[0]); });
   let conduites = 0; const sansSource = new Set(), contra = new Set();
   for (let i = 0; i < 12000; i++) {

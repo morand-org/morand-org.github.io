@@ -294,7 +294,7 @@
   "titre": "Les éruptions cutanées",
   "h1": "Les <em>éruptions cutanées</em>",
   "date": "Décembre 2026",
-  "css": "rash.css",
+  "css": "/visite/diagnostic.css",
   "scripts": [
    "fiches1.js",
    "fiches2.js",
@@ -351,6 +351,61 @@
     "Algorithmes de dermatologie de l'Estrie, 2019 (PDF)"
    ],
    "detail": "Une visite de sans rendez-vous, enfant et adulte : signes d'alarme, histoire, médicaments, expositions, antécédents et examen. Les diagnostics se classent à chaque clic, avec les motifs et les signes qui départagent les deux premiers. Chaque fiche a sa description, son diagnostic différentiel, ses photos et son traitement avec les sources. Une note peut être collée ; le plan complet (conseils, évolution, retour, suivi) se retouche ligne par ligne."
+  },
+  "v2": true
+ },
+ "humeur": {
+  "titre": "Anxiété et dépression",
+  "h1": "<em>Anxiété</em> et dépression",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/antidepresseurs/choix/donnees.js",
+   "/anxiete/choix/donnees.js",
+   "sources.js",
+   "fiches.js",
+   "traitement.js"
+  ],
+  "description": "Anxiété et dépression en première ligne : diagnostics classés selon les symptômes, sécurité, traitement en cours à optimiser, changer ou compléter, psychothérapie, suivi et note à copier.",
+  "chapeau": "Du symptôme au diagnostic, puis à la prochaine étape du traitement.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun. Retenez-en un ou plusieurs. Inscrivez les médicaments en cours avec la dose, la durée et la réponse : la page propose de poursuivre, d'augmenter, de changer ou d'ajouter un médicament. « Le reste est négatif » inscrit les négatifs utiles. 19 fiches avec critères, diagnostic différentiel et traitement.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Les critères complets sont dans chaque fiche."
+   ],
+   [
+    "Traitement en cours",
+    "La prochaine étape suit le protocole médical national de l'INESSS (2024) : temps écoulé à la dose efficace, réponse, paliers, intervalles et maximums. Le protocole vise l'adulte qui a une dépression ; pour l'anxiété, les doses en trouble panique et les délais viennent du même document et du guide de l'anxiété."
+   ],
+   [
+    "Choix du médicament",
+    "Mêmes classements et mêmes sources que les comparateurs « Choisir un antidépresseur » et « Traiter un trouble anxieux », selon le profil coché. Deux options au même rang portent le même chiffre."
+   ],
+   [
+    "Moins de 18 ans",
+    "Fluoxétine, escitalopram et sertraline seulement, aux doses de la Société canadienne de pédiatrie et du module de la Fondation pour l'éducation médicale continue, avec une psychothérapie."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus, surtout ceux de la sécurité."
+   ],
+   [
+    "Hors du guide",
+    "Traitement de la bipolarité et de la psychose, dépression résistante au-delà du premier ajout, neuromodulation, enfant de moins de 6 ans."
+   ]
+  ],
+  "carte": {
+   "domaine": "Santé mentale",
+   "but": "Le diagnostic, la sécurité, puis la prochaine étape du traitement.",
+   "chiffres": "19 fiches · 27 médicaments",
+   "mots": "anxiété dépression visite suivi humeur suicide idées suicidaires PHQ-9 GAD-7 TAG panique agoraphobie phobie anxiété sociale TOC TSPT stress aigu adaptation deuil bipolaire bipolarité potentialisation substitution antidépresseur sertraline escitalopram venlafaxine bupropion aripiprazole arrêt de travail épuisement burnout psychothérapie",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Ordonnances_collectives/Trouble_depressif/INESSS-Protocole-medical-antidepresseurs.pdf",
+    "Protocole de l'INESSS sur les antidépresseurs, 2024 (PDF)"
+   ],
+   "detail": "Évaluation ou suivi, dès 6 ans : symptômes, contexte, sécurité, indices de bipolarité, essais antérieurs, médicaments en cours, habitudes de vie, examen mental et échelles. Plusieurs diagnostics peuvent être retenus. Les médicaments en cours changent le diagnostic différentiel et la conduite : cause possible, interaction, dose à optimiser, ajout ou changement. Le plan complet se retouche ligne par ligne."
   },
   "v2": true
  }

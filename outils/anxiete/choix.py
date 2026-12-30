@@ -270,7 +270,7 @@ guidelines for the management of patients with bipolar disorder. Bipolar Disord 
 tableau.</p>
 </details>
 <p class="liens"><a href="/anxiete/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
-<a href="/antidepresseurs/choix/">Choisir un antidépresseur</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<a href="/antidepresseurs/choix/">Choisir un antidépresseur</a> · <a href="/humeur/">Visite : anxiété et dépression</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>

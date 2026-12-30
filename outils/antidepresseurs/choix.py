@@ -242,7 +242,7 @@ classes and compounds. Eur Psychiatry 2024;67(1):e20 ·
 CANMAT 2023 et les autres références : voir le tableau.</p>
 </details>
 <p class="liens"><a href="/antidepresseurs/">Tableau 2026 et références</a> · <a href="{PDF}" type="application/pdf">Guide détaillé (PDF)</a> ·
-<a href="/anxiete/choix/">Traiter un trouble anxieux (sans dépression)</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
+<a href="/anxiete/choix/">Traiter un trouble anxieux (sans dépression)</a> · <a href="/humeur/">Visite : anxiété et dépression</a> · <a href="/guides/aide-decision/">Autres outils d'aide à la décision</a></p>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies;
 vérifier la Liste des médicaments de la RAMQ en vigueur.</p>
 </footer>
