@@ -297,5 +297,5 @@
     return { impression: l };
   }
   const C = { nom: "MPOC", src: SRC, types: [[DG, "Diagnostic"], [SU, "Suivi"], [EX, "Exacerbation"]], groupes: G, calc, note, attente: "Inscrivez d'abord les symptômes et le tabagisme." };
-  if (typeof window !== "undefined" && window.VISITE) window.VISITE(C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
+  if (typeof window !== "undefined" && window.VISITE) window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
 })();

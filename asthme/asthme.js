@@ -303,5 +303,5 @@
     return { impression: l };
   }
   const C = { nom: "Asthme", src: SRC, types: [[EV, "Évaluation"], [SU, "Suivi"], [EX, "Exacerbation"]], groupes: G, calc, note, attente: "Inscrivez d'abord l'âge et les symptômes." };
-  if (typeof window !== "undefined" && window.VISITE) window.VISITE(C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
+  if (typeof window !== "undefined" && window.VISITE) window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, NOMS: M.map(m => m.l) });
 })();
