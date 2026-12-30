@@ -505,6 +505,60 @@
   },
   "v2": true
  },
+ "cephalee": {
+  "titre": "Céphalées et migraine",
+  "h1": "Céphalées et <em>migraine</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/visite/classement.js",
+   "/migraine/choix/donnees.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Céphalées de l'adulte : causes classées selon les symptômes, signes d'alarme, imagerie selon l'INESSS, traitement de la crise et prévention de la migraine, surconsommation d'analgésiques, suivi et note à copier.",
+  "chapeau": "De la céphalée à sa cause, puis au traitement de la crise et à la prévention.",
+  "info": "Cochez, ou collez votre note : les causes se classent avec ce qui appuie ou contredit chacune, urgences d'abord. Retenez-en une ou plusieurs. La page dit quand l'imagerie est indiquée et laquelle, puis compare les traitements de crise et de prévention selon le profil, les médicaments en cours et les essais antérieurs. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des causes",
+    "Chaque cause gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui la contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs causes coexistent souvent."
+   ],
+   [
+    "Signes d'alarme et imagerie",
+    "Situations et modalités de l'outil de l'INESSS sur l'imagerie des céphalées de l'adulte (2019), avec la règle d'Ottawa pour l'hémorragie sous-arachnoïdienne et les critères de la Société canadienne des céphalées."
+   ],
+   [
+    "Traitement de la migraine",
+    "Même tableau et mêmes sources que le comparateur « Traiter la migraine », selon le profil coché. Deux options au même rang portent le même chiffre. Les gépants de crise n'apparaissent qu'après l'échec ou la contre-indication des triptans, comme dans l'outil de l'INESSS."
+   ],
+   [
+    "Surconsommation",
+    "Seuils de 10 jours par mois pour un triptan, un opioïde ou un analgésique combiné, et de 15 jours pour un analgésique simple. Sevrage selon le module de la Fondation pour l'éducation médicale continue (2022)."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant et adolescent, prise en charge à l'urgence, choix d'un préventif pendant la grossesse."
+   ]
+  ],
+  "carte": {
+   "domaine": "Neurologie",
+   "but": "La cause de la céphalée, l'imagerie utile, la crise et la prévention.",
+   "chiffres": "26 fiches · 41 traitements",
+   "mots": "céphalée mal de tête migraine aura tension algie vasculaire Horton cluster surconsommation céphalée médicamenteuse signes d'alarme imagerie TDM IRM Ottawa hémorragie sous-arachnoïdienne artérite temporale névralgie trijumeau cervicogène commotion triptan gépant prophylaxie CGRP POUND MIDAS",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Technologies/Outil_Cephalee_Adulte.pdf",
+    "Outil de l'INESSS sur l'imagerie des céphalées, 2019 (PDF)"
+   ],
+   "detail": "Évaluation ou suivi chez l'adulte : début, durée, caractère, symptômes associés, signes d'alarme, essais antérieurs, médicaments, examen et bilans. Les médicaments en cours changent les causes possibles et la conduite. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
