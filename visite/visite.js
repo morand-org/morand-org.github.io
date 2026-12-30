@@ -185,7 +185,7 @@
       SECS.forEach(([k, t]) => { const l = (TX[k] && !["RC", "ATT"].includes(k) ? TX[k] : []).concat(D[k] || []), n = (NG[k] || []).concat(k === "RDS" && TX.HMA ? negatifs(k, r, TX.HMA) : negatifs(k, r, TX[k])); if (n.length) l.push(phrase(n)); if (!l.length && G.rien && G.rien[k] && G.groupes.some(g => g.sec === k && negatif.has(g.id))) l.push(G.rien[k]); if (l.length) { L.push(L.length ? "\n" + t : t); l.forEach(x => L.push((/^\d+\s?[-.)]/.test(x) ? "" : "- ") + (/^[a-zà-ÿœ][a-zà-ÿœ' ]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x))); } });
       const x = G.note ? G.note(S, r, { nb }) : {}, im = x.impression || []; if (im.length) { L.push("\nImpression"); let n = 0; im.forEach(i => { if (typeof i === "string") L.push("- " + i); else { L.push(++n + "- " + i.t); i.l.forEach(y => L.push("- " + y)); } }); }
       if (TX.DX && !(im.length && typeof im[0] !== "string")) { if (!im.length) L.push("\nImpression"); TX.DX.forEach(y => L.push((/^\d+\s?[-.)]/.test(y) ? "" : "- ") + y)); }
-      const T = themesPlan(r).map(([t, l]) => [t, l.filter(actif).map(dit).filter(y => y.trim())]).filter(y => y[1].length); if (x.plan && x.plan.length) T.push(["Suite", x.plan]); if (T.length) { L.push("\nPlan"); T.forEach(([t, l]) => { if (T.length > 1) L.push(t + " :"); l.forEach(y => L.push("- " + y)); }); }
+      const T = themesPlan(r).map(([t, l]) => [t, l.filter(actif).map(dit).filter(y => y.trim())]).filter(y => y[1].length); if (x.plan && x.plan.length) T.push(["Suite", x.plan]); if (T.length) { L.push("\nPlan"); T.forEach(([t, l]) => { if (T.length > 1 || /^(Consulter|À éviter|Évolution)/.test(t)) L.push(t + " :"); l.forEach(y => L.push("- " + y)); }); }
       return L.map(MQ).join("\n");
     }
     function ecrireNote(r) {

@@ -133,5 +133,135 @@
     "Vêtements légers"
    ]
   }
+ ],
+ "osteoporose": [
+  {
+   "nom": "fracture récente et cortisone",
+   "note": "Femme de 71 ans, retraitée\nRC : résultat de DMO\nRx\n- Sertraline 50 mg die\n- Pantoprazole 40 mg die\n- Synthroid 100 mcg die\n- Prednisone 7,5 mg die depuis 6 mois\nATCD\n- Polyarthrite rhumatoïde\n- Fracture du poignet il y a 1 an\n- Lithiase rénale\nFamiliaux : mère fracture de la hanche\nAllergies : aucune\nHDV\n- Tabac : non-fumeuse\n- Alcool : 2 consommations par semaine\nHMA\n- Deux chutes cette année. Pas de douleur au dos. Pas de perte de poids\nBilans\n- DMO : score T col fémoral -2,8, lombaire -2,3. FRAX 24 %. Clairance 58. Calcium normal",
+   "type": "Évaluation",
+   "oui": [
+    "1- Ostéoporose, traitement recommandé",
+    "Score T de -2,8, risque à 10 ans de 24 %",
+    "chutes à répétition, corticostéroïde prolongé",
+    "Prochaine DMO dans 3 ans",
+    "pantoprazole (Pantoloc)"
+   ],
+   "non": [
+    "facteurs de risque : alcool",
+    "Perte de taille"
+   ]
+  },
+  {
+   "nom": "cuisse douloureuse sous dénosumab",
+   "note": "Femme 76 ans, ostéoporose sous Prolia, 7 doses. Pas de nouvelle fracture. Douleur à la cuisse gauche depuis 3 semaines. Observance bonne. Prend aussi vitamine D 1000 UI die. Pas d'allergie. Hygiène dentaire bonne.",
+   "type": "Suivi du traitement",
+   "oui": [
+    "fracture fémorale atypique (douleur à la cuisse ou à l'aine)",
+    "Retard de plus de 1 mois ou arrêt du dénosumab"
+   ],
+   "non": [
+    "Douleur nouvelle à la cuisse",
+    "Vitamine D 400 UI"
+   ]
+  },
+  {
+   "nom": "lombalgie aiguë, perte de taille",
+   "note": "Homme 68 ans\nRC : lombalgie\nDouleur lombaire aiguë depuis 5 jours sans trauma. Fumeur, 1 paquet par jour. Alcool 4 consommations par jour. A rapetissé de 4 cm. Douleur la nuit. Pas de faiblesse aux jambes, pas de rétention urinaire. Pas d'allergie.",
+   "type": "Évaluation",
+   "oui": [
+    "fracture vertébrale (douleur au dos récente et vive",
+    "myélome ou métastase osseuse (douleur la nuit ou au repos)",
+    "Soutien à l'arrêt du tabac"
+   ],
+   "non": [
+    "Ostéoporose, traitement recommandé"
+   ]
+  }
+ ],
+ "mpoc": [
+  {
+   "nom": "suivi, tabagisme actif",
+   "note": "Homme de 68 ans, retraité de la construction\nRC : suivi MPOC\nRx\n- Spiriva Respimat 2 inh die\n- Ventolin prn\n- Ramipril 10 mg die\n- Atorvastatine 40 mg die\nATCD\n- MPOC, VEMS 54 %\n- HTA\n- HBP\nAllergies : aucune\nHDV\n- Tabac : 1 paquet par jour, 45 paquets-année\n- Alcool : 7 consommations par semaine\nHMA\n- Dyspnée persistante à la marche, mMRC 2, CAT 16. Une exacerbation dans la dernière année, pas d'hospitalisation\n- Pas d'hémoptysie, pas de perte de poids, pas d'orthopnée\n- Observance bonne\nE/P\nFC 82, SpO2 93 %, TA 134/80. Technique d'inhalation adéquate. Murmure diminué, sibilances. Pas d'œdème",
+   "type": "Suivi",
+   "oui": [
+    "1- MPOC, obstruction modérée",
+    "- Tiotropium (Spiriva",
+    "Soutien à l'arrêt du tabac",
+    "RV dans 1 à 3 mois"
+   ],
+   "non": [
+    "Valider la technique",
+    "hémoptysie, perte"
+   ]
+  },
+  {
+   "nom": "exacerbation purulente",
+   "note": "Femme 72 ans, connue MPOC. Augmentation de la dyspnée depuis 4 jours avec crachats verdâtres plus abondants. Pas de fièvre. Pas de DRS. Prend Trelegy et Ventolin, warfarine et simvastatine. Deux exacerbations dans la dernière année. FR 26, FC 98, SpO2 90 %. Sibilances diffuses. Parle en phrases complètes. Allergie : pénicilline (urticaire).",
+   "type": "Exacerbation",
+   "oui": [
+    "1- Exacerbation aiguë de MPOC modérée, bactérienne présumée",
+    "Trelegy",
+    "48 à 72 heures"
+   ],
+   "non": [
+    "MPOC à confirmer"
+   ]
+  },
+  {
+   "nom": "dyspnée du fumeur, hémoptysie",
+   "note": "Homme 58 ans\nRC : dyspnée à l'effort\nFumeur, 35 paquets-année. Dyspnée à l'effort depuis 2 ans, toux chronique et expectorations matinales. A craché du sang la semaine dernière. Perte de poids de 5 kg. Prend perindopril. Pas d'allergie. SpO2 94 %. Hippocratisme digital.",
+   "type": "Diagnostic",
+   "oui": [
+    "1- MPOC à confirmer",
+    "cancer du poumon (hémoptysie",
+    "toux due à un IECA (prend périndopril (Coversyl))"
+   ],
+   "non": [
+    "Exacerbation"
+   ]
+  }
+ ],
+ "asthme": [
+  {
+   "nom": "non maîtrisé, bêtabloquant",
+   "note": "Femme de 34 ans, enseignante\nRC : suivi asthme\nRx\n- Flovent 125 mcg 1 inh BID\n- Ventolin prn\n- Propranolol 20 mg BID (migraine)\nATCD\n- Asthme depuis l'enfance\n- Rhinite allergique\n- Migraines\nAllergies : aucune\nHDV\n- Tabac : non-fumeuse\nHMA\n- Toux nocturne et sifflements 4 fois par semaine, Ventolin 5 fois par semaine\n- Réveils nocturnes 1 fois par semaine\n- Pas d'exacerbation dans la dernière année\n- Observance bonne\n- Pas de stridor\nE/P\nSpO2 98 %. Technique d'inhalation inadéquate. Sibilances légères",
+   "type": "Suivi",
+   "oui": [
+    "1- Asthme non maîtrisé, traitement de palier 2",
+    "bêtabloquant (propranolol (Inderal))",
+    "technique d'inhalation inadéquate"
+   ],
+   "non": [
+    "stridor (",
+    "toux due à un IECA"
+   ]
+  },
+  {
+   "nom": "exacerbation à 4 ans",
+   "note": "Garçon de 4 ans, 17 kg, asthmatique connu. Toux et tirage depuis 2 jours avec rhume. Prend Flovent 50 mcg 1 inh BID et Ventolin. Une visite à l'urgence pour asthme il y a 3 mois. Pas de fièvre. SpO2 94 %, FR 36, FC 130. PRAM 5. Tirage sous-costal. Pas de cyanose. Mère fumeuse. NKDA",
+   "type": "Exacerbation",
+   "oui": [
+    "Garçon de 4 ans",
+    "1- Exacerbation d'asthme modérée",
+    "exposition à la fumée",
+    "RV dans 1 à 3 jours"
+   ],
+   "non": [
+    "Soutien à l'arrêt du tabac"
+   ]
+  },
+  {
+   "nom": "asthme soupçonné, IECA",
+   "note": "Homme 46 ans\nRC : toux et sifflements\nToux sèche et sifflements depuis 4 mois, pires la nuit et à l'air froid, 3 fois par semaine. Boulanger, pire au travail. Prend ramipril 10 mg die. Non-fumeur. Pas de perte de poids. Congestion nasale. Pas d'allergie. TA 132/80",
+   "type": "Évaluation",
+   "oui": [
+    "1- Asthme soupçonné, à confirmer",
+    "toux due à un IECA (prend ramipril (Altace))"
+   ],
+   "non": [
+    "Spirométrie de contrôle",
+    "Valider la technique"
+   ]
+  }
  ]
 }

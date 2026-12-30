@@ -230,7 +230,13 @@
     "Guide de l'INESSS, septembre 2026 (PDF)"
    ],
    "detail": "Trois visites. Diagnostic : critères, spirométrie, gravité et traitement initial. Suivi : adhésion, technique, étape suivante, retrait du corticostéroïde inhalé. Exacerbation : gravité, prednisone et antibiotique, avec la dose selon la fonction rénale."
-  }
+  },
+  "v2": true,
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/niveau2.js",
+   "plus.js"
+  ]
  },
  "asthme": {
   "titre": "Asthme",
@@ -271,7 +277,13 @@
     "Outil de l'INESSS, décembre 2023 (PDF)"
    ],
    "detail": "Trois visites, dès 1 an. Évaluation : critères, spirométrie et palier d'amorce. Suivi : maîtrise, risque, adhésion, palier suivant ou réduction. Exacerbation : gravité, PRAM, salbutamol, corticostéroïde au poids, zone jaune et critères de départ."
-  }
+  },
+  "v2": true,
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/niveau2.js",
+   "plus.js"
+  ]
  },
  "osteoporose": {
   "titre": "Ostéoporose",
@@ -312,7 +324,13 @@
     "Algorithme d'Ostéoporose Canada, 2023 (PDF, en anglais)"
    ],
    "detail": "Deux visites. Évaluation : DMO, risque à 10 ans, imagerie de la colonne, bilan, indication et médicament selon les contre-indications. Suivi : adhésion, fracture sous traitement, durée, fenêtre thérapeutique, retard ou arrêt du dénosumab."
-  }
+  },
+  "v2": true,
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/niveau2.js",
+   "plus.js"
+  ]
  },
  "rash": {
   "titre": "Les éruptions cutanées",
