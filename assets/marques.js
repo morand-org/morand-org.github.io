@@ -9,7 +9,7 @@
     if (typeof t !== "string" || t.length < 6) return t;
     const n = net(t), vus = new Set(); let s = "", i = 0;
     for (const m of n.matchAll(R)) { const cle = m[2], q = T[cle], d = m.index + m[1].length, f = d + cle.length; if (d < i || vus.has(q) || t.slice(d - 2, d) === "± ") continue; vus.add(q);
-      if (new RegExp("[(]" + ech(net(q.split(" ou ")[0])) + "(?![a-z])").test(n) || /^(?: ± [a-zà-ÿ]+| sodique| potassique| topique| transdermique)? \([A-ZÀ-Ý][a-zà-ÿ]/.test(t.slice(f))) continue; const v = cle.indexOf(","), p = v > 0 ? d + v : f; s += t.slice(i, p) + " (" + q + ")"; i = p; }
+      if (new RegExp("[(]" + ech(net(q.split(" ou ")[0])) + "(?![a-z])").test(n) || /^(?: ± [a-zà-ÿ]+| sodique| potassique| topique| transdermique)? \([A-ZÀ-Ý][a-zà-ÿ]/.test(t.slice(f))) continue; const v = cle.search(/ \d+,\d|,(?!\d)/), p = v > 0 ? d + v : f; s += t.slice(i, p) + " (" + q + ")"; i = p; }
     return s + t.slice(i);
   }
   /* Outils plus anciens : {dci, marque} devient « Sertraline (Zoloft) ». */
