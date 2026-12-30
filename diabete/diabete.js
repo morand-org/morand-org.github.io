@@ -353,5 +353,5 @@
     r.alertes.filter(a => a.n === "stop").forEach(a => l.push(a.t)); return { impression: l };
   }
   const C = { nom: "Diabète", src: SRC, types: [["diag", "Diagnostic"], ["ajust", "Ajustement"], ["suivi", "Suivi"]], groupes: G, calc, note, attente: "Inscrivez d'abord une glycémie ou l'HbA1c." };
-  if (typeof window !== "undefined" && window.VISITE) window.VISITE(C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, rein, NOMS: M.map(m => m.l) });
+  if (typeof window !== "undefined" && window.VISITE) window.VISITE(window.NIVEAU2 ? window.NIVEAU2(C, window.NIVEAU2_D) : C); if (typeof module !== "undefined") module.exports = Object.assign(C, { M, rein, NOMS: M.map(m => m.l) });
 })();
