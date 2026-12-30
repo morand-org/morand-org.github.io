@@ -451,6 +451,60 @@
   },
   "v2": true
  },
+ "sommeil": {
+  "titre": "Insomnie et sommeil",
+  "h1": "<em>Insomnie</em> et sommeil",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/visite/classement.js",
+   "/insomnie/choix/donnees.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Insomnie et troubles du sommeil de l'adulte : causes classées selon les symptômes, STOP-Bang, fenêtre de sommeil calculée, somnifère à choisir ou à cesser, suivi et note à copier.",
+  "chapeau": "De la plainte à la cause, puis à un plan de sommeil.",
+  "info": "Cochez, ou collez votre note : les causes se classent avec ce qui appuie ou contredit chacune. Retenez-en une ou plusieurs. La page calcule l'efficacité du sommeil, propose la fenêtre de sommeil, compare les somnifères selon le profil et prépare l'arrêt de ceux qui sont pris depuis longtemps. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des causes",
+    "Chaque cause gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui la contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs causes coexistent souvent."
+   ],
+   [
+    "Approche comportementale d'abord",
+    "L'outil de l'INESSS sur les benzodiazépines (octobre 2026) et le module de la Fondation pour l'éducation médicale continue (2025) placent la TCC-I en première intention. La fenêtre de sommeil égale le sommeil réel, jamais moins de 5 heures, puis change de 15 minutes selon l'efficacité."
+   ],
+   [
+    "Choix du somnifère",
+    "Même tableau et mêmes sources que le comparateur « Choisir un traitement de l'insomnie », selon le profil coché. Deux options au même rang portent le même chiffre."
+   ],
+   [
+    "Arrêt d'un somnifère",
+    "Calendriers du module de la Fondation pour l'éducation médicale continue et de la ligne directrice canadienne de 2018. Le premier palier reste à inscrire, selon les comprimés offerts."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant et adolescent, traitement de la narcolepsie, réglage de la VPPC."
+   ]
+  ],
+  "carte": {
+   "domaine": "Sommeil",
+   "but": "La cause de l'insomnie, la fenêtre de sommeil, puis le somnifère à choisir ou à cesser.",
+   "chiffres": "19 fiches · 14 médicaments",
+   "mots": "insomnie sommeil apnée SAOS STOP-Bang Epworth ISI jambes sans repos narcolepsie somnambulisme travail posté retard de phase TCC-I restriction du sommeil contrôle du stimulus somnifère hypnotique benzodiazépine zopiclone lemborexant daridorexant doxépine sevrage déprescription",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Benzodiazepines_Outil_INESSS.pdf",
+    "Outil de l'INESSS sur les benzodiazépines, 2026 (PDF)"
+   ],
+   "detail": "Évaluation ou suivi chez l'adulte : plainte, horaire, nuit, habitudes, humeur, médicaments, examen et échelles. Les médicaments en cours changent les causes possibles et la conduite. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
