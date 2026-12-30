@@ -3053,14 +3053,14 @@ function fichiers() {
     ["antidepresseurs", "anxiete", "douleur", "migraine", "insomnie", "contraception"].every(o => { const h = lire(`${o}/choix/index.html`), d = h.indexOf('<details class="methode">\n<summary><h2>Méthode et limites</h2></summary>'), f = h.indexOf("</details>", d);
       return d > 0 && (h.match(/<details class="methode"/g) || []).length === 1 && h.lastIndexOf('<p class="sources">') < f && h.indexOf('<p class="liens">') > f && h.indexOf('<p class="avis">') > f; }));
   verifier("Aide à la décision : dix outils et les guides de visite offerts (antidépresseurs, anxiété, douleur, migraine, insomnie, contraception, bilan périodique, suivi de grossesse, suivi du TDAH, antibiotiques), aucun en préparation",
-    (lire("guides/aide-decision/index.html").match(/<li class="carte">/g) || []).length === 10 + Object.keys(VISITES).length && Object.keys(VISITES).every(k => lire("guides/aide-decision/index.html").includes(`href="/${k}/"`)) && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
+    (lire("guides/aide-decision/index.html").match(/<li class="carte(?: vedette)?">/g) || []).length === 10 + Object.keys(VISITES).length && Object.keys(VISITES).every(k => lire("guides/aide-decision/index.html").includes(`href="/${k}/"`)) && lire("guides/aide-decision/index.html").includes('href="/bilan/"')
     && lire("guides/aide-decision/index.html").includes('href="/grossesse/"') && lire("guides/aide-decision/index.html").includes('href="/tdah/"') && lire("guides/aide-decision/index.html").includes('href="/antibiotiques/"')
     && !lire("guides/aide-decision/index.html").includes("En préparation"));
   {
     // Cartes courtes : chiffre romain (I. à IX.) et domaine, sans icône ; titre et « Ouvrir l'outil » vers le même outil, but en une
     // ligne, deux chiffres, révision ; le détail (description, auteur, tableau, guide PDF) replié derrière le « i ».
     const aideHtml = lire("guides/aide-decision/index.html");
-    const cartes = aideHtml.split('<li class="carte">').slice(1).map(c => c.slice(0, c.indexOf("\n</li>")));
+    const cartes = aideHtml.split(/<li class="carte(?: vedette)?">/).slice(1).map(c => c.slice(0, c.indexOf("\n</li>")));
     const lues = cartes.map(c => ({
       outil: (c.match(/<h3><a href="([^"]+)">/) || [])[1], ouvrir: (c.match(/<a class="ouvrir" href="([^"]+)">Ouvrir l'outil/) || [])[1],
       but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), chiffres: /<p class="chiffres">[^<·]+ · [^<·]+<\/p>/.test(c),
@@ -3071,7 +3071,7 @@ function fichiers() {
         || (c.includes('href="/antibiotiques/"') && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/www\.inesss\.qc\.ca\/[^"]+\.pdf" type="application\/pdf">/.test(c))
         || (Object.keys(VISITES).some(k => c.includes(`href="/${k}/"`)) && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+" type="application\/pdf">/.test(c)) }));
     verifier("Aide à la décision : cartes courtes (chiffre romain sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 10 + Object.keys(VISITES).length && lues.map(l => l.no).join() === ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"].slice(0, lues.length).join()
+      lues.length === 10 + Object.keys(VISITES).length && lues[0].no === undefined && lues[0].outil === "/periodique/" && lues.slice(1).map(l => l.no).join() === ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX"].slice(0, lues.length - 1).join()
       && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
       && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }

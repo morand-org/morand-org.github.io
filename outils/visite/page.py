@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Écrit <guide>/index.html pour chaque guide de visite, à partir de l'en-tête commun. La logique et le contenu de chaque guide sont dans
 <guide>/<guide>.js, le moteur dans /visite/visite.js.   python3 -I outils/visite/page.py"""
-import html
+import hashlib, html
 import json
 import os
 import re
@@ -98,4 +98,7 @@ for n, (k, p) in list(zip(ROM, ((k, p) for k, p in P.items() if not p.get("vedet
     else: tete += x
 s = s.replace('<ol class="offerts">\n', '<ol class="offerts">\n' + tete, 1)
 i = s.rindex("</ol>", 0, s.index("</main>"))
-open(A, "w", encoding="utf-8").write(s[:i] + li + s[i:])
+s = s[:i] + li + s[i:]
+# Empreinte de la feuille de style (cache de la PWA des guides).
+s = re.sub(r"aide-decision\.css\?v=\w+", "aide-decision.css?v=" + hashlib.sha256(open(os.path.join(R, "guides/aide-decision/aide-decision.css"), "rb").read()).hexdigest()[:10], s)
+open(A, "w", encoding="utf-8").write(s)
