@@ -289,5 +289,53 @@
       ],
       "detail": "Deux visites. Évaluation : DMO, risque à 10 ans, imagerie de la colonne, bilan, indication et médicament selon les contre-indications. Suivi : adhésion, fracture sous traitement, durée, fenêtre thérapeutique, retard ou arrêt du dénosumab."
     }
+  },
+  "rash": {
+    "titre": "Les éruptions cutanées",
+    "h1": "Les <em>éruptions cutanées</em>",
+    "date": "Décembre 2026",
+    "css": "rash.css",
+    "scripts": [
+      "fiches1.js",
+      "fiches2.js",
+      "photos.js",
+      "dx.js"
+    ],
+    "description": "Éruption cutanée au sans rendez-vous, enfant et adulte : diagnostics classés selon les signes cochés, urgences, photos, diagnostic différentiel, traitement et note à copier.",
+    "chapeau": "De la lésion au diagnostic, puis au traitement.",
+    "info": "Cochez l'histoire, les expositions et l'examen : les diagnostics se classent à chaque clic, avec ce qui appuie ou contredit chacun. Retenez un diagnostic pour voir le traitement adapté au patient et l'ajouter à la note. 61 fiches avec description, diagnostic différentiel et photos.",
+    "methode": [
+      [
+        "Classement",
+        "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels. C'est une aide à la réflexion, pas une probabilité."
+      ],
+      [
+        "Urgences",
+        "Certaines combinaisons (purpura et fièvre, muqueuses érodées, œdème du visage après un médicament, douleur hors de proportion) passent toujours en premier."
+      ],
+      [
+        "Sources",
+        "Algorithmes de dermatologie du CIUSSS de l'Estrie-CHUS (2019), INESSS, CHU Sainte-Justine, ministère de la Santé, Société canadienne de pédiatrie et monographies de Santé Canada ; Manuel Merck, American Family Physician et protocole français du DRESS pour compléter. Les codes de la RAMQ datent de 2019 et sont à confirmer."
+      ],
+      [
+        "Photos",
+        "CDC (domaine public) et DermNet (filigrane conservé, licence CC BY-NC-ND 4.0), avec crédit et lien sous chaque photo. Les éruptions se voient moins bien ou autrement sur une peau foncée."
+      ],
+      [
+        "Hors du guide",
+        "Tumeurs, verrues, molluscum, maladies des ongles et des cheveux, nouveau-né."
+      ]
+    ],
+    "carte": {
+      "domaine": "Peau",
+      "but": "Les diagnostics selon ce que vous voyez, puis le traitement et la note.",
+      "chiffres": "61 fiches · 114 photos",
+      "mots": "éruption rash dermatologie peau eczéma dermatite atopique contact psoriasis urticaire zona herpès varicelle rougeole scarlatine teigne mycose candidose gale punaises impétigo cellulite folliculite Lyme érythème migrant syphilis rosacée acné séborrhéique périorale pityriasis lichen plan purpura vasculite Kawasaki DRESS Stevens-Johnson pemphigoïde herbe à la puce prurit boutons plaques",
+      "pdf": [
+        "https://www.santeestrie.qc.ca/clients/SanteEstrie/Professionnels/Algorithmes-traitement/Dermatologie/Algorithmes_traitements_approche_premie%CC%80re_ligne_dermatologique2019.pdf",
+        "Algorithmes de dermatologie de l'Estrie, 2019 (PDF)"
+      ],
+      "detail": "Une visite de sans rendez-vous, enfant et adulte : signes d'alarme, histoire, médicaments, expositions, antécédents et examen. Les diagnostics se classent à chaque clic, avec les motifs et les signes qui départagent les deux premiers. Chaque fiche a sa description, son diagnostic différentiel, ses photos et son traitement avec les sources."
+    }
   }
 }

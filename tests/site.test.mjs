@@ -1851,6 +1851,23 @@ async function grossesse(nav) {
 }
 
 /* Guides de visite (outils/visite/pages.json) : sources, cas cliniques et profils au hasard sans navigateur, puis chaque page dans le navigateur. */
+async function rash(nav) {
+  for (const largeur of [390, 1280]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, "/rash/", { largeur }), clic = async l => { for (const v of l.split(" ")) await p.locator(`#groupes [data-v="${v}"]`).first().click(); }, noms = () => p.locator("#sortie .rx h3").allTextContents();
+    await clic("du42 prur mere plaq tron sapi squa"); const n = await noms();
+    verifier(`Éruptions (${largeur} px) : le classement suit les signes cochés, avec les motifs et sans pourcentage`, n[0] === "Pityriasis rosé" && n.length >= 2 && (await p.locator("#sortie .rx-m").first().textContent()).startsWith("Pour : ") && !/\d ?%/.test(await p.locator("#sortie .rx-m").allTextContents().then(x => x.join())), n);
+    const duel = p.locator("#sortie .rx-dep [data-v]").first(), v = await duel.getAttribute("data-v"); await duel.click(); verifier(`Éruptions (${largeur} px) : un signe qui départage se coche aussi dans le formulaire`, await p.locator(`#groupes [data-v="${v}"].on`).count() === 1, v); await clic(v);
+    verifier(`Éruptions (${largeur} px) : aucune photo chargée avant l'ouverture`, await p.locator("#sortie img").count() === 0);
+    await p.locator("#sortie .rx-pli summary", { hasText: "Photos" }).first().click(); await p.locator("#sortie img").first().scrollIntoViewIfNeeded(); await p.waitForFunction(() => { const i = document.querySelector("#sortie img"); return i && i.complete && i.naturalWidth > 200; }, null, { timeout: 5000 }).catch(() => {});
+    verifier(`Éruptions (${largeur} px) : photos affichées, avec légende, crédit et lien`, await p.evaluate(() => { const f = [...document.querySelectorAll("#sortie figure")]; return f.length > 0 && document.querySelector("#sortie img").naturalWidth > 200 && f.every(x => x.querySelector("img").alt.length > 5 && /DermNet|CDC/.test(x.textContent) && x.querySelector("a[href^='https://']")); }));
+    await clic("lign"); verifier(`Éruptions (${largeur} px) : une section ouverte le reste d'un clic à l'autre`, await p.locator("#sortie .rx-pli[open]").count() === 1); await clic("lign");
+    await p.selectOption("#rx-fiche", "gale"); verifier(`Éruptions (${largeur} px) : toute fiche s'ouvre depuis la liste`, await p.locator("#rx-vu h3").textContent() === "Gale"); await p.locator('#rx-vu [data-differentiel="gale"]').click();
+    await p.locator('#sortie [data-retenir="pr"]').first().click(); await p.locator("#sortie [data-plan]").first().click(); const note = await p.inputValue("#note");
+    verifier(`Éruptions (${largeur} px) : diagnostic, motifs, différentiel et conduite dans la note`, note.includes("Impression\n- Pityriasis rosé") && note.includes("- En faveur : ") && note.includes("- Diagnostic différentiel : gale") && note.includes("Plan\n- "), note);
+    await clic("fiev tach purp"); verifier(`Éruptions (${largeur} px) : un purpura fébrile déclenche l'alerte, même après un diagnostic retenu`, /méningococcémie/i.test(await p.textContent("#sortie")) && !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), erreurs);
+    await p.click("#profil .effacer"); await p.waitForTimeout(60); verifier(`Éruptions (${largeur} px) : « Effacer » retire aussi le diagnostic`, await p.locator("#sortie .rx").count() === 0 && !(await p.inputValue("#note")).includes("Pityriasis")); await ctx.close();
+  }
+}
 async function visite(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
@@ -1864,6 +1881,7 @@ async function visite(nav) {
       for (let i = 0; i < champs; i++) { const c = p.locator("#groupes .v-ch:visible").nth(i); if (!await c.count()) break; if (await c.locator(".pil").count()) await c.locator(".pil").last().click(); else if (await c.locator("input").count()) { const x = await c.locator("input").all(); await x[0].fill(x.length > 1 ? "146" : "62"); if (x.length > 1) await x[1].fill("84"); } }
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) casse.push("déborde " + t); if (/undefined|NaN|\[object|null/.test(await p.textContent("#sortie") + await p.inputValue("#note"))) casse.push("texte " + t);
     }
+    const dx = p.locator("#sortie [data-retenir]:visible").first(); if (await dx.count()) await dx.click(); /* éruptions : la conduite vient du diagnostic retenu */
     const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
     const note = await p.inputValue("#note");
     verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + MARQUES.nommer(lib)) && !erreurs.length, [casse, lib, erreurs]);
@@ -3405,7 +3423,7 @@ async function marques(nav) {
     verifier("Noms commerciaux affichés : " + u, (v.includes(attendu) || MARQUES.molecules && nomsCourts(u).some(x => x[0] === attendu)) && !erreurs.length, erreurs); await ctx.close();
   }
 }
-const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, sombre };
+const SCENARIOS = { marques, lumisigouin, pages, morandle, navigation, motsColles, accueil, crds, codes, guide, locomoteur, fichesHY, atlas, importer, entrainement, baseDonnees, capitales, cmfc, cmfcExamen, cmfcRelecture, cmfcGuide, cmfcEclair, cmfcEcran, defi, palette, telephone, antidepresseurs, anxiete, douleur, migraine, insomnie, contraception, bilan, grossesse, tdah, antibiotiques, visite, rash, sombre };
 const choisis = (process.env.SCENARIOS || "").split(",").map(s => s.trim()).filter(Boolean);
 const nav = await chromium.launch();
 try {
