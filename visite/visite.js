@@ -19,7 +19,7 @@
         else if (c.t === "multi") s[c.k] = new Set([...v].filter(k => c.o.some(o => o[0] === k && (!o[3] || o[3](s)))));
         else if (c.t === "meds") s[c.k] = v.filter(m => m.v).map(m => Object.assign({}, m, { def: c.liste.find(x => x.v === m.v) }));
         else if (c.t === "txt") s[c.k] = v.trim(); else s[c.k] = c.o.some(o => o[0] === v && (!o[3] || o[3](s))) ? v : ""; }); });
-      return s;
+      if (G.extra) G.extra.lire(s); return s;
     }
     const montre = (x, s) => (!x.types || x.types.split(" ").includes(s.type)) && (!x.si || !!x.si(s));
 
@@ -75,6 +75,7 @@
       peindre(); const z = $("sortie"); z.replaceChildren(); cles.clear();
       const r = res = G.calc(S, { nb }) || {};
       (r.alertes || []).forEach(a => { const p = el("p", "ban b-" + a.n, a.t + " "); if (a.s) p.append(lienSrc(a.s)); z.append(p); });
+      const extra = G.extra ? G.extra.rendre(r, S, { el, lienSrc, pil, refaire: rendre }) : null; if (extra) z.append(...extra.avant); /* panneau propre à un guide (éruptions) */
       const bloc = (t, rep) => { const s = el(rep ? "details" : "section", "rgr"); s.append(el(rep ? "summary" : "h3", "gt", t)); z.append(s); return s; };
       (r.resume || []).forEach(x => { const s = bloc(x.t); if (x.v) s.append(el("p", "v-grand", x.v)); if (x.d) s.append(el("p", "intro-r", x.d)); if (x.l) { const u = el("ul", "v-liste"); x.l.forEach(t => u.append(el("li", "", t))); s.append(u); } if (x.s) { const p = el("p", "source-l"); p.append(lienSrc(x.s)); s.append(p); } });
       const etapes = l => l.filter(e => e.choix && e.choix.length || e.d).forEach(e => { const s = bloc(e.t, e.replie); if (e.replie && (e.choix || []).some(c => plan.has(c.k))) s.open = true; if (e.d) s.append(el("p", "intro-r", e.d)); const u = el("div", "v-etapes");
@@ -89,11 +90,12 @@
       if (r.ecartes && r.ecartes.length) { const d = el("section", "ecartees"); d.append(el("h3", "", "Écartés chez ce patient")); const u = el("ul"); r.ecartes.forEach(e => { const li = el("li"); li.append(el("b", "", e.t), motifs(e.m)); u.append(li); }); d.append(u); z.append(d); }
       (r.suivi || []).filter(x => x.l.length).forEach(x => { const s = bloc(x.t), u = el("ul", "v-liste"); x.l.forEach(i => { const li = el("li", "", (Array.isArray(i) ? i[0] : i) + " "); if (Array.isArray(i)) li.append(lienSrc(i[1])); u.append(li); }); s.append(u); });
       etapes((r.etapes || []).filter(e => e.fin));
+      if (extra) z.append(...extra.apres);
       [...plan.keys()].forEach(k => { if (!cles.has(k)) plan.delete(k); });
       if (!z.childElementCount) z.append(el("p", "neutre", G.attente || "Les conduites s'affichent à mesure que la visite se remplit."));
       ecrireNote(r);
       const u = (r.alertes || []).filter(a => a.n === "stop" || a.n === "att").length, e = (r.etapes || []).reduce((n, x) => n + (x.choix || []).length, 0) + (r.options || []).reduce((n, g) => n + g.cartes.length, 0);
-      $("compte").textContent = u ? u + (u > 1 ? " alertes" : " alerte") : e ? e + (e > 1 ? " conduites offertes" : " conduite offerte") : "Note de la visite"; const a0 = (r.alertes || [])[0]; $("voir-top").textContent = a0 ? a0.t : (r.resume || [])[0] ? (r.resume[0].v || r.resume[0].t) : ""; bouton();
+      $("compte").textContent = r.compte ? r.compte : u ? u + (u > 1 ? " alertes" : " alerte") : e ? e + (e > 1 ? " conduites offertes" : " conduite offerte") : "Note de la visite"; const a0 = (r.alertes || [])[0]; $("voir-top").textContent = r.top != null ? r.top : a0 ? a0.t : (r.resume || [])[0] ? (r.resume[0].v || r.resume[0].t) : ""; bouton();
     }
     const valeur = c => { const v = S[c.k]; if (c.t === "ta") { const a = S[c.k + "s"], b = S[c.k + "d"]; return a ? a + (b ? "/" + b : "") : ""; } if (c.t === "nb") return v == null ? "" : nb(v); if (c.t === "txt") return v; if (c.t === "multi") return c.o.filter(o => v.has(o[0])).map(o => o[2] != null ? o[2] : bas(o[1])).filter(Boolean).join(", "); if (c.t === "meds") return v.map(m => m.def.l + (m.d ? " " + m.d : "") + (m.r ? " (" + bas(c.motifs.find(x => x[0] === m.r)[1]) + ")" : "")).join(" ; "); const o = c.o.find(o => o[0] === v); return o ? o[2] || bas(o[1]) : ""; };
     const bas = t => /^[A-ZÀ-Ý]{2}|^[A-Z]\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
@@ -111,6 +113,7 @@
     document.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return; const d = b.dataset, haut = b.getBoundingClientRect().top;
       if (d.type) { V.type = d.type; return rendre(); }
+      if (G.extra && G.extra.clic(d)) { touche = false; rendre(); const n = document.getElementById(G.extra.vise); if (n) n.scrollIntoView({ block: "start" }); return; }
       if (d.normal) { const g = G.groupes.find(x => x.id === d.normal); g.ch.forEach(c => { if (c.t === "q" && montre(c, S) && !V[c.k]) V[c.k] = c.o[0][0]; }); return rendre(); }
       if (d.ajout) { V[d.ajout].push({ v: "", d: "" }); lignes(CH[d.ajout]); const s = document.querySelectorAll('[data-med="' + d.ajout + '"]'); s[s.length - 1].focus(); return rendre(); }
       if (d.retire) { V[d.retire].splice(+d.i, 1); lignes(CH[d.retire]); document.querySelector('[data-ajout="' + d.retire + '"]').focus({ preventScroll: true }); return rendre(); }
@@ -122,7 +125,7 @@
     $("profil").addEventListener("input", e => { const t = e.target; if (t.dataset.n) { V[t.dataset.n] = t.value; rendre(); } });
     $("profil").addEventListener("change", e => { const t = e.target, d = t.dataset; if (d.med) { V[d.med][+d.i] = { v: t.value, d: "" }; lignes(CH[d.med]); rendre(); const s = document.querySelector('[data-dose="' + d.med + '"][data-i="' + d.i + '"]'); if (s) s.focus({ preventScroll: true }); } else if (d.dose) { V[d.dose][+d.i].d = t.value; rendre(); } else if (d.motif) { V[d.motif][+d.i].r = t.value; rendre(); } });
     $("profil").addEventListener("submit", e => e.preventDefault());
-    $("profil").addEventListener("reset", () => setTimeout(() => { Object.values(CH).forEach(c => { V[c.k] = vide(c); if (c.t === "meds") lignes(c); if (c.t === "ta") V[c.k + "s"] = V[c.k + "d"] = ""; }); plan.clear(); touche = false; rendre(); }));
+    $("profil").addEventListener("reset", () => setTimeout(() => { Object.values(CH).forEach(c => { V[c.k] = vide(c); if (c.t === "meds") lignes(c); if (c.t === "ta") V[c.k + "s"] = V[c.k + "d"] = ""; }); plan.clear(); if (G.extra) G.extra.vider(); touche = false; rendre(); }));
     $("note").addEventListener("input", () => { touche = true; $("note-refaire").hidden = false; });
     function copier(b) {
       const ta = $("note"), ok = () => { b.textContent = "Copié ✓"; $("etat").textContent = "Note copiée."; clearTimeout(copieT); copieT = setTimeout(() => { b.textContent = "Copier la note"; }, 2000); };

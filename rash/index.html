@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Les éruptions cutanées — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Éruption cutanée au sans rendez-vous, enfant et adulte : diagnostics classés selon les signes cochés, urgences, photos, diagnostic différentiel, traitement et note à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<link rel="stylesheet" href="/visite/visite.css">
+<link rel="stylesheet" href="/rash/rash.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Les <em>éruptions cutanées</em></h1>
+<div class="chapeau"><span>De la lésion au diagnostic, puis au traitement.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez l&#x27;histoire, les expositions et l&#x27;examen : les diagnostics se classent à chaque clic, avec ce qui appuie ou contredit chacun. Retenez un diagnostic pour voir le traitement adapté au patient et l&#x27;ajouter à la note. 61 fiches avec description, diagnostic différentiel et photos.</p></div></details></div>
+<p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Classement.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit : type de lésion, endroit, durée ou âge inhabituels. C&#x27;est une aide à la réflexion, pas une probabilité.</p>
+<p><b>Urgences.</b> Certaines combinaisons (purpura et fièvre, muqueuses érodées, œdème du visage après un médicament, douleur hors de proportion) passent toujours en premier.</p>
+<p><b>Sources.</b> Algorithmes de dermatologie du CIUSSS de l&#x27;Estrie-CHUS (2019), INESSS, CHU Sainte-Justine, ministère de la Santé, Société canadienne de pédiatrie et monographies de Santé Canada ; Manuel Merck, American Family Physician et protocole français du DRESS pour compléter. Les codes de la RAMQ datent de 2019 et sont à confirmer.</p>
+<p><b>Photos.</b> CDC (domaine public) et DermNet (filigrane conservé, licence CC BY-NC-ND 4.0), avec crédit et lien sous chaque photo. Les éruptions se voient moins bien ou autrement sur une peau foncée.</p>
+<p><b>Hors du guide.</b> Tumeurs, verrues, molluscum, maladies des ongles et des cheveux, nouveau-né.</p>
+<ul id="sources"></ul>
+</details>
+<p class="liens">Voir aussi : <a href="/antibiotiques/">Antibiotiques</a> · <a href="/itss/">ITSS</a> · <a href="/guides/aide-decision/">Tous les outils</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/assets/marques.js"></script>
+<script src="/visite/visite.js"></script>
+<script src="/rash/fiches1.js"></script>
+<script src="/rash/fiches2.js"></script>
+<script src="/rash/photos.js"></script>
+<script src="/rash/dx.js"></script>
+<script src="/rash/rash.js"></script>
+</body>
+</html>

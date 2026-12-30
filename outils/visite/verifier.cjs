@@ -11,6 +11,7 @@ for (const g of P) {
   const okS = (s, ou) => (Array.isArray(s) ? s : [s]).filter(Boolean).forEach(x => { const [k, n] = String(x).split("#"); if (!src.has(k)) err(g, "source inconnue « " + x + " » : " + ou); utile.add(k); if (n && !/^\d+$/.test(n)) err(g, "page " + x); });
   const okT = (t, ou) => { if (t == null || t === "") return; if (/undefined|NaN|\[object|null|—|  /.test(t)) err(g, "texte « " + t + " » : " + ou); };
   const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
+  if (C.F) C.F.forEach(f => { okS(f.s, f.n); okT(f.n, f.id); okT(f.d, f.id); (f.x || []).forEach(x => { okT(x[0], f.id); okT(x[1], f.id); }); (f.sv || []).forEach(x => { okT(x[0], f.id); okS(x[1], f.id); }); }); /* fiches du guide des éruptions */
   let conduites = 0; const sansSource = new Set(), contra = new Set();
   for (let i = 0; i < 12000; i++) {
     const s = vide(C, C.types ? de(C.types)[0] : ""), dens = h();
@@ -19,6 +20,7 @@ for (const g of P) {
       if (c.t === "nb") { const [a, b] = c.b || (/(age)/.test(c.k) ? [18, 95] : [1, 150]); s[c.k] = Math.round((a + h() * (b - a)) * 10) / 10; } else if (c.t === "ta") { s[c.k + "s"] = 90 + Math.floor(h() * 120); s[c.k + "d"] = 50 + Math.floor(h() * 70); }
       else if (c.t === "multi") os.forEach(o => { if (!(c.seul || []).includes(o[0]) && h() < .18) s[c.k].add(o[0]); }); else if (c.t === "meds") for (let j = 0; j < 1 + Math.floor(h() * 3); j++) { const d = de(c.liste); s[c.k].push({ v: d.v, d: d.d && d.d.length && h() < .9 ? de(d.d) : "", r: c.motifs ? de(c.motifs)[0] : "", def: d }); }
       else if (c.t !== "txt" && os.length) s[c.k] = de(os)[0]; }); });
+    if (C.tirage) C.tirage(s, h);
     let r; try { r = C.calc(s, { nb: x => String(Math.round(x * 100) / 100).replace(".", ",") }) || {}; } catch (e) { err(g, e.stack.split("\n").slice(0, 3).join(" ")); continue; }
     (r.alertes || []).forEach(a => { okT(a.t, "alerte"); okS(a.s, a.t); if (!a.t) err(g, "alerte vide"); if (!a.s && a.n !== "info") sansSource.add(a.t); });
     (r.resume || []).forEach(x => { okT(x.v, x.t); okT(x.d, x.t); (x.l || []).forEach(l => okT(l, x.t)); okS(x.s, x.t); });
@@ -39,7 +41,7 @@ for (const g of P) {
   if (sansSource.size) err(g, "sans source : " + [...sansSource].slice(0, 12).join(" | "));
   const f = path.join(__dirname, "cas", g + ".cjs"); let n = 0;
   if (fs.existsSync(f)) for (const [nom, x, ...att] of require(f)(C)) {
-    const s = Object.assign(vide(C, x.type), x), r = C.calc(s, { nb: x => String(Math.round(x * 100) / 100).replace(".", ",") }), t = [...(r.alertes || []).map(a => a.t), ...(r.resume || []).map(a => a.t + " : " + [a.v || "", a.d || ""].concat(a.l || []).join(" ")), ...(r.etapes || []).flatMap(e => [e.t + " : " + (e.d || "")].concat((e.choix || []).map(c => c.l + " : " + (c.d || "")))), ...(r.options || []).flatMap(o => [o.t, o.d || ""].concat(o.cartes.map(c => o.t + " > " + c.t + " " + c.doses.join("|") + " " + (c.l || []).map(x => x[0] + " : " + x[1]).join(" ") + " " + (c.m || []).map(m => m.t).join(" ")))), ...(r.ecartes || []).map(e => "Écarté " + e.t + " : " + e.m.map(m => m.t).join(" ")), ...(r.suivi || []).flatMap(x => x.l.map(i => x.t + " : " + (Array.isArray(i) ? i[0] : i))), ...(C.note(s, r, {}).impression || [])].join("\n");
+    const s = Object.assign(vide(C, x.type), x), r = C.calc(s, { nb: x => String(Math.round(x * 100) / 100).replace(".", ",") }), t = [...(r.alertes || []).map(a => a.t), ...(r.rang || []).map((x, i) => "rang " + (i + 1) + " : " + x), ...(r.resume || []).map(a => a.t + " : " + [a.v || "", a.d || ""].concat(a.l || []).join(" ")), ...(r.etapes || []).flatMap(e => [e.t + " : " + (e.d || "")].concat((e.choix || []).map(c => c.l + " : " + (c.d || "")))), ...(r.options || []).flatMap(o => [o.t, o.d || ""].concat(o.cartes.map(c => o.t + " > " + c.t + " " + c.doses.join("|") + " " + (c.l || []).map(x => x[0] + " : " + x[1]).join(" ") + " " + (c.m || []).map(m => m.t).join(" ")))), ...(r.ecartes || []).map(e => "Écarté " + e.t + " : " + e.m.map(m => m.t).join(" ")), ...(r.suivi || []).flatMap(x => x.l.map(i => x.t + " : " + (Array.isArray(i) ? i[0] : i))), ...(C.note(s, r, {}).impression || [])].join("\n");
     att.forEach(a => { n++; const non = a[0] === "!", v = non ? a.slice(1) : a; if (t.includes(v) === non) err(g, "cas « " + nom + " » : " + (non ? "ne devrait pas contenir" : "devrait contenir") + " « " + v + " »"); });
   }
   const inutile = [...src].filter(k => !utile.has(k)); if (inutile.length) console.log(g, "sources jamais citées :", inutile.join(", "));

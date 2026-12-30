@@ -15,12 +15,12 @@ OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"),
          "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS")}
 VOIR = {k: [OUTIL[x] for x in v.split()] for k, v in {
     "hta": "diabete bilan", "diabete": "hta bilan", "itss": "atb contra bilan", "menopause": "contra insomnie osteo", "mpoc": "asthme atb",
-    "asthme": "mpoc", "osteoporose": "meno bilan"}.items()}
+    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss"}.items()}
 for k, p in P.items():
     t = M[:M.index('<a class="saut"')]
     t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)
     t = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(p["description"], quote=True), t)
-    t = t.replace('<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">', '<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">\n<link rel="stylesheet" href="/visite/visite.css">')
+    t = t.replace('<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">', '<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">\n<link rel="stylesheet" href="/visite/visite.css">' + ('\n<link rel="stylesheet" href="/%s/%s">' % (k, p["css"]) if p.get("css") else ""))
     tete = re.search(r'<header class="tete">.*?</header>', M, re.S)[0]
     t += f'''<a class="saut" href="#profil">Aller à la visite</a>
 {tete}
@@ -61,7 +61,7 @@ for k, p in P.items():
 </footer>
 <script src="/assets/marques.js"></script>
 <script src="/visite/visite.js"></script>
-<script src="/{k}/{k}.js"></script>
+{"".join('<script src="/%s/%s"></script>' % (k, x) + chr(10) for x in p.get("scripts", []))}<script src="/{k}/{k}.js"></script>
 </body>
 </html>
 '''
