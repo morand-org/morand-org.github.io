@@ -13,6 +13,8 @@
     const CH = {}; G.groupes.forEach(g => g.ch.forEach(c => { CH[c.k] = c; c.g = g; V[c.k] = vide(c); }));
     function vide(c) { return c.t === "multi" ? new Set() : c.t === "meds" || c.t === "rx" ? [] : ""; }
     const nombre = v => { const x = parseFloat(String(v).replace(/\s/g, "").replace(/[\u2212\u2013]/g, "-").replace(",", ".")); return isFinite(x) ? x : null; };
+    /* âge : « 12 jours », « 5 semaines », « 4 mois », « 1 an 3 mois » ou un nombre d'années */
+    const duree = v => { let n = 0, vu = false; String(v || "").toLowerCase().replace(/(\d+(?:[.,]\d+)?)\s*(jours?|j|semaines?|sem|s|mois|m|ans?|a)(?![a-z])/g, (z, x, u) => { vu = true; n += +x.replace(",", ".") / (u[0] === "j" ? 365.25 : u[0] === "s" ? 52.18 : u[0] === "m" ? 12 : 1); }); return vu ? n : nombre(v); };
     const romain = n => ["", "X", "XX", "XXX"][Math.floor(n / 10)] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10];
     const nb = (x, d) => (d == null ? String(Math.round(x * 100) / 100) : x.toFixed(d)).replace(".", ",");
 
@@ -20,7 +22,7 @@
     function lire() {
       const s = { type: V.type }; Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? null : vide(c); if (c.t === "ta") { s[c.k + "s"] = null; s[c.k + "d"] = null; } });
       G.groupes.forEach(g => { if (!montre(g, s)) return; g.ch.forEach(c => { if (!montre(c, s)) return; const v = V[c.k];
-        if (c.t === "nb") { s[c.k] = nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = null; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
+        if (c.t === "nb") { s[c.k] = c.k === "age" ? duree(v) : nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = null; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
         else if (c.t === "multi") s[c.k] = new Set([...v].filter(k => c.o.some(o => o[0] === k && (!o[3] || o[3](s)))));
         else if (c.t === "meds") s[c.k] = v.filter(m => m.v).map(m => Object.assign({}, m, { def: c.liste.find(x => x.v === m.v) }));
         else if (c.t === "rx") s[c.k] = v.map(m => Object.assign({}, m, { def: M2.P[m.id] }));
@@ -36,7 +38,7 @@
     const pil = (txt, on, d) => { const b = el("button", "pil" + (on ? " on" : ""), txt); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false"); Object.assign(b.dataset, d); return b; };
     function champ(c) {
       const d = el("div", "v-ch v-" + c.t); d.dataset.ch = c.k;
-      if (c.t === "nb") { const l = el("label", "champ"), lt = el("span", "", c.l), i = el("input"); if (c.u) lt.append(" ", el("span", "u", "(" + c.u + ")")); l.append(lt); i.id = "f-" + c.k; i.inputMode = c.neg ? "text" : "decimal"; i.maxLength = 6; if (c.ex) i.placeholder = c.ex; i.dataset.n = c.k; l.append(i); d.append(l); }
+      if (c.t === "nb") { const l = el("label", "champ"), lt = el("span", "", c.l), i = el("input"); if (c.u) lt.append(" ", el("span", "u", "(" + c.u + ")")); l.append(lt); i.id = "f-" + c.k; const bb = c.k === "age" && c.b && c.b[0] === 0; /* bébé : on peut écrire « 4 mois » */ i.inputMode = c.neg || bb ? "text" : "decimal"; i.maxLength = bb ? 14 : 6; if (c.ex) i.placeholder = c.ex; i.dataset.n = c.k; l.append(i); d.append(l); }
       else if (c.t === "ta") { const l = el("div", "champ", c.l), z = el("span", "duo"); [[c.k + "s", "systolique"], [c.k + "d", "diastolique"]].forEach(([k, a], n) => { if (n) z.append(el("span", "barre", "/")); const i = el("input"); i.id = "f-" + k; i.inputMode = "numeric"; i.maxLength = 3; i.dataset.n = k; i.setAttribute("aria-label", c.l + ", " + a); z.append(i); }); l.append(z); d.append(l); }
       else if (c.t === "txt") { const l = el("label", "champ large-l", c.l), i = el("input"); i.id = "f-" + c.k; i.maxLength = 300; i.dataset.n = c.k; if (c.ex) i.placeholder = c.ex; l.append(i); d.append(l); }
       else if (c.t === "rx") { d.setAttribute("role", "group"); d.setAttribute("aria-label", c.l); d.append(el("p", "sous", c.l)); if (c.cib) { const z = el("div", "choix petit v-cib"); c.cib.forEach(x => z.append(pil(x[1], false, { rxc: c.k, cl: x[0] }))); d.append(z, el("div", "choix petit v-cibl")); } const l = el("label", "champ large-l", c.cherche || "Chercher un médicament"), i = el("input"); i.type = "search"; i.id = "f-" + c.k; i.dataset.rxq = c.k; i.placeholder = "Nom générique ou commercial"; i.maxLength = 40; l.append(i); d.append(l, el("div", "choix petit v-rxr"), el("div", "v-lignes")); }

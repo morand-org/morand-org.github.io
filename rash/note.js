@@ -22,7 +22,7 @@
   const DUR = { du1: "depuis moins de 24 h", du7: "depuis 1 à 7 jours", du42: "depuis 1 à 6 semaines", duc: "depuis plus de 6 semaines" }, DEL = { me1: "moins de 24 h", me3: "1 à 3 jours", me14: "4 à 14 jours", me56: "2 à 8 semaines", mep: "plus de 8 semaines" };
   const CL = { cpen: "bêtalactamine", csul: "sulfamide", cain: "AINS ou aspirine", cepi: "antiépileptique", callo: "allopurinol", ciec: "IECA", caut: "autre" };
   function ident(s) {
-    const e = s.age != null && s.age < 18, f = s.sexe === "sf", h = s.sexe === "sh", a = s.age == null ? "" : s.age < 2 ? Math.round(s.age * 12) + " mois" : String(Math.floor(s.age)) + " ans"; if (!a && !f && !h) return "";
+    const e = s.age != null && s.age < 18, f = s.sexe === "sf", h = s.sexe === "sh", a = s.age == null ? "" : s.age < .083 ? (j => j + " jour" + (j > 1 ? "s" : ""))(Math.round(s.age * 365.25)) : s.age < .24 ? Math.round(s.age * 52.18) + " semaines" : s.age < 2 ? Math.round(s.age * 12) + " mois" : String(Math.floor(s.age)) + " ans"; if (!a && !f && !h) return "";
     const qui = e ? s.age < 2 ? "Nourrisson" : f ? "Fille" : h ? "Garçon" : "Enfant" : f ? "Femme" : h ? "Homme" : "Adulte"; return virg([qui + (a ? " de " + a : ""), s.poids && e ? String(s.poids).replace(".", ",") + " kg" : "", s.gross === "enc" ? "enceinte" : s.gross === "alla" ? "allaite" : ""]);
   }
   /* HMA et examen : phrases courtes, dans l'ordre où un médecin les dit */

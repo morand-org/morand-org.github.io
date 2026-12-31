@@ -776,5 +776,105 @@
     "Homme de 17 ans, 17"
    ]
   }
+ ],
+ "reflux": [
+  {
+   "nom": "RGO sous IPP, réponse partielle",
+   "type": "",
+   "note": "Homme de 57 ans\n\nRC: reflux qui persiste\n\nATCD: HTA, RGO\n\nRx:\n- Pantoprazole 40 mg die depuis 3 mois, réponse partielle\n- Amlodipine 5 mg die\n\nHDV: fume 10 cig/jour, soupe tard, 4 cafés par jour\n\nHMA:\n- Pyrosis et régurgitations acides depuis 8 ans, tous les jours\n- Pire couché et après les repas\n- Prend son IPP après le déjeuner\n- Pas de dysphagie, pas de perte de poids, pas de méléna\n- Pas de douleur à l'effort\n\nE/P: TA 138/84, poids 104 kg, taille 175 cm\n- Abdomen souple et non douloureux",
+   "dx": "rgo",
+   "oui": [
+    "Homme de 57 ans",
+    "40 mg die depuis 3 mois, réponse partielle",
+    "1- Reflux gastro-œsophagien, probable",
+    "Abdomen souple",
+    "30 à 60 minutes avant un repas",
+    "Arrêt du tabac",
+    "Perte de poids : réduit le reflux",
+    "prise inadéquate"
+   ],
+   "non": [
+    "- Dysphagie\n",
+    "- Méléna\n",
+    "Recherche de H. pylori"
+   ]
+  },
+  {
+   "nom": "dyspepsie sous AINS",
+   "type": "",
+   "note": "Femme de 46 ans\nRC: douleur à l'estomac\nATCD: arthrose du genou\nRx: naproxène 500 mg BID depuis 2 mois\nAllergies: aucune\nHDV: non fumeuse, pas d'alcool\nHMA:\n- Douleur épigastrique depuis 5 semaines, la réveille la nuit, soulagée en mangeant\n- Nausées, pas de vomissement\n- Pas de méléna ni hématémèse, pas de perte de poids\n- Tums avec peu d'effet\nExamen: TA 124/76, FC 72. Sensibilité épigastrique, pas de défense\nLabo: Hb 128",
+   "dx": "ulc",
+   "oui": [
+    "Naproxène (Naprosyn) 500 mg BID",
+    "- Cesser l'AINS",
+    "Recherche de H. pylori",
+    "Hb 128",
+    "1- Ulcère gastroduodénal, probable"
+   ],
+   "non": [
+    "- Méléna\n",
+    "- Défense\n"
+   ]
+  },
+  {
+   "nom": "dysphagie qui progresse",
+   "type": "",
+   "note": "Homme de 69 ans\nRC: difficulté à avaler\nATCD: MCAS avec stent en 2019\nRx: aspirine 80 mg die, atorvastatine 40 mg HS\nHDV: ancien fumeur, 3 bières par jour\nHMA:\n- Dysphagie aux solides progressive depuis 2 mois, la viande bloque derrière le sternum\n- A perdu 6 kg\n- Pas d'odynophagie, pas de toux en mangeant\nE/P: TA 132/70, FC 80, poids 68 kg. Pas de ganglion sus-claviculaire\nHb 112",
+   "dx": "cao",
+   "oui": [
+    "1- Cancer de l'œsophage à écarter\n",
+    "Endoscopie haute avec biopsies, priorité élevée",
+    "Hb 112",
+    "dysphagie progressive"
+   ],
+   "non": [
+    "à écarter, probable"
+   ]
+  },
+  {
+   "nom": "jeune adulte allergique, viande coincée",
+   "type": "",
+   "note": "Homme de 24 ans\nRC: steak resté coincé hier\nATCD: asthme, rhinite allergique, allergie aux arachides\nRx: salbutamol PRN\nHMA:\n- Viande bloquée 2 heures hier soir, a fini par passer\n- Dysphagie intermittente aux solides depuis 2 ans, mange lentement\n- Avale sa salive et boit normalement aujourd'hui\n- Pas de perte de poids\nExamen: normal, TA 118/70",
+   "dx": "eoe",
+   "oui": [
+    "1- Œsophagite à éosinophiles, probable",
+    "endoscopie avec biopsies",
+    "impaction alimentaire"
+   ],
+   "non": [
+    "- Perte de poids",
+    "Transfert à l'urgence"
+   ]
+  },
+  {
+   "nom": "bébé qui régurgite",
+   "type": "",
+   "note": "Garçon de 3 mois\nRC: régurgitations\nATCD: né à terme, aucun\nAlimentation: préparation 150 mL aux 3 heures\nHMA:\n- Régurgite sans effort après chaque boire depuis l'âge de 3 semaines\n- Souriant, boit bien, prend bien du poids\n- Pas de vomissement en jet ni bilieux, pas de sang dans les selles\n- Pas de fièvre\nE/P: poids 6,2 kg, T 36,9. Fontanelle normale, abdomen souple",
+   "dx": "reg",
+   "oui": [
+    "1- Régurgitations normales du nourrisson, probable",
+    "Rassurer",
+    "sur le dos",
+    "IPP ou anti-H2 pour des régurgitations seules"
+   ],
+   "non": [
+    "Essai de 4 semaines"
+   ]
+  },
+  {
+   "nom": "reflux de grossesse",
+   "type": "",
+   "note": "Femme de 31 ans, enceinte de 30 semaines\nRC: brûlures d'estomac\nRx: Materna die, fer 300 mg die\nHMA:\n- Pyrosis depuis 1 mois, pire couchée et après le souper\n- Pas de céphalée, pas de douleur au quadrant supérieur droit\nE/P: TA 112/68",
+   "dx": "rgo",
+   "oui": [
+    "côté gauche",
+    "1- Reflux gastro-œsophagien, probable",
+    "grossesse"
+   ],
+   "non": [
+    "Pantoprazole",
+    "Prééclampsie"
+   ]
+  }
  ]
 }
