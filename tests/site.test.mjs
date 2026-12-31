@@ -1913,7 +1913,7 @@ async function notesguides(nav) {
     verifier(`${T} : type de visite reconnu`, type === c.type, type); c.oui.forEach(x => verifier(`${T} : « ${x.split("\n").pop()} »`, n.includes(x), n)); c.non.forEach(x => verifier(`${T} : sans « ${x.split("\n").pop()} »`, !n.includes(x), n));
     verifier(`${T} : pas de ligne en double, de valeur vide ni de mot parasite`, !/undefined|NaN|\[object|null/.test(n) && new Set(n.split("\n").filter(x => x.startsWith("- "))).size === n.split("\n").filter(x => x.startsWith("- ")).length, n);
     const f = p.locator("#sortie details.rx-pli"); if (await f.count()) { await p.evaluate(() => document.querySelectorAll("#sortie details").forEach(d => { d.open = true; })); verifier(`${T} : fiches lisibles, avec leur source`, await p.locator("#sortie article .source-l a").count() > 0 && await f.first().isVisible()); }
-    verifier(`${T} : rien n'est envoyé, aucun débordement ni erreur`, !req.some(u => !u.startsWith("data:") && !u.includes("/rash/photos/")) && !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), [req, erreurs]); await ctx.close();
+    verifier(`${T} : rien n'est envoyé, aucun débordement ni erreur`, !req.some(u => !u.startsWith("data:") && !/\/(rash|acne)\/photos\//.test(u)) && !erreurs.length && !await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), [req, erreurs]); await ctx.close();
   }
 }
 async function humeur(nav) {

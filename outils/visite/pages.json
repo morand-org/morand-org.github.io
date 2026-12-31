@@ -396,6 +396,62 @@
   },
   "v2": true
  },
+ "acne": {
+  "titre": "Acné",
+  "h1": "L'<em>acné</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "photos.js",
+   "fiches.js"
+  ],
+  "description": "Acné de première ligne : diagnostic et photos, gravité, traitement par étapes selon la couverture de la RAMQ, isotrétinoïne, conseils d'usage, suivi à 12 semaines et note à copier.",
+  "chapeau": "De la lésion au traitement par étapes, avec ce que la RAMQ couvre.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun. Retenez-en un : l'étape de traitement suit selon la gravité, les essais, l'âge, la grossesse et les médicaments en cours. Chaque produit porte sa couverture. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Gravité et étapes",
+    "La gravité suit l'étendue cochée ou le nombre de lésions ; la plus élevée des deux compte. Étapes selon le module de la Fondation pour l'éducation médicale continue (2016), mis à jour avec l'adaptation canadienne de Keow (2025), NICE (2026) et EuroGuiDerm (2026). Un essai de moins de 8 semaines ne compte pas comme un échec."
+   ],
+   [
+    "Ordre des traitements",
+    "À l'étape 1, les associations de deux agents d'abord. Les produits couverts et non couverts sont séparés ; cocher l'assurance change le groupe affiché en premier. Une contre-indication ou un échec retire le produit de la liste, avec le motif."
+   ],
+   [
+    "Couverture",
+    "Statut tiré des avis de l'INESSS publiés jusqu'en août 2026. « À confirmer » : statut non vérifié. La liste de la RAMQ change plusieurs fois par année."
+   ],
+   [
+    "Isotrétinoïne",
+    "Conditions d'usage, tests de grossesse, bilans et contre-indications de la monographie canadienne. Dose arrondie à la dizaine de milligrammes."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Photos",
+    "DermNet, licence CC BY-NC-ND 4.0, avec filigrane, crédit et lien."
+   ]
+  ],
+  "carte": {
+   "domaine": "Dermatologie",
+   "but": "L'étape de traitement, la couverture de la RAMQ et l'isotrétinoïne.",
+   "chiffres": "16 fiches · 13 topiques",
+   "mots": "acné comédons papules pustules nodules kystes rétinoïde trétinoïne adapalène tazarotène trifarotène peroxyde de benzoyle clindamycine doxycycline minocycline isotrétinoïne Accutane Epuris spironolactone contraceptif RAMQ hyperpigmentation cicatrices hidradénite SOPK adolescent boutons",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-acne.pdf",
+    "Module PABP sur l'acné, 2016 (PDF)"
+   ],
+   "detail": "Évaluation ou suivi : lésions, étendue, essais antérieurs, retentissement, signes hormonaux, médicaments, contraception. Fiches avec photos, diagnostic différentiel et traitement. L'isotrétinoïne se prépare, se prescrit et se suit dans la page. Le plan se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "humeur": {
   "titre": "Anxiété et dépression",
   "h1": "<em>Anxiété</em> et dépression",
