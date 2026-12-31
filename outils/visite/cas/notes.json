@@ -592,5 +592,97 @@
     "Transfert à l'urgence"
    ]
   }
+ ],
+ "abdomen": [
+  {
+   "nom": "appendicite",
+   "note": "Homme de 24 ans\nRC: mal de ventre depuis hier\nATCD: aucun\nRx: aucun\nAllergie: aucune\nHMA:\n- Douleur péri-ombilicale depuis hier soir, migrée vers la FID ce matin\n- Anorexie, nausées, 1 vomissement\n- Pire à la marche\n- Pas de diarrhée, pas de brûlures mictionnelles\nEP: T 37,9, FC 94, TA 122/70\nAbdomen: sensibilité à la FID, défense, Rovsing positif, McBurney positif",
+   "type": "",
+   "oui": [
+    "- Homme de 24 ans",
+    "ppendicite",
+    "Transfert à l'urgence",
+    "FC 94"
+   ],
+   "non": [
+    "- Diarrhée",
+    "Homme de 24 ans, 24"
+   ]
+  },
+  {
+   "nom": "diverticulite",
+   "note": "Femme de 61 ans\nRC: douleur au ventre\nATCD: HTA, diverticulose\nRx:\n- Ramipril 5 mg PO die\nAllergie: aucune\nHDV: non fumeuse, alcool occasionnel\nHMA:\n- Douleur constante à la FIG depuis 3 jours, constipation, fièvre à 38,2\n- Pas de sang dans les selles, pas de vomissements, pas de perte de poids\nEP: T 38, FC 84, TA 134/80\nAbdomen: souple, sensible à la FIG, sans défense ni ressaut\nBilans: GB 11, CRP 70",
+   "type": "",
+   "oui": [
+    "- Femme de 61 ans",
+    "iverticulite",
+    "quides clairs 2 à 3 jours",
+    "Pas de sang dans les selles"
+   ],
+   "non": [
+    "Transfert à l'urgence",
+    "- Rectorragie",
+    "Métronidazole",
+    "tabac ou vapotage"
+   ]
+  },
+  {
+   "nom": "côlon irritable",
+   "note": "Femme de 29 ans\nRC: maux de ventre et ballonnements\nATCD: anxiété, pas de maladie coeliaque\nRx: Alesse\nAllergies: nil\nHMA:\n- Crampes abdominales depuis 8 mois, soulagées par la défécation, ballonnement, alternance diarrhée et constipation\n- Pire avec le stress au travail\n- Pas de rectorragie, pas de perte de poids, pas de réveil nocturne\n- A essayé Metamucil avec effet partiel\nEP: abdomen souple et non sensible, poids stable\nBilans: FSC normale, test de grossesse négatif",
+   "type": "",
+   "oui": [
+    "- Femme de 29 ans",
+    "yndrome du côlon irritable",
+    "depuis 8 mois"
+   ],
+   "non": [
+    "Transfert à l'urgence",
+    "- Rectorragie",
+    "aladie cœliaque connue"
+   ]
+  },
+  {
+   "nom": "colique néphrétique",
+   "note": "Homme de 38 ans\nRC: douleur au flanc gauche\nATCD: calcul rénal en 2022\nAllergie: aucune\nHMA:\n- Douleur 9/10 au flanc gauche depuis ce matin, irradiation à l'aine, par vagues, ne tient pas en place\n- Nausées, hématurie\n- Pas de fièvre, pas de dysurie\nEP: T 36,8, FC 96, TA 142/84\nPunch rénal gauche sensible, abdomen souple non douloureux, testicules normaux\nSMU: sang, nitrites négatifs",
+   "type": "",
+   "oui": [
+    "- Homme de 38 ans",
+    "olique néphrétique",
+    "TDM sans contraste"
+   ],
+   "non": [
+    "- Fièvre",
+    "Transfert à l'urgence",
+    "yélonéphrite, probable"
+   ]
+  },
+  {
+   "nom": "constipation de l'enfant",
+   "note": "Garçon de 6 ans, 21 kg\nRC: maux de ventre récurrents\nATCD: aucun, vaccins à jour\nAllergie: aucune\nHMA:\n- Douleur autour du nombril depuis 2 mois, selles dures aux 4 jours, souillures\n- Pas de fièvre, pas de vomissements, pas de sang dans les selles\n- Mange peu de fibres\nEP: abdomen souple et non sensible, croissance normale",
+   "type": "",
+   "oui": [
+    "- Garçon de 6 ans, 21 kg",
+    "onstipation fonctionnelle de l'enfant",
+    "2 portions"
+   ],
+   "non": [
+    "Transfert à l'urgence",
+    "Homme de 6 ans"
+   ]
+  },
+  {
+   "nom": "douleur pelvienne",
+   "note": "Femme de 26 ans\nRC: douleur pelvienne\nATCD: chlamydia en 2023\nRx: aucun\nAllergie: aucune\nHDV: vapote\nHMA:\n- Douleur sus-pubienne depuis 5 jours, pertes vaginales jaunâtres, dyspareunie, nouveau partenaire\n- Pas de vomissements, pas de fièvre\nEP: T 37,4\nExamen gynécologique: douleur à la mobilisation du col, annexe droite sensible, pas de masse annexielle\nBhCG négatif",
+   "type": "",
+   "oui": [
+    "- Femme de 26 ans",
+    "tteinte inflammatoire pelvienne",
+    "Partenaires évalués"
+   ],
+   "non": [
+    "Test de grossesse à faire",
+    "- Masse annexielle"
+   ]
+  }
  ]
 }
