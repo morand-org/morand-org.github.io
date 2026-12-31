@@ -1948,7 +1948,7 @@ async function periodique(nav) {
   }
 }
 async function visite(nav) {
-  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
+  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs"), ...(SEUL ? [SEUL] : [])], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
   for (const k of Object.keys(VISITES).filter(k => !SEUL || k === SEUL)) {
     const { ctx, p, erreurs } = await ouvrir(nav, `/${k}/`, { largeur: 390 }), n = VISITES[k].titre, casse = [];

@@ -876,5 +876,101 @@
     "Prééclampsie"
    ]
   }
+ ],
+ "fievre": [
+  {
+   "nom": "5 semaines, 38,3 rectal",
+   "note": "Garçon de 5 semaines\nRC: fièvre\nATCD: né à 39 sem, SGB négatif\nRx: aucun\nAllergie: aucune connue\nHMA:\n- T 38,3 rectale à la maison ce matin\n- Boit bien, couches normales\n- Pas de toux, pas de vomissements, pas de diarrhée\n- Frère enrhumé\nEP: T 38,1, FC 150, FR 42, SpO2 99 %, poids 4,4 kg\nBon état général, fontanelle normotendue, pas de purpura\nExamen sans foyer",
+   "type": "",
+   "oui": [
+    "- Garçon de 5 semaines",
+    "Fièvre avant 3 mois",
+    "- T 38,1, FC 150",
+    "Examen sans foyer",
+    "- Boit bien"
+   ],
+   "non": [
+    "- Toux",
+    "Ibuprofène 4",
+    "Habitudes de vie"
+   ],
+   "dx": "njf"
+  },
+  {
+   "nom": "9 mois, infection urinaire",
+   "note": "Fille de 9 mois\nRC: fièvre\nATCD: aucun\nAllergie: aucune connue\nVaccins à jour\nHMA:\n- Fièvre à 39,4 depuis 2 jours\n- Irritable, vomit 1 fois, boit un peu moins\n- Pas de toux, pas de rhinorrhée, pas de diarrhée\n- Fait dents\nEP: T 39,1, FC 148, FR 36, poids 8,6 kg\nBon état général, bien hydratée\nTympans normaux, gorge normale\nPoumons clairs, abdomen souple\nPas d'éruption\nBilans: BU leucocytes +, nitrites +",
+   "type": "",
+   "oui": [
+    "- Fille de 9 mois",
+    "bandelette urinaire positive",
+    "Infection urinaire",
+    "Échographie des reins"
+   ],
+   "non": [
+    "- Rhinorrhée",
+    "- Toux"
+   ],
+   "dx": "uri"
+  },
+  {
+   "nom": "2 ans, otite",
+   "note": "Garçon de 2 ans\nRC: fièvre et otalgie\nATCD: asthme\nAllergie: aucune\nHMA:\n- Rhume depuis 4 jours, fièvre à 38,5 depuis hier\n- Se touche l'oreille droite, dort mal\n- Boit bien\n- Pas de vomissements\n- Tylenol avec effet\nEP: T 38,4, poids 13 kg\nBEG, bien hydraté\nTympan droit bombé et rouge, tympan gauche normal\nMV normal",
+   "type": "",
+   "oui": [
+    "Otite moyenne aiguë",
+    "tympan bombé",
+    "poids 13 kg",
+    "Observation de 48 heures"
+   ],
+   "non": [
+    "- Vomissements",
+    "tympans normaux"
+   ],
+   "dx": "oma"
+  },
+  {
+   "nom": "3 ans, Kawasaki possible",
+   "note": "Fille de 3 ans\nRC: fièvre persistante\nATCD: aucun\nRx: amoxicilline depuis 3 jours\nVaccins à jour\nHMA:\n- Fièvre jusqu'à 39,8 depuis 6 jours\n- Yeux rouges sans pus il y a 3 jours, disparus\n- Lèvres fissurées, éruption maculopapuleuse du tronc\n- Très irritable\n- Pas de toux ni rhinorrhée\nEP: T 39,2, FC 140, poids 14 kg\nMains enflées\nAdénopathie cervicale de 2 cm",
+   "type": "",
+   "oui": [
+    "Fièvre jusqu'à 39,8 depuis 6 jours",
+    "1- Maladie de Kawasaki, probable",
+    "- Vaccins à jour"
+   ],
+   "non": [
+    "- Toux"
+   ],
+   "dx": "kaw"
+  },
+  {
+   "nom": "18 mois, convulsion fébrile simple",
+   "note": "Garçon de 18 mois\nRC: convulsion\nATCD: aucun\nFamille: père avec convulsions fébriles dans l'enfance\nVaccins à jour\nHMA:\n- Rhinorrhée et fièvre à 39,5 depuis hier\n- Convulsion généralisée de 2 minutes ce matin, réveil rapide\n- Pas de vomissements\nEP: T 38,7, FC 135, poids 11 kg\nBon état général, joue\nPas de raideur de nuque, pas de purpura\nTympans normaux, gorge normale, poumons clairs",
+   "type": "",
+   "oui": [
+    "Convulsion fébrile",
+    "- Garçon de 18 mois",
+    "moins de 5 minutes",
+    "EEG et imagerie"
+   ],
+   "non": [
+    "raideur de nuque :",
+    "Transfert à l'urgence"
+   ],
+   "dx": "con"
+  },
+  {
+   "nom": "6 ans, scarlatine",
+   "note": "Fille de 6 ans\nRC: mal de gorge et boutons\nAllergie: pénicilline, urticaire il y a 5 ans\nHMA:\n- Mal de gorge et fièvre à 38,9 depuis 2 jours\n- Éruption rugueuse depuis ce matin\n- Pas de toux, pas de rhinorrhée\n- Contact malade à l'école\nEP: T 38,6, poids 21 kg\nExsudat amygdalien, langue framboisée\nÉruption papier sablé au tronc et aux plis\nBilans: test rapide strep positif",
+   "type": "",
+   "oui": [
+    "Scarlatine",
+    "éruption rugueuse au toucher",
+    "test du streptocoque positif"
+   ],
+   "non": [
+    "- Toux"
+   ],
+   "dx": "scar"
+  }
  ]
 }
