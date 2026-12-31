@@ -841,6 +841,62 @@
   },
   "v2": true
  },
+ "fatigue": {
+  "titre": "Fatigue",
+  "h1": "La <em>fatigue</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Fatigue récente ou chronique : causes classées selon le sommeil, l'humeur, les médicaments, les symptômes et les tests, bilan ciblé, conduite par cause, plan complet et note à copier.",
+  "chapeau": "Du manque de sommeil à l'artérite à cellules géantes, dès 12 ans.",
+  "info": "Cochez, ou collez votre note avec ses résultats : les causes se classent avec ce qui appuie ou contredit chacune. Retenez-en une ou plusieurs, car elles coexistent souvent. La page repère les médicaments qui fatiguent, calcule les éléments du STOP-Bang, interprète la ferritine, la B12 et la TSH, et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des causes",
+    "Chaque cause gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui la contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Démarche",
+    "American Family Physician (2023) et MSD Manuals : causes physiologiques d'abord, puis médicaments, sommeil, humeur et substances, enfin les causes médicales selon les indices. Sans indice, les tests changent rarement la conduite."
+   ],
+   [
+    "Bilan",
+    "FSC, ferritine, ions, créatinine, glycémie, calcium, ALT et CRP ou VS quand la fatigue dure sans cause évidente. TSH seulement avec un autre symptôme ou un facteur de risque, selon le module de la Fondation pour l'éducation médicale continue (2021)."
+   ],
+   [
+    "Fer, B12 et thyroïde",
+    "Seuils et doses des BC Guidelines (2019 et 2023), du Journal de l'Association médicale canadienne (2025) et de la Fondation (2021)."
+   ],
+   [
+    "EM/SFC et COVID longue",
+    "Critères américains (2015, repris en 2023) et NICE (2021) : aucun exercice à intensité croissante en cas de rechute après l'effort."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant de moins de 12 ans, soins palliatifs, traitement complet de chaque maladie : le guide correspondant est en lien dans la fiche."
+   ]
+  ],
+  "carte": {
+   "domaine": "Médecine générale",
+   "but": "Les causes classées, le bilan utile et le plan.",
+   "chiffres": "44 fiches · dès 12 ans",
+   "mots": "fatigue épuisement asthénie manque d'énergie somnolence sommeil apnée STOP-Bang insomnie dépression burnout surmenage anémie carence en fer ferritine B12 hypothyroïdie TSH hyperthyroïdie diabète hypercalcémie hyponatrémie Addison insuffisance surrénalienne insuffisance cardiaque mononucléose COVID longue EM/SFC fatigue chronique fibromyalgie polymyalgie PMR artérite temporale cœliaque hépatite VIH cancer ménopause fragilité statine myopathie",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-anemie.pdf",
+    "Module sur l'anémie, 2017 (PDF)"
+   ],
+   "detail": "Durée, profil, sommeil, humeur, symptômes, habitudes de vie, médicaments, examen et résultats. Le traitement du fer, de la B12 et de la thyroïde s'adapte aux résultats, à l'âge et à la grossesse. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
