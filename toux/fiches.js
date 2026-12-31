@@ -247,6 +247,6 @@
     { id: "psy", g: "per", n: "Toux psychogène de l'enfant", s: X("096.e-psy"), d: "Toux aboyante et bruyante à l'école, absente au jeu et la nuit.", x: [["ast", "toux présente la nuit et à l'effort"], ["cro", "aiguë, avec voix enrouée"], ["Tics", "besoin irrépressible, autres tics"]], p: "xpsy3 aboy chro enf", c: "noct3 fiev2 expe2", req: "xpsy", ag: [3, 18],
       l: (s, H) => [...longue(s, H), ["C", "Explication rassurante, sans médicament contre la toux", undefined, null, "libre"], libre("Revoir dans ___")] }
   ];
-  const T = { SRC, F, gr: [["urg", "Urgences"], ["gor", "Gorge"], ["nez", "Nez et sinus"], ["ore", "Oreille"], ["pou", "Poumon, toux récente"], ["per", "Toux qui dure"]] };
+  const T = { SRC, F, rouge, gr: [["urg", "Urgences"], ["gor", "Gorge"], ["nez", "Nez et sinus"], ["ore", "Oreille"], ["pou", "Poumon, toux récente"], ["per", "Toux qui dure"]] };
   if (N) module.exports = T; else r.TOUX = T;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -51,6 +51,7 @@
       const out = { alertes: al.concat(D.alertes ? D.alertes(s, x, H, api) : []), dx: x, rang: x.comp.map(y => y.f.n), etapes: [], ecartes: [], suivi: [], fiches: fs };
       const M = {}; fs.forEach(f => { const c = conduite(f, s); c.etapes.forEach(e => out.etapes.push(fs.length > 1 ? Object.assign({}, e, { t: (f.nc || f.n) + " : " + bas(e.t) }) : e)); out.ecartes.push(...c.ecartes); const o = lignesDe(f.l ? f.l(s, H) : [], f.id, s, H); Object.keys(o).forEach(k => (M[k] = M[k] || []).push(...o[k])); });
       if (D.plus) D.plus(out, s, x, H, api); if (D.lignes) { const o = lignesDe(D.lignes(s, x, fs, H, out), "g", s, H); Object.keys(o).forEach(k => M[k] = o[k].concat(M[k] || [])); }
+      if (D.retour && fs.length && !M.R && !fs.every(f => f.g === "urg")) { const y = D.retour(s, H, fs); if (y) Object.assign(M, lignesDe([y], "g", s, H)); }
       const vu = new Set(); out.lignes = Object.keys(TH).filter(k => M[k]).map(k => ({ th: TH[k], l: M[k].filter(y => !vu.has(y.t) && vu.add(y.t)) })).filter(y => y.l.length);
       out.impact = D.impact ? D.impact(s, x, H) : []; if (fs.length) out.ddx = moins(s, x);
       const n = x.urg.length + x.comp.length; if (out.top == null) out.top = fs.length ? "Retenu : " + fs.map(f => f.nc || f.n).join(", ") : al.length ? al[0].t : x.comp.length ? x.comp[0].f.n : ""; out.compte = fs.length ? "Conduite" : n ? n + (n > 1 ? " diagnostics" : " diagnostic") : D.compte || "Diagnostics";

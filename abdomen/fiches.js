@@ -210,7 +210,7 @@
       k: { t: "Chercher une maladie organique si", l: ["Fièvre, vomissements ou sang dans les selles", "Infections urinaires antérieures", "Plus de 3 signes d'alarme", "Perte de poids ou croissance ralentie"], s: "enff" },
       l: (s, H) => [["C", "Expliquer que la douleur est réelle et sans danger ; viser le retour aux activités plutôt que l'absence de douleur", "enff"], ["C", "Maintien de l'école et de la routine, sans gain à rester à la maison", "enff"], ["C", "Demander au jeune, seul, s'il vit de l'intimidation, du stress ou de la violence", "enff"], ["P", "Thérapie cognitivo-comportementale ou hypnothérapie", "enff"], ["C", "Essai d'un probiotique (Lactobacillus)", "enff", null, 0], ["E", "Bilans à répétition sans nouveau signe", X("026.c-repet")], ["R", "Fièvre, sang dans les selles, perte de poids, vomissements répétés, réveils la nuit", X("026.c-red")], libre("Revoir dans ___ avec un journal de la douleur")] }
   ];
-  const T = { SRC, F, rouge, gr: [["urg", "Urgences"], ["hau", "Estomac, foie et vésicule"], ["int", "Intestin"], ["uri", "Rein et vessie"], ["gyn", "Gynécologique et testiculaire"], ["aut", "Autres causes"]], photos: {
+  const T = { SRC, F, rouge, rouge, gr: [["urg", "Urgences"], ["hau", "Estomac, foie et vésicule"], ["int", "Intestin"], ["uri", "Rein et vessie"], ["gyn", "Gynécologique et testiculaire"], ["aut", "Autres causes"]], photos: {
     zon: [["dn-herpes-zoster-0.jpg", "Vésicules groupées sur un dermatome", "DermNet", "CC BY-NC-ND 4.0", "https://dermnetnz.org/topics/herpes-zoster"]],
     iga: [["dn-henoch-schoenlein-purpura-0.jpg", "Purpura palpable de la jambe", "DermNet", "CC BY-NC-ND 4.0", "https://dermnetnz.org/topics/henoch-schoenlein-purpura"]] } };
   if (N) module.exports = T; else r.ABDO = T;
