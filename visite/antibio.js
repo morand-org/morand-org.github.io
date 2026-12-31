@@ -25,7 +25,7 @@
     (cas || []).forEach(c => p.c.add(c)); p.pen = INV[s.alpen] || ""; (s.alaut || []).forEach(k => p.aut.add(k.slice(3))); (s.atb3 || []).forEach(k => p.r.add(k.slice(3)));
     Object.entries(terrain || {}).forEach(([k, l]) => { if (l) p.t.add(k); }); (s.rx || []).forEach(m => NT.classes(m.id).forEach(k => p.md.add(k))); return p;
   }
-  const nom = o => o.nom || o.comp.map(c => X.M[c.m].n).join(" + "), src = k => X.SRC[k] && X.SRC[k].u ? "i_" + k : undefined;
+  const nom = o => o.nom || o.comp.map(c => X.M[c.m].n).join(" + "), src = k => X.SRC[k] && (X.SRC[k].u || X.SRC[k].hors) ? "i_" + k : undefined;
   function options(id, v, s, { cas, terrain, titre, cle } = {}) {
     const R = E.RAISONS.find(x => x.id === id), p = patient(s, v, cas, terrain), ev = E.evaluer(R, p), ky = cle || "atb", manque = p.enf && !p.kg;
     const opts = ev.g.filter(g => g.k !== "non").map((g, i) => ({ t: (titre && i === 0 ? titre + " : " : "") + (titre && i === 0 ? bas(g.t) : g.t), replie: g.replie, d: [g.opts.length > 1 ? (g.rang === "ordre" ? "Ordre du guide." : "À égalité.") + (g.pourquoi ? " " + g.pourquoi : "") : "", g.note].filter(Boolean).join(" "), cartes: g.opts.map((e, j) => {
@@ -37,6 +37,6 @@
     }) }));
     return { options: opts, ecartes: ev.ecartes.map(e => ({ t: nom(e.o), m: e.motifs.filter(m => m.n === "ci").map(m => ({ n: "ci", t: m.t, s: src(m.s) })) })).filter((e, i, l) => l.findIndex(y => y.t === e.t) === i), b: ev.b.map(b => ({ n: b.n, t: b.t, s: src(ev.s) })), fin: ev.fin, s: src(ev.s), deplace: ev.deplace };
   }
-  const SRC = Object.fromEntries(Object.entries(X.SRC).filter(([, x]) => x.u).map(([k, x]) => ["i_" + k, [(x.hors ? "" : "INESSS, ") + bas(x.t), x.d || "", x.u]]));
+  const SRC = Object.fromEntries(Object.entries(X.SRC).filter(([, x]) => x.u || x.hors && x.t).map(([k, x]) => ["i_" + k, [(x.hors ? "" : "INESSS, ") + bas(x.t), x.d || "", x.u || ""]]));
   const A = { SRC, champs, lire, options, patient, DIT }; if (N) module.exports = A; else r.ANTIBIO = A;
 })(typeof window !== "undefined" ? window : globalThis);

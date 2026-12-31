@@ -780,6 +780,67 @@
   },
   "v2": true
  },
+ "abdomen": {
+  "titre": "Douleur abdominale",
+  "h1": "Douleur <em>abdominale</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/antibiotiques/donnees.js",
+   "/antibiotiques/raisons.js",
+   "/antibiotiques/moteur.js",
+   "/antibiotiques/note.js",
+   "/visite/antibio.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Mal de ventre aigu ou chronique, enfant et adulte : diagnostics classés selon le siège et les symptômes, urgences d'abord, imagerie, antibiotique selon l'INESSS, plan complet et note à copier.",
+  "chapeau": "De l'appendicite au côlon irritable, chez l'enfant et l'adulte.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page rappelle le test de grossesse, propose l'imagerie selon le siège, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points. Un examen rassurant n'écarte pas une cause grave chez la personne âgée, enceinte, immunodéprimée ou sous corticostéroïde."
+   ],
+   [
+    "Imagerie",
+    "Choix selon le siège, d'après l'American Family Physician (2023) : échographie pour l'hypochondre droit, le bassin et la grossesse, TDM avec contraste ailleurs, TDM sans contraste pour une colique néphrétique."
+   ],
+   [
+    "Antibiotiques",
+    "Mêmes données et mêmes règles que la page « Antibiotiques » : guides d'usage optimal de l'INESSS pour la diverticulite, l'infection urinaire, l'infection pelvienne, H. pylori et C. difficile."
+   ],
+   [
+    "Côlon irritable et constipation",
+    "Critères et traitements des modules de la Fondation pour l'éducation médicale continue (2018 et 2019), doses vérifiées dans les tableaux d'origine."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement à l'hôpital, traumatisme, douleur après une chirurgie récente, traitement de fond de la maladie inflammatoire de l'intestin."
+   ]
+  ],
+  "carte": {
+   "domaine": "Appareil digestif",
+   "but": "Les urgences d'abord, puis la cause la plus probable et le plan.",
+   "chiffres": "48 fiches · enfant et adulte",
+   "mots": "mal de ventre douleur abdominale appendicite cholécystite colique biliaire pancréatite diverticulite occlusion perforation anévrisme ischémie mésentérique grossesse ectopique torsion ovaire testicule lithiase urinaire colique néphrétique pyélonéphrite cystite gastroentérite C. difficile constipation enfant ulcère H. pylori dyspepsie reflux côlon irritable SII MII Crohn colite cœliaque lactose endométriose dysménorrhée kyste AIP épididymite Carnett invagination pylore migraine abdominale",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-colon-irritable.pdf",
+    "Module sur le côlon irritable, 2019 (PDF)"
+   ],
+   "detail": "Siège, trajet, caractère, signes d'alarme, essais antérieurs, médicaments, allergies, examen et tests. Le traitement s'adapte à l'âge, au poids, à la grossesse et au rein. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

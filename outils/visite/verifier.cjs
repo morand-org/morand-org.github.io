@@ -47,6 +47,12 @@ for (const [g, de0] of VAR) {
     try { const n = C.note ? C.note(s, r, {}) : {}; (n.impression || []).concat(n.plan || []).forEach(t => typeof t === "string" ? okT(t, "note") : [t.t, ...t.l].forEach(y => okT(y, "note"))); if (C.composer) Object.values(C.composer(s, { nb: String, ligneRx: (c, m) => m.def.n, c: {}, lu: () => "" })).forEach(l => l.filter(Boolean).forEach(y => okT(y, "note"))); if (C.utiles) C.utiles(s, r, [...s.abs], new Set()).forEach(k => { if (C.np && !C.np[k]) err(g, "négatif sans formulation « " + k + " »"); }); } catch (e) { err(g, "note : " + e.stack.split("\n").slice(0, 3).join(" ")); }
   }
   [...contra].slice(0, 25).forEach(x => err(g, "contradiction : " + x));
+  /* grossesse : aucun AINS proposé, quel que soit le diagnostic retenu */
+  { const c = C.groupes.flatMap(x => x.ch).find(x => x.k === "gross" && x.o), en = c ? c.o.filter(o => /^enceinte/i.test(o[1])).map(o => o[0]) : [], ains = new Set();
+    if (C.FID) en.forEach(v => Object.keys(C.FID).forEach(id => { const s = vide(C, C.types ? C.types[0][0] : ""); s.sexe = "sf"; s.age = 30; s.gross = v; s.dx = id; const r = C.calc(s, { nb: String });
+      const T = [...(r.lignes || []).filter(z => !/éviter/i.test(z.th)).flatMap(z => z.l.map(y => y.t)), ...(r.etapes || []).flatMap(z => (z.choix || []).map(y => y.note || y.l)), ...(r.options || []).flatMap(z => z.cartes.filter(y => y.niv !== "ci").flatMap(y => y.doses || []))];
+      T.forEach(t => { if (/ibuprof|naprox|diclof|kétorol|célécox|indométh|kétoprof|méfénam|(^| )AINS/i.test(t) && !/pas d'|évit|cess|sauf .*grossesse|jours ou plus par mois|^Déclencheur/i.test(t)) ains.add(id + " : " + t); }); }));
+    if (ains.size) err(g, "AINS conseillé pendant la grossesse : " + [...ains].slice(0, 8).join(" | ")); }
   if (sansSource.size) err(g, "sans source : " + [...sansSource].slice(0, 12).join(" | "));
   const f = path.join(__dirname, "cas", g + ".cjs"); let n = 0;
   if (fs.existsSync(f)) for (const [nom, x, ...att] of require(f)(C)) {
