@@ -962,6 +962,76 @@
   },
   "v2": true
  },
+ "fievre": {
+  "titre": "Fièvre de l'enfant",
+  "h1": "Fièvre de <em>l'enfant</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/rash/photos.js",
+   "/visite/diagnostic.js",
+   "/antibiotiques/donnees.js",
+   "/antibiotiques/raisons.js",
+   "/antibiotiques/moteur.js",
+   "/antibiotiques/note.js",
+   "/visite/antibio.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Fièvre de la naissance à 17 ans : conduite selon l'âge, signes de haut risque, infection urinaire, otite, pneumonie, éruptions, Kawasaki, doses au poids, plan complet et note à copier.",
+  "chapeau": "L'âge d'abord, l'état général ensuite, puis la cause.",
+  "info": "Inscrivez l'âge et le poids, cochez ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. La page applique les règles propres aux bébés de moins de 3 mois, situe le risque d'infection grave, calcule les doses au poids et écrit le plan et les consignes de retour ligne par ligne.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Avant 90 jours",
+    "Société canadienne de pédiatrie (2026) : 38,0 °C ou plus par voie rectale. Bilan complet et hospitalisation à 28 jours ou moins ; bilan sanguin et urinaire de 29 à 60 jours ; au moins l'urine de 61 à 90 jours si l'enfant va bien."
+   ],
+   [
+    "Risque d'infection grave",
+    "Signes rouges et orange de NICE (NG143) avant 5 ans : un seul signe rouge suffit pour un risque élevé. Le degré de la fièvre ne mesure pas la gravité."
+   ],
+   [
+    "Infection urinaire",
+    "Société canadienne de pédiatrie (2026) : bandelette d'abord, culture par cathéter ou à mi-jet, doses au poids, 7 jours avec fièvre, 3 à 5 jours sans fièvre."
+   ],
+   [
+    "Autres antibiotiques",
+    "Otite, streptocoque, pneumonie, cellulite et grippe : mêmes données et mêmes règles que la page « Antibiotiques » (INESSS)."
+   ],
+   [
+    "Doses",
+    "Calculées au poids et plafonnées. Acétaminophène et ibuprofène : Fondation pour l'éducation médicale continue (2026)."
+   ],
+   [
+    "Photos",
+    "CDC, Creative Commons ou DermNet (filigranées, non commerciales), avec crédit et lien."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement à l'hôpital, soins néonataux, fièvre de l'enfant sous chimiothérapie (protocole du centre)."
+   ]
+  ],
+  "carte": {
+   "domaine": "Pédiatrie",
+   "but": "Conduite selon l'âge, signes de haut risque et doses au poids.",
+   "chiffres": "35 fiches · 0 à 17 ans",
+   "mots": "fièvre enfant bébé nourrisson température pédiatrie sepsis méningite méningococcémie purpura Kawasaki infection urinaire pyélonéphrite sans foyer otite pharyngite streptocoque scarlatine pneumonie bronchiolite faux croup roséole rougeole varicelle mains-pieds-bouche gastroentérite convulsion fébrile vaccin paludisme arthrite septique PFAPA leucémie acétaminophène ibuprofène moins de 3 mois PECARN",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Usage_optimal/Rougeole_Aide-a-la-decision_VF.pdf",
+    "INESSS, aide à la décision sur la rougeole (PDF)"
+   ],
+   "detail": "Température et façon de la prendre, durée, état général, vaccins, contacts, signes de Kawasaki même disparus, examen par région et tests d'urine. Les seuils de pouls et de respiration, les doses et les consignes de retour s'adaptent à l'âge et au poids. Le plan se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

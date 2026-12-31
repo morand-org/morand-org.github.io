@@ -1948,7 +1948,7 @@ async function periodique(nav) {
   }
 }
 async function visite(nav) {
-  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
+  let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs"), ...(SEUL ? [SEUL] : [])], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
   for (const k of Object.keys(VISITES).filter(k => !SEUL || k === SEUL)) {
     const { ctx, p, erreurs } = await ouvrir(nav, `/${k}/`, { largeur: 390 }), n = VISITES[k].titre, casse = [];
@@ -3102,14 +3102,14 @@ function fichiers() {
     const lues = cartes.map(c => ({
       outil: (c.match(/<h3><a href="([^"]+)">/) || [])[1], ouvrir: (c.match(/<a class="ouvrir" href="([^"]+)">Ouvrir l'outil/) || [])[1],
       but: ((c.match(/<p class="but">([^<]+)<\/p>/) || [])[1] || ""), chiffres: /<p class="chiffres">[^<·]+ · [^<·]+<\/p>/.test(c),
-      no: (c.match(/<div class="haut"><span class="no" aria-hidden="true">([IVX]+)\.<\/span>/) || [])[1], sansIcone: !/<svg|class="ico"/.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: c.includes('<span class="revision">Révision : décembre 2026</span>'),
+      no: (c.match(/<div class="haut"><span class="no" aria-hidden="true">([IVX]+)\.<\/span>/) || [])[1], sansIcone: !/<svg|class="ico"/.test(c), domaine: /<span class="domaine">[^<]+<\/span>/.test(c), revision: /<span class="revision">Révision : (?:décembre 2026|(?:janvier|février|mars) 2027)<\/span>/.test(c),
       info: /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="auteur">Philippe Teboul M\.D\.<\/p>\n<p class="liens">[\s\S]*\.pdf" type="application\/pdf">Guide détaillé \(PDF\)<\/a><\/p>/.test(c)
         // Le TDAH n'a pas de guide maison : son « i » mène aux lignes directrices.
         || (c.includes('href="/tdah/"') && /<details class="info"><summary aria-label="En savoir plus : [^"]+">i<\/summary><div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+\.pdf" type="application\/pdf">Lignes directrices CADDRA \(PDF\)<\/a><\/p>/.test(c))
         || (c.includes('href="/antibiotiques/"') && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/www\.inesss\.qc\.ca\/[^"]+\.pdf" type="application\/pdf">/.test(c))
         || (Object.keys(VISITES).some(k => c.includes(`href="/${k}/"`)) && /<div>\n<p>[^<]{80,}<\/p>\n<p class="liens"><a href="https:\/\/[^"]+" type="application\/pdf">/.test(c)) }));
     verifier("Aide à la décision : cartes courtes (chiffre romain sans icône, domaine, titre, but d'une ligne, 2 chiffres, révision, « Ouvrir l'outil »), le détail derrière le « i »",
-      lues.length === 10 + Object.keys(VISITES).length && lues[0].no === undefined && lues[0].outil === "/periodique/" && lues.slice(1).map(l => l.no).join() === ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX"].slice(0, lues.length - 1).join()
+      lues.length === 10 + Object.keys(VISITES).length && lues[0].no === undefined && lues[0].outil === "/periodique/" && lues.slice(1).map(l => l.no).join() === ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX", "XXXI", "XXXII", "XXXIII", "XXXIV", "XXXV", "XXXVI", "XXXVII", "XXXVIII", "XXXIX", "XL"].slice(0, lues.length - 1).join()
       && lues.every(l => l.outil && l.outil === l.ouvrir && l.but.length <= 75 && l.chiffres && l.sansIcone && l.domaine && l.revision && l.info)
       && aideHtml.includes('<script src="/morand/info.js" defer></script>') && !/class="(?:etat|secondaire|puces|ico)"/.test(aideHtml), lues.filter(l => !(l.outil === l.ouvrir && l.info && l.chiffres && l.sansIcone)));
   }
