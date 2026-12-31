@@ -1093,6 +1093,67 @@
   },
   "v2": true
  },
+ "selles": {
+  "titre": "Diarrhée, constipation et sang dans les selles",
+  "h1": "Diarrhée, constipation <em>et sang dans les selles</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/antibiotiques/donnees.js",
+   "/antibiotiques/raisons.js",
+   "/antibiotiques/moteur.js",
+   "/antibiotiques/note.js",
+   "/visite/antibio.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Diarrhée aiguë ou chronique, constipation, sang rouge, douleur ou démangeaison à l'anus : diagnostics classés, urgences d'abord, priorité de coloscopie AH-702, traitement avec doses, plan complet et note à copier.",
+  "chapeau": "De la gastroentérite aux hémorroïdes et au cancer colorectal.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page propose la priorité de coloscopie du formulaire AH-702, écarte les traitements dangereux, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : hémorragie, colite grave, ischémie, occlusion, syndrome hémolytique et urémique, queue de cheval, déshydratation importante."
+   ],
+   [
+    "Coloscopie",
+    "Priorités et délais cibles du formulaire québécois AH-702 (révision d'août 2023). Ce sont des cibles, pas des délais garantis."
+   ],
+   [
+    "Diarrhée",
+    "INSPQ pour le voyageur, American Family Physician (2020 et 2022) et guides de la Colombie-Britannique. C. difficile et rectite : mêmes données que la page « Antibiotiques », selon l'INESSS."
+   ],
+   [
+    "Constipation et anus",
+    "Manuel MSD et American Family Physician (2018 et 2020), monographies canadiennes pour les doses, Société canadienne de pédiatrie et FMPE chez l'enfant."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Nouveau-né, stomie, suites récentes d'une chirurgie digestive, traitement d'une MII connue (gastro-entérologue)."
+   ]
+  ],
+  "carte": {
+   "domaine": "Système digestif",
+   "but": "Diarrhée, constipation, sang ou douleur à l'anus : la cause, puis le plan.",
+   "chiffres": "51 fiches · tous les âges",
+   "mots": "diarrhée gastro gastroentérite constipation rectorragie sang dans les selles hématochézie méléna hémorroïdes hémorroïde thrombosée fissure anale abcès fistule prurit anal oxyures vers fécalome incontinence fécale prolapsus proctalgie côlon irritable SCI MII Crohn colite ulcéreuse colite microscopique cœliaque lactose giardia C. difficile diarrhée du voyageur turista laxatif lopéramide coloscopie AH-702 RSOSi cancer colorectal diverticule polypectomie constipation enfant encoprésie",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-colon-irritable.pdf",
+    "Module sur le côlon irritable, 2019 (PDF)"
+   ],
+   "detail": "Selles, sang, douleur, exposition, essais antérieurs, médicaments, antécédents, examen de l'anus et tests. Le traitement s'adapte à l'âge, au poids, à la grossesse, au rein et aux médicaments. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
