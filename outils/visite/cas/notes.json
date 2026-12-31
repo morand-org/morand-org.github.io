@@ -972,5 +972,105 @@
    ],
    "dx": "scar"
   }
+ ],
+ "urinaire": [
+  {
+   "nom": "Cystite simple",
+   "note": "ID: Femme de 29 ans\nRC: SBAU\n\nATCD:\n- 1 cystite en 2023\n- Pas de calcul urinaire\n\nRx: Alesse\nAllergie: aucune\n\nHDV: ne fume pas\n\nHMA:\n- Brûlures mictionnelles et pollakiurie depuis 2 jours\n- Urgenturie\n- Pas de fièvre, pas de frissons\n- Pas de douleur au flanc\n- Pas de pertes vaginales\n- Pas enceinte\n\nE/P: T 36,8, TA 118/72, FC 74\nAbdomen souple, non douloureux\nPunch rénal négatif\n\nSMA: leucocytes +, nitrites positifs",
+   "type": "",
+   "dx": "cys",
+   "oui": [
+    "1- Cystite, probable",
+    "- Pas de fièvre, pas de frissons",
+    "- Ne fume pas",
+    "- T 36,8, TA 118/72, FC 74",
+    "- SMA: leucocytes +, nitrites positifs",
+    "pas de douleur à la percussion lombaire"
+   ],
+   "non": [
+    "Atypique",
+    "ransfert"
+   ]
+  },
+  {
+   "nom": "Hématurie macroscopique, fumeur",
+   "note": "Homme de 67 ans\nRC: sang dans les urines\n\nATCD: HTA, HBP\nRx:\n- Perindopril 4 mg die\n- Apixaban 5 mg BID\n- Tamsulosine 0,4 mg die\n\nHDV: fumeur, 45 paquets-années\n\nHMA:\n- Hématurie macroscopique x 2 épisodes depuis 3 semaines, indolore\n- Pas de caillots\n- Pas de brûlure mictionnelle\n- Jet faible chronique\n- Pas de perte de poids\n\nE/P: TA 138/80, FC 76\nTR: prostate augmentée, lisse, non douloureuse\n\nCulture d'urine négative\nCréatinine 92",
+   "type": "",
+   "dx": "tum",
+   "oui": [
+    "1- Cancer de la vessie ou du rein à écarter",
+    "- Fumeur, 45 paquets-années",
+    "Apixaban (Eliquis) 5 mg BID",
+    "- Culture d'urine négative",
+    "- Arrêt du tabac"
+   ],
+   "non": [
+    "à écarter, probable",
+    "- Caillots\n"
+   ]
+  },
+  {
+   "nom": "Colique néphrétique",
+   "note": "H 43 ans\nRC: douleur flanc gauche\nHMA: Début subit cette nuit, douleur au flanc gauche en coliques, irradie à l'aine, incapable de rester en place. Nausées, 2 vomissements. Pas de fièvre. Hématurie macroscopique ce matin.\nATCD: calcul rénal en 2019\nAllergies: pénicilline (rash)\nE/P: TA 148/88, FC 96, T 36,9\nAbdomen souple\nTesticules normaux\nSMA: sang +++",
+   "type": "",
+   "dx": "lit",
+   "oui": [
+    "1- Colique néphrétique (lithiase urinaire), probable",
+    "TDM sans contraste à faible dose",
+    "Filtrer l'urine"
+   ],
+   "non": [
+    "- Fièvre\n",
+    "sepsis"
+   ]
+  },
+  {
+   "nom": "HBP",
+   "note": "ID: Homme de 71 ans\nRC: jet faible et nycturie\nATCD: HBP, glaucome à angle ouvert, HTA\nRx: amlodipine 5 mg, diphenhydramine 25 mg HS\nHMA:\n- Jet faible, retard mictionnel et vidange incomplète depuis 2 ans\n- Nycturie x 3\n- Pas d'hématurie, pas de dysurie\n- IPSS 17, gênant\nE/P: TA 132/76. Abdomen souple, pas de globe vésical. TR: prostate augmentée, lisse, sans nodule\nLabo: APS 2,4, créat 88\nRPM 90 mL",
+   "type": "",
+   "dx": "hbp",
+   "oui": [
+    "1- Hyperplasie bénigne de la prostate, probable",
+    "- IPSS 17/35, symptômes modérés",
+    "- RPM 90 mL",
+    "antihistaminiques sédatifs"
+   ],
+   "non": [
+    "- Hématurie macroscopique",
+    "nodule, zone dure"
+   ]
+  },
+  {
+   "nom": "Incontinence mixte",
+   "note": "F 58 ans, G3P3, ménopausée depuis 6 ans\nRC: fuites urinaires\nHMA: fuites à la toux et au saut depuis 1 an. Urgenturie avec fuites, n'a pas le temps de se rendre. 4 cafés par jour. Pas de brûlure. Pas d'hématurie. Pas de sensation de boule.\nDéjà essayé: exercices de Kegel sans suivi\nATCD: obésité\nExamen gyn: atrophie vaginale, fuite à la toux positive, pas de prolapsus\nSMA négatif\nPoids 88 kg, taille 162 cm",
+   "type": "",
+   "dx": "sui",
+   "oui": [
+    "1- Incontinence d'effort ou mixte, probable",
+    "Perte de poids de plus de 5 %",
+    "ménopausée depuis 6 ans",
+    "- SMA négatif"
+   ],
+   "non": [
+    "- Prolapsus\n",
+    "Analyse d'urine, journal"
+   ]
+  },
+  {
+   "nom": "Pyélonéphrite et grossesse",
+   "note": "Femme de 26 ans, enceinte de 22 semaines\nRC: fièvre et douleur au dos\nHMA: dysurie depuis 4 jours, fièvre 39 depuis hier, frissons, douleur au flanc droit. Vomissements x 2.\nATCD: bactériurie au 1er trimestre\nAllergies: aucune\nE/P: T 38,9, FC 112, TA 104/62, punch rénal droit positif\nSMA: nitrites +",
+   "type": "",
+   "dx": "pye",
+   "oui": [
+    "1- Pyélonéphrite, probable",
+    "- Transfert à l'urgence",
+    "enceinte de 22 semaines"
+   ],
+   "non": [
+    "Ciprofloxacine",
+    "ibuprofène",
+    "48 heures d'antibiotique"
+   ]
+  }
  ]
 }
