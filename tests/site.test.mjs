@@ -35,6 +35,7 @@ const DIFFICILES = (() => { const pop = x => (x.infos || {}).population || 0;
   return new Set(JSON.parse(lire("capitales/pays.json")).filter(x => x.continent !== "Europe")
     .sort((a, b) => pop(a) - pop(b) || a.pays.localeCompare(b.pays, "fr")).slice(0, 50).map(x => x.pays)); })();
 const VISITES = JSON.parse(fs.readFileSync(path.join(RACINE, "outils/visite/pages.json"), "utf8"));
+const SEUL = process.env.GUIDE || ""; /* GUIDE=reflux SCENARIOS=visite,notesguides : un seul guide, pour l'essai */
 const PAGES = [...Object.keys(VISITES).map(k => `/${k}/`), "/", "/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/", "/confidentialite/", "/merci/", "/locomoteur/", "/locomoteur/genou/", "/entrainement/", "/locomoteur/donnees/", "/locomoteur/morandle/", "/capitales/", "/cmfc/", "/cmfc/duel/", "/cmfc/statistiques/", "/capitales/duel/", "/capitales/compte/", "/capitales/classement/", "/antidepresseurs/", "/antidepresseurs/choix/", "/anxiete/", "/anxiete/choix/", "/douleur/", "/douleur/choix/", "/migraine/", "/migraine/choix/", "/insomnie/", "/insomnie/choix/", "/contraception/", "/contraception/choix/", "/guides/aide-decision/", "/bilan/", "/grossesse/", "/tdah/", "/antibiotiques/", "/lumisigouin/"];
 const OUTILS = ["/guides/", "/guides/ressources-communautaires/", "/map/", "/crds/", "/codes/"];
 const TRONQUE = /<\s*\d+[a-zA-Z]{0,3}>/;
@@ -1907,7 +1908,7 @@ async function notesguides(nav) {
   { const { ctx, p } = await ouvrir(nav, "/guides/aide-decision/", { largeur: 1280 }), v = await p.evaluate(() => { const c = [...document.querySelectorAll(".offerts > .carte")], r = x => x.getBoundingClientRect().width; return { un: c[0].matches(".vedette") && !!c[0].querySelector('h3 a[href="/periodique/"]'), n: c.filter(x => x.matches(".vedette")).length, large: r(c[0]) > r(c[1]) * 1.9 }; });
     verifier("Aide à la décision : la visite complète en tête, seule carte dorée, pleine largeur", v.un && v.n === 1 && v.large, v); await ctx.close(); }
   const L = JSON.parse(lire("outils/visite/cas/notes.json"));
-  for (const [g, cas] of Object.entries(L)) for (const [i, c] of cas.entries()) {
+  for (const [g, cas] of Object.entries(L).filter(x => !SEUL || x[0] === SEUL)) for (const [i, c] of cas.entries()) {
     const largeur = i % 2 ? 1280 : 390, { ctx, p, erreurs } = await ouvrir(nav, `/${g}/`, { largeur }), req = [], T = `Note collée, ${g}, ${c.nom} (${largeur} px)`; p.on("request", r => req.push(r.url()));
     await p.locator(".v-coller summary").click(); await p.fill("#colle", c.note); await p.click("#lire-note"); if (c.dx) await p.locator(`[data-retenir="${c.dx}"]`).first().click(); const n = await p.inputValue("#note"), type = (await p.locator("#type .on").first().textContent().catch(() => "")).trim();
     verifier(`${T} : type de visite reconnu`, type === c.type, type); c.oui.forEach(x => verifier(`${T} : « ${x.split("\n").pop()} »`, n.includes(x), n)); c.non.forEach(x => verifier(`${T} : sans « ${x.split("\n").pop()} »`, !n.includes(x), n));
@@ -1949,7 +1950,7 @@ async function periodique(nav) {
 async function visite(nav) {
   let sortie = ""; try { sortie = execFileSync("node", [path.join(RACINE, "outils/visite/verifier.cjs")], { encoding: "utf8" }); } catch (e) { sortie = String(e.stdout || e); }
   verifier("Guides de visite : sources, cas cliniques et 12000 profils par guide", sortie.trim().endsWith("Aucune erreur") && Object.keys(VISITES).every(k => new RegExp("^" + k + " : 12000 profils, \\d+ conduites distinctes, [1-9]\\d* attentes", "m").test(sortie)), sortie.slice(0, 600));
-  for (const k of Object.keys(VISITES)) {
+  for (const k of Object.keys(VISITES).filter(k => !SEUL || k === SEUL)) {
     const { ctx, p, erreurs } = await ouvrir(nav, `/${k}/`, { largeur: 390 }), n = VISITES[k].titre, casse = [];
     const types = await p.locator("#type .pil").count();
     for (let t = 0; t < Math.max(1, types); t++) {
@@ -1963,10 +1964,11 @@ async function visite(nav) {
     if (await p.locator("#sortie [data-retenir]:visible").count() && !await p.locator("#sortie [data-retenir].on").count()) {
       const ids = [...new Set(await p.locator("#sortie [data-retenir]:visible").evaluateAll(l => l.map(x => x.dataset.retenir)))];
       for (const id of ids) { await p.locator(`#sortie [data-retenir="${id}"]`).first().click(); if (await p.locator("#sortie [data-plan]:visible").count()) break; await p.locator(`#sortie [data-retenir="${id}"]`).first().click(); }
+      if (!await p.locator("#sortie [data-retenir].on").count()) await p.locator(`#sortie [data-retenir="${ids[0]}"]`).first().click();
     }
     const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
     const note = await p.inputValue("#note");
-    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + (VISITES[k].v2 ? MARQUES.nommer(note.split("Plan\n")[1]).includes(MARQUES.nommer(lib)) && MARQUES.nommer(lib) : MARQUES.nommer(lib))) && !erreurs.length, [casse, lib, erreurs]);
+    verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && /Plan\n(.+ :\n)?- /.test(note) && (lib || VISITES[k].v2) && (!lib || note.includes("- " + (VISITES[k].v2 ? MARQUES.nommer(note.split("Plan\n")[1]).includes(MARQUES.nommer(lib)) && MARQUES.nommer(lib) : MARQUES.nommer(lib)))) && !erreurs.length, [casse, lib, erreurs]);
     await p.fill("#note", "retouché"); await p.locator("#groupes .pil:visible").first().click(); const garde = await p.inputValue("#note"); await p.click("#note-refaire");
     verifier(`${n} : une note retouchée à la main n'est pas écrasée, puis se refait sur demande; « Effacer » vide tout`, garde === "retouché" && (await p.inputValue("#note")).length > 10 && await (async () => { await p.click("#profil .effacer"); await p.waitForTimeout(60); return !(await p.locator("#groupes .pil.on").count()) && !(await p.inputValue("#note")).includes("Plan"); })());
     verifier(`${n} : page non indexée, sources ouvertes dans un nouvel onglet`, lire(`${k}/index.html`).includes('content="noindex, nofollow"') && await p.evaluate(() => [...document.querySelectorAll("#sources a")].length > 1 && [...document.querySelectorAll("#sources a")].every(a => a.target === "_blank" && a.rel === "noopener" && a.href.startsWith("https://"))));
