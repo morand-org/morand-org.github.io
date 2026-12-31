@@ -1959,7 +1959,11 @@ async function visite(nav) {
       for (let i = 0; i < champs; i++) { const c = p.locator("#groupes .v-ch:visible").nth(i); if (!await c.count()) break; if (await c.locator(".pil").count()) await c.locator(".pil").last().click(); else if (await c.locator("input").count()) { const x = await c.locator("input").all(); await x[0].fill(x.length > 1 ? "146" : "62"); if (x.length > 1) await x[1].fill("84"); } }
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) casse.push("déborde " + t); if (/undefined|NaN|\[object|null/.test(await p.textContent("#sortie") + await p.inputValue("#note"))) casse.push("texte " + t);
     }
-    const dx = p.locator("#sortie [data-retenir]:visible").first(); if (await dx.count() && !await p.locator("#sortie [data-retenir].on").count()) await dx.click(); /* éruptions : la conduite vient du diagnostic retenu */
+    /* éruptions et symptômes : la conduite vient du diagnostic retenu ; un diagnostic sans étape à choisir (bilan seulement) laisse la place au suivant */
+    if (await p.locator("#sortie [data-retenir]:visible").count() && !await p.locator("#sortie [data-retenir].on").count()) {
+      const ids = [...new Set(await p.locator("#sortie [data-retenir]:visible").evaluateAll(l => l.map(x => x.dataset.retenir)))];
+      for (const id of ids) { await p.locator(`#sortie [data-retenir="${id}"]`).first().click(); if (await p.locator("#sortie [data-plan]:visible").count()) break; await p.locator(`#sortie [data-retenir="${id}"]`).first().click(); }
+    }
     const b = p.locator("#sortie [data-plan]:visible").first(), lib = await b.count() ? await b.getAttribute("data-note") : null; if (lib) await b.click();
     const note = await p.inputValue("#note");
     verifier(`${n} : tous les champs répondent, la conduite cliquée passe au plan de la note, aucun débordement ni erreur`, !casse.length && lib && note.includes("Plan\n") && note.includes("- " + (VISITES[k].v2 ? MARQUES.nommer(note.split("Plan\n")[1]).includes(MARQUES.nommer(lib)) && MARQUES.nommer(lib) : MARQUES.nommer(lib))) && !erreurs.length, [casse, lib, erreurs]);
