@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Diarrhée, constipation et sang dans les selles — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Diarrhée aiguë ou chronique, constipation, sang rouge, douleur ou démangeaison à l&#x27;anus : diagnostics classés, urgences d&#x27;abord, priorité de coloscopie AH-702, traitement avec doses, plan complet et note à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<link rel="stylesheet" href="/visite/visite.css">
+<link rel="stylesheet" href="/visite/diagnostic.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Diarrhée, constipation <em>et sang dans les selles</em></h1>
+<div class="chapeau"><span>De la gastroentérite aux hémorroïdes et au cancer colorectal.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d&#x27;abord. Retenez-en un ou plusieurs. La page propose la priorité de coloscopie du formulaire AH-702, écarte les traitements dangereux, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.</p></div></details></div>
+<p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Classement des diagnostics.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C&#x27;est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent.</p>
+<p><b>Urgences.</b> Une urgence s&#x27;affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : hémorragie, colite grave, ischémie, occlusion, syndrome hémolytique et urémique, queue de cheval, déshydratation importante.</p>
+<p><b>Coloscopie.</b> Priorités et délais cibles du formulaire québécois AH-702 (révision d&#x27;août 2023). Ce sont des cibles, pas des délais garantis.</p>
+<p><b>Diarrhée.</b> INSPQ pour le voyageur, American Family Physician (2020 et 2022) et guides de la Colombie-Britannique. C. difficile et rectite : mêmes données que la page « Antibiotiques », selon l&#x27;INESSS.</p>
+<p><b>Constipation et anus.</b> Manuel MSD et American Family Physician (2018 et 2020), monographies canadiennes pour les doses, Société canadienne de pédiatrie et FMPE chez l&#x27;enfant.</p>
+<p><b>Note collée.</b> Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus.</p>
+<p><b>Hors du guide.</b> Nouveau-né, stomie, suites récentes d&#x27;une chirurgie digestive, traitement d&#x27;une MII connue (gastro-entérologue).</p>
+<ul id="sources"></ul>
+</details>
+<p class="liens">Voir aussi : <a href="/abdomen/">Douleur abdominale</a> · <a href="/antibiotiques/">Antibiotiques</a> · <a href="/itss/">ITSS</a> · <a href="/fatigue/">Fatigue</a> · <a href="/guides/aide-decision/">Tous les outils</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/visite.js"></script>
+<script src="/visite/diagnostic.js"></script>
+<script src="/antibiotiques/donnees.js"></script>
+<script src="/antibiotiques/raisons.js"></script>
+<script src="/antibiotiques/moteur.js"></script>
+<script src="/antibiotiques/note.js"></script>
+<script src="/visite/antibio.js"></script>
+<script src="/selles/sources.js"></script>
+<script src="/selles/fiches.js"></script>
+<script src="/selles/selles.js"></script>
+</body>
+</html>
