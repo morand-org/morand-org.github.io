@@ -53,3 +53,5 @@ Les règles du guide restent dans `<guide>/<guide>.js` ; `<guide>/plus.js` ajout
 - Prévention : règles de `bilan/donnees.js`, évaluées par `bilan/moteur.js` ; `INT` (intervalles en mois) et `NOTE` (texte de la note) dans `periodique.js`. Une règle ajoutée au bilan doit y recevoir son intervalle et son texte.
 - `r.problemes` (moteur) : une section dépliable par problème ; `G.themeDe(clé)` et `r.ordre` rangent le plan.
 - « Nouveau problème » ouvre un guide complet dans une fenêtre, rempli par sa propre lecture de note, puis en reprend la note (`lireGuide`).
+- Fiche avec `nd: 1` : jamais proposée d'avance au différentiel sans signe qui l'évoque.
+- Antibiotiques dans un guide : `visite/antibio.js` lit les données et les règles de `/antibiotiques/` (`champs()`, `lire(o)`, `options(raison, variante, s, …)`). Modèle : `toux/toux.js`. Une carte d'option peut porter `notes: { dose: "ligne exacte de la note" }`.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Toux et symptômes grippaux — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Toux, rhume, mal de gorge, mal d&#x27;oreille et sinusite, enfant et adulte : diagnostics classés selon les symptômes, signes d&#x27;alarme, tests utiles, antibiotique selon l&#x27;INESSS, antiviraux, toux qui dure et note à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<link rel="stylesheet" href="/visite/visite.css">
+<link rel="stylesheet" href="/visite/diagnostic.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1>Toux et <em>symptômes grippaux</em></h1>
+<div class="chapeau"><span>Du rhume à la pneumonie, gorge, oreille et sinus compris, chez l&#x27;enfant et l&#x27;adulte.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d&#x27;abord. Retenez-en un ou plusieurs. La page calcule le score de Centor et le CRB65, dit si un antibiotique est utile, puis écrit l&#x27;ordonnance selon l&#x27;âge, le poids, les allergies, le rein et les médicaments en cours. « Le reste est négatif » inscrit les négatifs utiles.</p></div></details></div>
+<p class="signature">Décembre 2026 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Classement des diagnostics.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C&#x27;est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent.</p>
+<p><b>Antibiotiques et grippe.</b> Mêmes données et mêmes règles que la page « Antibiotiques » : guides d&#x27;usage optimal de l&#x27;INESSS, options dans leur ordre, égalité indiquée, doses au poids chez l&#x27;enfant. L&#x27;antiviral de la grippe suit le guide de l&#x27;INESSS de février 2025.</p>
+<p><b>COVID-19.</b> Critères, doses et codes de l&#x27;ordonnance préimprimée de l&#x27;INESSS sur le nirmatrelvir/ritonavir (novembre 2024). Les interactions se vérifient avec le pharmacien.</p>
+<p><b>Toux qui dure.</b> Séquence du module de la Fondation pour l&#x27;éducation médicale continue (2016) : radiographie et spirométrie, puis nez, asthme et reflux, traités un à la fois.</p>
+<p><b>Note collée.</b> Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus.</p>
+<p><b>Hors du guide.</b> Prise en charge à l&#x27;urgence, fièvre de l&#x27;enfant sans foyer, dose des antibiotiques dans l&#x27;otite de l&#x27;adulte et la coqueluche de l&#x27;enfant.</p>
+<ul id="sources"></ul>
+</details>
+<p class="liens">Voir aussi : <a href="/antibiotiques/">Antibiotiques</a> · <a href="/asthme/">Asthme</a> · <a href="/mpoc/">MPOC</a> · <a href="/rash/">Éruptions cutanées</a> · <a href="/guides/aide-decision/">Tous les outils</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/visite.js"></script>
+<script src="/visite/diagnostic.js"></script>
+<script src="/antibiotiques/donnees.js"></script>
+<script src="/antibiotiques/raisons.js"></script>
+<script src="/antibiotiques/moteur.js"></script>
+<script src="/antibiotiques/note.js"></script>
+<script src="/visite/antibio.js"></script>
+<script src="/toux/sources.js"></script>
+<script src="/toux/fiches.js"></script>
+<script src="/toux/toux.js"></script>
+</body>
+</html>
