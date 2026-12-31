@@ -1750,6 +1750,7 @@ async function bilan(nav) {
 
 /* Suivi de grossesse : checklist par âge gestationnel (outils/grossesse/data.py → donnees.js), conduite des réponses anormales selon
    l'âge gestationnel, note très brève (BBBB, pas de PL…). Les éléments du profil (Rh négatif, risque de prééclampsie) s'ajoutent. */
+const rqGro = createRequire(import.meta.url);
 const donneesGRO = () => JSON.parse(lire("grossesse/donnees.js").replace(/^\/\*[\s\S]*?\*\/\s*window\.GROSSESSE = /, "").replace(/;\s*$/, ""));
 async function grossesse(nav) {
   const D = donneesGRO();
@@ -1846,6 +1847,20 @@ async function grossesse(nav) {
   const hub = lire("guides/aide-decision/index.html");
   verifier("Grossesse : carte dans l'aide à la décision, avec l'outil et le guide PDF",
     hub.includes('href="/grossesse/"') && hub.includes('href="/grossesse/guide-grossesse-2026.pdf"') && fs.existsSync(path.join(RACINE, "grossesse/guide-grossesse-2026.pdf")));
+  /* note collée (cas inventés : outils/grossesse/notes.cjs) et médicaments actuels */
+  const NG = rqGro("../outils/grossesse/notes.cjs"), luG = NG.verifier(rqGro("../grossesse/note.js"));
+  verifier("Grossesse : notes inventées lues sans erreur", luG.length === 0, luG);
+  await p.click("#coller summary"); await p.fill("#colle", NG.N[1][0]); await p.click("#lire-note");
+  const cl = await p.evaluate(() => ({ sem: document.getElementById("sem").value, hta: document.querySelector('[name="c"][value="hta_chr"]').checked, med: document.querySelector(".bloc.medic").innerText }));
+  verifier("Grossesse : la note collée remplit l'âge gestationnel et le profil ; candésartan à cesser, avec sa source", cl.sem === "9" && cl.hta && /Candésartan \(Atacand\) 8 mg\s+Cesser dès que la grossesse est connue/.test(cl.med) && /Diabète Canada/.test(cl.med), cl);
+  await p.click('[data-plan="m:candesartan"]'); let ng = await p.inputValue("#note-texte");
+  verifier("Grossesse : note complète par sections, conduite ajoutée au plan", /^Identification\n- Femme de 37 ans/.test(ng) && /ATCD pertinents\n- Familiaux : mère, prééclampsie/.test(ng) && /\nImpression\n1- 1re visite, grossesse de 9 2\/7 sem/.test(ng) && /\nPlan\n- Candésartan \(Atacand\) : cesser\n- RV 4 sem$/.test(ng), ng);
+  await p.click("#lignes-plan button"); ng = await p.inputValue("#note-texte");
+  verifier("Grossesse : une ligne du plan se retire", !/cesser/.test(ng) && (await p.getAttribute('[data-plan="m:candesartan"]', "aria-pressed")) === "false", ng);
+  await p.fill("#colle", NG.N[3][0]); await p.click("#lire-note"); ng = await p.inputValue("#note-texte");
+  verifier("Grossesse : une nouvelle note remplace la précédente ; évaluation le jour même, rendez-vous à fixer ensuite", !/37 ans|Candésartan/.test(ng) && /MF diminués, CU rapportées, TA 150\/96, contact/.test(ng) && /RV à fixer après l'évaluation$/.test(ng), ng);
+  await p.click("button.effacer"); await p.waitForTimeout(60);
+  verifier("Grossesse : « Tout effacer » vide la note lue", (await p.locator("#recu").textContent()) === "" && await p.locator("#note-texte").count() === 0, null);
   verifier("Grossesse, outil : aucune erreur de script", erreurs.length === 0, erreurs);
   await ctx.close();
 }
@@ -1973,6 +1988,13 @@ async function antibiotiques(nav) {
   t = ev("chlamydia", { age: 25, v: "ct", g: "t1" }); verifier("Antibiotiques : chlamydia et grossesse, azithromycine sans doxycycline", t.noms[0] === "azithro" && !t.noms.includes("doxy"), t.noms);
   t = ev("eampoc", { age: 70, v: "fai", r: S("mac"), md: S("warf") }); verifier("Antibiotiques : macrolide récent et warfarine, les macrolides et le TMP-SMX descendent", t.noms.slice(0, 2).join() === "amox,doxy", t.noms);
   const { ctx, p, erreurs } = await ouvrir(nav, "/antibiotiques/", { largeur: 390 });
+  const rq = createRequire(import.meta.url), ecarts = rq("../outils/antibiotiques/notes.cjs").verifier(rq("../antibiotiques/note.js")); verifier("Antibiotiques : douze notes inventées bien lues", !ecarts.length, ecarts);
+  const NT = rq("../outils/antibiotiques/notes.cjs"); await p.click("#coller summary"); await p.fill("#colle", NT[1][0]); await p.click("#lire-note"); await p.click("[data-opt]");
+  const nt = await p.inputValue("#note-txt"); verifier("Antibiotiques : note collée, patient rempli et note complète", (await p.inputValue("#age")) === "72" && (await p.inputValue("#pen")) === "ifa" && /Identification\n- Femme de 72 ans/.test(nt) && /Médication pertinente\n- Warfarine \(Coumadin\) 4 mg/.test(nt) && /1- Cystite aiguë non compliquée/.test(nt) && /Plan\n- Nitrofurantoïne/.test(nt) && !/Impression : infection/.test(nt), nt);
+  verifier("Antibiotiques : effet de chaque médicament nommé", /sulfaméthoxazole \(Septra\) : augmente le RNI/.test(await p.textContent("#liste-rx")), await p.textContent("#liste-rx"));
+  await p.click('#liste-rx [data-oter="warfarine"]'); await p.fill("#cherche-rx", "cipralex"); await p.press("#cherche-rx", "Enter"); verifier("Antibiotiques : retrait et recherche d'un médicament", (await p.locator('#medic .on[data-k="warf"]').count()) === 0 && /Escitalopram \(Cipralex\)/.test(await p.textContent("#liste-rx")), await p.textContent("#liste-rx"));
+  await p.fill("#colle", NT[9][0]); await p.click("#lire-note"); await p.click('[data-opt="sans"]'); verifier("Antibiotiques : note sans antibiotique", /Pas d'antibiotique/.test(await p.inputValue("#note-txt")) && await p.isHidden("#ordo-rx"), await p.inputValue("#note-txt"));
+  await p.click(".effacer"); await p.click("#raison-changer");
   await p.fill("#cherche", "bronchite > 14j"); const l = await p.locator(".res").allTextContents();
   verifier("Antibiotiques : « bronchite > 14j » trouve la bronchite", l.length === 2 && l.every(x => x.startsWith("Bronchite")), l);
   await p.fill("#cherche", "OMA non perforée"); await p.press("#cherche", "Enter"); await p.fill("#age", "3"); await p.fill("#poids", "15"); await p.click("[data-opt]");
@@ -2129,7 +2151,7 @@ async function tdah(nav) {
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   await p.click("#copier"); await p.waitForTimeout(200);
   const copie = await p.evaluate(() => navigator.clipboard.readText());
-  verifier("TDAH : « Copier la note » copie la note (âge, réponses, examen, IMC)", copie === (await etat()).note && /^Évaluation TDAH : 9 ans\n\nFONCTIONNEMENT\n• Fonctionnement \(école, travail, relations\) : bon\n\nSANTÉ PHYSIQUE\n• Sommeil : bon\n[\s\S]*\n\nEXAMEN\n• TA : 104\/62\n• FC : 84\/min\n• Poids : 28 kg\n• Taille : 133 cm, IMC 15,8$/.test(copie), copie);
+  verifier("TDAH : « Copier la note » copie la note (âge, réponses, examen, IMC)", copie === (await etat()).note && /^Évaluation TDAH : 9 ans\n\nATCD PERTINENTS\n• Pas d'ATCD fam\. de mort subite\n\nFONCTIONNEMENT\n• Fonctionnement bon\n\nSANTÉ PHYSIQUE\n• Sommeil bon, pas de sx cardiaques\n[\s\S]*\n\nEXAMEN\n• TA 104\/62, FC 84, poids 28 kg, taille 133 cm, IMC 15,8$/.test(copie), copie);
   // Prochaine étape : chaque changement proposé est un bouton qui s'écrit au plan.
   const voie = async (cle, o, age) => { const x = await visite("ajust", age, Object.assign({ normal: true }, o)), n = p.locator(`[data-voie^="${cle}"]`).first(), t = await n.count() ? await n.textContent() : ""; if (t) { await n.click(); return { t, note: (await etat()).note, avant: x }; } return { t, note: "", avant: x }; };
   let w = await voie("appoint", { med: "vyvanse", dose: 40, q: { duree: "court" } }, "adulte");
@@ -2158,7 +2180,7 @@ async function tdah(nav) {
   const [publique, privee] = e.note.split("HEADS (CONFIDENTIEL)");
   verifier("TDAH, HEADS : violence → signalement au DPJ en premier, sans bloquer le traitement", /DPJ/.test(e.conduites[0] || "") && !/Régler l'urgence/.test(e.etape) && !e.stop, [e.conduites, e.etape]);
   verifier("TDAH, HEADS : « Rien à signaler » s'efface devant un élément coché et ne remplace pas un texte", /• École ou emploi : intimidation ou cyberintimidation\n/.test(privee) && /• Suicide et humeur : en deuil\n/.test(privee) && /• Alimentation : rien à signaler/.test(privee), privee);
-  verifier("TDAH, 13 à 17 ans : consommation, grossesse, détournement et idées suicidaires seulement dans la section confidentielle", ["Alcool, cannabis", "Idées suicidaires", "renouvellement hâtif", "usage d'une substance", "Violence"].every(x => !publique.toLowerCase().includes(x.toLowerCase())) && /Idées suicidaires ou violentes : non/.test(privee) && /usage occasionnel/.test(privee) && /trouble de l'usage/.test(privee), e.note);
+  verifier("TDAH, 13 à 17 ans : consommation, grossesse, détournement et idées suicidaires seulement dans la section confidentielle", ["consommation", "idées suicidaires", "détournement", "usage d'une substance", "Violence"].every(x => !publique.toLowerCase().includes(x.toLowerCase())) && /Pas d'idées suicidaires, consommation occasionnelle, pas de détournement/.test(privee) && /trouble de l'usage/.test(privee), e.note);
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   await p.click("#copier-sans"); await p.waitForTimeout(200);
   verifier("TDAH : « Copier sans HEADS » copie la note sans la section confidentielle", (await p.evaluate(() => navigator.clipboard.readText())) === publique.trim(), publique);
@@ -2175,6 +2197,16 @@ async function tdah(nav) {
   e = await visite("suivi", "adulte", { med: "vyvanse", dose: 40 });
   verifier("TDAH, adulte : lettres pour les études et l'employeur, pas pour l'école", (await p.locator(".doc-texte").evaluateAll(l => l.map(x => x.id).join())) === "doc-feuille,doc-etudes,doc-travail" && e.sources, "");
   verifier("TDAH, données : HEADS et mesures citent des sources connues, chaque mesure a une phrase", D.heads.every(h => h[2].every(i => !i[2] || i[2].src.every(k => D.sources[k]))) && D.mesures.every(g => g[3].every(k => D.sources[k]) && g[5].every(x => x[2] && x[2].endsWith("."))), "");
+  /* note collée et autres médicaments */
+  const rqT = createRequire(import.meta.url), NT = rqT("../outils/tdah/notes.cjs"), eT = NT.verifier(rqT("../tdah/note.js")); verifier("TDAH : dix notes inventées bien lues", !eT.length, eT);
+  const colleT = async n => { if (!await p.locator("#colle").isVisible()) await p.click("#coller summary"); await p.fill("#colle", NT.N[n][0]); await p.click("#lire-note"); await p.waitForTimeout(80); return etat(); };
+  await p.goto(p.url()); e = await colleT(0);
+  verifier("TDAH, note collée : visite remplie, conduite proposée, phrases gardées sans doublon", await p.locator('input[name="type"][value="ajust"]').isChecked() && e.voies.some(v => /Dexedrine/.test(v)) && ["RAISON DE CONSULTATION\n• Suivi TDAH\n", "HMA\n• Bonne réponse en AM", "EXAMEN\n• TA 124/78, FC 76, poids 78 kg"].every(x => e.note.includes(x)) && (e.note.match(/124\/78/g) || []).length === 1 && !/RÉPONSE ET FONCTIONNEMENT/.test(e.note) && !e.deborde, e.note);
+  e = await colleT(8); { const [pub, conf] = e.note.split("HEADS (CONFIDENTIEL)"); verifier("TDAH, note collée d'un adolescent : cannabis, idées suicidaires et partage seulement au confidentiel", !/cannabis|suicid|partage/i.test(pub) && /cannabis/.test(conf) && /54 kg/.test(pub), e.note); }
+  e = await colleT(7); const rxT = await p.locator(".v-rx").innerText(), cocheT = k => p.locator('input[name="c"][value="' + k + '"]').isChecked();
+  verifier("TDAH, autres médicaments : effet de chacun avec sa source, cases du profil cochées", /Bradycardie, bloc AV/i.test(rxT) && /n'augmenter qu'après 14 jours/.test(rxT) && /Monographie, Intuniv/.test(rxT) && await cocheT("bblo") && await cocheT("cyp2d6"), rxT);
+  await p.fill("#rx-autres .v-cherche", "biaxin"); await p.click("#rx-autres .v-trouve button"); await p.click('[data-oter-rx="metoprolol"]'); e = await etat();
+  verifier("TDAH, autres médicaments : ajout par nom commercial écrit à la note, retrait qui décoche le profil", /• Clarithromycine/.test(e.note) && await cocheT("cyp3a4") && !await cocheT("bblo"), e.note);
   verifier("TDAH : aucune erreur de script, page non indexée", erreurs.length === 0 && lire("tdah/index.html").includes('content="noindex, nofollow"'), erreurs);
   await ctx.close();
 }

@@ -81,3 +81,28 @@ a.src:hover { color: var(--or-texte); }
 .copier { min-height: 42px; padding: 0 18px; border: 1px solid var(--encre); border-radius: 999px; background: var(--encre); color: var(--papier); font: 500 .86rem/1 var(--sans); cursor: pointer; }
 .copier:hover { background: var(--or-texte); border-color: var(--or-texte); }
 @media (max-width: 480px) { .atb .poso { grid-template-columns: minmax(0, 1fr); gap: 2px; } .atb .poso dd { margin-bottom: 8px; } }
+/* note collée et médicaments, comme les guides de visite */
+.v-coller { margin: 14px 0 6px; border: 1px solid var(--filet); border-radius: 14px; background: var(--carte); }
+.v-coller > summary { min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 400 1.12rem/1.3 var(--serif); }
+.v-coller > summary::-webkit-details-marker { display: none; }
+.v-coller > summary::after { content: "+"; font: 400 1.3rem/1 var(--serif); color: var(--or-texte); }
+.v-coller[open] > summary::after { content: "−"; }
+.v-coller > textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--filet); border-radius: 10px; background: var(--papier, transparent); color: var(--encre); font: 400 1rem/1.45 var(--sans); }
+.v-coller > textarea { display: block; width: calc(100% - 32px); margin: 0 16px; resize: vertical; }
+.v-coller > .copier { margin: 10px 16px 14px; }
+.v-lus > summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font: 500 .92rem/1.3 var(--sans); }
+.v-lus ul { list-style: none; margin: 0; padding: 0; }
+.v-lus li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--filet); font-size: .92rem; }
+.v-lus li b { font-weight: 500; } .v-lus li .mini { grid-column: 1; margin: 0; } .v-lus li .lien { grid-column: 2; grid-row: 1 / span 2; padding: 8px 0; }
+.pil.lu { text-decoration: underline dotted; text-underline-offset: 4px; }
+.v-lus { margin: 0 16px 12px; }
+#lus > .ban { margin: 0 16px 12px; }
+#lus .choix { margin: 0 16px 14px; }
+#lus > p { margin: 0 16px 10px; font-size: .92rem; }
+#trouve-rx { margin-top: 8px; }
+.v-rx { list-style: none; margin: 10px 0 0; padding: 0; }
+.v-rx li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--filet); }
+.v-rx .mini { grid-column: 1; margin: 0; }
+.v-rx .lien { grid-column: 2; grid-row: 1; }
+.sans-atb { margin: 0 0 12px; }
+#ordo-rx[hidden] { display: none; }

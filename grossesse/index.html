@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/visite/coller.css">
 <link rel="stylesheet" href="/grossesse/grossesse.css">
 <script src="/morand/info.js" defer></script>
 </head>
@@ -38,6 +39,13 @@
 <h2 id="titre-profil">La visite</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
+<details class="v-coller" id="coller">
+<summary>Coller ma note</summary>
+<p>La page remplit ce qui est clairement écrit : âge gestationnel, réponses, examen, antécédents, médicaments. Le texte reste dans votre navigateur.</p>
+<textarea id="colle" rows="8" maxlength="20000" aria-label="Note à lire" spellcheck="false"></textarea>
+<button type="button" class="suite" id="lire-note">Lire la note</button>
+<div id="recu" class="v-recu" aria-live="polite"></div>
+</details>
 <fieldset class="grp" id="grp-g"><legend><span class="no">I.</span><span class="t">La grossesse</span><span class="nb" aria-hidden="true"></span></legend>
 <p class="sous-t">Visite</p>
 <div class="choix type" role="radiogroup" aria-label="Type de visite"><label class="opt"><input type="radio" name="type" value="init"><span>1re visite</span></label><label class="opt"><input type="radio" name="type" value="suivi"><span>Suivi</span></label><label class="opt"><input type="radio" name="type" value="pp"><span>Post-partum</span></label></div>
@@ -51,6 +59,7 @@
 </div>
 <p class="sous-t">Patiente <span class="fac">facultatif, précise la checklist</span></p>
 <div class="champs"><label class="champ court"><span>Âge</span><input type="number" id="age" min="12" max="60" step="1" inputmode="numeric" autocomplete="off" placeholder="ans"></label><label class="champ mini"><span>G</span><input type="number" id="g" min="1" max="20" step="1" inputmode="numeric" autocomplete="off"></label><label class="champ mini"><span>P</span><input type="number" id="p" min="0" max="20" step="1" inputmode="numeric" autocomplete="off"></label><label class="champ mini"><span>A</span><input type="number" id="a" min="0" max="20" step="1" inputmode="numeric" autocomplete="off"></label><label class="champ"><span>IMC avant la grossesse</span><input type="number" id="imc" min="12" max="80" step="0.1" inputmode="decimal" autocomplete="off" placeholder="kg/m²"></label></div>
+<p class="sous-t">Médicaments actuels</p><div id="rx-autres"></div>
 </fieldset>
 <fieldset class="grp" id="grp-q"><legend><span class="no">II.</span><span class="t">Questions de la visite</span><span class="nb" aria-hidden="true"></span></legend>
 <div class="normal-l"><button type="button" class="normal" id="normal">Tout normal</button><span class="aide">Coche la réponse normale des questions restées sans réponse.</span></div>
@@ -223,6 +232,8 @@ risque d'anomalie du tube neural (acide folique), accès direct au TGPNI. Un él
 l'outil ne sait pas ce qui a déjà été fait. « À prévoir » montre ce qui commence d'ici la prochaine visite et le mois suivant.</p>
 <p><b>Les questions.</b> Une réponse anormale affiche la conduite selon l'âge gestationnel, avec son degré d'urgence. Les
 réponses vont dans la note sous leur forme abrégée (BBBB, pas de PL, pas de PS, pas de CU, pas de NoVo).</p>
+<p><b>Note collée et médicaments.</b> La note est lue par des règles, dans le navigateur, sans envoi. Seul ce qui est écrit clairement est rempli.
+L'effet d'un médicament en grossesse vient des lignes directrices citées ou de sa monographie de Santé Canada ; sans source ici, la page le dit.</p>
 <p><b>Rendez-vous.</b> Aux 4 semaines jusqu'à 30 sem, aux 2 semaines jusqu'à 36 sem, puis chaque semaine (protocole du CISSS
 des Laurentides). Médicaments : statut RAMQ indiqué quand il a pu être vérifié.</p>
 <p class="sources">Toutes les références, avec leur date : voir le guide détaillé (PDF).</p>
@@ -232,7 +243,11 @@ des Laurentides). Médicaments : statut RAMQ indiqué quand il a pu être vérif
 familiale. Il ne remplace ni le jugement clinique, ni la supervision, ni les ordonnances et protocoles en vigueur.</p>
 </footer>
 <script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/coller.js"></script>
 <script src="/grossesse/donnees.js"></script>
+<script src="/grossesse/note.js"></script>
 <script src="/grossesse/grossesse.js"></script>
 </body>
 </html>

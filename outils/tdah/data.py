@@ -382,6 +382,19 @@ REGLES = [
     r("aco", "mph", 0, "Suivre l'INR de près au début et à chaque changement de dose.", "ld", prud=True),
     r("aed", "mph", 0, "Peut élever la phénytoïne, le phénobarbital et la primidone : doser au besoin.", "ld", prud=True),
     r("aed", "gxr", 0, "Taux réduits par la phénytoïne, le phénobarbital et la primidone ; peut élever l'acide valproïque.", "ld", prud=True),
+    # Médicaments ajoutés par recherche (cases « x_ » posées par tdah/note.js) : tableaux d'interactions des monographies.
+    r("x_qt", "gxr", -2, "Généralement non recommandée avec un médicament qui peut allonger le QT.", "m_gxr", prud=True),
+    r("x_qt", "atx", 0, "Prudence avec un médicament qui peut allonger le QT.", "m_atx", prud=True),
+    r("x_fc", "gxr", -3, "Non recommandée avec un médicament qui ralentit le cœur.", "m_gxr", prud=True),
+    r("x_ta", "gxr", 0, "Antihypertenseur : effets additifs, risque d'hypotension et de syncope.", "m_gxr", prud=True),
+    r("x_ta", "amp", 0, "Peut réduire l'effet de l'antihypertenseur : suivre la TA.", "m_vyv", prud=True),
+    r("x_ta", "atx", 0, "Antihypertenseur : prudence, effet possible sur la TA.", "m_atx", prud=True),
+    r("x_press", "mph atx", 0, "Prudence avec un vasopresseur : hausse possible de la TA.", "m_con", "m_atx", prud=True),
+    r("x_snc", "gxr", 0, "Sédatif : somnolence additive.", "m_gxr", prud=True),
+    r("x_sero", "amp mph", 0, "Risque de syndrome sérotoninergique : en reconnaître les signes.", "m_vyv", "m_con", prud=True),
+    r("x_moda", "amp", -3, "Modafinil : association non recommandée, hausse possible de la TA et de la FC.", "m_vyv", prud=True),
+    r("x_clon", "mph", 0, "Clonidine : événements graves rapportés, sans lien établi.", "m_con", prud=True),
+    r("x_beta2", "atx", 0, "Compatible avec un bronchodilatateur inhalé ; prudence s'il est pris par la bouche ou par voie IV.", "m_atx", prud=True),
 ]
 
 # ---------------------------------------------------------------- checklist : id, catégorie, visites, âges, titre, mot de la note, détails, sources, condition (« med » : un médicament est retenu ou en cours)

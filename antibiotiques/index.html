@@ -37,6 +37,12 @@
 <h2 id="titre-profil">La raison</h2>
 <button type="reset" class="effacer">Effacer le patient</button>
 </div>
+<details class="v-coller" id="coller"><summary>Coller ma note</summary>
+<label class="cache" for="colle">Note de consultation</label>
+<textarea id="colle" rows="6" spellcheck="false" placeholder="ID, RC, Rx, ATCD, allergies, HMA, examen, bilans, impression"></textarea>
+<button type="button" class="copier" id="lire-note">Lire la note</button>
+<div id="lus" aria-live="polite"></div>
+</details>
 <div id="etape-raison">
 <label class="cache" for="cherche">Raison de consultation</label>
 <input id="cherche" class="cherche" type="search" placeholder="Bronchite, OMA, cystite…" enterkeyhint="go">
@@ -75,15 +81,21 @@
 </fieldset>
 <fieldset class="grp" id="grp-medic"><legend><span class="no">V.</span><span class="t">Médicaments</span></legend>
 <div class="choix" id="medic" role="group" aria-label="Médicaments"></div>
+<label class="sous" for="cherche-rx">Chercher un médicament</label>
+<input id="cherche-rx" class="large" type="search" placeholder="Nom générique ou commercial" autocomplete="off">
+<div class="choix petit" id="trouve-rx"></div>
+<ul class="v-rx" id="liste-rx"></ul>
 </fieldset>
 <p><button type="button" class="lien" id="tout-afficher" hidden></button></p>
 </form>
 <section class="resultats" id="resultats" aria-labelledby="titre-res">
 <div class="tete-col"><h2 id="titre-res">Les options</h2><a class="modifier" href="#profil">Modifier</a></div>
 <div class="ordo" id="ordo" hidden>
+<div id="ordo-rx">
 <label for="ordo-txt">Ordonnance</label>
 <textarea id="ordo-txt" rows="2" spellcheck="false"></textarea>
 <div class="bas"><button type="button" class="copier" data-copie="ordo-txt">Copier l'ordonnance</button><label id="duree-z">Jours <input id="jours" inputmode="numeric" maxlength="2"></label></div>
+</div>
 <label for="note-txt">Note</label>
 <textarea id="note-txt" rows="4" spellcheck="false"></textarea>
 <div class="bas"><button type="button" class="copier" data-copie="note-txt">Copier la note</button></div>
@@ -109,6 +121,9 @@
 <script src="/antibiotiques/donnees.js"></script>
 <script src="/antibiotiques/raisons.js"></script>
 <script src="/antibiotiques/moteur.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/antibiotiques/note.js"></script>
 <script src="/antibiotiques/antibiotiques.js"></script>
 </body>
 </html>

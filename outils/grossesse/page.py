@@ -67,6 +67,7 @@ def grossesse():
          '<div class="champs">' + nombre("age", "Âge", "ans", 12, 60, large="court") + nombre("g", "G", "", 1, 20, large="mini")
          + nombre("p", "P", "", 0, 20, large="mini") + nombre("a", "A", "", 0, 20, large="mini")
          + nombre("imc", "IMC avant la grossesse", "kg/m²", 12, 80, "0.1") + "</div>",
+         '<p class="sous-t">Médicaments actuels</p><div id="rx-autres"></div>',
          "</fieldset>"]
     return "\n".join(h)
 
@@ -147,6 +148,7 @@ PAGE = """<!doctype html>
 <link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/visite/coller.css">
 <link rel="stylesheet" href="/grossesse/grossesse.css">
 <script src="/morand/info.js" defer></script>
 </head>
@@ -169,6 +171,13 @@ PAGE = """<!doctype html>
 <h2 id="titre-profil">La visite</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
+<details class="v-coller" id="coller">
+<summary>Coller ma note</summary>
+<p>La page remplit ce qui est clairement écrit : âge gestationnel, réponses, examen, antécédents, médicaments. Le texte reste dans votre navigateur.</p>
+<textarea id="colle" rows="8" maxlength="20000" aria-label="Note à lire" spellcheck="false"></textarea>
+<button type="button" class="suite" id="lire-note">Lire la note</button>
+<div id="recu" class="v-recu" aria-live="polite"></div>
+</details>
 {form}
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
@@ -199,6 +208,8 @@ risque d'anomalie du tube neural (acide folique), accès direct au TGPNI. Un él
 l'outil ne sait pas ce qui a déjà été fait. « À prévoir » montre ce qui commence d'ici la prochaine visite et le mois suivant.</p>
 <p><b>Les questions.</b> Une réponse anormale affiche la conduite selon l'âge gestationnel, avec son degré d'urgence. Les
 réponses vont dans la note sous leur forme abrégée (BBBB, pas de PL, pas de PS, pas de CU, pas de NoVo).</p>
+<p><b>Note collée et médicaments.</b> La note est lue par des règles, dans le navigateur, sans envoi. Seul ce qui est écrit clairement est rempli.
+L'effet d'un médicament en grossesse vient des lignes directrices citées ou de sa monographie de Santé Canada ; sans source ici, la page le dit.</p>
 <p><b>Rendez-vous.</b> Aux 4 semaines jusqu'à 30 sem, aux 2 semaines jusqu'à 36 sem, puis chaque semaine (protocole du CISSS
 des Laurentides). Médicaments : statut RAMQ indiqué quand il a pu être vérifié.</p>
 <p class="sources">Toutes les références, avec leur date : voir le guide détaillé (PDF).</p>
@@ -208,7 +219,11 @@ des Laurentides). Médicaments : statut RAMQ indiqué quand il a pu être vérif
 familiale. Il ne remplace ni le jugement clinique, ni la supervision, ni les ordonnances et protocoles en vigueur.</p>
 </footer>
 <script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/coller.js"></script>
 <script src="/grossesse/donnees.js"></script>
+<script src="/grossesse/note.js"></script>
 <script src="/grossesse/grossesse.js"></script>
 </body>
 </html>

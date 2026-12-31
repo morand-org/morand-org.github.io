@@ -63,7 +63,8 @@ def patient():
         st("Visite"), pilules("type", data.TYPES, "Type de visite"),
         st("Âge"), pilules("age", data.AGES, "Groupe d'âge"),
         '<div class="champs">' + nombre("ans", "Âge exact", "ans", 1, 110, cls="court") + "</div>",
-        '<div class="champs libres" data-ages="enfant ado adulte">' + libre("t-hist", "Histoire et attentes", "p. ex. devoirs longs, retards", n=300) + libre("t-meds", "Autres médicaments et allergies", "p. ex. sertraline 50 mg ; pénicilline") + "</div>"])
+        '<div class="champs libres" data-ages="enfant ado adulte">' + libre("t-hist", "Histoire et attentes", "p. ex. devoirs longs, retards", n=300) + libre("t-meds", "Allergies", "p. ex. pénicilline (urticaire)", n=200) + "</div>",
+        '<div data-ages="enfant ado adulte">' + st("Autres médicaments") + '<div id="rx-autres"></div></div>'])
 
 
 def criteres():
@@ -152,6 +153,7 @@ PAGE = """<!doctype html>
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
 <link rel="stylesheet" href="/grossesse/grossesse.css">
+<link rel="stylesheet" href="/visite/coller.css">
 <link rel="stylesheet" href="/tdah/tdah.css">
 <script src="/morand/info.js" defer></script>
 </head>
@@ -174,6 +176,13 @@ PAGE = """<!doctype html>
 <h2 id="titre-profil">La visite</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
+<details class="v-coller" id="coller">
+<summary>Coller ma note</summary>
+<p>La page remplit ce qui est clairement écrit : traitement actuel, essais, critères, réponses, examen. Le texte reste dans votre navigateur.</p>
+<textarea id="colle" rows="8" maxlength="20000" aria-label="Note à lire" spellcheck="false"></textarea>
+<button type="button" class="suite" id="lire-note">Lire la note</button>
+<div id="recu" class="v-recu" aria-live="polite"></div>
+</details>
 {form}
 </form>
 <section id="resultats" class="resultats" aria-labelledby="titre-res">
@@ -195,6 +204,7 @@ PAGE = """<!doctype html>
 <p><b>Ordre des options.</b> L'intention CADDRA d'abord. Dans chaque intention : les options qu'une source favorise pour ce profil, puis les options neutres, puis celles qui demandent une précaution. Aucun pointage ; à égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
 <p><b>Plusieurs médicaments.</b> Les doses d'une même molécule s'additionnent (tous les méthylphénidates, ou les deux présentations de Dexedrine) et le total est comparé au maximum le plus élevé des produits choisis. L'outil avertit, il ne bloque pas. Les interactions avec les autres médicaments du patient se cochent dans le profil.</p>
 <p><b>Prochaine étape.</b> Chaque changement proposé vient d'une source citée et s'écrit au plan et à la note. Quand la source laisse un choix (produit, dose, moment), toutes les possibilités s'affichent. Doses de l'appoint : doses de départ de CADDRA. Un appoint de courte action reste sous le maximum de la molécule ; il n'est pas offert en cas de TA élevée, de perte de poids, de consommation problématique ou de détournement.</p>
+<p><b>Note collée.</b> Lue par des règles, dans le navigateur, sans envoi. Seul ce qui est écrit clairement est rempli ; vos phrases restent dans la note finale. De 13 à 17 ans, vos phrases sur la consommation, la sexualité et les idées suicidaires passent dans la section confidentielle.</p>
 <p><b>HEADS et confidentialité.</b> De 13 à 17 ans, les réponses HEADS, la consommation, la grossesse, la sexualité, le détournement et les idées suicidaires vont dans une section à part. Le bouton « Copier sans HEADS » la laisse de côté.</p>
 <p><b>Mesures et lettres.</b> Mesures tirées des tableaux 4.2 à 4.4 de CADDRA et de l'INESSS. Les lettres sont des modèles à relire et à signer ; elles ne nomment pas le TDAH sans votre choix.</p>
 <p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
@@ -207,7 +217,11 @@ PAGE = """<!doctype html>
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la supervision, ni les monographies et protocoles en vigueur.</p>
 </footer>
 <script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/coller.js"></script>
 <script src="/tdah/donnees.js"></script>
+<script src="/tdah/note.js"></script>
 <script src="/tdah/tdah.js"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@
   if (!G || !form) return;
   const $ = id => document.getElementById(id);
   const sortie = $("sortie"), etat = $("etat"), sur = $("sur"), voir = $("voir"), compte = $("compte"), resultats = $("resultats");
+  const NOTE = window.GRO_NOTE, COLLER = window.COLLER, auPlan = new Set(), otees = new Set();
+  let lecture = null, medic = null; /* note collée et ce qu'elle a rempli ; médicaments actuels */
   const JOUR = 86400000, EPS = 1e-6, FIN = G.fin;
   const ORDRE = ["urgence", "jour", "48h", "traiter", "note"];
   const TYPES = Object.fromEntries(G.types);
@@ -282,7 +284,7 @@
     const s = el("p", "src");
     s.append(el("span", "src-t", src.length > 1 ? "Sources" : "Source"));
     src.forEach((k, i) => {
-      const [court, url] = G.sources[k];
+      const [court, url] = Array.isArray(k) ? k : G.sources[k];
       if (i) s.append(document.createTextNode(" · "));
       const a = el("a", null, court);
       a.href = url; a.rel = "noopener";
@@ -334,15 +336,22 @@
     return li;
   }
 
+  /* « Ajouter au plan » : une phrase par ligne dans la note, chaque ligne se retire */
+  function boutonPlan(cle) {
+    const b = el("button", "au-plan", auPlan.has(cle) ? "Au plan ✓" : "Ajouter au plan");
+    b.type = "button"; b.dataset.plan = cle; b.setAttribute("aria-pressed", String(auPlan.has(cle)));
+    return b;
+  }
+
   function carteAlerte(a) {
     const c = el("li", "alerte n-" + a.niveau);
-    c.append(el("p", "niv", G.niveaux[a.niveau]), el("p", "quoi", a.quoi), el("p", "txt", a.texte), sources(a.src, a.lien));
+    c.append(el("p", "niv", G.niveaux[a.niveau]), el("p", "quoi", a.quoi), el("p", "txt", a.texte), sources(a.src, a.lien), boutonPlan("a:" + a.quoi));
     return c;
   }
 
   function cartePlainte(x) {
     const c = el("li", "alerte n-plainte");
-    c.append(el("p", "quoi", x[1]), el("p", "txt", x[3]), sources(x[4]));
+    c.append(el("p", "quoi", x[1]), el("p", "txt", x[3]), sources(x[4]), boutonPlan("p:" + x[0]));
     return c;
   }
 
@@ -401,6 +410,20 @@
       sortie.append(b);
     }
 
+    /* médicaments actuels : effet en grossesse */
+    if (medic.liste.length) {
+      const b = bloc("medic", "Médicaments actuels", medic.liste.length, pp ? "Les règles de cette page visent la grossesse. Allaitement : à vérifier pour chaque médicament." : null), ul = el("ul", "alertes");
+      if (!pp) medic.liste.forEach(m => {
+        const l = NOTE.effets(m.id, p.sem), c = el("li", "alerte n-" + (l.some(x => x.n) ? "traiter" : "note"));
+        c.append(el("p", "niv", !l.length ? "À vérifier" : l.some(x => x.n) ? "À revoir" : "À noter"), el("p", "quoi", medic.nom(m)));
+        if (!l.length) c.append(el("p", "txt", "Pas d'information sur ce médicament dans cette page : vérifier son innocuité en grossesse."));
+        l.forEach(x => c.append(el("p", "txt", x.t), sources(x.s)));
+        if (l.some(x => x.p)) c.append(boutonPlan("m:" + m.id));
+        ul.append(c);
+      });
+      b.append(ul); sortie.append(b);
+    }
+
     const fa = bloc("faire", "À faire à cette visite", res.faire.length, "Cochez ce qui est fait : la note le reprend. Un élément reste affiché tant que sa fenêtre est ouverte; passez ce qui est déjà fait.");
     G.cats.forEach(([cat, lib]) => {
       const l = res.faire.filter(it => it.cat === cat);
@@ -431,12 +454,13 @@
     const nb = el("section", "bloc note-bloc"), h = el("h3", null, "Note au dossier");
     const ta = el("textarea", "note-texte");
     ta.id = "note-texte"; ta.readOnly = true; ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n");
-    ta.rows = Math.min(9, ta.value.split("\n").length + 1);
+    ta.rows = Math.min(lecture ? 24 : 12, ta.value.split("\n").length + 1);
     ta.setAttribute("aria-label", "Note au dossier");
     const c2 = el("button", "copier", "Copier la note");
     c2.type = "button"; c2.id = "copier-bas";
-    nb.append(h, ta, c2);
-    sortie.append(nb);
+    const pl = el("ul", "lignes-plan"); pl.id = "lignes-plan";
+    nb.append(h, pl, ta, c2);
+    sortie.append(nb); majNote();
 
     etat.textContent = "Checklist mise à jour : " + res.faire.length + " à faire, " + res.alertes.length + " conduite" + (res.alertes.length > 1 ? "s" : "") + ".";
     majBarre(res);
@@ -449,6 +473,7 @@
   function note(d) {
     const { p, res } = d, L = [];
     const pp = p.type === "pp";
+    if (lecture) return noteEntiere(d);
     L.push(pp ? "Visite post-partum." : (p.type === "init" ? "1re visite de grossesse" : "Suivi de grossesse") + " : " + fmtAG(p.ag.jours)
       + " (DPA " + iso(p.ag.dpa) + (p.ag.selon ? ", " + p.ag.selon : "") + ").");
     const id = [];
@@ -474,8 +499,39 @@
     if (ex.pres) e.push(ex.pres === "ceph" ? "présentation céphalique" : "présentation non céphalique");
     if (e.length) L.push(phrase(e));
     const fait = res.faire.filter(it => faits.has(it.id)).map(it => it.note);
+    if (medic.liste.length) L.splice(prof.length ? 2 : 1, 0, "Rx : " + medic.liste.map(medic.nom).join(", ") + ".");
     if (fait.length) L.push("Fait : " + phrase(fait));
+    const plan = lignesPlan(d).map(x => x.t); if (plan.length) L.push("Plan :", ...plan.map(x => "- " + x));
     if (!pp) L.push("RV " + res.rv + " sem.");
+    return L.join("\n");
+  }
+
+  function lignesPlan({ p, res }) {
+    const l = [], coupe = (cle, t) => { if (auPlan.has(cle)) t.split(/(?<=[.;]) (?=[A-ZÀ-ÖØ-Ý])/).forEach((x, i) => { const k = cle + "#" + i; if (!otees.has(k)) l.push({ k, t: maj1(x.replace(/[.;\s]+$/, "")) }); }); };
+    res.alertes.forEach(a => coupe("a:" + a.quoi, a.texte));
+    if (p.type !== "pp") medic.liste.forEach(m => { const x = NOTE.effets(m.id, p.sem).filter(y => y.p); if (x.length) coupe("m:" + m.id, medic.nom(m).replace(/ \d.*$/, "") + " : " + x.map(y => y.p).join(", ")); });
+    res.plaintes.forEach(x => coupe("p:" + x[0], x[3]));
+    return l;
+  }
+
+  /* Note collée : les phrases du médecin, section par section, puis ce qui a été ajouté dans la page, l'impression et le plan. */
+  function noteEntiere(d) {
+    const { p, res } = d, pp = p.type === "pp", R = lecture, T = R.texte, L = [], court = c => G.court[c] + (c === "atn" && p.det.atn_niv ? " " + G.courtOpt.atn_niv[p.det.atn_niv] : "");
+    const joint = l => l.length ? [maj1(l.join(", "))] : [], neuf = (k, v) => R.nb[k] !== v;
+    const rep = G.questions.filter(q => p.rep[q.id] && R.q[q.id] !== p.rep[q.id]).map(q => q.opts.find(o => o[0] === p.rep[q.id])), ex = p.ex, e = [];
+    if ((ex.tas != null || ex.tad != null) && (neuf("tas", ex.tas) || neuf("tad", ex.tad))) e.push("TA " + (ex.tas != null ? ex.tas : "?") + "/" + (ex.tad != null ? ex.tad : "?"));
+    if (ex.poids != null && neuf("poids", ex.poids)) e.push("poids " + String(ex.poids).replace(".", ",") + " kg");
+    if (ex.hu != null && neuf("hu", ex.hu)) e.push("HU " + ex.hu + " cm"); if (ex.bcf != null && neuf("bcf", ex.bcf)) e.push(ex.bcf === 0 ? "BCF non entendu" : "BCF " + ex.bcf);
+    if (ex.pres && ex.pres !== R.pres) e.push(ex.pres === "ceph" ? "présentation céphalique" : "présentation non céphalique");
+    const z = v => v != null ? v : p.g === 1 ? 0 : "?", id = [p.age != null && neuf("age", p.age) ? p.age + " ans" : "", p.g != null && neuf("g", p.g) ? "G" + p.g + "P" + z(p.p) + "A" + z(p.a) : "", p.imc != null && neuf("imc", p.imc) ? "IMC " + String(p.imc).replace(".", ",") : ""].filter(Boolean);
+    const plus = { ID: joint(id), RX: medic.liste.filter(m => !m.lu).map(medic.nom), ATCD: joint(p.cases.filter(c => !R.c.includes(c)).map(court)), EP: joint(e),
+      HMA: rep.filter(o => o[3]).map(o => maj1(o[2])).concat(joint(rep.filter(o => !o[3]).map(o => o[2])), res.plaintes.filter(x => !R.inc.includes(x[0]) && !R.exp.includes(x[0])).map(x => maj1(x[2]))) };
+    COLLER.phrases(T).forEach(([k, t, l]) => { l = l.concat(plus[k] || []); if (l.length) L.push((L.length ? "\n" : "") + t, ...l.map(x => (/^\d+\s?[-.)]/.test(x) ? "" : "- ") + x)); });
+    const anormal = G.questions.filter(q => p.rep[q.id]).map(q => q.opts.find(o => o[0] === p.rep[q.id])).filter(o => o[3]).map(o => o[2]).concat(res.alertes.map(a => a.quoi).filter(x => /^(TA|BCF|HU|IMC|Présentation)/.test(x)), res.plaintes.map(x => x[2]));
+    L.push("\nImpression", "1- " + (pp ? "Post-partum" : (p.type === "init" ? "1re visite, grossesse de " : "Grossesse de ") + fmtAG(p.ag.jours) + " (DPA " + iso(p.ag.dpa) + (p.ag.selon ? ", " + p.ag.selon : "") + ")"));
+    if (p.cases.length) L.push("- Facteurs à considérer : " + p.cases.map(court).join(", ")); if (anormal.length) L.push("- À évaluer : " + anormal.join(", "));
+    const fait = res.faire.filter(it => faits.has(it.id)).map(it => it.note), suite = lignesPlan(d).map(x => x.t).concat(fait.length ? ["Fait : " + fait.join(", ")] : [], pp ? [] : [res.alertes.some(a => a.niveau === "urgence" || a.niveau === "jour") ? "RV à fixer après l'évaluation" : "RV " + res.rv + " sem"]);
+    if (suite.length) L.push("\nPlan", ...suite.map(x => "- " + x));
     return L.join("\n");
   }
 
@@ -499,13 +555,20 @@
 
   function majNote() {
     const ta = $("note-texte");
-    if (ta && dernier) { ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n"); ta.rows = Math.min(9, ta.value.split("\n").length + 1); }
+    const pl = $("lignes-plan");
+    if (pl && dernier) pl.replaceChildren(...lignesPlan(dernier).map(x => { const li = el("li"), b = el("button", null, "Retirer"); b.type = "button"; b.dataset.otee = x.k; b.setAttribute("aria-label", "Retirer du plan : " + x.t); li.append(el("span", null, x.t), b); return li; }));
+    if (ta && dernier) { ta.value = note(dernier).split("\n").map(window.MARQUES.nommer).join("\n"); ta.rows = Math.min(lecture ? 24 : 12, ta.value.split("\n").length + 1); }
   }
 
   sortie.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.id === "copier" || b.id === "copier-bas") copierNote(b);
+    if (b.dataset.plan) {
+      const k = b.dataset.plan, on = !auPlan.has(k); if (on) auPlan.add(k); else auPlan.delete(k); [...otees].forEach(x => { if (x.startsWith(k + "#")) otees.delete(x); });
+      b.textContent = on ? "Au plan ✓" : "Ajouter au plan"; b.setAttribute("aria-pressed", String(on)); etat.textContent = on ? "Ajouté au plan de la note." : "Retiré du plan."; majNote();
+    }
+    if (b.dataset.otee) { otees.add(b.dataset.otee); const k = b.dataset.otee.replace(/#\d+$/, ""); if (!lignesPlan(dernier).some(x => x.k.startsWith(k + "#"))) { auPlan.delete(k); [...otees].forEach(x => { if (x.startsWith(k + "#")) otees.delete(x); }); sortie.querySelectorAll("[data-plan]").forEach(x => { if (x.dataset.plan === k) { x.textContent = "Ajouter au plan"; x.setAttribute("aria-pressed", "false"); } }); } majNote(); }
     if (b.id === "tout") {
       toutOuvert = !toutOuvert;
       if (!toutOuvert) ouverts.clear();
@@ -553,8 +616,34 @@
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("reset", () => setTimeout(() => {
     form.querySelectorAll(".info-i").forEach(b => { b.setAttribute("aria-expanded", "false"); if (b.nextElementSibling) b.nextElementSibling.hidden = true; });
-    ouverts.clear(); faits.clear(); toutOuvert = false; typeChoisi = false;
-    afficher();
+    vider(); afficher();
   }, 0));
+  function vider() { ouverts.clear(); faits.clear(); auPlan.clear(); otees.clear(); toutOuvert = false; typeChoisi = false; lecture = null; medic.vider(); $("recu").replaceChildren(); }
+
+  /* ------------------------------------------------------------ médicaments actuels et note collée */
+  const coche = (nom, v) => { const i = form.querySelector('input[name="' + nom + '"][value="' + v + '"]'); if (i) i.checked = true; return !!i; }, cochees = new Set();
+  function majCases() {
+    const v = new Set(medic.liste.flatMap(m => NOTE.cases(m.id)));
+    v.forEach(k => { const i = form.querySelector('input[name="c"][value="' + k + '"]'); if (i && !i.checked) { i.checked = true; cochees.add(k); if (k === "atn" && !form.querySelector('input[name="atn_niv"]:checked')) coche("atn_niv", "moyen"); } });
+    cochees.forEach(k => { if (!v.has(k)) { const i = form.querySelector('input[name="c"][value="' + k + '"]'); if (i) i.checked = false; cochees.delete(k); } });
+  }
+  medic = COLLER.medicaments({ boite: $("rx-autres"), impact: () => [], change: () => { majCases(); afficher(); } });
+  function lireNote() {
+    const t = $("colle").value; if (!t.trim()) return $("colle").focus();
+    form.querySelectorAll("input").forEach(i => { if (/checkbox|radio/.test(i.type)) i.checked = i.defaultChecked; else i.value = ""; }); vider(); cochees.clear();
+    const o = NOTE.lire(t), l = [], dire = (k, x) => l.push([x, o.ex[k] || ""]); lecture = o;
+    if (o.mode) { coche("mode", o.mode); if (o.mode === "ag") { $("sem").value = o.nb.sem; $("jours").value = o.nb.jours != null ? o.nb.jours : ""; dire("ag", "Âge gestationnel : " + fmtAG(o.nb.sem * 7 + (o.nb.jours || 0))); } else { $(o.mode).value = o[o.mode]; dire("ag", o.mode.toUpperCase() + " : " + o[o.mode]); } }
+    if (o.type) { coche("type", o.type); typeChoisi = true; }
+    if (o.nb.age != null) { $("age").value = o.nb.age; dire("age", "Âge : " + o.nb.age + " ans"); } if (o.nb.g != null) { ["g", "p", "a"].forEach(k => { if (o.nb[k] != null) $(k).value = o.nb[k]; }); dire("gpa", "G" + o.nb.g + "P" + o.nb.p + (o.nb.a != null ? "A" + o.nb.a : "")); }
+    if (o.nb.imc != null) { $("imc").value = o.nb.imc; dire("imc", "IMC : " + String(o.nb.imc).replace(".", ",")); } if (o.nb.tas) { $("tas").value = o.nb.tas; $("tad").value = o.nb.tad; dire("ta", "TA : " + o.nb.tas + "/" + o.nb.tad); }
+    [["poids", "Poids"], ["hu", "HU"], ["bcf", "BCF"]].forEach(([k, n]) => { if (o.nb[k] != null) { $(k).value = o.nb[k]; dire(k, n + " : " + String(o.nb[k]).replace(".", ",")); } });
+    if (o.pres) { coche("pres", o.pres); dire("pres", o.pres === "ceph" ? "Présentation céphalique" : "Présentation non céphalique"); }
+    Object.keys(o.q).forEach(k => { if (coche("q_" + k, o.q[k])) { const x = Q[k].opts.find(y => y[0] === o.q[k]); dire("q|" + k, Q[k].lib + " : " + x[1].toLowerCase()); } });
+    o.c.forEach(k => { if (coche("c", k)) dire("c|" + k, "Profil : " + G.court[k]); }); if (o.det.atn_niv) coche("atn_niv", o.det.atn_niv);
+    o.inc.forEach(k => { if (coche("inc", k)) dire("inc|" + k, G.inconforts.find(x => x[0] === k)[1]); }); o.exp.forEach(k => { if (coche("exp", k)) dire("exp|" + k, G.expositions.find(x => x[0] === k)[1]); });
+    o.rx.forEach(m => { if (medic.ajouter(m.id, m.dose, true)) l.push([medic.nom(m), ""]); }); medic.liste.forEach(m => NOTE.cases(m.id).forEach(k => { if (o.c.includes(k)) cochees.add(k); })); medic.peindre();
+    COLLER.recu($("recu"), l, o.avis); afficher();
+  }
+  $("lire-note").addEventListener("click", lireNote);
   afficher();
 })();

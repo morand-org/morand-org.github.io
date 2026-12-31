@@ -17,6 +17,7 @@
 <link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
 <link rel="stylesheet" href="/grossesse/grossesse.css">
+<link rel="stylesheet" href="/visite/coller.css">
 <link rel="stylesheet" href="/tdah/tdah.css">
 <script src="/morand/info.js" defer></script>
 </head>
@@ -39,13 +40,21 @@
 <h2 id="titre-profil">La visite</h2>
 <button type="reset" class="effacer">Tout effacer</button>
 </div>
+<details class="v-coller" id="coller">
+<summary>Coller ma note</summary>
+<p>La page remplit ce qui est clairement écrit : traitement actuel, essais, critères, réponses, examen. Le texte reste dans votre navigateur.</p>
+<textarea id="colle" rows="8" maxlength="20000" aria-label="Note à lire" spellcheck="false"></textarea>
+<button type="button" class="suite" id="lire-note">Lire la note</button>
+<div id="recu" class="v-recu" aria-live="polite"></div>
+</details>
 <fieldset class="grp" id="grp-pt"><legend><span class="no"></span><span class="t">Le patient</span><span class="nb" aria-hidden="true"></span></legend>
 <p class="sous-t">Visite</p>
 <div class="choix" role="radiogroup" aria-label="Type de visite"><label class="opt"><input type="radio" name="type" value="eval"><span>Évaluation</span></label><label class="opt"><input type="radio" name="type" value="ajust"><span>Ajustement</span></label><label class="opt"><input type="radio" name="type" value="suivi"><span>Suivi stable</span></label></div>
 <p class="sous-t">Âge</p>
 <div class="choix" role="radiogroup" aria-label="Groupe d&#x27;âge"><label class="opt"><input type="radio" name="age" value="petit"><span>Moins de 6 ans</span></label><label class="opt"><input type="radio" name="age" value="enfant"><span>6 à 12 ans</span></label><label class="opt"><input type="radio" name="age" value="ado"><span>13 à 17 ans</span></label><label class="opt"><input type="radio" name="age" value="adulte"><span>18 ans et plus</span></label></div>
 <div class="champs"><label class="champ court"><span>Âge exact</span><input type="number" id="ans" min="1" max="110" step="1" inputmode="numeric" autocomplete="off" placeholder="ans"></label></div>
-<div class="champs libres" data-ages="enfant ado adulte"><label class="champ libre"><span>Histoire et attentes</span><input type="text" id="t-hist" maxlength="300" autocomplete="off" placeholder="p. ex. devoirs longs, retards"></label><label class="champ libre"><span>Autres médicaments et allergies</span><input type="text" id="t-meds" maxlength="200" autocomplete="off" placeholder="p. ex. sertraline 50 mg ; pénicilline"></label></div>
+<div class="champs libres" data-ages="enfant ado adulte"><label class="champ libre"><span>Histoire et attentes</span><input type="text" id="t-hist" maxlength="300" autocomplete="off" placeholder="p. ex. devoirs longs, retards"></label><label class="champ libre"><span>Allergies</span><input type="text" id="t-meds" maxlength="200" autocomplete="off" placeholder="p. ex. pénicilline (urticaire)"></label></div>
+<div data-ages="enfant ado adulte"><p class="sous-t">Autres médicaments</p><div id="rx-autres"></div></div>
 </fieldset>
 <fieldset class="grp" id="grp-dsm" data-types="eval" data-ages="enfant ado adulte"><legend><span class="no"></span><span class="t">Critères du DSM-5</span><span class="nb" aria-hidden="true"></span></legend>
 <p class="sous-t">Inattention <span class="compte-c" id="n-i">0 / 9</span></p>
@@ -207,6 +216,7 @@
 <p><b>Ordre des options.</b> L'intention CADDRA d'abord. Dans chaque intention : les options qu'une source favorise pour ce profil, puis les options neutres, puis celles qui demandent une précaution. Aucun pointage ; à égalité, l'ordre alphabétique n'a pas de sens clinique. Une contre-indication écarte l'option. Quand une monographie et CADDRA se contredisent, les deux sont citées.</p>
 <p><b>Plusieurs médicaments.</b> Les doses d'une même molécule s'additionnent (tous les méthylphénidates, ou les deux présentations de Dexedrine) et le total est comparé au maximum le plus élevé des produits choisis. L'outil avertit, il ne bloque pas. Les interactions avec les autres médicaments du patient se cochent dans le profil.</p>
 <p><b>Prochaine étape.</b> Chaque changement proposé vient d'une source citée et s'écrit au plan et à la note. Quand la source laisse un choix (produit, dose, moment), toutes les possibilités s'affichent. Doses de l'appoint : doses de départ de CADDRA. Un appoint de courte action reste sous le maximum de la molécule ; il n'est pas offert en cas de TA élevée, de perte de poids, de consommation problématique ou de détournement.</p>
+<p><b>Note collée.</b> Lue par des règles, dans le navigateur, sans envoi. Seul ce qui est écrit clairement est rempli ; vos phrases restent dans la note finale. De 13 à 17 ans, vos phrases sur la consommation, la sexualité et les idées suicidaires passent dans la section confidentielle.</p>
 <p><b>HEADS et confidentialité.</b> De 13 à 17 ans, les réponses HEADS, la consommation, la grossesse, la sexualité, le détournement et les idées suicidaires vont dans une section à part. Le bouton « Copier sans HEADS » la laisse de côté.</p>
 <p><b>Mesures et lettres.</b> Mesures tirées des tableaux 4.2 à 4.4 de CADDRA et de l'INESSS. Les lettres sont des modèles à relire et à signer ; elles ne nomment pas le TDAH sans votre choix.</p>
 <p><b>Essais antérieurs.</b> Un manque d'effet compte pour toute la classe ; des effets secondaires comptent pour le produit, et moins pour les autres libérations de la même classe.</p>
@@ -219,7 +229,11 @@
 <p class="avis">Outil d'aide à la décision destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique, ni la supervision, ni les monographies et protocoles en vigueur.</p>
 </footer>
 <script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/coller.js"></script>
 <script src="/tdah/donnees.js"></script>
+<script src="/tdah/note.js"></script>
 <script src="/tdah/tdah.js"></script>
 </body>
 </html>
