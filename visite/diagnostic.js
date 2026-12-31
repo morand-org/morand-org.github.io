@@ -129,6 +129,6 @@
     return C;
   }
   /* « Femme de 34 ans, enceinte » */
-  function ident(s) { const e = s.age != null && s.age < 18, f = s.sexe === "sf", h = s.sexe === "sh", a = s.age == null ? "" : s.age < 2 ? Math.round(s.age * 12) + " mois" : Math.floor(s.age) + " ans"; if (!a && !f && !h) return ""; const q = e ? s.age < 2 ? "Nourrisson" : f ? "Fille" : h ? "Garçon" : "Enfant" : f ? "Femme" : h ? "Homme" : "Adulte"; return [q + (a ? " de " + a : ""), s.gross === "enc" ? "enceinte" : s.gross === "alla" ? "allaite" : ""].filter(Boolean).join(", "); }
+  function ident(s) { const e = s.age != null && s.age < 18, f = s.sexe === "sf", h = s.sexe === "sh", a = s.age == null ? "" : s.age < .083 ? (j => j + " jour" + (j > 1 ? "s" : ""))(Math.round(s.age * 365.25)) : s.age < .24 ? Math.round(s.age * 52.18) + " semaines" : s.age < 2 ? Math.round(s.age * 12) + " mois" : Math.floor(s.age) + " ans"; if (!a && !f && !h) return ""; const q = e ? s.age < 2 ? "Nourrisson" : f ? "Fille" : h ? "Garçon" : "Enfant" : f ? "Femme" : h ? "Homme" : "Adulte"; return [q + (a ? " de " + a : ""), s.gross === "enc" ? "enceinte" : s.gross === "alla" ? "allaite" : ""].filter(Boolean).join(", "); }
   DIAG.ident = ident; DIAG.TH = TH; if (N) module.exports = DIAG; else r.DIAG = DIAG;
 })(typeof window !== "undefined" ? window : globalThis);

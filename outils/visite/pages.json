@@ -897,6 +897,71 @@
   },
   "v2": true
  },
+ "reflux": {
+  "titre": "Reflux et dyspepsie",
+  "h1": "Reflux et <em>dyspepsie</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/antibiotiques/donnees.js",
+   "/antibiotiques/raisons.js",
+   "/antibiotiques/moteur.js",
+   "/antibiotiques/note.js",
+   "/visite/antibio.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Brûlures d'estomac, dyspepsie, difficulté à avaler et régurgitations du nourrisson : diagnostics classés, signes d'alarme, IPP selon la réponse, H. pylori, plan complet et note à copier.",
+  "chapeau": "Du bébé qui régurgite au reflux qui résiste à l'IPP.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. La page repère les signes d'alarme, propose l'étape suivante selon la réponse à l'IPP, signale quand on ne doit pas le réduire et écrit le plan ligne par ligne. Avant 18 mois, le formulaire devient celui du nourrisson.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent."
+   ],
+   [
+    "Signes d'alarme",
+    "Ceux de l'INESSS pour H. pylori (2024) : dysphagie, saignement, anémie, perte de poids, vomissements persistants, symptômes récents ou progressifs à 60 ans et plus. L'endoscopie est alors proposée en priorité élevée."
+   ],
+   [
+    "IPP",
+    "Doses et durées de l'INESSS, de NICE et de l'American Family Physician. Réduction proposée seulement si les symptômes sont maîtrisés, et jamais après un Barrett, une œsophagite sévère ou un ulcère hémorragique."
+   ],
+   [
+    "H. pylori",
+    "Mêmes données et mêmes règles que la page « Antibiotiques » : guide d'usage optimal de l'INESSS (2024). Aucun test pour un reflux typique."
+   ],
+   [
+    "Dyspepsie",
+    "Critères de Rome IV et traitement selon l'American Family Physician (2020) : IPP 8 semaines, puis tricyclique à faible dose avant un prokinétique."
+   ],
+   [
+    "Nourrisson",
+    "NICE (2015, mis à jour en 2019) et la Fondation pour l'éducation médicale continue (2018) : aucun médicament pour des régurgitations seules."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement à l'hôpital, chirurgie antireflux, suivi après une chirurgie bariatrique, dose d'un IPP avant 1 an."
+   ]
+  ],
+  "carte": {
+   "domaine": "Appareil digestif",
+   "but": "Signes d'alarme, IPP selon la réponse, dysphagie et bébé qui régurgite.",
+   "chiffres": "35 fiches · dès la naissance",
+   "mots": "reflux gastro-œsophagien RGO brûlures d'estomac pyrosis régurgitations dyspepsie IPP pantoprazole ulcère H. pylori helicobacter gastrite gastroparésie dysphagie difficulté à avaler odynophagie œsophagite à éosinophiles candidose achalasie sténose Schatzki Barrett hernie hiatale globus boule dans la gorge éructations rots mérycisme nourrisson bébé qui régurgite sténose du pylore allergie protéines du lait APLV grossesse",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/rgo-bebe.pdf",
+    "Feuillet pour les parents, le reflux du bébé (PDF)"
+   ],
+   "detail": "Brûlures, dyspepsie, dysphagie, essais antérieurs, prise de l'IPP, médicaments en cause, examen et endoscopie. Le traitement s'adapte à l'âge, au poids, à la grossesse, au rein et au clopidogrel. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

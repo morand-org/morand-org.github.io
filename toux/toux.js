@@ -9,7 +9,7 @@
   const num = re => x => { const m = x.texte.match(re); return m ? { v: m[1].replace(".", ","), ex: m[0].trim() } : null; };
   const G = [
     { id: "pt", t: "Patient", sec: "ID", ch: [
-      { k: "sexe", t: "pil", l: "Sexe", nn: 1, lire: x => x.sexe ? { v: x.sexe === "f" ? "sf" : "sh", ex: x.sexe === "f" ? "femme" : "homme" } : null, o: [["sf", "Femme"], ["sh", "Homme"]] }, { k: "age", t: "nb", l: "Âge", u: "ans", nn: 1, b: [0, 100] }, { k: "poids", t: "nb", l: "Poids", u: "kg", nn: 1, b: [3, 200], si: enfant },
+      { k: "sexe", t: "pil", l: "Sexe", nn: 1, lire: x => x.sexe ? { v: x.sexe === "f" ? "sf" : "sh", ex: x.sexe === "f" ? "femme" : "homme" } : null, o: [["sf", "Femme"], ["sh", "Homme"]] }, { k: "age", t: "nb", l: "Âge", u: "ans", nn: 1, b: [0, 100], i: "Bébé : écrire « 5 semaines » ou « 4 mois »." }, { k: "poids", t: "nb", l: "Poids", u: "kg", nn: 1, b: [3, 200], si: enfant },
       { k: "gross", t: "pil", l: "Grossesse ou allaitement", nn: 1, si: s => s.sexe !== "sh" && (s.age == null || s.age >= 12 && s.age <= 55), o: [["enc1", "Enceinte, 1er trimestre"], ["enc2", "Enceinte, 13 semaines ou plus"], ["alla", "Allaite"], ["gnon", "Non"]] }] },
     { id: "hi", t: "Symptômes", sec: "HMA", neg: true, ch: [
       { k: "tou", t: "multi", l: "Principaux", a: "Symptômes principaux", nn: 1, o: [["toux", "Toux"], ["rhin", "Nez qui coule ou bouché"], ["odyn", "Mal de gorge"], ["voix", "Voix enrouée"], ["otal", "Mal d'oreille"], ["dfac", "Douleur au visage ou aux dents du haut"], ["dysn", "Essoufflement"]] },
