@@ -491,5 +491,48 @@
     "Stérilet déplacé"
    ]
   }
+ ],
+ "acne": [
+  {
+   "nom": "acné modérée, première visite",
+   "type": "Évaluation",
+   "note": "Femme de 19 ans, étudiante\n\nRC: acné\n\nATCD: migraine sans aura, mère traitée avec Accutane pour acné\n\nRx: Alesse\n\nAllergie: aucune\n\nHDV: non fumeuse, roh occasionnel\n\nHMA:\n- Acné depuis 3 ans, pire avant les règles\n- Perce ses boutons, évite les photos\n- Essai de peroxyde de benzoyle 5 % pendant 3 mois sans amélioration\n- Pas de fièvre, pas d'arthralgies, humeur bonne, pas d'idées suicidaires\n- Règles régulières\n\nEP:\nTA 112/70, poids 58 kg\nVisage: comédons, papules et pustules au front, aux joues et au menton, acné modérée, taches brunes, pas de nodules, pas de cicatrices",
+   "oui": [
+    "- Femme de 19 ans",
+    "Contraceptif oral combiné (Alesse)",
+    "acné papulopustuleuse"
+   ],
+   "non": [
+    "isotrétinoïne en cours",
+    "Transfert"
+   ]
+  },
+  {
+   "nom": "suivi sous isotrétinoïne",
+   "type": "Suivi",
+   "note": "Suivi acné sévère\n\nHomme de 18 ans\n\nATCD: aucun\n\nRx:\n- Epuris 40 mg die depuis 3 mois\n\nHMA:\n- Nette amélioration, encore quelques papules au dos\n- Lèvres sèches, peau sèche, pas de céphalée ni trouble de vision\n- Humeur bonne, pas d'idées suicidaires\n- Pas de douleur abdominale\n- Essai antérieur doxycycline 100 mg x 4 mois, échec\n\nEP: poids 70 kg\nPapules au dos, cicatrices, pas de nodule",
+   "oui": [
+    "Isotrétinoïne (Epuris) 40 mg",
+    "Suivi",
+    "chaque mois"
+   ],
+   "non": [
+    "Débuter doxycycline",
+    "idées suicidaires : évaluer"
+   ]
+  },
+  {
+   "nom": "acné hormonale",
+   "type": "Évaluation",
+   "note": "F 32 ans\nRC : boutons du menton\nRx : aucune\nATCD : aucun\nHMA :\n- Début à l'âge adulte, poussées avant les menstruations\n- Cycles irréguliers aux 45 jours, pilosité faciale augmentée\n- Aucun traitement essayé\n- Désir de grossesse dans l'année\nEP : papules de la mâchoire et du cou, TA 124/78",
+   "oui": [
+    "- Femme de 32 ans",
+    "acné hormonale de l'adulte"
+   ],
+   "non": [
+    "Débuter spironolactone",
+    "Débuter trétinoïne"
+   ]
+  }
  ]
 }
