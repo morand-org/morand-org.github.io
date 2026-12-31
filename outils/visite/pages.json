@@ -1032,6 +1032,67 @@
   },
   "v2": true
  },
+ "urinaire": {
+  "titre": "Symptômes urinaires et hématurie",
+  "h1": "Symptômes urinaires <em>et hématurie</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/antibiotiques/donnees.js",
+   "/antibiotiques/raisons.js",
+   "/antibiotiques/moteur.js",
+   "/antibiotiques/note.js",
+   "/visite/antibio.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Brûlures, urgenturie, sang dans l'urine, jet faible, fuites ou colique : diagnostics classés, urgences d'abord, risque de cancer devant une hématurie, antibiotique selon l'INESSS, plan complet et note à copier.",
+  "chapeau": "De la cystite à l'hématurie, à la prostate et aux fuites.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page calcule le risque devant une hématurie, choisit l'antibiotique selon l'INESSS, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs diagnostics coexistent souvent."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : sepsis, calcul avec fièvre, rétention, queue de cheval, torsion, glomérulonéphrite, caillots."
+   ],
+   [
+    "Hématurie",
+    "Catégories de risque de l'AUA mises à jour en 2025, rapportées par le Manuel MSD, et indice de risque du module de la FMPE (août 2023). Les deux s'affichent : leurs seuils d'âge diffèrent chez la femme."
+   ],
+   [
+    "Antibiotiques",
+    "Mêmes données et mêmes règles que la page « Antibiotiques » : guides d'usage optimal de l'INESSS pour la cystite, la pyélonéphrite, la prévention des récidives et les ITSS. Prostatite : American Family Physician (2024) et Manuel MSD."
+   ],
+   [
+    "Prostate, urgenturie et fuites",
+    "Modules de la FMPE sur l'hyperplasie bénigne de la prostate (2023) et le plancher pelvien (2020), puis NICE. À égalité, les médicaments sont en ordre alphabétique."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant de moins de 14 ans (voir « Fièvre de l'enfant » pour l'infection urinaire fébrile), transplanté rénal, suites d'une chirurgie urologique récente."
+   ]
+  ],
+  "carte": {
+   "domaine": "Voies urinaires",
+   "but": "Infection, sang, prostate ou fuites : la cause, puis le plan.",
+   "chiffres": "41 fiches · dès 14 ans",
+   "mots": "cystite infection urinaire IU pyélonéphrite prostatite urétrite cervicite épididymite dysurie brûlures urinaires pollakiurie urgenturie nycturie hématurie sang dans les urines microhématurie calcul lithiase colique néphrétique cancer vessie rein prostate HBP IPSS APS jet faible rétention globe incontinence effort urgence vessie hyperactive prolapsus pessaire cystite interstitielle candidose vaginite atrophie ménopause polyurie glomérulonéphrite sonde bactériurie",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-hematurie.pdf",
+    "Module sur l'hématurie microscopique, 2023 (PDF)"
+   ],
+   "detail": "Brûlures, sang, vidange, fuites, douleur, contexte, essais antérieurs, médicaments, allergies, examen et tests. Le traitement s'adapte à la grossesse, au rein, au résidu et aux médicaments. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
