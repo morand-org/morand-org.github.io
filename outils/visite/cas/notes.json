@@ -358,5 +358,71 @@
     "Pour la crise"
    ]
   }
+ ],
+ "douleur-visite": [
+  {
+   "nom": "Lombalgie chronique, 52 ans",
+   "note": "ID : Homme de 52 ans, camionneur\nRC : lombalgie chronique\nATCD : HTA, dépression, pas de cancer\nAllergies : aucune\nRx : ramipril 10 mg die, duloxétine 30 mg die depuis 3 mois\nHDV : fume 10 cig/j, pas d'alcool\nHMA :\nDouleur lombaire depuis 2 ans, 7/10, pire à l'activité, mieux au repos. Raideur matinale de 15 min.\nPas d'irradiation sous le genou. Pas de fièvre, pas de perte de poids, pas d'anesthésie en selle, pas d'incontinence.\nA peur de bouger. Dort mal. En arrêt de travail depuis 2 mois.\nNaproxène essayé sans effet. Physio x 6 séances.\nE/P : TA 134/82. Lasègue négatif. Force et réflexes normaux. Paravertébraux sensibles.",
+   "type": "Évaluation",
+   "oui": [
+    "duloxétine (Cymbalta) 30 mg die depuis 3 mois",
+    "À considérer : lombalgie chronique non spécifique"
+   ],
+   "non": [
+    "Transfert à l'urgence",
+    "queue de cheval"
+   ]
+  },
+  {
+   "nom": "Queue de cheval, 44 ans",
+   "note": "Femme de 44 ans\nRC : mal de dos\nHMA : lombalgie subite depuis 2 jours en soulevant une boîte, irradie dans les deux jambes jusqu'aux pieds. Engourdissement en selle. Rétention urinaire depuis ce matin. Pas de fièvre.\nRx : ibuprofène 400 mg PRN",
+   "type": "Évaluation",
+   "oui": [
+    "À considérer : syndrome de la queue de cheval"
+   ],
+   "non": [
+    "Débuter",
+    "ATCD pertinents",
+    "polyneuropathie"
+   ]
+  },
+  {
+   "nom": "Suivi neuropathie diabétique, 67 ans",
+   "note": "RV de suivi\nHomme de 67 ans\nRC : suivi neuropathie diabétique\nATCD : DB2, IRC, MCAS\nRx : metformine 500 mg BID, prégabaline 75 mg BID depuis 3 mois (soulagement partiel), AAS 80 mg die\nHMA : brûlures aux deux pieds depuis 1 an, pire la nuit, douleur 5/10 vs 8/10. Pas de plaie. Pas de faiblesse progressive.\nE/P : TA 128/70, sensibilité diminuée en chaussettes, pouls présents\nLabos : DFGe 48, HbA1c 7,1 %",
+   "type": "Suivi",
+   "oui": [
+    "Polyneuropathie",
+    "Prégabaline",
+    "B12"
+   ],
+   "non": [
+    "Débuter ibuprofène"
+   ]
+  },
+  {
+   "nom": "Opioïde au long cours, 58 ans",
+   "note": "Femme de 58 ans\nRC : suivi douleur chronique, renouvellement\nRx : hydromorphone 4 mg QID depuis 4 ans, peu d'effet; lorazépam 1 mg HS; PEG die\nATCD : fibromyalgie, apnée du sommeil, dépression\nHMA : douleurs diffuses depuis 10 ans, 8/10, fatigue, sommeil non réparateur. Pas de craving. Pas de naloxone à la maison.",
+   "type": "Suivi",
+   "oui": [
+    "1- Fibromyalgie ou douleur chronique diffuse",
+    "Hydromorphone (Dilaudid) : peu ou pas d'effet"
+   ],
+   "non": [
+    "Augmenter la dose"
+   ]
+  },
+  {
+   "nom": "note abrégée, 41F",
+   "note": "41F\nRC: douleurs partout\nHMA: myalgies diffuses depuis 2 ans, fatigue ++, sommeil non réparateur. Pas de gonflement articulaire.\nRx: sertraline 50 mg die\nEP: points sensibles diffus, pas de synovite",
+   "type": "Évaluation",
+   "oui": [
+    "Femme de 41 ans",
+    "fibromyalgie"
+   ],
+   "non": [
+    "Enfant",
+    "2 ans\n"
+   ]
+  }
  ]
 }

@@ -559,6 +559,60 @@
   },
   "v2": true
  },
+ "douleur-visite": {
+  "titre": "Douleur",
+  "h1": "Douleur : la cause et le <em>traitement</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/visite/classement.js",
+   "/douleur/choix/donnees.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Douleur aiguë ou chronique de l'adulte : causes classées selon les symptômes, signes d'alarme, analgésique selon le profil, approches sans médicament, sécurité et diminution des opioïdes, suivi et note à copier.",
+  "chapeau": "De la douleur à sa cause, puis au traitement qui convient à ce patient.",
+  "info": "Cochez, ou collez votre note : les causes se classent avec ce qui appuie ou contredit chacune, urgences d'abord. Retenez-en une ou plusieurs. La page compare ensuite les médicaments selon le profil, les essais antérieurs et ce que le patient prend déjà : poursuivre, augmenter, ajouter ou cesser. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des causes",
+    "Chaque cause gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui la contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs causes coexistent souvent."
+   ],
+   [
+    "Choix du médicament",
+    "Même tableau et mêmes sources que le comparateur « Traiter la douleur », selon le profil coché. Deux options au même rang portent le même chiffre. L'efficacité affichée par diagnostic vient du module de la Fondation pour l'éducation médicale continue (2024)."
+   ],
+   [
+    "Opioïdes",
+    "Proposés seulement après les autres options, selon la ligne directrice canadienne de 2025 : essai de 2 mois avec un objectif, dose de plus de 80 mg d'équivalent morphine par jour à éviter, baisse volontaire et graduelle, naloxone à la maison. L'équivalent morphine n'est calculé que si la dose et la fréquence sont écrites."
+   ],
+   [
+    "Évolution",
+    "Une baisse de 30 % ou plus de l'intensité compte comme une amélioration significative."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant et adolescent, douleur du cancer et soins palliatifs, céphalées (guide distinct), douleur thoracique, abdominale ou pelvienne."
+   ]
+  ],
+  "carte": {
+   "domaine": "Douleur",
+   "but": "La cause de la douleur, puis le traitement selon le profil.",
+   "chiffres": "32 fiches · 20 médicaments",
+   "mots": "douleur lombalgie sciatique radiculopathie sténose cervicalgie arthrose neuropathie névralgie post-zostérienne trijumeau SDRC fibromyalgie dentaire postopératoire opioïde EMM naloxone sevrage AINS acétaminophène gabapentine prégabaline duloxétine goutte polyarthrite polymyalgia queue de cheval BPI EVA analgésie",
+   "pdf": [
+    "https://morand.org/douleur/guide-douleur-2026.pdf",
+    "Guide de la douleur, tableaux des médicaments, 2026 (PDF)"
+   ],
+   "detail": "Évaluation ou suivi chez l'adulte : siège, rythme, signes d'alarme, facteurs psychosociaux, essais antérieurs, médicaments, examen et bilans. Les médicaments en cours changent les causes possibles et la conduite. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
