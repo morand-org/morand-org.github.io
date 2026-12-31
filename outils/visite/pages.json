@@ -613,6 +613,60 @@
   },
   "v2": true
  },
+ "contraception-visite": {
+  "titre": "Contraception",
+  "h1": "Contraception : la bonne <em>méthode</em>",
+  "date": "Décembre 2026",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "/visite/classement.js",
+   "/contraception/choix/donnees.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Contraception : choisir ou changer de méthode, contraception d'urgence, oublis, saignements, effets indésirables, stérilet et implant, suivi et note à copier.",
+  "chapeau": "Choisir, corriger ou remplacer une méthode, avec la conduite pour chaque problème.",
+  "info": "Cochez, ou collez votre note : raison de la visite, méthode actuelle, symptômes et antécédents. La page vérifie d'abord les contre-indications et les urgences, puis propose la conduite : méthodes classées selon le profil, contraception d'urgence, oubli, saignements, passage d'une méthode à l'autre. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des situations",
+    "Chaque situation gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui la contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Choix de la méthode",
+    "Même tableau d'admissibilité que le comparateur « Choisir une contraception ». Une méthode de catégorie 4 est écartée, avec le motif. À égalité, la plus efficace passe devant ; deux options au même rang portent le même chiffre. Une seule pilule combinée figure dans la liste principale."
+   ],
+   [
+    "Contraception d'urgence",
+    "Ordre du Protocole de contraception du Québec : stérilet au cuivre, puis ulipristal ou lévonorgestrel selon le délai, l'IMC et la prise récente d'hormones. Durée du condom après l'ulipristal selon l'errata d'octobre 2025."
+   ],
+   [
+    "Saignements irréguliers",
+    "Grossesse, ITS, oublis et interactions d'abord ; ensuite, le traitement propre à chaque méthode."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Technique de pose et de retrait, interruption de grossesse, fertilité, traitement détaillé des ITS (guide distinct)."
+   ]
+  ],
+  "carte": {
+   "domaine": "Santé des femmes",
+   "but": "Choisir une méthode, régler un oubli ou un effet indésirable.",
+   "chiffres": "32 fiches · 16 méthodes",
+   "mots": "contraception pilule COC stérilet DIU SIU implant Nexplanon timbre anneau injection Depo-Provera contraception d'urgence COU lendemain ulipristal lévonorgestrel oubli spotting métrorragie aménorrhée fils perdus vasectomie ligature post-partum périménopause",
+   "pdf": [
+    "https://morand.org/contraception/guide-contraception-2026.pdf",
+    "Guide de la contraception, tableau des méthodes, 2026 (PDF)"
+   ],
+   "detail": "Choix, changement ou suivi : préférences, essais antérieurs, médicaments, contre-indications, saignements et signes d'alarme. La page explique le passage d'une méthode à l'autre, la conduite en cas d'oubli et la contraception d'urgence, puis rédige la note."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

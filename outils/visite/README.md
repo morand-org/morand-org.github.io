@@ -26,7 +26,7 @@ Modèle : `rash/`. Ajouts du moteur, sans effet sur les guides qui n'ont pas `v2
 
 Modèle : `humeur/`. `DIAG({...})` rend la configuration de `VISITE` : classement, fiches dépliables, un ou plusieurs diagnostics retenus (`multi: true`), moins probables avec motifs, plan et impression.
 
-- Fiche : `id, g, n, nc, s, d`, `x` (diagnostic différentiel : `[fiche, ce qui distingue]`), `p` (signes et poids, « tris3 inso »), `c` (contre), `m` (poids si nié), `req` (« a|b c »), `ag`, `sx`, `u` (urgence) avec `al`, `k` (critères), `e` (études), `tx(s, H)` (conduites), `l(s, H)` (lignes du plan : `[thème, texte, source, condition, 0 | expression | { sans: expression } | "libre"]`), `grav`, `ph` (photos), `g2` (lien vers un autre guide).
+- Fiche : `id, g, n, nc, s, d`, `x` (diagnostic différentiel : `[fiche, ce qui distingue]`), `p` (signes et poids, « tris3 inso »), `c` (contre), `m` (poids si nié), `sit` (1 : situation et non diagnostic, sans certitude ni « En faveur » dans la note), `req` (« a|b c »), `ag`, `sx`, `u` (urgence) avec `al`, `k` (critères), `e` (études), `tx(s, H)` (conduites), `l(s, H)` (lignes du plan : `[thème, texte, source, condition, 0 | expression | { sans: expression } | "libre"]`), `grav`, `ph` (photos), `g2` (lien vers un autre guide).
 - `derive(t, s)` : signes déduits d'un score, d'une analyse ou d'un médicament ; `connus(s)` : diagnostics déjà posés, retenus d'office au suivi ; `plus`, `lignes`, `impact`, `alertes` : règles communes.
 - `outils/visite/cles.py <guide>` : écrit `<guide>/sources.js` avec les citations vérifiées du guide CMFC employées par `X("005.k-tcc GEN.CANMAT-bilan")`. `--lire 005 k-tcc` montre l'extrait ; `--relire <guide>` place chaque phrase à côté de son extrait.
 
