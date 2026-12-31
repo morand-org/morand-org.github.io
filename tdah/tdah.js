@@ -19,6 +19,8 @@
     return n;
   }
   const fr = n => String(n).replace(".", ",");
+  const NOTE = window.TDAH_NOTE, COLLER = window.COLLER;
+  let lecture = null, medic = null; /* note collée et ce qu'elle a rempli ; autres médicaments */
   const maj1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   const valeur = nom => { const i = form.querySelector('input[name="' + nom + '"]:checked'); return i && !i.closest("[hidden]") ? i.value : ""; };
   function nombre(id) {
@@ -248,7 +250,7 @@
     return { type, age, ans, dsm, inatt: n("i"), hyper: n("h"), seuil: age === "adulte" || (ans != null && ans >= 17) ? 5 : 6, ech, rep, eff: coches("eff"), prof: new Set(coches("c")),
       passes: vus("l-ess") ? passes.filter(x => x.id) : [], acts, act: vise ? vise.id : "", actDose: vise && total(vise.doses) || null, duree: valeur("duree"), avale: valeur("avale"), assur: valeur("assur"),
       tas: nombre("tas"), tad: nombre("tad"), fc: nombre("fc"), poids: nombre("poids"), poids0: nombre("poids0"), taille: nombre("taille"),
-      heads, cadre: age === "ado" ? coches("h_cadre") : [], hist: texte("t-hist"), autresMeds: texte("t-meds"), fin: texte("t-fin"), prec: texte("t-prec") };
+      heads, cadre: age === "ado" ? coches("h_cadre") : [], hist: texte("t-hist"), allergies: texte("t-meds"), rx: medic.liste, xrx: new Set(medic.liste.flatMap(m => NOTE.cases(m.id)).filter(k => /^x_/.test(k))), fin: texte("t-fin"), prec: texte("t-prec") };
   }
 
   /* ------------------------------------------------------------ critères du DSM-5 */
@@ -306,7 +308,7 @@
   // Favorisée par une source pour ce profil, neutre (ou partagée), puis précaution.
   const rang = o => 1 - (o.pour.length ? 1 : 0) + (o.contre.length || o.prud.some(x => x.n < 0) ? 1 : 0);
   function options(p) {
-    const prof = new Set(p.prof), echecs = {};
+    const prof = new Set([...p.prof, ...p.xrx]), echecs = {};
     if (p.rep.psy === "oui") prof.add("psych");
     if (p.rep.cons === "prob") prof.add("tus");
     if (p.rep.gros === "oui") prof.add("gross");
@@ -829,41 +831,54 @@
 
   /* ------------------------------------------------------------ note au dossier */
   // Une puce par réponse, normale ou non, regroupées par thème. De 13 à 17 ans, ce qui est confidentiel va dans la section HEADS, à la fin.
-  const THEMES = [["Réponse et fonctionnement", ["rep", "fct", "duree", "obs"]], ["Effets indésirables et santé physique", ["ei", "app", "som", "hum", "tic", "fcj", "card", "fam"]], ["Santé mentale et sécurité", ["suic", "psy", "cons", "det", "cond", "gros"]]];
+  const THEMES = [["Réponse et fonctionnement", ["rep", "fct", "duree", "obs"]], ["Effets indésirables et santé physique", ["ei", "app", "som", "hum", "tic", "fcj", "card"]], ["Santé mentale et sécurité", ["suic", "psy", "det", "cond", "gros"]]];
   const CONF_Q = ["suic", "cons", "det", "gros"], CONF_P = ["tus", "gross", "allait"], CONF_E = ["sex", "pri"];
   const min1 = t => /^[A-ZÉÀ][A-Z]/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
   function note({ p, listeA }, sansHeads) {
     const S = [], ado = p.age === "ado", conf = [], qui = p.ans != null ? p.ans + " ans" : { enfant: "6 à 12 ans", ado: "13 à 17 ans", adulte: "adulte" }[p.age];
     const sec = (t, l) => { l = l.filter(Boolean); if (l.length) S.push(t.toUpperCase() + "\n" + l.map(x => "• " + x).join("\n")); };
-    const rep = id => { const v = p.rep[id]; if (!v || (id === "gros" && v === "so")) return ""; return Q[id].lib + " : " + min1(Q[id].opts.find(o => o[0] === v)[1]); };
+    const L = lecture, T = L ? L.texte : {}, pareilJ = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    /* Une réponse lue dans la note collée et non modifiée y est déjà écrite. */
+    const rep = id => { const v = p.rep[id]; if (!v || (id === "gros" && v === "so") || L && L.q[id] === v) return ""; return Q[id].opts.find(o => o[0] === v)[2]; };
+    const suite0 = l => { l = l.filter(Boolean); return l.length ? [maj1(l.map((x, i) => i ? min1(x) : x).join(", "))] : []; };
+    /* Phrases collées : chez l'adolescent, ce qui touche la consommation, la sexualité ou les idées suicidaires va dans la section confidentielle. */
+    const PRIVE = /suicid|idees? noires?|automutil|scarific|cannabis|alcool|\broh\b|vapo|tabac|\bfum|drogue|consomm|cocaine|sexuel|contracep|sterilet|condom|pilule|enceinte|grossesse|\bitss\b|violen|abus|fugue|detourne/, secrets = [];
+    const colle = (k, x0) => (T[k] || []).flatMap(x => ado ? x.split(/(?<=[.;]) (?=[A-ZÀ-Ý])/) : [x]).map(x => (k === "RX" ? COLLER.generique(x) : k === "ID" ? x.replace(/^(homme|femme|[hf])\s?(\d+)\s?(?:ans|a)\b/i, (m, y, n) => (/^h/i.test(y) ? "Homme" : "Femme") + " de " + n + " ans") : x).replace(/^[-•*]\s*/, "").replace(/[.;\s]+$/, "")).filter(x => { if (ado && k !== "ID" && (k === "HDV" || PRIVE.test(NOTE.net(x)))) { secrets.push(x); return false; } return true; }).concat(x0 || []);
     S.push({ eval: "Évaluation TDAH", ajust: "Suivi TDAH, ajustement", suivi: "Suivi TDAH" }[p.type] + " : " + qui);
-    const cles = Object.keys(D.court).filter(k => p.prof.has(k)), prive = k => ado && CONF_P.includes(k), prof = cles.filter(k => !prive(k)).map(k => D.court[k]);
-    sec("Contexte", [p.hist && "Histoire et attentes : " + p.hist, prof.length && "ATCD et profil : " + prof.join(", "), p.autresMeds && "Autres médicaments et allergies : " + p.autresMeds].concat(D.echelles.filter(([k]) => p.ech[k]).map(([k, t]) => t + " : " + p.ech[k])));
+    const cles = Object.keys(D.court).filter(k => p.prof.has(k)), prive = k => ado && CONF_P.includes(k), parRx = new Set(p.rx.flatMap(m => NOTE.cases(m.id))), dits = k => L && L.c.includes(k), RXP = ["imao", "isrs", "cyp2d6", "atc", "apsy", "bblo", "cyp3a4", "aco", "aed"];
+    const prof = cles.filter(k => !prive(k) && !dits(k) && !RXP.includes(k)).map(k => D.court[k]), classes = cles.filter(k => RXP.includes(k) && !parRx.has(k) && !dits(k)).map(k => D.court[k]);
+    const contra = m => ado && window.MEDIC.P[m.id].cl.some(c => /^(coc|progestatif|progthm|locest|prep)$/.test(c)), rxPlus = p.rx.filter(m => !(L && m.lu)); rxPlus.filter(contra).forEach(m => secrets.push(medic.nom(m)));
+    sec("Identification", colle("ID")); sec("Raison de consultation", colle("RC")); sec("Histoire et attentes", colle("ATT", p.hist ? [p.hist] : []));
+    sec("Médication actuelle", colle("RX", p.acts.filter(a => !(L && L.act.some(x => x.id === a.id && pareilJ(x.doses, a.doses)))).map(a => (M[a.id].nom + " " + posologie(a.doses)).trim()).concat(rxPlus.filter(m => !contra(m)).map(medic.nom), classes.length ? ["Aussi : " + classes.join(", ")] : [])));
+    sec("Essais antérieurs", p.passes.filter(x => !(L && L.passes.some(y => y.id === x.id && pareilJ(y, x)))).map(x => {
+      const nom = x.id === "autre" ? (x.nom || "").trim() || "Autre médicament" : M[x.id] ? M[x.id].nom : maj1(CLASSE[x.id]), f = D.essaisEffets.filter(y => x.effets.includes(y[0])).map(y => y[2]);
+      const res = [x.bon ? "efficace" : "", x.manque ? "manque d'effet" : "", x.ei ? "effets secondaires" + (f.length ? " (" + f.join(", ") + ")" : "") : ""].filter(Boolean).join(", ");
+      return nom + (x.dose ? " " + fr(x.dose) + " mg/j" : "") + (res ? " : " + res : "");
+    }));
+    sec("ATCD pertinents", colle("ATCD", suite0(prof).concat(maj1(rep("fam"))))); sec("Allergies", colle("ALL", p.allergies ? [maj1(p.allergies)] : [])); sec("Habitudes de vie", colle("HDV", ado ? [] : [maj1(rep("cons"))]));
+    sec("HMA", colle("HMA"));
     if (p.type === "eval" && p.dsm.length) {
       const c = criteres(p), sx = (l, x) => l.filter(([k]) => p.dsm.includes(k)).map(y => min1(y[1])).join(" ; ");
       sec("Critères du DSM-5", ["Inattention : " + p.inatt + "/9" + (p.inatt ? " (" + sx(D.inatt) + ")" : ""), "Hyperactivité et impulsivité : " + p.hyper + "/9" + (p.hyper ? " (" + sx(D.hyper) + ")" : ""),
         c.autres.length && "Autres critères présents : " + c.autres.map(x => x[1]).join(", "), c.manque.length && "À confirmer : " + c.manque.map(x => x[1]).join(", ")]);
     }
-    sec("Médication actuelle", p.acts.map(a => (M[a.id].nom + " " + posologie(a.doses)).trim()));
-    sec("Essais antérieurs", p.passes.map(x => {
-      const nom = x.id === "autre" ? (x.nom || "").trim() || "Autre médicament" : M[x.id] ? M[x.id].nom : maj1(CLASSE[x.id]), f = D.essaisEffets.filter(y => x.effets.includes(y[0])).map(y => y[2]);
-      const res = [x.bon ? "efficace" : "", x.manque ? "manque d'effet" : "", x.ei ? "effets secondaires" + (f.length ? " (" + f.join(", ") + ")" : "") : ""].filter(Boolean).join(", ");
-      return nom + (x.dose ? " " + fr(x.dose) + " mg/j" : "") + (res ? " : " + res : "");
-    }));
-    const eff = D.effets.filter(x => p.eff.includes(x[0])), effP = eff.filter(x => !(ado && CONF_E.includes(x[0]))).map(x => x[2]);
+    const eff = D.effets.filter(x => p.eff.includes(x[0]) && !(L && L.eff.includes(x[0]))), effP = eff.filter(x => !(ado && CONF_E.includes(x[0]))).map(x => x[2]);
     THEMES.forEach(([t, ids], i) => {
-      const l = ids.filter(id => !(ado && CONF_Q.includes(id))).map(rep);
-      if (i === 0) l.push(p.fin && "L'effet s'estompe vers " + p.fin);
-      if (i === 1) l.push(effP.length && "Autres effets : " + effP.join(", "));
+      const vus = ids.filter(id => !(ado && CONF_Q.includes(id)) && rep(id)), an = id => Q[id].opts.find(o => o[0] === p.rep[id])[3];
+      /* une puce par anomalie, puis tout ce qui est normal sur une seule ligne */
+      const l = vus.filter(an).map(id => maj1(rep(id)) + (id === "duree" && p.rep.duree === "court" && p.fin ? ", s'estompe vers " + p.fin : ""));
+      if (i === 0 && p.fin && !(L && L.fin === p.fin) && !l.some(x => x.includes(p.fin))) l.push("L'effet s'estompe vers " + p.fin);
+      if (i === 1) l.push(...effP.map(maj1));
+      l.push(...suite0(vus.filter(id => !an(id)).map(rep)));
       sec(p.type === "eval" ? ["Fonctionnement", "Santé physique", t][i] : t, l);
     });
     if (p.prec) sec("Précisions", [p.prec]);
-    const ex = [];
-    if (p.tas != null || p.tad != null) ex.push("TA : " + (p.tas != null ? p.tas : "?") + "/" + (p.tad != null ? p.tad : "?"));
-    if (p.fc != null) ex.push("FC : " + p.fc + "/min");
-    if (p.poids != null) { const d = p.poids0 != null ? Math.round((p.poids - p.poids0) * 10) / 10 : null; ex.push("Poids : " + fr(p.poids) + " kg" + (d != null ? " (" + (d >= 0 ? "+" : "-") + fr(Math.abs(d)) + " kg, " + (d >= 0 ? "+" : "-") + fr(Math.abs(Math.round(d / p.poids0 * 1000) / 10)) + " %)" : "")); }
-    if (p.taille != null) ex.push("Taille : " + fr(p.taille) + " cm" + (p.poids != null ? ", IMC " + fr(Math.round(p.poids / (p.taille / 100) ** 2 * 10) / 10) : ""));
-    sec("Examen", ex);
+    const ex = [], dit = (...k) => L && k.every(x => L.nb[x] === p[x]);
+    if ((p.tas != null || p.tad != null) && !dit("tas", "tad")) ex.push("TA " + (p.tas != null ? p.tas : "?") + "/" + (p.tad != null ? p.tad : "?"));
+    if (p.fc != null && !dit("fc")) ex.push("FC " + p.fc);
+    if (p.poids != null && !(dit("poids") && p.poids0 == null)) { const d = p.poids0 != null ? Math.round((p.poids - p.poids0) * 10) / 10 : null; ex.push("poids " + fr(p.poids) + " kg" + (d != null ? " (" + (d >= 0 ? "+" : "-") + fr(Math.abs(d)) + " kg, " + (d >= 0 ? "+" : "-") + fr(Math.abs(Math.round(d / p.poids0 * 1000) / 10)) + " %)" : "")); }
+    if (p.taille != null && !dit("taille")) ex.push("taille " + fr(p.taille) + " cm"); if (p.taille != null && p.poids != null && !/\bimc\b/i.test((T.EP || []).join(" "))) ex.push("IMC " + fr(Math.round(p.poids / (p.taille / 100) ** 2 * 10) / 10));
+    sec("Examen", colle("EP", suite0(ex))); sec("Bilans et échelles", colle("BIL", D.echelles.filter(([k]) => p.ech[k] && !(L && L.ech[k] === p.ech[k])).map(([k, t]) => t.replace(/ \(.*/, "") + " : " + p.ech[k])));
     const coche = cats => listeA.filter(i => cats.includes(i[1]) && faits.has(i[0]) && !/^(rv_|surv)/.test(i[0])).map(i => maj1(i[5]));
     sec("Fait à cette visite", coche(["eval", "mesure"]));
     if (impression) {
@@ -885,8 +900,8 @@
       const cadre = [p.cadre.includes("seul") ? "rencontré seul une partie de la visite" : "", p.cadre.includes("conf") ? "confidentialité et limites expliquées" : ""].filter(Boolean).join(", ");
       if (cadre) conf.push(maj1(cadre));
       p.heads.forEach(h => { const l = h.items.map(x => min1(x[1])).concat(h.txt || []); if (l.length || h.ras) conf.push(h.titre + " : " + (l.length ? l.join(" ; ") : "rien à signaler")); });
-      CONF_Q.forEach(id => conf.push(rep(id)));
-      const pr = cles.filter(prive).map(k => D.court[k]), ef = eff.filter(x => CONF_E.includes(x[0])).map(x => x[2]);
+      conf.push(...secrets, ...suite0(CONF_Q.map(rep)));
+      const pr = cles.filter(k => prive(k) && !dits(k)).map(k => D.court[k]), ef = eff.filter(x => CONF_E.includes(x[0])).map(x => x[2]);
       if (pr.length) conf.push("ATCD et profil : " + pr.join(", "));
       if (ef.length) conf.push("Autres effets : " + ef.join(", "));
       sec("HEADS (confidentiel)", conf);
@@ -1023,12 +1038,49 @@
   form.addEventListener("change", e => { if (tape(e.target)) return; if (majLigne(e.target)) ecrireLignes(); afficher(e.target); });
   form.addEventListener("input", e => { if (!tape(e.target)) return; majLigne(e.target); afficher(e.target); });
   form.addEventListener("submit", e => e.preventDefault());
-  form.addEventListener("reset", () => setTimeout(() => {
+  function vider() {
     form.querySelectorAll(".info-i").forEach(b => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
     faits.clear(); ouverts.clear(); plan = []; cesses.clear(); actifs = [{ id: "", doses: {} }]; passes = []; aAjuster = ""; impression = rv = autrePlan = ""; consignes.clear(); mesures.clear(); reglages.clear(); D.docs.forEach(x => { delete docs[x[0]]; }); toutOuvert = false;
-    ecrireLignes();
-    afficher();
-  }, 0));
+    lecture = null; medic.vider(); $("recu").replaceChildren();
+  }
+  form.addEventListener("reset", () => setTimeout(() => { vider(); ecrireLignes(); afficher(); }, 0));
+
+  /* ------------------------------------------------------------ autres médicaments : une interaction cochée au profil ou propre au médicament */
+  const caseC = k => form.querySelector('input[name="c"][value="' + k + '"]');
+  const SUR = { amp: "amphétamines", mph: "méthylphénidate", atx: "atomoxétine", gxr: "guanfacine", tous: "tous" };
+  const cochees = new Set();
+  function majCases() {
+    const v = new Set(medic.liste.flatMap(m => NOTE.cases(m.id)).filter(k => !/^x_/.test(k)));
+    v.forEach(k => { const i = caseC(k); if (i && !i.checked) { i.checked = true; cochees.add(k); } }); cochees.forEach(k => { if (!v.has(k)) { const i = caseC(k); if (i) i.checked = false; cochees.delete(k); } });
+  }
+  medic = COLLER.medicaments({ boite: $("rx-autres"), change: () => { majCases(); afficher(); }, impact: id => {
+    /* une règle du profil peut viser deux médicaments : garder la moitié qui concerne celui-ci */
+    const seul = (si, t) => si === "bblo" ? (id === "clonidine" ? "Non recommandée avec la clonidine." : "Bradycardie, bloc AV et rebond : à éviter selon l'INESSS.") : si === "cyp3a4" ? (id === "carbamazepine" ? "Inducteur du CYP3A4 : une dose plus élevée peut être nécessaire." : "Inhibiteur du CYP3A4 : réduire la dose de moitié.") : t;
+    const ks = NOTE.cases(id), l = D.regles.filter(r => ks.includes(r.si) && !(r.si === "aed" && r.sur[0] === "mph" && id === "acidevalproique")).map(r => maj1(r.sur.map(s => SUR[s] || s).join(" et ")) + " : " + min1(seul(r.si, r.si === "aed" && r.sur[0] === "gxr" ? (id === "acidevalproique" ? "Peut élever le taux d'acide valproïque." : "Taux de guanfacine réduit.") : r.texte)) + " (" + r.src.map(s => D.sources[s][0]).join(" ; ") + ")");
+    return l.length ? l : ["Pas d'interaction traitée dans cette page : vérifier au besoin."];
+  } });
+
+  /* ------------------------------------------------------------ note collée */
+  const coche = (nom, v) => { const i = form.querySelector('input[name="' + nom + '"][value="' + v + '"]'); if (i) i.checked = true; return !!i; };
+  function lireNote() {
+    const t = $("colle").value; if (!t.trim()) return $("colle").focus();
+    form.querySelectorAll("input").forEach(i => { if (/checkbox|radio/.test(i.type)) i.checked = false; else i.value = ""; }); vider(); cochees.clear();
+    const r = NOTE.lire(t), l = [], dire = (k, x) => l.push([x, r.ex[k] || ""]), ado = r.ans >= 13 && r.ans < 18; lecture = r;
+    if (r.type) { coche("type", r.type); dire("type", "Visite : " + D.types.find(x => x[0] === r.type)[1]); }
+    if (r.ans != null) { $("ans").value = r.ans; dire("ans", "Âge : " + r.ans + " ans"); }
+    if (r.act.length) { actifs = r.act.map(x => ({ id: x.id, doses: Object.assign({}, x.doses) })); r.act.forEach(x => { delete x.lu; dire("act|" + x.id, "Traitement actuel : " + (M[x.id].nom + " " + posologie(x.doses)).trim()); }); }
+    passes = r.passes.map(x => Object.assign({}, x, { effets: x.effets.slice() })); r.passes.forEach(x => dire("ess|" + x.id, "Essai antérieur : " + (M[x.id] ? M[x.id].nom : maj1(CLASSE[x.id])) + (x.manque ? ", manque d'effet" : x.ei ? ", effets secondaires" : "")));
+    Object.keys(r.q).forEach(k => { if (coche("q_" + k, r.q[k])) dire("q|" + k, Q[k].lib + " : " + min1(Q[k].opts.find(o => o[0] === r.q[k])[1])); });
+    r.d.forEach(k => { const x = D.inatt.concat(D.hyper, D.autresCrit).find(y => y[0] === k); if (coche("d", k)) dire("d|" + k, "Critère : " + min1(x[1])); });
+    r.eff.forEach(k => { if (coche("eff", k)) dire("eff|" + k, D.effets.find(x => x[0] === k)[1]); });
+    r.c.forEach(k => { if (coche("c", k)) dire("c|" + k, "Profil : " + D.court[k]); });
+    Object.keys(r.nb).forEach(k => { $(k).value = r.nb[k]; }); if (r.nb.tas) dire("ta", "TA : " + r.nb.tas + "/" + r.nb.tad); ["fc", "poids", "poids0", "taille"].forEach(k => { if (r.nb[k] != null) dire(k, NOTE.NOMS[k] + " : " + fr(r.nb[k])); });
+    Object.keys(r.ech).forEach(k => { $("ech-" + k).value = r.ech[k]; dire("ech|" + k, D.echelles.find(x => x[0] === k)[1] + " : " + r.ech[k]); }); if (r.fin) { $("t-fin").value = r.fin; dire("fin", "Effet jusque vers " + r.fin); }
+    r.rx.forEach(m => { if (medic.ajouter(m.id, m.dose, true)) l.push([maj1(medic.nom(m)), ""]); }); medic.liste.forEach(m => NOTE.cases(m.id).forEach(k => { if (r.c.includes(k)) cochees.add(k); })); medic.peindre();
+    COLLER.recu($("recu"), l, r.avis.concat(r.ans == null ? ["Âge non trouvé : à inscrire."] : [], ado && r.texte.HDV ? ["Adolescent : les habitudes de vie de votre note vont dans la section confidentielle."] : []));
+    ecrireLignes(); afficher();
+  }
+  $("lire-note").addEventListener("click", lireNote);
   ecrireLignes();
   afficher();
 })();
