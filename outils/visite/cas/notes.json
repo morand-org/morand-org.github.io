@@ -424,5 +424,72 @@
     "2 ans\n"
    ]
   }
+ ],
+ "contraception-visite": [
+  {
+   "nom": "Choix d'une première méthode, 19 ans",
+   "note": "ID : Femme de 19 ans, étudiante\nRC : souhaite débuter une contraception\nATCD : migraine avec aura, pas de TVP, pas d'HTA\nAllergies : aucune connue\nRx : aucune\nHDV : ne fume pas, alcool social\nHMA :\nNouveau partenaire depuis 2 mois, condom seulement. Règles régulières, douloureuses. DDM il y a 10 jours. Aucun désir de grossesse.\nPas de saignement irrégulier. Pas de douleur pelvienne, pas de fièvre.\nE/P : TA 112/70, poids 61 kg, taille 165 cm\nTest de grossesse négatif",
+   "type": "Choix ou changement",
+   "oui": [
+    "igraine avec aura",
+    "À considérer : choix d'une méthode contraceptive"
+   ],
+   "non": [
+    "Débuter pilule lévonorgestrel",
+    "thrombose veineuse"
+   ]
+  },
+  {
+   "nom": "Saignements sous implant, 28 ans",
+   "note": "RV de suivi\nFemme de 28 ans\nRC : saignements sous Nexplanon\nATCD : aucun\nRx : Nexplanon depuis 4 mois\nHMA : spotting presque tous les jours depuis la pose. Pas de saignement post-coïtal, pas de dyspareunie, pas de pertes anormales, pas de fièvre ni douleur pelvienne. Partenaire stable.\nE/P : TA 118/74. Implant palpable.\nBHCG négatif, CT/NG négatif",
+   "type": "Suivi ou problème",
+   "oui": [
+    "Contraception en cours",
+    "Nexplanon"
+   ],
+   "non": [
+    "Grossesse possible",
+    "inflammatoire pelvienne"
+   ]
+  },
+  {
+   "nom": "Relation non protégée, 24 ans",
+   "note": "Femme de 24 ans\nRC : contraception d'urgence\nHMA : condom brisé il y a 2 jours. Aucune contraception hormonale. DDM il y a 13 jours, normale. Relation consentie.\nATCD : asthme\nRx : salbutamol PRN\nE/P : TA 110/68, IMC 33",
+   "type": "Choix ou changement",
+   "oui": [
+    "ontraception d'urgence",
+    "IMC 33"
+   ],
+   "non": [
+    "agression",
+    "Débuter"
+   ]
+  },
+  {
+   "nom": "HTA et tabac sous pilule, 38 ans",
+   "note": "Femme de 38 ans\nRC : renouvellement de contraception\nATCD : HTA, G2P2\nRx : Alesse 1 co die depuis 5 ans, ramipril 5 mg die\nHDV : fume 15 cig/j\nHMA : bien tolérée, pas d'oubli. Pas de céphalée, pas de douleur au mollet, pas de DRS.\nE/P : TA 148/94, poids 78 kg",
+   "type": "Suivi ou problème",
+   "oui": [
+    "Œstrogène contre-indiqué",
+    "HTA",
+    "15 cigarettes ou plus"
+   ],
+   "non": [
+    "ordonnance de 12 mois"
+   ]
+  },
+  {
+   "nom": "Stérilet et douleur pelvienne, 31 ans",
+   "note": "Femme de 31 ans\nRC : douleur pelvienne\nHMA : douleur pelvienne depuis 2 jours, fièvre à 38,6, pertes vaginales malodorantes. Mirena posé il y a 2 semaines. Dyspareunie profonde.\nATCD : chlamydia traitée en 2023\nE/P : TA 116/72, douleur à la mobilisation du col, fils visibles\nBHCG négatif",
+   "type": "Choix ou changement",
+   "oui": [
+    "maladie inflammatoire pelvienne",
+    "ouleur à la mobilisation"
+   ],
+   "non": [
+    "ectopique",
+    "Stérilet déplacé"
+   ]
+  }
  ]
 }

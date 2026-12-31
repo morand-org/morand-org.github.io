@@ -63,7 +63,7 @@
     const deListe = (c, id, m) => { if (m && c.trouve) return c.trouve(m); const n = M2.net(M2.P[id].n); return c.liste.find(x => x.med === id) || c.liste.find(x => M2.net(x.l).split(/ \(/)[0] === n) || c.liste.find(x => M2.net(x.l).startsWith(n + " ")); };
     function lireNote() {
       const texte = $("colle").value; defaire(); if (!texte.trim()) { peindreLu(); return rendre(); } const o = lecture = LX.lire(texte, G);
-      if (o.type && G.types) V.type = o.type; [["rcx", "RC"], ["attx", "ATT"]].forEach(([k, t]) => { if (o.texte[t] && !V[k]) { V[k] = o.texte[t].join(" ; ").slice(0, 300); $("f-" + k).value = V[k]; lus.set(k, { k, ex: V[k] }); } });
+      if (o.type && G.types) V.type = o.type; [["rcx", "RC"], ["attx", "ATT"]].forEach(([k, t]) => { if (o.texte[t] && !V[k]) { V[k] = o.texte[t].map((x, i) => i && /^[A-ZÀ-Ý][a-zà-ÿ]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x).join(" ; ").slice(0, 300); $("f-" + k).value = V[k]; lus.set(k, { k, ex: V[k] }); } });
       Object.values(CH).forEach(c => { const v = o.v[c.k]; if ([c, c.g].some(x => x.types && !x.types.split(" ").includes(V.type))) return;
         if (c.t === "multi") { if (v) v.forEach(x => { if (!V[c.k].has(x)) { V[c.k].add(x); lus.set(x, { k: c.k, ex: o.ex[x] }); } }); }
         else if (c.t === "ta") { if (o.v[c.k + "s"] && !V[c.k + "s"]) { ["s", "d"].forEach(y => { V[c.k + y] = o.v[c.k + y]; $("f-" + c.k + y).value = o.v[c.k + y]; }); lus.set(c.k, { k: c.k, ex: o.ex[c.k] }); } }

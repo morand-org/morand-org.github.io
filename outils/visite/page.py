@@ -14,12 +14,12 @@ V2 = '<script src="/visite/medicaments.js"></script>\n<script src="/visite/lectu
 MOT = '<script src="/visite/visite.js"></script>\n'  # « avant » : le moteur se charge après les guides réunis dans la page
 ch = lambda k, x: x if x[0] == "/" else "/%s/%s" % (k, x)  # chemin absolu, ou fichier du guide
 OUTIL = {"hta": ("/hta/", "Hypertension"), "diabete": ("/diabete/", "Diabète"), "bilan": ("/bilan/", "Bilan de santé"), "atb": ("/antibiotiques/", "Antibiotiques"),
-         "contra": ("/contraception/choix/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
+         "contra": ("/contraception/choix/", "Choisir une contraception"), "contraception-visite": ("/contraception-visite/", "Contraception"), "insomnie": ("/insomnie/choix/", "Insomnie"), "osteo": ("/osteoporose/", "Ostéoporose"),
          "asthme": ("/asthme/", "Asthme"), "mpoc": ("/mpoc/", "MPOC"), "meno": ("/menopause/", "Ménopause"), "itss": ("/itss/", "ITSS"),
          "ad": ("/antidepresseurs/choix/", "Choisir un antidépresseur"), "anx": ("/anxiete/choix/", "Traiter un trouble anxieux"), "tdah": ("/tdah/", "TDAH"), "humeur": ("/humeur/", "Anxiété et dépression"), "sommeil": ("/sommeil/", "Insomnie et sommeil"), "cephalee": ("/cephalee/", "Céphalées et migraine"), "douleur-visite": ("/douleur-visite/", "Douleur"), "douc": ("/douleur/choix/", "Traiter la douleur"), "insc": ("/insomnie/choix/", "Choisir un somnifère"), "migc": ("/migraine/choix/", "Traiter la migraine"), "periodique": ("/periodique/", "Visite périodique complète")}
 VOIR = {k: [OUTIL[x] for x in v.split()] for k, v in {
-    "hta": "diabete bilan periodique", "diabete": "hta bilan periodique", "itss": "atb contra bilan", "menopause": "contra sommeil osteo", "mpoc": "asthme atb",
-    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss", "humeur": "ad anx sommeil tdah", "sommeil": "insc humeur meno periodique", "cephalee": "migc douleur-visite sommeil periodique", "douleur-visite": "douc cephalee osteo periodique", "periodique": "bilan hta diabete humeur"}.items()}
+    "hta": "diabete bilan periodique", "diabete": "hta bilan periodique", "itss": "atb contraception-visite bilan", "menopause": "contraception-visite sommeil osteo", "mpoc": "asthme atb",
+    "asthme": "mpoc", "osteoporose": "meno bilan", "rash": "atb itss", "humeur": "ad anx sommeil tdah", "sommeil": "insc humeur meno periodique", "cephalee": "migc douleur-visite sommeil periodique", "douleur-visite": "douc cephalee osteo periodique", "contraception-visite": "contra itss meno cephalee periodique", "periodique": "bilan hta diabete humeur"}.items()}
 for k, p in P.items():
     t = M[:M.index('<a class="saut"')]
     t = re.sub(r"<title>.*?</title>", "<title>%s — Aide à la décision | Guide Morand</title>" % e(p["titre"]), t)

@@ -28,7 +28,7 @@
     return ranger(o, vu);
   }
   /* phrases rangées dans leur section : signes vitaux, analyses et échelles ; sans aucun titre, aussi identification, médicaments, allergies et habitudes */
-  const SV = /^(ta|fc|fr|sat\w*|spo2|t°|temp\w*|poids|pds|imc|sv|e\/p|examen)\b[^a-z]*\d|^(e\/p|examen( physique)?) ?:/, LAB = /^(phq|gad|wsas|isi|epworth|iah|stop-?bang|tsh|hb|hba1c|a1c|na|k|potassium|sodium|calcium|creat\w*|dfge?|ldl|fsc|ferritine|b12|glycemie|crp|ecg|qtc|inr)\b.{0,14}\d/;
+  const SV = /^(ta|fc|fr|sat\w*|spo2|t°|temp\w*|poids|pds|imc|sv|e\/p|examen)\b[^a-z]*\d|^(e\/p|examen( physique)?) ?:/, LAB = /^(phq|gad|wsas|isi|epworth|iah|stop-?bang|tsh|hb|hba1c|a1c|na|k|potassium|sodium|calcium|creat\w*|dfge?|ldl|fsc|ferritine|b12|glycemie|crp|ecg|qtc|inr)\b.{0,14}\d|^(b-?hcg|beta-?hcg|test de grossesse|ct ?\/ ?ng)\b.{0,14}(neg|pos)/;
   const CONNUS = /^(hta|dlp|dyslipidemie|db ?2?|dt ?[12]|diabet(e|ique)( de type [12])?|obes(e|ite)|asthm(e|atique)|mpoc|saos|fa|mcas|ic|irc|avc|hypothyroidie|rgo|migraines?|depression|tag|arthrose|osteoporose|fibromyalgie|tdah|hbp|epilepsie|goutte)$/;
   const METIER = /^(camionn|chauffeu|enseign|infirmi|technicien|ouvri|agricult|secretaire|commis|caissi|coiffeu|mecanicien|electricien|menuisi|plombi|polici|pompi|avocat|comptable|ingenieu|cuisini|serveu|vendeu|educat|gestionnaire|professeu|notaire|pharmacien|medecin|dentiste|prepose|militaire|artiste|journali|sans emploi|invalide|commerc|soudeu|opera(teur|trice)|concierge|programmeu|informaticien)/;
   function ranger(o, vu) { const deja = new Set(Object.keys(o)), dit = k => vu && deja.has(k);
