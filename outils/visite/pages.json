@@ -1268,6 +1268,63 @@
   },
   "v2": true
  },
+ "dyspnee": {
+  "titre": "Dyspnée",
+  "h1": "<em>Dyspnée</em>",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/rash/photos.js",
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Dyspnée aiguë ou chronique, du nourrisson à l'aîné : diagnostics classés, urgences d'abord, Framingham, Wells et PERC calculés, traitement avec doses, plan complet et note à copier.",
+  "chapeau": "Cœur, poumon, sang ou souffle court : la cause, puis le plan.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page calcule les critères de Framingham, le Wells et le PERC, signale la détresse respiratoire, ajuste les doses au poids de l'enfant, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : anaphylaxie, embolie, pneumothorax, syndrome coronarien, corps étranger, obstruction haute, tamponnade, sepsis, monoxyde de carbone, exacerbation grave, insuffisance cardiaque aiguë."
+   ],
+   [
+    "Dyspnée de plus d'un mois",
+    "Par étapes, d'après American Family Physician (2020) : analyses, ECG, radiographie et spirométrie d'abord, puis échocardiographie et explorations fonctionnelles."
+   ],
+   [
+    "Scores",
+    "Framingham : revue citée par le guide CMFC (sensibilité de 63 %, spécificité de 94 %). Wells et PERC : Manuel MSD. Le PERC ne vaut que si l'embolie vous semble déjà peu probable."
+   ],
+   [
+    "Traitement",
+    "Asthme et MPOC : Société canadienne de thoracologie et GINA. Insuffisance cardiaque : Société canadienne de cardiologie. Pneumonie : INESSS. Croup et bronchiolite : Société canadienne de pédiatrie. Anaphylaxie : CHU Sainte-Justine."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Réanimation, ventilation et traitement hospitalier. L'asthme et la MPOC ont leur propre guide pour le traitement d'entretien."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Essoufflement aigu ou chronique : les urgences, la cause, puis le plan.",
+   "chiffres": "36 fiches · adulte et enfant",
+   "mots": "dyspnée essoufflement souffle court orthopnée insuffisance cardiaque Framingham BNP NT-proBNP asthme exacerbation MPOC EAMPOC bronchiolite croup pneumonie embolie pulmonaire Wells PERC pneumothorax épanchement pleural fibrose interstitielle bronchectasie hypertension pulmonaire anaphylaxie épinéphrine corps étranger épiglottite stridor sibilances cordes vocales hyperventilation panique anémie déconditionnement obésité monoxyde de carbone CRMm spirométrie oxygène soins palliatifs morphine",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-insuffisance-cardiaque.pdf",
+    "Insuffisance cardiaque (PDF)"
+   ],
+   "detail": "Début, déclencheurs, examen, saturation et bilans. La page sépare l'aigu du chronique, calcule les scores et adapte le traitement à l'âge, au poids, à la grossesse, aux maladies et aux médicaments."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

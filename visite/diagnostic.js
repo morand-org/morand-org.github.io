@@ -3,7 +3,7 @@
    Le pointage compte les signes décrits par les sources ; ce n'est pas une probabilité. Format des fiches : outils/visite/README.md. */
 (function (r) {
   "use strict";
-  const N = typeof module === "object" && module.exports, PROPRE = /^([A-ZÀ-Ý]{2}|[A-ZÀ-Ý][.\d-]|[A-Z]+\d)/;
+  const N = typeof module === "object" && module.exports, PROPRE = /^([A-ZÀ-Ý]{2}|Hb\b|[A-ZÀ-Ý][.\d-]|[A-Z]+\d)/;
   const TH = { Z: "Sécurité", B: "Bilan", U: "Traitement", P: "Psychothérapie", C: "Conseils", E: "À éviter", A: "Évolution attendue", R: "Consulter sans attendre si", S: "Suivi", F: "Référence" };
   const SURETE = { prob: "probable", poss: "possible", conf: "diagnostic clinique" }, ROM = ["I.", "II.", "III.", "IV.", "V.", "VI.", "VII.", "VIII."];
   const cle = t => t.normalize("NFD").replace(/[^A-Za-z0-9]+/g, "").slice(0, 60);

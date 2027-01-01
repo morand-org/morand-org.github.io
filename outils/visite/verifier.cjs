@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "../..");
 const P = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "pages.json"), "utf8"))).filter(k => !process.argv[2] || k === process.argv[2]);
 let echecs = 0; const err = (g, m) => { if (echecs++ < 40) console.log("ÉCHEC", g, m); };
-const vide = (C, type) => { const s = { type: type || (C.types ? C.types[0][0] : "") }; C.groupes.forEach(g => g.ch.forEach(c => { s[c.k] = c.t === "multi" ? new Set() : c.t === "meds" || c.t === "rx" ? [] : c.t === "nb" ? null : ""; if (c.t === "ta") { s[c.k + "s"] = null; s[c.k + "d"] = null; } })); if (C.v2) { s.abs = new Set(); s.sn = new Set(); s.neg = new Set(); s.rxa = (k, cl) => (s[k] || []).filter(m => !cl || cl.split(" ").some(x => m.def.cl.includes(x))); } return s; };
+const vide = (C, type) => { const s = { type: type || (C.types ? C.types[0][0] : "") }; C.groupes.forEach(g => g.ch.forEach(c => { s[c.k] = c.t === "multi" ? new Set() : c.t === "meds" || c.t === "rx" ? [] : c.t === "nb" ? undefined : ""; if (c.t === "ta") { s[c.k + "s"] = undefined; s[c.k + "d"] = undefined; } })); if (C.v2) { s.abs = new Set(); s.sn = new Set(); s.neg = new Set(); s.rxa = (k, cl) => (s[k] || []).filter(m => !cl || cl.split(" ").some(x => m.def.cl.includes(x))); } return s; };
 const MED = require("../../visite/medicaments.js"), IDS = Object.keys(MED.P);
 /* visite périodique : les suivis de chaque problème se vérifient comme une seule réponse */
 const plat = r => { if (!r.problemes) return r; const o = Object.assign({}, r); ["alertes", "resume", "impact", "etapes", "options", "ecartes", "suivi"].forEach(k => { o[k] = (r[k] || []).concat(...r.problemes.map(p => p.r[k] || [])); }); return o; };
@@ -17,6 +17,7 @@ for (const [g, de0] of VAR) {
   const ks = C.groupes.flatMap(x => x.ch.map(c => c.k)); if (new Set(ks).size !== ks.length) err(g, "champ en double");
   if (C.F) C.F.forEach(f => { okS(f.s, f.n); if (f.k) { okS(f.k.s, f.id); f.k.l.forEach(x => Array.isArray(x) && okS(x[1], f.id)); } okS(f.als, f.id); okT(f.n, f.id); okT(f.d, f.id); (f.x || []).forEach(x => { okT(x[0], f.id); okT(x[1], f.id); }); (f.sv || []).forEach(x => { okT(x[0], f.id); okS(x[1], f.id); }); }); /* fiches du guide des éruptions */
   if (C.etudes) Object.values(C.etudes).flat().forEach(x => { okT(x[0], "étude"); okS(x[1], x[0]); });
+  if (C.v2) { const v = C.calc(vide(C, ""), { nb: x => String(x) }) || {}; (v.alertes || []).filter(x => !/^Inscrire/.test(x.t)).forEach(x => err(g, "page vide : alerte « " + x.t + " »")); } /* une valeur non remplie ne compte pas comme 0 */
   let conduites = 0; const sansSource = new Set(), contra = new Set();
   for (let i = 0; i < 12000; i++) {
     const s = vide(C, C.types ? de(C.types)[0] : ""), dens = h();
