@@ -4,14 +4,14 @@
    Format de D : outils/visite/README.md. */
 (function (r) {
   "use strict";
-  const N = typeof module === "object" && module.exports, MD = N ? require("./medicaments.js") : r.MEDIC;
+  const N = typeof module === "object" && module.exports, SEC = N ? require("./securite.js") : r.SECUR, MD = N ? require("./medicaments.js") : r.MEDIC;
   const V = x => String(Math.round(x * 100) / 100).replace(".", ","), bas = t => /^([A-ZÀ-Ý]{2}|[A-Z]\d)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1), maj = t => t.charAt(0).toUpperCase() + t.slice(1);
   const j = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1];
 
   /* ---------------------------------------------- lecture d'une note : habitudes, allergies, sexe */
   const vtx = (re, f) => ctx => { for (const p of ctx.P) { if (["cat", "dx", "fam"].includes(p.sec)) continue; const m = p.t.match(re); if (m) { const v = f(m); if (v != null) return { v: String(v), ex: m[0].trim() }; } } return null; };
   const lSexe = ctx => ctx.sexe ? { v: ctx.sexe === "f" ? "sf" : "sh", ex: ctx.sexe === "f" ? "femme" : "homme" } : null;
-  const TAB = vtx(/(ex-?\s?fumeu\w+|ancien(ne)? fumeu\w+|(a )?cesse de fumer|(tabac\w*|cigarettes?)\s*:?\s*(cesse|arrete|ancien)\w*)|(non[- ]?fumeu\w+|ne fume pas|jamais fume\w*|pas de tabac\w*|(tabac\w*|tabagisme|cigarettes?)\s*:?\s*(jamais|nil|non|0(?![,.\d])|aucun|nie))|(fumeu\w+|fume (\d|encore|toujours)|tabac\w* actif|\d+\s*(cigarettes?|cig)(?![a-z])|tabac\w*\s*:\s*(oui|actif|\d))/, m => m[1] ? "ex" : m[6] ? "non" : "act");
+  const TAB = vtx(/(ex-?\s?fumeu\w+|ancien(ne)? fumeu\w+|(a )?cesse de fumer|ne fume plus|arrete de fumer|(tabac\w*|cigarettes?)\s*:?\s*(cesse|arrete|ancien)\w*)|((?:non|pas|jamais)[- ]?(?:une? )?(?:ete )?fumeu\w+|ne fume pas|jamais fume\w*|pas de tabac\w*|(tabac\w*|tabagisme|cigarettes?)\s*:?\s*(jamais|nil|non|0(?![,.\d])|aucun|nie))|((?<!(?:conjointe?|mari|epoux|epouse|chum|blonde|coloc|mere|pere|parents?) )fumeu\w+|fume (\d|encore|toujours)|tabac\w* actif|\d+\s*(cigarettes?|cig)(?![a-z])|tabac\w*\s*:\s*(oui|actif|\d))/, m => m[1] ? "ex" : m[6] ? "non" : "act");
   const lTab = codes => ctx => { const q = TAB(ctx); return q ? { v: codes[q.v], ex: q.ex } : null; };
   const lAlc = vtx(/alcool\w*\s*:?\s*(jamais|nil|non|0(?![,.\d])|aucun\w*|nie)|pas d'alcool|(\d{1,2})(?:\s*(?:-|a)\s*(\d{1,2}))?\s*(?:consommations?|conso\w*|cons\.?|verres?|bieres?|coupes?)(?: d'alcool| de vin)?\s*(?:\/|par)\s*(sem\w*|jour|jr|j)(?![a-z])/, m => m[2] ? (m[3] ? +m[3] : +m[2]) * (/^j/.test(m[4]) ? 7 : 1) : 0);
   const lAct = vtx(/(\d{2,3})\s*(?:min\w*)\s*(?:d'(?:activite|exercice)\w*(?: physique)?\s*)?(?:\/|par)\s*(sem\w*|jour|jr|j)(?![a-z])/, m => +m[1] * (/^j/.test(m[2]) ? 7 : 1));
@@ -67,11 +67,12 @@
     function calc(s, h) {
       const b = brut(s), p = profil(s, b); if (TXL && (!TXL.types || TXL.types.split(" ").includes(s.type))) p.rx.forEach(m => { const x = versListe(m); if (x && !b[TXL.k].some(y => y.v === x.v)) b[TXL.k] = b[TXL.k].concat([x]); });
       Object.keys(CO).forEach(k => { const c = orig.find(o => o.c.k === k).c; if (c.types && !c.types.split(" ").includes(s.type)) return; Object.keys(CO[k]).forEach(o => { const f = CO[k][o]; if (!f) return; if (typeof f === "function" ? f(p, b) : p.has(f).length) { b[k].delete("0"); b[k].add(o); } }); }); if (D.derive) D.derive(b, p, s);
+      const alg = s.alg === "anon" ? "" : [s.algx, s.alu].filter(Boolean).join(", "), seg = alg ? SEC.allergies({ allx: alg }).seg || "" : ""; if (seg) (D.allergie || []).forEach(([re, k, v]) => { if (!re.test(seg)) return; if (b[k] instanceof Set) { b[k].delete("0"); b[k].add(v); } else if (!b[k]) b[k] = v; });
       const q = C0.calc(b, h) || {}; q._b = b; q._p = p; TH.clear(); const L = [], pret = !D.pret || D.pret(b, q, p);
       q.etapes = (q.etapes || []).filter(e => { const ch = e.choix || [], rv = /rendez-vous|^Suivi$/i.test(e.t), con = (D.conseils || /^(Habitudes|Enseignement|Conseils)/).test(e.t); ch.forEach(c => TH.set(c.k, /^(Analyses|Bilan)/i.test(e.t) ? "Analyses" : /R[ée]f[ée]rence|Orient/i.test(e.t) ? "Orientation" : "Traitement")); const sv = D.suivi && D.suivi.test(e.t); if (!pret || !(rv || con || sv)) return true;
         let un = false; ch.forEach(c => { const f = D.si && D.si[c.k], off = f ? !f(b, p, q) : rv && un; if (rv && !off) un = true; L.push([D.themes && D.themes[c.k] || (rv || sv ? "Suivi" : "Conseils"), c.note || c.l, c.s || e.s, off, c.k, D.avec && D.avec[c.k] && D.avec[c.k](b, p)]); }); return false; });
       if (pret && D.lignes) L.push(...D.lignes(b, q, p).filter(Boolean)); const T = new Map(); q.lignes = (q.lignes || []).concat(); L.forEach(([th, t, src, off, k, avec], i) => { if (!T.has(th)) { const o = { th, l: [] }; T.set(th, o); q.lignes.push(o); } T.get(th).l.push({ k: "l_" + (k || th + "_" + MD.net(t).replace(/[^a-z0-9]+/g, "-").slice(0, 60)), t, s: src, off: !!off, avec: avec || undefined }); });
-      q.ordre = ["Traitement", "Analyses", "Orientation", "Conseils", "À éviter", "Évolution attendue", "Consulter sans attendre", "Suivi"]; q.fiches = D.fiches ? D.fiches.map(f => Object.assign({}, f, { m: f.m ? f.m(b, p, q).filter(Boolean) : [] })).filter(f => !f.si || f.si(b, p, q)) : []; if (D.apres) D.apres(q, b, p); return q;
+      q.ordre = ["Traitement", "Analyses", "Orientation", "Conseils", "À éviter", "Évolution attendue", "Consulter sans attendre", "Suivi"]; q.fiches = D.fiches ? D.fiches.map(f => Object.assign({}, f, { m: f.m ? f.m(b, p, q).filter(Boolean) : [] })).filter(f => !f.si || f.si(b, p, q)) : []; if (D.apres) D.apres(q, b, p, seg); if (seg) SEC.filtrer(q, alg, C0.src); return q;
     }
     /* fiches dépliables, celles que la visite évoque d'abord */
     const extra = D.fiches ? {

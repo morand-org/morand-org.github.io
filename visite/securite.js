@@ -36,9 +36,9 @@
   const propose = (t, re) => { if (CAUSE.test(t) || /a signaler/.test(t)) return ""; for (const m of t.matchAll(re)) if (!NEG.test(t.slice(0, m.index)) && !/^[^.;:]{0,30}(?:a eviter|a cesser|contre-indiq)/.test(t.slice(m.index + m[0].length))) return m[0]; return ""; };
   const G = t => new RegExp(t, "g"), RA = G(AINS), RS = G(AAS);
   function allergies(s) {
-    const t = net(s.allx); if (!t.trim() || /^\s*(?:aucune|nil|nka|nkda|non\b|0\b)/.test(t)) return { fam: [], ids: [] };
-    const seg = t.split(/[,;\n]| et /).filter(x => !/aucune|\bnil\b|pas d|non allerg|toler/.test(x)).join(" , "), fam = FAM.filter(f => f[0].test(seg));
-    return { fam, ids: MED.trouver(seg).map(x => x.id) };
+    const t = net([s.allx, s.alu].filter(Boolean).join(", ")); if (!t.trim()) return { fam: [], ids: [] };
+    const seg = t.split(/[,;\n]| et /).filter(x => x.trim() && !/^\s*(?:aucune?|nil|nka|nkda|non|0)\s*[.)]?\s*$|aucune|\bnil\b|\bnkda?\b|pas d|non allerg|(?<!in)toler/.test(x)).join(" , "), fam = FAM.filter(f => f[0].test(seg));
+    return { fam, ids: MED.trouver(seg).map(x => x.id), seg };
   }
   /* raisons d'éviter un AINS, hors allergie : lues dans les signes présents (libellés des cases) et les médicaments */
   function ains(s, H, COD) {
@@ -69,7 +69,7 @@
   function choix(c, x, f, D, adulte) {
     const s = x.s, note = c.note || c.l + (c.d ? " : " + c.d : ""), lab = net(c.l + " : " + (c.note || "")), t = net(c.l + " : " + (c.note || "") + " : " + (c.d || "")), urg = /^(?:transfert|9-?1|hopital|urgence|garder|maintenir|cesser|arret|revoir|retirer|eviter|reference|consultation|demande)/.test(net(c.l)), o = { l: c.l, d: c.d, note: c.note, av: [] };
     if (urg) return o;
-    for (const g of x.al.fam) if (propose(t, g[1])) { if (g[2] === "AINS ou aspirine") { const l = sansAins(c.l, x), n = c.note ? sansAins(c.note, x) : undefined; if (l && l !== c.l && n !== null) { Object.assign(o, { l, note: n, d: c.d && propose(net(c.d), RA) ? "" : c.d }); continue; } } return { non: { t: "Allergie inscrite : " + g[2] + (s.allx ? " (" + String(s.allx).trim().slice(0, 60) + ")" : ""), s: "" } }; }
+    for (const g of x.al.fam) if (propose(t, g[1])) { if (g[2] === "AINS ou aspirine") { const l = sansAins(c.l, x), n = c.note ? sansAins(c.note, x) : undefined; if (l && l !== c.l && n !== null) { Object.assign(o, { l, note: n, d: c.d && propose(net(c.d), RA) ? "" : c.d }); continue; } } return { non: { t: "Allergie inscrite : " + g[2] + (s.allx || s.alu ? " (" + String(s.allx || s.alu).trim().slice(0, 60) + ")" : ""), s: "" } }; }
     const id = x.al.ids.find(i => MED.trouver(c.l + " " + (c.note || "")).some(y => y.id === i && !NEG.test(net(c.l + " " + (c.note || "")).slice(0, y.i)))); if (id) return { non: { t: "Allergie inscrite : " + MED.P[id].n, s: "" } };
     if (x.ai.length && propose(t, RA) && !/topique|\bgel\b|emulgel/.test(t)) { const l = sansAins(c.l, x), n = c.note ? sansAins(c.note, x) : undefined; if (l === null || n === null || l === c.l && !(n && n !== c.note)) { if (!x.alA) return { non: { t: "AINS à éviter : " + x.ai.slice(0, 2).join(", "), s: x.ai[0] === "anticoagulant" ? "zwarf" : x.ai[0] === "insuffisance cardiaque" ? "zic" : "zibu" } }; } else Object.assign(o, { l, note: n, d: c.d && propose(net(c.d), RA) ? "" : c.d }); }
     if (x.enc && f.id !== "ppa") { const g = !TOPI.test(t) && GR.find(y => propose(lab, G(y[0].source))); if (g) return { non: { t: g[2] || "Contre-indiqué pendant la grossesse", s: g[1] || "" } }; }
@@ -86,5 +86,22 @@
   }
   /* ligne de conseil : texte corrigé, ou "" si elle ne tient plus */
   function ligne(t, x) { if (!motifA(x)) return t; const u = sansAins(t, x); if (u === null) return ""; return x.alA && propose(net(u), RS) && !/urgence|transfert|guide/i.test(u) ? "" : u; }
-  const M = { SRC, contexte, choix, ligne, allergies }; if (N) module.exports = M; else r.SECUR = M;
+  /* guides à cartes (HTA, diabète, MPOC…) : retire les cartes et les choix qui contiennent un médicament inscrit dans les allergies, et les range avec les écartés.
+     Classe entière écartée seulement quand l'INESSS l'écrit : IECA et ARA (protocole 628002, p. 5), sulfonylurées (protocole des antidiabétiques, p. 9). */
+  const morceaux = t => net(t).replace(/\bhctz\b/g, "hydrochlorothiazide").split(/\s*(?:\/|,| et | ou |\()\s*/).map(x => x.trim()).filter(x => x.length > 3);
+  function filtrer(x, txt, src) {
+    const al = allergies({ allx: txt }); if (!al.seg || !x) return x;
+    const cl = c => al.ids.some(i => MED.P[i].cl.includes(c)), comp = new Set(al.ids.flatMap(i => morceaux(MED.P[i].n))), brut = (al.seg.match(/[a-z]{7,}/g) || []), dit = String(txt).trim().slice(0, 60), a = re => re.test(al.seg);
+    const ieca = cl("ieca") || a(/\bieca\b|inhibiteurs? de l'eca/), ara = cl("ara") || a(/\bara\b/), angio = al.seg.split(" , ").some(z => /angi[oœ]|gonfl|\boedeme|œdeme/.test(z) && (/\bieca\b|\bara\b/.test(z) || MED.trouver(z).some(y => MED.P[y.id].cl.some(k => k === "ieca" || k === "ara")))), su = cl("sulfonyluree") || a(/sulfonyluree/), RAS = src && src.pmn && /628002/.test(src.pmn[0]), DB = src && src.pmn && /628004/.test(src.pmn[0]);
+    const mot = t => { const n = net(t), ids = MED.trouver(t).filter(y => !NEG.test(n.slice(0, y.i))).map(y => MED.P[y.id]), f = al.fam.find(g => propose(n, g[1])); const m = ids.flatMap(p => morceaux(p.n)).concat(ids.length ? [] : morceaux(t)).find(y => comp.has(y) || brut.some(z => y.split(" ").includes(z)));
+      if (m || f) return { n: "ci", t: "Allergie ou intolérance inscrite : " + dit + "." };
+      const c = k => ids.some(p => p.cl.includes(k)) || k === "ieca" && /\bieca\b/.test(n) && !/(?:avec|sous|sans) l?'? ?(?:ieca|un ieca)/.test(n) && !(!angio && /\bara\b/.test(n)) || k === "ara" && /\bara\b/.test(n) && !(!angio && /\bieca\b/.test(n)); if (((ieca || ara) && angio && (c("ieca") || c("ara")))) return { n: "ci", t: "Angiœdème inscrit avec un IECA ou un ARA : les deux classes sont contre-indiquées" + (RAS ? "." : " (INESSS, protocole 628002, p. 5)."), s: RAS ? "pmn#5" : undefined };
+      if (ieca && c("ieca") || ara && c("ara")) return { n: "ci", t: "Réaction inscrite à un " + (ieca && c("ieca") ? "IECA" : "ARA") + " : " + dit + ".", s: RAS ? "pmn#5" : undefined };
+      if (DB && su && c("sulfonyluree")) return { n: "ci", t: "Allergie inscrite à une sulfonylurée.", s: "pmn#9" }; return null; };
+    const ec = []; (x.options || []).forEach(g => { g.cartes = g.cartes.filter(c => { const m = mot(c.t); if (m) ec.push({ t: c.t, m: [m] }); else if (DB && a(/sulfamid|\bsulfas?\b/) && MED.trouver(c.t).some(y => MED.P[y.id].cl.includes("sulfonyluree"))) c.m = [{ n: "prec", t: "Allergie aux sulfamides inscrite : précaution.", s: "pmn#9" }].concat(c.m || []); return !m; }); });
+    (x.etapes || []).forEach(e => { if (e.choix) e.choix = e.choix.filter(c => { if (/^(?:cesser|arret|eviter|suspend|diminu|reduire|sevr|verifi|dos|revoir|analyse|bilan)/.test(net(c.l))) return true; const q = c.note || c.l, m = mot(/^remplac/i.test(q) && / par /.test(q) ? q.split(/ par /).pop() : q); if (m) ec.push({ t: c.l, m: [m] }); return !m; }); });
+    if (ec.length) { const vus = new Set((x.ecartes || []).map(e => e.t)); const G = new Map(); ec.filter(e => !vus.has(e.t) && vus.add(e.t)).forEach(e => { const k = e.m[0].t; if (!G.has(k)) G.set(k, { t: [], m: e.m }); G.get(k).t.push(e.t); });
+      x.ecartes = [...G.values()].map(e => ({ t: e.t.length > 4 ? e.t.slice(0, 3).join(", ") + " et " + (e.t.length - 3) + " autres" : e.t.join(", "), m: e.m })).concat(x.ecartes || []); x.etapes = (x.etapes || []).filter(e => !e.choix || e.choix.length || e.d); x.options = (x.options || []).filter(g => g.cartes.length); } return x;
+  }
+  const M = { SRC, contexte, choix, ligne, allergies, filtrer }; if (N) module.exports = M; else r.SECUR = M;
 })(typeof self !== "undefined" ? self : globalThis);

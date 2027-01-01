@@ -93,7 +93,7 @@
   const aide = s => ({ a: s.age, e: petit(s), kg: petit(s) && s.poids ? s.poids : null, enc: s.gross === "enc" });
   /* conduites d'une fiche pour ce patient : clés stables, contre-indications retirées et expliquées */
   /* filet commun (visite/securite.js) : allergies, AINS, grossesse, allaitement, interactions, 65 ans et plus, dose d'adulte avant 12 ans */
-  const ctxS = s => SEC.contexte(Object.assign({}, s, { allx: [s.allg && s.allg.has("asul") ? "sulfamide" : "", s.allg && s.allg.has("apen") ? "pénicilline" : "", s.allx || ""].filter(Boolean).join(", ") }), Object.assign(aide(s), { t: new Set([...signes(s), ...(s.atcd || []), s.gross].filter(Boolean)), alla: s.gross === "alla" }), COD);
+  const ctxS = s => SEC.contexte(Object.assign({}, s, { allx: [s.allg && s.allg.has("asul") ? "sulfamide" : "", s.allg && s.allg.has("apen") ? "pénicilline" : "", s.allx || "", s.alu || ""].filter(Boolean).join(", ") }), Object.assign(aide(s), { t: new Set([...signes(s), ...(s.atcd || []), s.gross].filter(Boolean)), alla: s.gross === "alla" }), COD);
   const brut = c => c.l + (c.d ? " : " + c.d : "");
   function conduite(f, s) {
     const H = aide(s), non = [], vus = {}, X = ctxS(s), ad = s.age != null && s.age < 12 ? new Set(f.tx(Object.assign({}, s, { age: 40, poids: undefined }), aide(Object.assign({}, s, { age: 40, poids: undefined }))).flatMap(x => x.choix.map(brut))) : null; const e = f.tx(s, H).map(x => ({ t: x.t, d: x.d, choix: x.choix.filter(c => {

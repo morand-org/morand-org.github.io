@@ -173,6 +173,7 @@
     /* --- arrêts communs */
     const L = { chi: "chirurgie majeure récente", db: "diabète débalancé", cv: "événement cardiovasculaire récent", hta: "HTA non maîtrisée", foie: "maladie hépatique active", chimio: "chimiothérapie", masse: "masse mammaire à investiguer" };
     const sais = ev && s.sai === "oui", differe = sais || aig.length > 0, spec = { k: "spec", l: "Avis d'un médecin spécialiste ou d'un collègue expérimenté", note: "Avis demandé : médecine spécialisée ou collègue expérimenté", s: "ine#3" };
+    if (jeune && ev && !horsAge && s.amen !== "non") ajoute("att", "Moins de 40 ans : préciser si les règles ont cessé depuis plus de 3 mois. Si oui, chercher une insuffisance ovarienne prématurée avant de traiter.", "ine#7");
     if (horsAge) ajoute("stop", "Ménopause avant 40 ans : l'insuffisance ovarienne prématurée demande une prise en charge différente, en médecine spécialisée.", "ine#7");
     const sysTx = tx.filter(m => [EO, ET, CO, AU].includes(m.def.c)), estTx = tx.filter(m => [EO, ET].includes(m.def.c)), progTx = tx.filter(m => m.def.c === PR), locTx = tx.filter(m => m.def.c === LO), nhTx = tx.filter(m => m.def.c === NH);
     if (tard && ev && syst) ajoute("att", "Amorce à 60 ans ou plus, ou plus de 10 ans après la ménopause : risque accru de cancer du sein et de l'ovaire, d'AVC et de maladie d'Alzheimer. Contre-indication relative.", ["ine#2", "scm#17"]);
