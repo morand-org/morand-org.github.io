@@ -16,7 +16,7 @@
   const tests = (s, l, src, c) => { const q = l.split(" ").filter(k => !FAIT[k](s)).map(k => DIT[k]).join(", "); return q ? ["B", q.charAt(0).toUpperCase() + q.slice(1), src || ["mpal", "a17"], c || null] : null; };
   const base = s => tests(s, "fsc ion mgc cr tsh", ["mpal", "a17"]), echo = (s, src, c) => s.ech ? null : ["B", "Échocardiographie", src || ["a24", "mpal"], c || null, { sans: /chocardiographie/ }];
   const rouge = () => ["R", "Palpitations qui ne cessent pas, ou avec douleur à la poitrine, essoufflement, malaise ou syncope : 911", "nhs"];
-  const avc = ["R", "Faiblesse d'un côté, trouble de la parole ou visage qui tombe : 911", X("042.n-educ")];
+  const avc = ["R", "Faiblesse d'un côté, trouble de la parole ou visage qui tombe : 911", X("001.fast")];
   const carnet = ["C", "Noter la date, la durée, l'activité et le pouls à chaque épisode ; enregistrer un tracé si la montre le permet", ["a24", "hol"], s => s.freq !== "fq5"];
   const montre = ["B", "Tracé de la montre à apporter ; une FA se confirme par un ECG 12 dérivations ou un Holter", X("042.a-confirm"), (s, H) => h(H, "mont")];
   const decl = ["C", "Réduire le tabac, l'alcool, la caféine et le stress s'ils déclenchent les épisodes", ["sa", "nhs"]];
