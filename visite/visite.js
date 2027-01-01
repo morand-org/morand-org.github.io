@@ -12,7 +12,7 @@
     const V = { type: G.types ? G.types[0][0] : "" }, plan = new Map(); let copieT, vus = false, touche = false, res = null, S = null;
     const CH = {}; G.groupes.forEach(g => g.ch.forEach(c => { CH[c.k] = c; c.g = g; V[c.k] = vide(c); }));
     function vide(c) { return c.t === "multi" ? new Set() : c.t === "meds" || c.t === "rx" ? [] : ""; }
-    const nombre = v => { const x = parseFloat(String(v).replace(/\s/g, "").replace(/[\u2212\u2013]/g, "-").replace(",", ".")); return isFinite(x) ? x : null; };
+    const nombre = v => { const x = parseFloat(String(v).replace(/\s/g, "").replace(/[\u2212\u2013]/g, "-").replace(",", ".")); return isFinite(x) ? x : undefined; }; /* champ vide : undefined, jamais null (null < 60 est vrai en JavaScript) */
     /* âge : « 12 jours », « 5 semaines », « 4 mois », « 1 an 3 mois » ou un nombre d'années */
     const duree = v => { let n = 0, vu = false; String(v || "").toLowerCase().replace(/(\d+(?:[.,]\d+)?)\s*(jours?|j|semaines?|sem|s|mois|m|ans?|a)(?![a-z])/g, (z, x, u) => { vu = true; n += +x.replace(",", ".") / (u[0] === "j" ? 365.25 : u[0] === "s" ? 52.18 : u[0] === "m" ? 12 : 1); }); return vu ? n : nombre(v); };
     const romain = n => ["", "X", "XX", "XXX"][Math.floor(n / 10)] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10];
@@ -20,9 +20,9 @@
 
     /* ---------------------------------------------- valeurs utiles : un champ caché ne compte pas */
     function lire() {
-      const s = { type: V.type }; Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? null : vide(c); if (c.t === "ta") { s[c.k + "s"] = null; s[c.k + "d"] = null; } });
+      const s = { type: V.type }; Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? undefined : vide(c); if (c.t === "ta") { s[c.k + "s"] = undefined; s[c.k + "d"] = undefined; } });
       G.groupes.forEach(g => { if (!montre(g, s)) return; g.ch.forEach(c => { if (!montre(c, s)) return; const v = V[c.k];
-        if (c.t === "nb") { s[c.k] = c.k === "age" ? duree(v) : nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = null; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
+        if (c.t === "nb") { s[c.k] = c.k === "age" ? duree(v) : nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = undefined; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
         else if (c.t === "multi") s[c.k] = new Set([...v].filter(k => c.o.some(o => o[0] === k && (!o[3] || o[3](s)))));
         else if (c.t === "meds") s[c.k] = v.filter(m => m.v).map(m => Object.assign({}, m, { def: c.liste.find(x => x.v === m.v) }));
         else if (c.t === "rx") s[c.k] = v.map(m => Object.assign({}, m, { def: M2.P[m.id] }));
@@ -168,7 +168,7 @@
     }
     const valeur = (c, S0) => { const S = S0 || res0(), v = S[c.k]; if (c.t === "ta") { const a = S[c.k + "s"], b = S[c.k + "d"]; return a ? a + (b ? "/" + b : "") : ""; } if (c.t === "nb") return v == null ? "" : nb(v); if (c.t === "txt") return v; if (c.t === "multi") return c.o.filter(o => v.has(o[0])).map(o => o[2] != null ? o[2] : bas(o[1])).filter(Boolean).join(", "); if (c.t === "rx") return v.map(m => ligneRx(c, m)).join(" ; "); if (c.t === "meds") return v.map(m => m.def.l + (m.d ? " " + m.d : "") + (m.r ? " (" + bas(c.motifs.find(x => x[0] === m.r)[1]) + ")" : "")).join(" ; "); const o = c.o.find(o => o[0] === v); return o ? o[2] || bas(o[1]) : ""; };
     const res0 = () => S;
-    const bas = t => /^[A-ZÀ-Ý]{2}|^[A-Z]\d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+    const bas = t => /^[A-ZÀ-Ý]{2}|^[A-Z]\d|^Hb\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
     const ligneRx = (c, m) => { const l = [m.dep && (c.passe || c.deps ? "" : "depuis ") + (c.deps || DEPS).find(x => x[0] === m.dep)[1], m.rep && (c.reps || REPS).find(x => x[0] === m.rep)[1]].filter(Boolean); return M2.nom(m.def) + (m.dose ? " " + m.dose : "") + (l.length ? " : " + l.join(", ") : ""); };
     /* négatifs d'une section, sur une seule ligne : ceux que le guide juge utiles, sinon ceux de la note */
     const phraseNeg = k => { const p = (G.np || {})[k]; if (p === "") return ""; if (p && p[0] === "=") return p.slice(1); const n = p || bas(libelle(k)); return (/^[aeiouyhàâéèêëîïôùûœ]/i.test(n) ? "pas d'" : "pas de ") + n; };

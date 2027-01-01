@@ -31,7 +31,7 @@
     orig.forEach(({ c }) => { if (c.o) PX[c.k] = c.k + "_"; });
     /* réponses remises sous la forme attendue par le guide */
     function brut(s) {
-      const b = Object.assign({}, s); orig.forEach(({ c }) => { if (!(c.k in s)) { b[c.k] = c.t === "multi" ? new Set() : c.t === "nb" ? null : c.t === "meds" ? [] : ""; if (c.t === "ta") b[c.k + "s"] = b[c.k + "d"] = null; return; } if (!PX[c.k]) return; const n = PX[c.k].length; b[c.k] = c.t === "multi" ? new Set([...s[c.k]].map(x => x.slice(n))) : s[c.k] ? s[c.k].slice(n) : ""; });
+      const b = Object.assign({}, s); orig.forEach(({ c }) => { if (!(c.k in s)) { b[c.k] = c.t === "multi" ? new Set() : c.t === "nb" ? undefined : c.t === "meds" ? [] : ""; if (c.t === "ta") b[c.k + "s"] = b[c.k + "d"] = undefined; return; } if (!PX[c.k]) return; const n = PX[c.k].length; b[c.k] = c.t === "multi" ? new Set([...s[c.k]].map(x => x.slice(n))) : s[c.k] ? s[c.k].slice(n) : ""; });
       if (s.abs) aucun.forEach(a => { if (a.visible(s, b) && !b[a.k].size && (s.neg.has(a.g) || a.o.every(o => s.abs.has(o)))) b[a.k].add("0"); });
       return b;
     }

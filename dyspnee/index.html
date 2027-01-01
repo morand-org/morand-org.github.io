@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/morand/plein-ecran.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Dyspnée — Aide à la décision | Guide Morand</title>
+<meta name="description" content="Dyspnée aiguë ou chronique, du nourrisson à l&#x27;aîné : diagnostics classés, urgences d&#x27;abord, Framingham, Wells et PERC calculés, traitement avec doses, plan complet et note à copier.">
+<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/morand/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/morand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/morand/apple-touch-icon.png">
+<link rel="preload" href="/morand/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/antidepresseurs/choix/choix.css">
+<link rel="stylesheet" href="/antibiotiques/antibiotiques.css">
+<link rel="stylesheet" href="/visite/visite.css">
+<link rel="stylesheet" href="/visite/diagnostic.css">
+<script src="/morand/info.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#profil">Aller à la visite</a>
+<header class="tete">
+<a class="marque" href="/">Morand</a>
+<nav class="onglets" aria-label="Outils Morand"><a href="/wealth/">Wealth</a><a href="/guides/" aria-current="page">Guide</a><a href="/map/">Map</a><a href="/crds/">CRDS</a><a href="/codes/">Codes</a><a href="/locomoteur/">MSK</a></nav>
+</header>
+<div class="intro">
+<p class="fil"><a href="/guides/aide-decision/">Guide Morand · Aide à la décision</a></p>
+<h1><em>Dyspnée</em></h1>
+<div class="chapeau"><span>Cœur, poumon, sang ou souffle court : la cause, puis le plan.</span> <details class="info"><summary aria-label="En savoir plus">i</summary><div><p>Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d&#x27;abord. Retenez-en un ou plusieurs. La page calcule les critères de Framingham, le Wells et le PERC, signale la détresse respiratoire, ajuste les doses au poids de l&#x27;enfant, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.</p></div></details></div>
+<p class="signature">Janvier 2027 · rien n'est transmis ni conservé</p>
+</div>
+<main class="outil">
+<form id="profil" class="profil" aria-labelledby="titre-profil" autocomplete="off">
+<div class="tete-col">
+<h2 id="titre-profil">La visite</h2>
+<button type="reset" class="effacer">Effacer</button>
+</div>
+<div class="choix" id="type" role="group" aria-label="Type de visite"></div>
+<div id="groupes"></div>
+</form>
+<section class="resultats" id="resultats" aria-labelledby="titre-res">
+<div class="tete-col"><h2 id="titre-res">La conduite</h2><span class="v-liens"><a class="modifier" href="#profil">Modifier</a> <a class="v-note" href="#note-z">Note ↓</a></span></div>
+<div id="sortie"></div>
+<div class="ordo" id="note-z">
+<label for="note">Note</label>
+<textarea id="note" rows="10" spellcheck="false"></textarea>
+<div class="bas"><button type="button" class="copier" id="copier">Copier la note</button><button type="button" class="lien" id="note-refaire" hidden>Refaire la note selon les réponses</button></div>
+</div>
+</section>
+</main>
+<p class="cache" id="etat" role="status" aria-live="polite"></p>
+<a class="voir" id="voir" href="#resultats"><span class="voir-res"><span id="compte"></span><span id="voir-top"></span></span><span class="voir-go">Voir ↓</span></a>
+<footer class="pied">
+<details class="methode"><summary><h2>Méthode et sources</h2></summary>
+<p><b>Classement des diagnostics.</b> Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C&#x27;est une aide à la réflexion, pas une probabilité.</p>
+<p><b>Urgences.</b> Une urgence s&#x27;affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : anaphylaxie, embolie, pneumothorax, syndrome coronarien, corps étranger, obstruction haute, tamponnade, sepsis, monoxyde de carbone, exacerbation grave, insuffisance cardiaque aiguë.</p>
+<p><b>Dyspnée de plus d&#x27;un mois.</b> Par étapes, d&#x27;après American Family Physician (2020) : analyses, ECG, radiographie et spirométrie d&#x27;abord, puis échocardiographie et explorations fonctionnelles.</p>
+<p><b>Scores.</b> Framingham : revue citée par le guide CMFC (sensibilité de 63 %, spécificité de 94 %). Wells et PERC : Manuel MSD. Le PERC ne vaut que si l&#x27;embolie vous semble déjà peu probable.</p>
+<p><b>Traitement.</b> Asthme et MPOC : Société canadienne de thoracologie et GINA. Insuffisance cardiaque : Société canadienne de cardiologie. Pneumonie : INESSS. Croup et bronchiolite : Société canadienne de pédiatrie. Anaphylaxie : CHU Sainte-Justine.</p>
+<p><b>Note collée.</b> Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus.</p>
+<p><b>Hors du guide.</b> Réanimation, ventilation et traitement hospitalier. L&#x27;asthme et la MPOC ont leur propre guide pour le traitement d&#x27;entretien.</p>
+<ul id="sources"></ul>
+</details>
+<p class="liens">Voir aussi : <a href="/thorax/">Douleur thoracique</a> · <a href="/asthme/">Asthme</a> · <a href="/mpoc/">MPOC</a> · <a href="/toux/">Toux et symptômes grippaux</a> · <a href="/fatigue/">Fatigue</a> · <a href="/periodique/">Visite périodique complète</a> · <a href="/guides/aide-decision/">Tous les outils</a></p>
+<p class="avis">Outil destiné aux professionnels de la santé. Il ne remplace ni le jugement clinique ni les monographies.</p>
+</footer>
+<script src="/assets/marques.js"></script>
+<script src="/visite/medicaments.js"></script>
+<script src="/visite/lecture.js"></script>
+<script src="/visite/visite.js"></script>
+<script src="/rash/photos.js"></script>
+<script src="/visite/diagnostic.js"></script>
+<script src="/dyspnee/sources.js"></script>
+<script src="/dyspnee/fiches.js"></script>
+<script src="/dyspnee/dyspnee.js"></script>
+</body>
+</html>
