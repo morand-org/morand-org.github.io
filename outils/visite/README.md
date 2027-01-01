@@ -55,3 +55,15 @@ Les règles du guide restent dans `<guide>/<guide>.js` ; `<guide>/plus.js` ajout
 - « Nouveau problème » ouvre un guide complet dans une fenêtre, rempli par sa propre lecture de note, puis en reprend la note (`lireGuide`).
 - Fiche avec `nd: 1` : jamais proposée d'avance au différentiel sans signe qui l'évoque.
 - Antibiotiques dans un guide : `visite/antibio.js` lit les données et les règles de `/antibiotiques/` (`champs()`, `lire(o)`, `options(raison, variante, s, …)`). Modèle : `toux/toux.js`. Une carte d'option peut porter `notes: { dose: "ligne exacte de la note" }`.
+
+## Filet de sécurité commun (`visite/securite.js`)
+
+Appelé par `visite/diagnostic.js` et `rash/rash.js`, après les règles propres au guide (`D.interdit`), sur chaque choix (`choix`) et chaque ligne du plan (`ligne`) :
+
+- écarte un médicament nommé dans les allergies (champ `allx`), un AINS à éviter (grossesse, rein, ulcère, insuffisance cardiaque, anticoagulant), une dose d'adulte avant 12 ans, un médicament à éviter pendant la grossesse ou l'allaitement ;
+- retire l'AINS d'une phrase qui offre aussi l'acétaminophène, avec le motif ;
+- ajoute une mise en garde sourcée sous le choix (warfarine, macrolides, TMP-SMX, 65 ans et plus) et, au besoin, le suivi dans la note.
+
+Dans une fiche : `enf: 1` sur un choix dont la dose est la même chez l'enfant et l'adulte ; `adulte: true` dans DIAG pour un guide réservé à l'adulte. Les raisons d'éviter un AINS se lisent dans le libellé des cases (« Maladie du rein », « Ulcère … », « Insuffisance cardiaque ») : garder ces libellés. Essais : `node outils/visite/securite.cjs`.
+
+Plainte seule (une raison de consultation, une durée) : `pistes` de `classer()` affiche « Urgences à écarter » (ordre des fiches du groupe `urg`) et « Pistes à préciser », avec les signes à chercher, cochables. Ce n'est pas un classement : aucune probabilité n'est affirmée.
