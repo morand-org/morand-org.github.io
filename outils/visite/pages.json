@@ -1325,6 +1325,67 @@
   },
   "v2": true
  },
+ "oedeme": {
+  "titre": "Œdème des jambes",
+  "h1": "Œdème <em>des jambes</em>",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/rash/photos.js",
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Œdème d'une ou des deux jambes : diagnostics classés, urgences d'abord, scores de Wells et ALT-70 calculés, traitement avec doses, choix des bas de compression, plan complet et note à copier.",
+  "chapeau": "Une jambe ou deux, récent ou chronique : la cause, puis le plan.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page calcule le score de Wells et l'ALT-70, choisit entre les D-dimères et l'échographie, vérifie l'artère avant les bas de compression, signale les médicaments qui causent de l'œdème et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : embolie pulmonaire, thrombose qui menace la jambe, infection nécrosante, syndrome des loges, prééclampsie, insuffisance cardiaque aiguë, cirrhose décompensée."
+   ],
+   [
+    "Une jambe",
+    "Score de Wells, puis D-dimères ou échographie, selon les sources canadiennes citées par le guide CMFC. Votre jugement (moins 2 points) s'inscrit dans les bilans."
+   ],
+   [
+    "Deux jambes",
+    "Bilan de base et conduite selon le module de la FMPE sur l'œdème des jambes (2023)."
+   ],
+   [
+    "Compression",
+    "La pression dépend de la cause. L'indice tibio-brachial passe avant les bas si l'artère est en doute : sous 0,5, compression contre-indiquée ; de 0,5 à 0,8, avis vasculaire."
+   ],
+   [
+    "Traitement",
+    "Thrombose : sources canadiennes et monographies de Santé Canada. Cellulite : INESSS. Autres causes : FMPE, American Family Physician et Manuel MSD. Une dose que la source ne donne pas reste à remplir."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement hospitalier, chirurgie veineuse et soins détaillés des ulcères."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Une jambe ou deux : thrombose à écarter, cause, compression et plan.",
+   "chiffres": "25 fiches · scores et bas",
+   "mots": "oedème œdème jambes enflées enflure OMI membres inférieurs thrombose veineuse profonde TVP phlébite Wells D-dimères échographie doppler apixaban rivaroxaban cellulite ALT-70 kyste de Baker syndrome post-thrombotique insuffisance veineuse varices ulcère dermatite de stase bas de compression indice tibio-brachial lymphoedème lipoedème Stemmer insuffisance cardiaque cirrhose ascite syndrome néphrotique protéinurie amlodipine inhibiteur calcique prééclampsie grossesse apnée hypothyroïdie",
+   "pdf": [
+    "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Outils/GUO/Cellulite/INESSS-GUO_Cellulite_Adulte.pdf",
+    "Guide de l'INESSS sur la cellulite, 2026 (PDF)"
+   ],
+   "detail": "Côté, durée, douleur, peau, pouls et bilans. La page calcule le Wells, sépare la cause locale de la cause générale, vérifie l'artère avant la compression et tient compte de la grossesse, du rein et des médicaments."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

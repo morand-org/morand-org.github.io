@@ -1477,5 +1477,107 @@
    ],
    "dx": "mpo"
   }
+ ],
+ "oedeme": [
+  {
+   "nom": "Thrombose probable après une chirurgie, homme de 58 ans",
+   "note": "H 58 ans, comptable\nRC : jambe gauche enflée\nAttentes : craint un caillot\nRx :\n- Rosuvastatine 10 mg PO die\nATCD : DLP, arthroplastie du genou gauche il y a 3 semaines\nAllergies : nil\nHDV : ancien fumeur, ROH social\nHMA :\n- Oedème de la jambe gauche depuis 2 jours, s'aggrave\n- Douleur au mollet gauche, pas de traumatisme\n- Pas de dyspnée, pas de DRS, pas d'hémoptysie, pas de syncope\n- Pas de fièvre\nEP :\n- TA 134/80, FC 82, sat 97 %, T 36,8\n- Toute la jambe est enflée, godet 2+\n- Mollet gauche 4 cm de plus que le droit\n- Sensibilité à la palpation du mollet\n- Pas d'érythème, pouls pédieux présents",
+   "type": "",
+   "oui": [
+    "Thrombose veineuse profonde",
+    "Wells",
+    "TVP probable",
+    "gauche",
+    "TA 134/80",
+    "Attentes"
+   ],
+   "non": [
+    "Embolie pulmonaire, probable",
+    "Ambulance",
+    "droit, depuis"
+   ],
+   "dx": "tvp"
+  },
+  {
+   "nom": "Insuffisance veineuse chez une caissière de 63 ans",
+   "note": "Femme de 63 ans, caissière, debout toute la journée\nRC: jambes enflées\nRx: Hydrochlorothiazide 12.5 mg die, Synthroid 75 mcg die\nATCD: HTA, hypothyroïdie, varices\nAllergie: aucune\nHDV: Tabac: jamais\nHMA: Oedème des chevilles depuis 8 mois, pire en fin de journée, mieux le matin. Lourdeurs. Nie dyspnée, orthopnée, DRS, fièvre. Pas de perte de poids. A des bas de compression non portés.\nEP: TA 128/76, FC 72, poids 84 kg, taille 162 cm. Varices bilatérales, hyperpigmentation aux chevilles, pas d'ulcère. Pouls pédieux présents. Pas de jugulaires distendues. Poumons clairs.\nBilans: créat 70, TSH 2,1",
+   "type": "",
+   "oui": [
+    "Insuffisance veineuse chronique",
+    "Chirurgie vasculaire",
+    "Diurétique : inutile",
+    "pire le soir",
+    "TA 128/76"
+   ],
+   "non": [
+    "Insuffisance cardiaque, probable",
+    "Ambulance",
+    "Cellulite, probable"
+   ],
+   "dx": "ivc"
+  },
+  {
+   "nom": "Amlodipine chez un homme de 69 ans",
+   "note": "H 69 ans\nRC : chevilles enflées\nRx :\n- Amlodipine 10 mg PO die <- 5 mg\n- Atorvastatine 20 mg PO HS\nATCD : HTA, DLP\nAllergies : nil\nHDV : n'a jamais fumé\nHMA :\n- Oedème des deux chevilles depuis 3 semaines, après augmentation de l'amlodipine\n- Pire en fin de journée\n- Pas de dyspnée, pas d'orthopnée, pas de DRS, pas de prise de poids\nEP :\n- TA 132/78, FC 74, sat 98 %\n- OMI bilatéral, godet\n- Jugulaires normales, poumons clairs\nBilans : créat 82, K 4,3",
+   "type": "",
+   "oui": [
+    "Œdème dû à un médicament",
+    "amlodipine",
+    "TA 132/78"
+   ],
+   "non": [
+    "Thrombose veineuse profonde, probable",
+    "Insuffisance cardiaque, probable",
+    "Ambulance"
+   ],
+   "dx": "med"
+  },
+  {
+   "nom": "Cellulite chez un homme de 72 ans",
+   "note": "Homme 72 ans, diabétique\nRC: jambe rouge\nRx: Metformine 500 mg BID\nATCD: DB2, pied d'athlète\nAllergies: nil\nHMA: Jambe droite rouge et enflée depuis 2 jours, s'étend. Frissons hier. Douleur à la jambe. Pas de dyspnée. Pas de traumatisme.\nEP: TA 138/82, FC 94, T 38,1, sat 97 %. Érythème chaud de la jambe droite, pied d'athlète. Pas de crépitement, pas de bulles. Pas de cordon induré. Pouls pédieux présents.\nBilans: leucocytes 13",
+   "type": "",
+   "oui": [
+    "Cellulite infectieuse",
+    "probable",
+    "24 à 72 heures",
+    "droite",
+    "T 38,1"
+   ],
+   "non": [
+    "Fasciite nécrosante, probable",
+    "Ambulance"
+   ],
+   "dx": "cel"
+  },
+  {
+   "nom": "Prééclampsie à 35 semaines",
+   "note": "F 30 ans, G1P0, enceinte de 35 semaines\nRC : jambes et visage enflés\nRx : multivitamines\nATCD : nil\nAllergies : nil\nHDV : tabac jamais, ROH nil\nHMA :\n- Oedème des deux jambes depuis 1 semaine, oedème du visage depuis 2 jours\n- Céphalée intense depuis ce matin, pas de vision trouble\n- Pas de douleur épigastrique, pas de dyspnée\nEP :\n- TA 156/98, FC 88, sat 98 %\nBilans : protéinurie 2+",
+   "type": "",
+   "oui": [
+    "Prééclampsie",
+    "Obstétrique",
+    "TA 156/98"
+   ],
+   "non": [
+    "Œdème de la grossesse, probable"
+   ],
+   "dx": "pre"
+  },
+  {
+   "nom": "Kyste de Baker rompu chez une femme de 65 ans",
+   "note": "F 65 ans, retraitée\nRC: douleur au mollet droit\nRx: acétaminophène PRN\nATCD: gonarthrose droite\nAllergies: nil\nHDV: ne fume pas\nHMA: Début subit il y a 2 jours, douleur au mollet droit. Bosse derrière le genou depuis des mois. Enflure de la jambe droite. Pas de dyspnée, pas de DRS. Pas de fièvre. Pas d'immobilisation, pas de chirurgie récente.\nEP: TA 126/74, FC 76, sat 98 %. Ecchymose à la cheville droite. Masse poplitée. Pas d'érythème. Pouls présents.",
+   "type": "",
+   "oui": [
+    "Baker",
+    "Wells",
+    "mois ou des années",
+    "TA 126/74"
+   ],
+   "non": [
+    "Ambulance",
+    "Cellulite infectieuse, probable"
+   ],
+   "dx": "bak"
+  }
  ]
 }
