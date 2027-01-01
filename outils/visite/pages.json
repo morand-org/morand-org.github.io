@@ -1154,6 +1154,63 @@
   },
   "v2": true
  },
+ "vertige": {
+  "titre": "Étourdissements et vertige",
+  "h1": "Étourdissements <em>et vertige</em>",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/rash/photos.js",
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Vertige, déséquilibre ou tête légère : diagnostics classés selon la durée et le déclencheur, AVC et cause cardiaque d'abord, HINTS, Dix-Hallpike, TA debout, traitement avec doses, conduite automobile, plan complet et note à copier.",
+  "chapeau": "Du VPPB à l'hypotension orthostatique, sans manquer l'AVC.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page interprète le HINTS, la TA et le pouls debout, écarte les traitements dangereux, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité. Plusieurs causes coexistent souvent chez l'aîné."
+   ],
+   [
+    "Durée et déclencheur",
+    "Le mot choisi par la personne oriente mal. La page suit l'approche par durée et déclencheur de l'American Family Physician (2023) : par crises provoquées, par crises spontanées ou continu."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : AVC postérieur, hémorragie, dissection, cause cardiaque, hypoglycémie, surdité brusque, labyrinthite purulente, monoxyde de carbone."
+   ],
+   [
+    "HINTS",
+    "Valide seulement pendant un vertige continu, par un examinateur formé. Un seul signe central suffit pour craindre un AVC. Une perte d'audition nouvelle retire le caractère rassurant."
+   ],
+   [
+    "Traitement",
+    "American Family Physician, Manuel MSD et FMPE ; monographies canadiennes pour les doses de bétahistine, de dimenhydrinate, de prochlorpérazine et de midodrine."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Enfant de moins de 1 an, suites récentes d'une chirurgie de l'oreille, syncope complète avec récupération (guide à venir)."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Vertige, déséquilibre ou tête légère : la cause, puis le plan.",
+   "chiffres": "38 fiches · adulte et enfant",
+   "mots": "vertige étourdissement étourdissements VPPB Epley Dix-Hallpike HINTS névrite vestibulaire neuronite labyrinthite Ménière migraine vestibulaire hypotension orthostatique POTS présyncope tête légère déséquilibre instabilité chute AVC postérieur dissection vertébrale surdité brusque acouphène schwannome otospongiose PPPD commotion mal des transports bétahistine Serc dimenhydrinate Gravol midodrine conduite SAAQ zona auriculaire",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-orl.pdf",
+    "Aperçus en ORL, 2022 (PDF)"
+   ],
+   "detail": "Durée des crises, déclencheurs, audition, signes d'alarme, médicaments, TA debout, HINTS et Dix-Hallpike. Le traitement s'adapte à l'âge, à la grossesse, aux maladies et aux médicaments. Le plan complet se retouche ligne par ligne."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
