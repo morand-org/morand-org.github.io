@@ -1386,6 +1386,66 @@
   },
   "v2": true
  },
+ "saignement": {
+  "titre": "Saignement utérin anormal",
+  "h1": "Saignement utérin <em>anormal</em>",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Saignement utérin anormal : diagnostics classés, grossesse et urgences d'abord, biopsie de l'endomètre selon le risque, traitements avec doses et contre-indications, plan complet et note à copier.",
+  "chapeau": "Règles abondantes, irrégulières, après une relation, en grossesse ou après la ménopause.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page rappelle le test de grossesse, dit quand faire une biopsie de l'endomètre, dépiste un trouble de la coagulation, écarte les traitements contre-indiqués et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis : hémorragie, grossesse ectopique, saignement après 20 semaines, infection utérine, rétention de tissus, agression ou plaie."
+   ],
+   [
+    "Biopsie de l'endomètre",
+    "La FMPE la propose après 40 ans, l'American Family Physician et le Manuel MSD à partir de 45 ans. La page inscrit la raison : âge, obésité ou ovaires polykystiques avec cycles irréguliers, tamoxifène, syndrome de Lynch, échec du traitement."
+   ],
+   [
+    "Après la ménopause",
+    "Échographie ou biopsie si le risque est moyen, biopsie d'emblée si le risque est élevé. Au-dessus de 4 mm, biopsie."
+   ],
+   [
+    "Traitement",
+    "Module de la FMPE sur les saignements utérins anormaux (2021) d'abord, puis NICE, American Family Physician, Protocole de contraception du Québec et monographies de Santé Canada. Une dose que la source ne donne pas reste à remplir."
+   ],
+   [
+    "Grossesse",
+    "Module de la FMPE sur les pertes de grossesse précoces (2024) et recommandations de la SOGC sur l'immunoglobuline anti-D, par le guide CMFC."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement hospitalier, chirurgie gynécologique et suivi du cancer."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Grossesse à écarter, cause, biopsie, traitement et plan.",
+   "chiffres": "32 fiches · doses et biopsie",
+   "mots": "saignement utérin anormal SUA saignement vaginal métrorragies ménorragies règles abondantes règles irrégulières spotting intermenstruel postcoïtal postménopausique ménopause fibrome adénomyose polype hyperplasie cancer de l'endomètre cancer du col biopsie de l'endomètre échographie transvaginale stérilet Mirena acide tranexamique Cyklokapron Norlutate Provera SOPK ovaires polykystiques dysfonction ovulatoire périménopause von Willebrand coagulation anticoagulant contraception cervicite ectropion fausse couche grossesse ectopique menace d'avortement Rh anémie ferritine",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-sante-gynecologique.pdf",
+    "Module de la FMPE, fibromes et adénomyose, 2017 (PDF)"
+   ],
+   "detail": "Statut, abondance, rythme, grossesse, contraception, examen et bilans. La page sépare grossesse, utérus, ovulation, coagulation, médicaments et col, puis propose un traitement selon le souhait de grossesse et les contre-indications."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
