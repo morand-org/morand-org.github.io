@@ -75,3 +75,7 @@
 .v-coche::after { content: ""; position: absolute; inset: -9px; }
 .v-pl li.on .v-coche { background: var(--or-texte); color: var(--carte); }
 .v-pa { padding: 10px 0; }
+
+/* accent des capitales : ni le texte écrit ni l'exemple ne doivent être coupés */
+#profil input, .v-cherche { line-height: 1.6; }
+#profil input::placeholder, .v-cherche::placeholder { overflow: visible; }
