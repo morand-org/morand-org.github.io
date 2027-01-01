@@ -1211,6 +1211,63 @@
   },
   "v2": true
  },
+ "thorax": {
+  "titre": "Douleur thoracique",
+  "h1": "Douleur <em>thoracique</em>",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/rash/photos.js",
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Douleur thoracique de l'adulte et de l'enfant : diagnostics classés, urgences d'abord, score de Marburg, type d'angine, Wells et PERC calculés, traitement avec doses, plan complet et note à copier.",
+  "chapeau": "De la paroi au cœur, sans manquer l'urgence.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page calcule le score de Marburg, le type d'angine, le Wells et le PERC, écarte les traitements dangereux, tient compte des médicaments en cours et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : syndrome coronarien, dissection, embolie, pneumothorax, rupture de l'œsophage, tamponnade, myocardite, insuffisance cardiaque, douleur après cocaïne."
+   ],
+   [
+    "Quand transférer",
+    "Selon le moment de la dernière douleur, d'après NICE (CG95) : ambulance, évaluation le jour même, ou ECG et troponine."
+   ],
+   [
+    "Scores",
+    "Marburg et critères d'angine : American Family Physician (2020) et NICE. Wells et PERC : Manuel MSD. Le PERC ne vaut que si l'embolie vous semble déjà peu probable."
+   ],
+   [
+    "Traitement",
+    "Angine : NICE (CG126), FMPE (2026) et monographies canadiennes. Péricardite : Manuel MSD. Pneumonie : INESSS. Zona, reflux et panique : mêmes sources que les guides du site."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Traitement hospitalier du syndrome coronarien, suites d'une chirurgie cardiaque, palpitations et dyspnée sans douleur (guides à venir)."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Douleur à la poitrine : les urgences, la cause, puis le plan.",
+   "chiffres": "33 fiches · adulte et enfant",
+   "mots": "douleur thoracique poitrine rétrosternale DRS angine angor SCA syndrome coronarien infarctus NSTEMI STEMI dissection aortique embolie pulmonaire Wells PERC D-dimères pneumothorax péricardite myocardite tamponnade Marburg costochondrite Tietze côte fracture paroi pleurésie pneumonie reflux spasme œsophage panique Texidor précordial nitroglycérine cocaïne troponine ECG sténose aortique mastalgie",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-prevention-cardiovasculaire.pdf",
+    "Prévention cardiovasculaire (PDF)"
+   ],
+   "detail": "Caractère, déclencheurs, durée, facteurs de risque, examen, ECG et bilans. La conduite dépend du moment de la dernière douleur, et le traitement s'adapte à l'âge, à la grossesse, aux maladies et aux médicaments."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,
