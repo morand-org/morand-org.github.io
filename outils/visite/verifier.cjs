@@ -62,7 +62,7 @@ for (const [g, de0] of VAR) {
   }
   /* urgence retenue dont une étape est un transfert : la conduite écrite le dit, même sans clic */
   if (C.FID && fs.existsSync(f)) { const muet = new Set(), dit = l => /ransfert|urgence|ambulance|hôpital|9-?1-?1|urgent|aujourd'hui|jour même|immédiat/i.test(l); for (const [, x] of require(f)(C)) { const s = Object.assign(vide(C, x.type), x), u = (C.calc(s, { nb: String }).dx || {}).urg || []; u.forEach(y => { const r = C.calc(Object.assign({}, s, { dx: y.id, dxl: [y.id] }), { nb: String }); if ((r.etapes || []).some(e => /^Transfert/.test(e.t) && (e.choix || []).length) && !(r.lignes || []).some(z => !/Consulter/.test(z.th) && z.l.some(l => dit(l.t)))) muet.add(y.id); }); } if (muet.size) err(g, "urgence retenue sans transfert écrit : " + [...muet].join(", ")); }
-  const inutile = [...src].filter(k => !utile.has(k)); if (inutile.length) console.log(g, "sources jamais citées :", inutile.join(", "));
+  const FILET = require(path.join(__dirname, "../../visite/securite.js")).SRC, inutile = [...src].filter(k => !utile.has(k) && !FILET[k]); if (inutile.length) console.log(g, "sources jamais citées :", inutile.join(", "));
   console.log(g + " : 12000 profils, " + vu.size + " conduites distinctes, " + n + " attentes cliniques");
 }
 if (require.main === module) { console.log(echecs ? echecs + " échec(s)" : "Aucune erreur"); process.exit(echecs ? 1 : 0); }

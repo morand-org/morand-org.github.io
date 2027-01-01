@@ -20,7 +20,7 @@
 .rx-dep { margin: 4px 0 14px; padding: 14px 16px 4px; border-left: 2px solid var(--or-texte); }
 .rx-dep h4 { margin: 0 0 8px; font: 400 1.08rem/1.3 var(--serif); }
 .rx-duel { margin: 0 0 12px; }
-.rx-duel .lbl { flex-basis: 100%; }
+.rx-duel .lbl, .rx-piste .lien { flex-basis: 100%; text-align: left; }
 #rx-fiche { min-height: 44px; width: 100%; padding: 0 10px; border: 1px solid var(--filet); border-radius: 10px; background: var(--carte); color: var(--encre); font: 400 1rem/1.2 var(--serif); }
 @media (max-width: 480px) { .rx-photos { grid-template-columns: 1fr 1fr; } }
 .rx-moins select{margin-top:8px}
