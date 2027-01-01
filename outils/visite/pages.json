@@ -1506,6 +1506,66 @@
   },
   "v2": true
  },
+ "syncope": {
+  "titre": "Syncope",
+  "h1": "Syncope et perte de connaissance",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Syncope et perte de connaissance : diagnostics classés, signes d'alarme cardiaque d'abord, syncope ou convulsion, conduite automobile, traitement, plan complet et note à copier.",
+  "chapeau": "Cœur, réflexe, TA debout ou convulsion : la cause, puis le plan.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page cherche les signes d'alarme cardiaque, départage syncope et convulsion, signale les médicaments qui abaissent la TA, ralentissent le cœur ou allongent le QT, donne le délai avant de reprendre le volant et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points. Les signes d'alarme cardiaque viennent du module de la FMPE (2018), de NICE et de l'American Family Physician (2023)."
+   ],
+   [
+    "Tableau vasovagal et signe d'alarme",
+    "Quand la posture, le déclencheur et le prodrome sont typiques, un antécédent cardiaque ou familial déclenche un avertissement plutôt qu'un transfert. L'effort, la position couchée et un ECG à risque gardent la priorité."
+   ],
+   [
+    "Évaluation de base",
+    "Anamnèse avec témoin, TA couché et debout, ECG. Les autres examens dépendent des indices : ni imagerie cérébrale, ni doppler carotidien, ni EEG de routine."
+   ],
+   [
+    "Conduite automobile",
+    "Délais de la Norme 6 du CCATM (2026), et du guide de la SAAQ (2021) pour les syncopes inexpliquées. Une cause cardiaque suit sa propre norme. La décision finale revient à la SAAQ."
+   ],
+   [
+    "Traitement",
+    "Module de la FMPE, American Family Physician, Manuel MSD et monographies de Santé Canada. Un délai ou une dose que la source ne donne pas reste à remplir."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Score canadien de la syncope (conçu pour l'urgence), stimulateurs, défibrillateurs et soins hospitaliers."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Cœur, réflexe, TA debout ou convulsion : cause et plan.",
+   "chiffres": "31 fiches · conduite automobile",
+   "mots": "syncope perte de connaissance évanouissement lipothymie présyncope malaise vasovagal vasovagale choc vagal hypotension orthostatique convulsion épilepsie chute inexpliquée bloc auriculoventriculaire bradycardie sténose aortique cardiomyopathie QT long Brugada sinus carotidien POTS spasme du sanglot pseudosyncope midodrine fludrocortisone conduite automobile SAAQ permis Holter moniteur mort subite",
+   "pdf": [
+    "https://trouvetaclinique.ca/guides/fmpe/pabp-syncope.pdf",
+    "FMPE, syncope (PDF)"
+   ],
+   "detail": "Position, circonstance, prodrome, récit du témoin, ECG. La page cherche les signes d'alarme cardiaque, départage syncope et convulsion, revoit les médicaments et donne le délai avant de reprendre le volant selon la cause et le type de permis."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

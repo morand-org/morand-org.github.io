@@ -1778,5 +1778,109 @@
    ],
    "dx": "tve"
   }
+ ],
+ "syncope": [
+  {
+   "nom": "Syncope vasovagale, femme de 23 ans",
+   "note": "F 23 ans, étudiante\nRC : perte de connaissance\nAttentes : veut savoir si c'est le coeur\nRx : aucun\nATCD : nil\nAllergies : nil\nHDV : non fumeuse, conduit son auto\nHMA :\n- Syncope hier, debout depuis 30 min dans un métro bondé, chaleur\n- Nausées, sueurs et vision noire avant\n- Selon son amie, pâle, environ 20 secondes, récupération rapide\n- Pas de palpitations, pas de DRS, pas de morsure de langue, pas de confusion\n- Premier épisode\nATCD fam : pas de mort subite\nEP :\n- TA 112/70, FC 72, sat 99 %\n- Pas de souffle\nBilans :\n- ECG normal",
+   "type": "",
+   "oui": [
+    "Syncope vasovagale",
+    "Attentes",
+    "TA 112/70",
+    "Conduite permise",
+    "mort subite",
+    "ECG normal"
+   ],
+   "non": [
+    "Transfert",
+    "Convulsion, probable",
+    "Midodrine 5"
+   ],
+   "dx": "vas"
+  },
+  {
+   "nom": "Syncope à l'effort avec souffle, homme de 74 ans",
+   "note": "H 74 ans, retraité\nRC : a perdu connaissance en pelletant\nRx :\n- Atorvastatine 20 mg PO die\n- Périndopril 4 mg PO die\nATCD : HTA, dyslipidémie\nAllergies : nil\nHDV : ex-fumeur\nHMA :\n- Syncope ce matin en pelletant, sans prodrome\n- Dyspnée à l'effort depuis 3 mois\n- Récupération rapide\nEP :\n- TA 128/82, FC 78, sat 96 %\n- Souffle systolique 3/6 au foyer aortique",
+   "type": "",
+   "oui": [
+    "pendant l'effort",
+    "ouffle",
+    "Transfert",
+    "TA 128/82"
+   ],
+   "non": [
+    "Conduite permise",
+    "Syncope vasovagale, probable"
+   ],
+   "dx": "str"
+  },
+  {
+   "nom": "Hypotension orthostatique médicamenteuse, femme de 79 ans",
+   "note": "F 79 ans\nRC : tombée en se levant du lit\nRx :\n- Hydrochlorothiazide 25 mg PO die\n- Amlodipine 10 mg PO die, augmenté il y a 2 sem\n- Citalopram 20 mg PO die\nATCD : HTA, dépression\nAllergies : sulfa (rash)\nHDV : ne conduit plus, vit seule\nHMA :\n- Syncope au lever il y a 3 jours, quelques secondes\n- Tête légère avant\n- Pas de DRS, pas de palpitations, pas de TCC\nEP :\n- TA 124/70, FC 76\n- HTO positive\nBilans :\n- ECG normal\n- Hb 128, K 3,9, créat 88",
+   "type": "",
+   "oui": [
+    "Hydrochlorothiazide",
+    "en se levant",
+    "Hypotension orthostatique",
+    "TA 124/70",
+    "Ne conduit plus",
+    "HTO"
+   ],
+   "non": [
+    "Conduite : reprise",
+    "Ambulance"
+   ],
+   "dx": "med"
+  },
+  {
+   "nom": "Première convulsion, homme de 27 ans",
+   "note": "H 27 ans, camionneur\nRC : perte de connaissance avec secousses\nRx : bupropion 300 mg PO die\nATCD : dépression\nAllergies : nil\nHDV : non fumeur, ROH 4 verres par sem\nHMA :\n- PC hier, assis devant la télé, mouvements tonico-cloniques pendant 2 minutes selon sa conjointe\n- Morsure latérale de langue, confusion pendant 20 minutes après\n- Incontinence urinaire\n- Pas de fièvre, pas de céphalée\nEP :\n- TA 126/78, FC 80, T 36,8\n- Examen neuro normal\nBilans :\n- ECG normal\n- Glycémie 5,4, Na 139",
+   "type": "",
+   "oui": [
+    "Convulsion",
+    "Morsure latérale",
+    "confusion",
+    "upropion",
+    "12 mois (véhicule commercial)"
+   ],
+   "non": [
+    "Conduite permise",
+    "Syncope vasovagale, probable"
+   ],
+   "dx": "con"
+  },
+  {
+   "nom": "Syncope inexpliquée récidivante, femme de 58 ans",
+   "note": "F 58 ans, comptable\nRC : 2e perte de connaissance en 4 mois\nRx : lévothyroxine 75 mcg PO die\nATCD : hypothyroïdie\nAllergies : nil\nHDV : non fumeuse, conduit au travail\nHMA :\n- 2 syncopes, assise, sans prodrome, aucun déclencheur\n- Durée de 10 secondes, retour rapide\n- Pas de palpitations, pas de morsure de langue\nATCD fam : pas de mort subite\nEP :\n- TA 130/78, FC 68, sans HTO\n- Pas de souffle\nBilans :\n- ECG normal\n- Holter 48 h normal, aucun symptôme\n- TSH 2,4",
+   "type": "",
+   "oui": [
+    "Syncope inexpliquée",
+    "3 mois sans épisode",
+    "sans épisode pendant l'enregistrement",
+    "TSH 2,4"
+   ],
+   "non": [
+    "Conduite permise",
+    "Syncope vasovagale, probable"
+   ],
+   "dx": "ixp"
+  },
+  {
+   "nom": "Spasme du sanglot, garçon de 18 mois",
+   "note": "Garçon de 18 mois, avec sa mère\nRC : a perdu connaissance\nRx : aucun\nATCD : nil\nAllergies : nil\nHMA :\n- Hier, pleurs et colère après un refus, cesse de respirer, devient bleu, PC de 15 secondes\n- Récupération rapide\n- Pas de fièvre\nATCD fam : pas de mort subite, pas d'épilepsie\nEP :\n- FC 118, poids 11 kg\n- Pas de souffle\n- Pas de déficit focal",
+   "type": "",
+   "oui": [
+    "pasme du sanglot",
+    "Rassurer les parents",
+    "FC 118",
+    "cyanose"
+   ],
+   "non": [
+    "Ambulance",
+    "Conduite"
+   ],
+   "dx": "spa"
+  }
  ]
 }
