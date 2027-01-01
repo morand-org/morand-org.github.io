@@ -1446,6 +1446,66 @@
   },
   "v2": true
  },
+ "palpitations": {
+  "titre": "Palpitations",
+  "h1": "Palpitations",
+  "date": "Janvier 2027",
+  "css": "/visite/diagnostic.css",
+  "scripts": [
+   "/visite/diagnostic.js",
+   "sources.js",
+   "fiches.js"
+  ],
+  "description": "Palpitations : diagnostics classés, urgences d'abord, choix du moniteur selon la fréquence, CHADS-65 et dose d'anticoagulant calculés, traitement, plan complet et note à copier.",
+  "chapeau": "Le rythme, le cœur, le corps ou l'anxiété : la cause, puis le plan.",
+  "info": "Cochez, ou collez votre note : les diagnostics se classent avec ce qui appuie ou contredit chacun, urgences d'abord. Retenez-en un ou plusieurs. La page choisit l'appareil d'enregistrement selon la fréquence des épisodes, calcule le CHADS-65 et la dose d'anticoagulant, signale les médicaments qui accélèrent le cœur ou allongent le QT et écrit le plan ligne par ligne. « Le reste est négatif » inscrit les négatifs utiles.",
+  "methode": [
+   [
+    "Classement des diagnostics",
+    "Chaque diagnostic gagne des points pour les signes décrits par ses sources (3 pour un signe distinctif, 2 pour un signe habituel, 1 pour un signe compatible) et en perd pour ce qui le contredit. C'est une aide à la réflexion, pas une probabilité."
+   ],
+   [
+    "Urgences",
+    "Une urgence s'affiche dès que ses signes principaux sont réunis, même si un autre diagnostic a plus de points : arythmie mal tolérée, tachycardie ventriculaire, syndrome coronarien, bloc, embolie, préexcitation avec fibrillation auriculaire, QT long avec syncope."
+   ],
+   [
+    "ECG et enregistrement",
+    "ECG 12 dérivations pour toute personne avec palpitations. Ensuite, l'appareil dépend de la fréquence des épisodes, selon l'American Family Physician (2024) et les BC Guidelines."
+   ],
+   [
+    "Fibrillation auriculaire",
+    "CHADS-65 et doses selon les BC Guidelines (2023 et 2024) et le module de la FMPE (2022). La clairance de la créatinine suit la formule de Cockcroft-Gault."
+   ],
+   [
+    "Autres traitements",
+    "American Family Physician, Manuel MSD et monographies de Santé Canada. Un délai ou une dose que la source ne donne pas reste à remplir."
+   ],
+   [
+    "Anxiété",
+    "Un trouble anxieux connu rend une arythmie moins probable, sans l'écarter : la page demande un ECG avant de rassurer."
+   ],
+   [
+    "Note collée",
+    "Lue dans votre navigateur, par des règles, sans IA ni envoi. Vérifiez les éléments reconnus."
+   ],
+   [
+    "Hors du guide",
+    "Cardioversion, antiarythmiques et soins hospitaliers. Chez l'enfant, la FC et l'ECG s'interprètent selon l'âge."
+   ]
+  ],
+  "carte": {
+   "domaine": "Symptôme fréquent",
+   "but": "Arythmie, cœur, thyroïde, médicament ou anxiété : cause et plan.",
+   "chiffres": "29 fiches · moniteur et CHADS-65",
+   "mots": "palpitations coeur cœur rapide battements sautés extrasystoles ESV ESA tachycardie supraventriculaire TSV fibrillation auriculaire FA flutter CHADS-65 anticoagulant apixaban rivaroxaban dabigatran édoxaban bisoprolol métoprolol diltiazem propranolol Valsalva Holter moniteur enregistreur montre Wolff-Parkinson-White préexcitation QT long Brugada bloc bradycardie hyperthyroïdie anémie panique anxiété caféine POTS phéochromocytome",
+   "pdf": [
+    "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/ambulatory-ecg.pdf",
+    "BC Guidelines, ECG ambulatoire (PDF, EN)"
+   ],
+   "detail": "Sensation, début et fin, durée, fréquence, ECG. La page écarte l'urgence, choisit entre Holter et moniteur prolongé, calcule le CHADS-65 et la dose d'anticoagulant et tient compte de la grossesse, du rein, de l'asthme et des médicaments."
+  },
+  "v2": true
+ },
  "periodique": {
   "titre": "Visite périodique complète",
   "vedette": true,

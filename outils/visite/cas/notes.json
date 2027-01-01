@@ -1677,5 +1677,106 @@
    ],
    "dx": "med"
   }
+ ],
+ "palpitations": [
+  {
+   "nom": "Tachycardie supraventriculaire probable, femme de 31 ans",
+   "note": "F 31 ans, graphiste\nRC : palpitations\nAttentes : craint un problème au coeur\nRx : aucun\nATCD : anxiété\nAllergies : nil\nHDV : non fumeuse, 2 cafés die, ROH social\nHMA :\n- Palpitations depuis 6 mois, coeur rapide, début subit et fin subite\n- Durée de 20 minutes, 2 fois par mois\n- Cognements dans le cou\n- Étourdissements pendant l'épisode, pas de syncope\n- Pas de DRS, pas de dyspnée\nATCD fam : pas de mort subite\nEP :\n- TA 118/72, FC 74, sat 99 %\n- Pouls régulier, pas de souffle\nBilans :\n- ECG normal\n- TSH 1,8, Hb 131, K 4,1",
+   "type": "",
+   "oui": [
+    "Tachycardie supraventriculaire paroxystique",
+    "début subit et fin subite",
+    "ognements dans le cou",
+    "Attentes",
+    "TA 118/72",
+    "mort subite"
+   ],
+   "non": [
+    "Transfert",
+    "Fibrillation auriculaire, probable"
+   ],
+   "dx": "tsv"
+  },
+  {
+   "nom": "Fibrillation auriculaire à l'ECG, homme de 72 ans",
+   "note": "H 72 ans, retraité\nRC : coeur irrégulier\nRx :\n- Ramipril 10 mg PO die\n- Metformine 500 mg PO BID\nATCD : HTA, DB2\nAllergies : nil\nHDV : ex-fumeur, ROH 2 verres die\nHMA :\n- Palpitations depuis 3 semaines, battements irréguliers\n- Dyspnée à l'effort\n- Pas de DRS, pas de syncope\nEP :\n- TA 138/82, FC 112, sat 97 %, poids 84 kg\n- Pouls irrégulier, pas de souffle, pas d'OMI\nBilans :\n- ECG : FA à 110\n- Créat 92, TSH 2,1, Hb 142, K 4,3",
+   "type": "",
+   "oui": [
+    "Fibrillation auriculaire",
+    "CHADS-65 : positif",
+    "HTA",
+    "FC 112",
+    "Pouls irrégulier"
+   ],
+   "non": [
+    "Ambulance",
+    "CHADS-65 : négatif"
+   ],
+   "dx": "fa"
+  },
+  {
+   "nom": "Extrasystoles, femme de 44 ans",
+   "note": "F 44 ans, enseignante\nRC : battements sautés\nRx : lévonorgestrel 52 mg (Mirena)\nATCD : nil\nAllergies : pénicilline (rash)\nHDV : non fumeuse, 5 cafés die\nHMA :\n- Sensation de battement sauté depuis 2 mois, au repos et au coucher\n- Tous les jours, quelques secondes\n- Pas de syncope, pas de DRS, pas de dyspnée\nEP :\n- TA 122/76, FC 68\n- Pouls régulier avec extrasystoles, pas de souffle\nBilans :\n- ECG : ESV isolées",
+   "type": "",
+   "oui": [
+    "Extrasystoles",
+    "attements sautés",
+    "5 cafés",
+    "Pénicilline"
+   ],
+   "non": [
+    "Transfert",
+    "Ambulance"
+   ],
+   "dx": "exs"
+  },
+  {
+   "nom": "Attaque de panique, homme de 26 ans",
+   "note": "H 26 ans, étudiant\nRC : coeur qui débat\nAttentes : être rassuré\nRx : aucun\nATCD : TAG\nAllergies : nil\nHDV : ne fume pas, cannabis la fin de semaine, 1 café die\nHMA :\n- Palpitations depuis 3 semaines, coeur qui cogne fort, dans les situations de stress\n- Peur de mourir, fourmillements aux mains, boule dans la gorge\n- Début graduel, durée de 10 minutes, chaque semaine\n- Pas de syncope, pas de DRS\nEP :\n- TA 126/78, FC 84, sat 99 %\n- Pouls régulier\nBilans :\n- ECG normal\n- GAD-7 14",
+   "type": "",
+   "oui": [
+    "ttaque de panique",
+    "eur intense",
+    "GAD-7",
+    "cannabis"
+   ],
+   "non": [
+    "Transfert",
+    "Ambulance"
+   ],
+   "dx": "pan"
+  },
+  {
+   "nom": "Hyperthyroïdie, femme de 38 ans",
+   "note": "F 38 ans, cuisinière\nRC : palpitations et perte de poids\nRx : biotine 5 mg PO die\nATCD : nil\nAllergies : nil\nHDV : fumeuse 10 cig/j\nHMA :\n- Palpitations depuis 2 mois, coeur rapide\n- Perte de poids de 6 kg, intolérance à la chaleur, tremblements\n- Pas de fièvre, pas de syncope, pas de DRS\n- Pas enceinte\nEP :\n- TA 134/70, FC 108, T 36,9\n- Goitre, tremblement fin, pas d'exophtalmie\n- Pouls régulier\nBilans :\n- ECG : tachycardie sinusale\n- TSH 0,01",
+   "type": "",
+   "oui": [
+    "Hyperthyroïdie",
+    "TSH 0,01",
+    "FC 108",
+    "Endocrinologie",
+    "Fumeuse"
+   ],
+   "non": [
+    "Transfert"
+   ],
+   "dx": "thy"
+  },
+  {
+   "nom": "Arythmie mal tolérée, homme de 66 ans",
+   "note": "H 66 ans\nRC : palpitations en ce moment\nRx : AAS 80 mg PO die, atorvastatine 40 mg PO die\nATCD : infarctus en 2022\nAllergies : nil\nHDV : ex-fumeur\nHMA :\n- Palpitations depuis 1 heure, présentes en ce moment, coeur rapide\n- DRS, sueurs, a perdu connaissance à la maison\nEP :\n- TA 84/50, FC 172, sat 93 %\n- Pâle et moite\nBilans :\n- ECG : tachycardie à QRS larges",
+   "type": "",
+   "oui": [
+    "Tachycardie ventriculaire",
+    "TA 84/50",
+    "FC 172",
+    "mbulance"
+   ],
+   "non": [
+    "Valsalva",
+    "Revoir dans"
+   ],
+   "dx": "tve"
+  }
  ]
 }
