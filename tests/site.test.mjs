@@ -1886,6 +1886,16 @@ async function rash(nav) {
 }
 /* Note collée (patient inventé) : lecture sans envoi, phrases gardées, négatifs, médicaments, plan ligne par ligne. */
 async function notecollee(nav) {
+  /* une allergie collée avec la note retire le médicament, dans un guide par diagnostic, un guide à cartes et la visite complète */
+  for (const [page, note, gestes, absent, present] of [
+    ["/cephalee/", "Femme de 40 ans\nAllergies : AINS (angiœdème)\nHMA : céphalée en étau, bilatérale, depuis 2 jours", ["ten"], /ibuprofène \(|naproxène \(/i, /Allergie inscrite : AINS/],
+    ["/hta/", "Homme de 62 ans\nRC : suivi HTA\nRx :\n- Amlodipine 5 mg DIE\nAllergies : ramipril (angiœdème)\nEP : TA 158/94", [], /Irbésartan(?! \(Avapro\)[^\n]*autres)[^\n]*DIE|Périndopril[^\n]*mg/, /Angiœdème inscrit avec un IECA ou un ARA|Antécédent d'angiœdème/],
+    ["/periodique/", "Homme de 62 ans\nRC : visite périodique\nATCD :\n- HTA\n- Diabète de type 2\nRx :\n- Amlodipine 5 mg DIE\nAllergies : metformine (diarrhée)\nEP : TA 158/94\nBilans : HbA1c 8,4 %, DFGe 78", [], /1\. Metformine/, /Allergie ou intolérance inscrite : Metformine/]]) {
+    const { ctx, p, erreurs } = await ouvrir(nav, page, { largeur: 1280 }); if (!await p.locator("#colle").isVisible()) await p.locator(".v-coller summary").click(); await p.fill("#colle", note); await p.click("#lire-note");
+    for (const g of gestes) { const b = p.locator(`[data-retenir="${g}"]`).first(); if (await b.count()) await b.click(); } await p.evaluate(() => document.querySelectorAll("details").forEach(d => { d.open = true; }));
+    const c = await p.evaluate(() => { const z = document.querySelector("#note").closest("section, aside, div"), q = [...document.querySelectorAll(".ecartees, .carte, .v-prob, .v-etape, .rgr")]; return { offert: q.filter(x => !x.closest(".ecartees") && !x.matches(".ecartees") && !x.querySelector(".ecartees")).map(x => x.innerText).join("\n"), ecarte: [...document.querySelectorAll(".ecartees")].map(x => x.innerText).join("\n") }; });
+    verifier(`Allergie collée, ${page} : médicament retiré, motif affiché`, !absent.test(c.offert) && present.test(c.ecarte) && !erreurs.length, { ecarte: c.ecarte.slice(0, 400), trouve: (c.offert.match(absent) || [""])[0], erreurs }); await ctx.close();
+  }
   for (const largeur of [390, 1280]) {
     const { ctx, p, erreurs } = await ouvrir(nav, "/rash/", { largeur }), req = []; await p.locator(".v-coller summary").click(); p.on("request", r => req.push(r.url()));
     await p.fill("#colle", "ID : Femme de 34 ans\nRC : Rougeur au ventre\nAttentes : savoir si c'est contagieux\nRx :\n- Ramipril 5 mg die\nATCD :\n- HTA\nAllergies : aucune\nHDV : non fumeuse\nHMA :\n- Plaque prurigineuse depuis 5 jours, premier épisode, sous une boucle de ceinture\n- A essayé clotrimazole x 4 jours sans effet\n- Pas de fièvre\nE/P : plaque érythémateuse à l'abdomen, bien délimitée, vésicules. Pas de squames.");

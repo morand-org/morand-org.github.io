@@ -20,7 +20,7 @@
 
     /* ---------------------------------------------- valeurs utiles : un champ caché ne compte pas */
     function lire() {
-      const s = { type: V.type }; Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? undefined : vide(c); if (c.t === "ta") { s[c.k + "s"] = undefined; s[c.k + "d"] = undefined; } });
+      const s = { type: V.type, alu: lecture && lecture.texte.ALL ? lecture.texte.ALL.join(", ") : "" }; /* alu : allergies de la note collée, lues par le filet de sécurité */ Object.values(CH).forEach(c => { s[c.k] = c.t === "nb" ? undefined : vide(c); if (c.t === "ta") { s[c.k + "s"] = undefined; s[c.k + "d"] = undefined; } });
       G.groupes.forEach(g => { if (!montre(g, s)) return; g.ch.forEach(c => { if (!montre(c, s)) return; const v = V[c.k];
         if (c.t === "nb") { s[c.k] = c.k === "age" ? duree(v) : nombre(v); if (c.u && c.u[0] === "/" && s[c.k] > +c.u.slice(1)) s[c.k] = undefined; } /* score au-delà du maximum : ignoré */ else if (c.t === "ta") { s[c.k + "s"] = nombre(V[c.k + "s"] || ""); s[c.k + "d"] = nombre(V[c.k + "d"] || ""); }
         else if (c.t === "multi") s[c.k] = new Set([...v].filter(k => c.o.some(o => o[0] === k && (!o[3] || o[3](s)))));

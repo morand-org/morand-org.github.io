@@ -67,3 +67,5 @@ Appelé par `visite/diagnostic.js` et `rash/rash.js`, après les règles propres
 Dans une fiche : `enf: 1` sur un choix dont la dose est la même chez l'enfant et l'adulte ; `adulte: true` dans DIAG pour un guide réservé à l'adulte. Les raisons d'éviter un AINS se lisent dans le libellé des cases (« Maladie du rein », « Ulcère … », « Insuffisance cardiaque ») : garder ces libellés. Essais : `node outils/visite/securite.cjs`.
 
 Plainte seule (une raison de consultation, une durée) : `pistes` de `classer()` affiche « Urgences à écarter » (ordre des fiches du groupe `urg`) et « Pistes à préciser », avec les signes à chercher, cochables. Ce n'est pas un classement : aucune probabilité n'est affirmée.
+
+Allergies : `s.alu` contient les allergies de la note collée (section « Allergies »), en plus de `allx` ou `algx` (champ tapé). `SECUR.filtrer(reponse, texte, src)` les applique aux guides à cartes (niveau2) et à chaque suivi de la visite complète (assembler) : carte ou choix retiré et rangé avec les écartés. `D.allergie = [[regex, champ, option]]` coche aussi la case propre au guide.
